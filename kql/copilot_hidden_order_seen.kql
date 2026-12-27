@@ -1,0 +1,10 @@
+// Defender XDR, table CloudAppEvents. Microsoft marked something the assistant read as a hidden order.
+// This is an attempt that was seen. The three ReLeak chains of 2026 were not marked. Not tested on live data yet.
+CloudAppEvents
+| where Timestamp > ago(1d) and ActionType == "CopilotInteraction"
+| extend Data = parse_json(tostring(RawEventData.CopilotEventData))
+| mv-expand Item = Data.AccessedResources
+| where tobool(Item.XPIADetected)
+| summarize People = dcount(AccountObjectId), First = min(Timestamp), Last = max(Timestamp), Who = make_set(AccountDisplayName, 20)
+        by Item = tostring(Item.Name), Id = tostring(Item.ID), Kind = tostring(Item.Type)
+| order by People desc

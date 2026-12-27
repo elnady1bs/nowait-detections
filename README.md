@@ -19,6 +19,20 @@ sh ir/triage_host.sh
 
 Run the tests: `pip install pysigma pytest` and then `python3 -m pytest -q`.
 
+## Pack 2: The Email Copilot Obeyed
+
+| File | What it does | State |
+|---|---|---|
+| `hunting/find_outside_links.py` | Lists outside addresses inside Office files, and marks the ones that load without a click | Unit tests |
+| `hunting/copilot_reads.py` | Reads a Purview audit export and shows the Copilot questions worth a look | Unit tests with sample records, not on a live export yet |
+| `kql/copilot_*.kql`, `kql/mail_copies_everywhere.kql` | Trap file read, hidden order seen, reads above normal, and who else got the mail | Not tested yet |
+| `lab/assistant-exit/` | Harmless lab: seven situations, which one lets the data out? Real browser, no AI model | Run on 28 December 2026, results in the folder |
+
+```sh
+python3 hunting/find_outside_links.py ~/Documents --ours example.com
+python3 hunting/copilot_reads.py export.csv --canary "Payroll 2027 plan.docx"
+```
+
 ## Found a false alert or a gap?
 
 Open an issue with the event, without names or addresses of your company. If your fix ships, your name goes next to it.
