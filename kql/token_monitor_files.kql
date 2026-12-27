@@ -1,0 +1,7 @@
+// Defender XDR, advanced hunting. Traces of the token monitor and of the downloaded runtime.
+// Run this BEFORE you revoke a token. Not tested on live data yet.
+DeviceFileEvents
+| where Timestamp > ago(30d)
+| where FolderPath has_any (".cheopis", "gh-token-monitor") or FileName has "gh-token-monitor"
+     or FileName in~ ("update-monitor.service", "com.user.update-monitor.plist")
+| summarize First = min(Timestamp), Last = max(Timestamp), Files = make_set(FolderPath, 20) by DeviceName, DeviceId

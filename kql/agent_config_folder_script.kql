@@ -1,0 +1,11 @@
+// Defender XDR, advanced hunting. A runtime starts a script that lives in a settings folder.
+// Not tested on live data yet. Tune the allow list before you turn it into an alert.
+let Allowed = dynamic([]); // full command lines your teams really use
+DeviceProcessEvents
+| where Timestamp > ago(7d)
+| where FileName in~ ("node", "bun", "deno", "python3", "node.exe", "bun.exe", "deno.exe", "python.exe")
+| where ProcessCommandLine matches regex @"(?i)(\s|/|\\)\.(github|claude|gemini|cursor|vscode)[/\\]\S+\.(m?js|cjs|ts|py)"
+| where ProcessCommandLine !in~ (Allowed)
+| project Timestamp, DeviceName, AccountName, FileName, ProcessCommandLine, FolderPath,
+          InitiatingProcessFileName, InitiatingProcessParentFileName
+| order by Timestamp desc

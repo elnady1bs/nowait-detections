@@ -1,0 +1,24 @@
+title: JavaScript Runtime Started From a Hidden Home Folder
+id: 0f6b1a52-8d43-4c3e-9f0b-2f1b7f0c9e64
+status: experimental
+description: Bun or Node runs from a hidden folder in a user's home. The AI Hulud loader placed its own Bun in ~/.cheopis/bun.
+references:
+  - https://www.air.security/blog-posts/ai-hulud
+author: No, Wait.
+date: 2026-12-28
+tags:
+  - attack.execution
+  - attack.t1059
+logsource:
+  category: process_creation
+detection:
+  known:
+    Image|contains: ['/.cheopis/', '\.cheopis\']
+  hidden:
+    Image|re: '^(/home/[^/]+|/Users/[^/]+|/root)/\.[^/]+/.*/?(bun|node)$'
+  managers:
+    Image|contains: ['/.nvm/', '/.bun/bin/', '/.volta/', '/.asdf/', '/.local/share/mise/', '/.fnm/', '/.nodenv/', '/.vscode-server/', '/.cursor-server/', '/.npm/']
+  condition: known or (hidden and not managers)
+falsepositives:
+  - A version manager that is not on the list
+level: high
