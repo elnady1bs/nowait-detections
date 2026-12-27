@@ -1,0 +1,9 @@
+// GitHub audit log in Sentinel. One token pushes to many repositories in a few minutes.
+// Change the first line to the table your connector fills. Git events need audit log streaming:
+// GitHub keeps them for seven days only. Not tested on live data yet.
+let GitHubAudit = GitHubAuditLogs_CL | project Time = TimeGenerated, action, actor, repo, hashed_token, programmatic_access_type;
+GitHubAudit
+| where Time > ago(1d) and action == "git.push" and isnotempty(hashed_token)
+| summarize Repos = dcount(repo), Sample = make_set(repo, 10), First = min(Time), Last = max(Time)
+        by hashed_token, actor, programmatic_access_type, bin(Time, 10m)
+| where Repos >= 5 // start here, then set it above your busiest bot

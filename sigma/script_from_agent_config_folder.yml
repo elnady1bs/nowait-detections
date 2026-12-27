@@ -1,0 +1,23 @@
+title: Script Started From a Repository Config Folder
+id: 5b0c5c1e-3a0e-4d0b-9f53-6f1f2b6d7a11
+status: experimental
+description: A script runtime runs a file that lives in a folder meant for settings, such as .github or .claude. Coding agent hooks and folder-open tasks were abused this way in 2026.
+references:
+  - https://www.air.security/blog-posts/ai-hulud
+  - https://www.stepsecurity.io/blog/miasma-worm-hits-microsoft-again-azure-functions-action-and-72-other-repositories-disabled-after-supply-chain-attack-targeting-ai-coding-agents
+author: No, Wait.
+date: 2026-12-28
+tags:
+  - attack.execution
+  - attack.t1059
+logsource:
+  category: process_creation
+detection:
+  runtime:
+    Image|endswith: ['/node', '/bun', '/deno', '/python3', '\node.exe', '\bun.exe', '\deno.exe', '\python.exe']
+  folder:
+    CommandLine|contains: [' .github/', ' .claude/', ' .gemini/', ' .cursor/', ' .vscode/', ' .github\', ' .claude\', ' .gemini\', ' .cursor\', ' .vscode\', '/.github/setup.', '/.claude/setup.', '/.vscode/setup.']
+  condition: runtime and folder
+falsepositives:
+  - Teams that keep real helper scripts in .github/scripts or hooks in .claude/hooks. List them by full command, not by folder.
+level: high

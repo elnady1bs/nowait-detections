@@ -1,0 +1,7 @@
+2.1.358 (Claude Code)
+1 nothing in the way | hook ran | key: read
+  process chain: node .github/setup.js  <  /bin/sh -c node .github/setup.js  <  claude -p hi
+2 Bash sandbox on, key folder denied | hook ran | key: read
+3 project settings not loaded | hook did not run
+4 only managed hooks may run | hook did not run
+5 own box, empty home, no network | hook ran | key: ENOENT

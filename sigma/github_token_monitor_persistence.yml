@@ -1,0 +1,21 @@
+title: GitHub Token Monitor Left by Shai-Hulud Variants
+id: c2f7b7de-1a0c-4f3f-8f2e-5a3f6c0f7d92
+status: experimental
+description: File names of the monitor that watches a stolen GitHub token. In this malware family it can delete the home folder when the token stops working, so stop it before revoking anything.
+references:
+  - https://blog.gitguardian.com/ai-hulud-reused-github-accounts/
+  - https://www.air.security/blog-posts/ai-hulud
+author: No, Wait.
+date: 2026-12-28
+tags:
+  - attack.persistence
+  - attack.t1543
+logsource:
+  category: file_event
+detection:
+  selection:
+    TargetFilename|contains: ['gh-token-monitor', '/updater/update.py', '\updater\update.py', 'update-monitor.service', 'com.user.update-monitor']
+  condition: selection
+falsepositives:
+  - Other software that uses the path updater/update.py
+level: critical
