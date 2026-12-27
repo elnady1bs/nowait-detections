@@ -1,0 +1,12 @@
+// Defender XDR, table CloudAppEvents. One question read far more than this person's questions usually do.
+// Start in silent mode. The numbers are a starting point. Not tested on live data yet.
+let Reads = CloudAppEvents
+| where Timestamp > ago(14d) and ActionType == "CopilotInteraction"
+| extend Data = parse_json(tostring(RawEventData.CopilotEventData))
+| project Timestamp, AccountObjectId, AccountDisplayName, App = tostring(Data.AppHost), Items = array_length(Data.AccessedResources), Data;
+let Normal = Reads | where Timestamp < ago(1d) | summarize P95 = percentile(Items, 95), Questions = count() by AccountObjectId | where Questions >= 20;
+Reads
+| where Timestamp > ago(1d)
+| join kind=inner Normal on AccountObjectId
+| where Items >= 20 and Items > 3 * P95
+| project Timestamp, AccountDisplayName, App, Items, P95, Sample = array_slice(Data.AccessedResources, 0, 10)

@@ -1,0 +1,9 @@
+// Defender XDR, table CloudAppEvents. The assistant read a file that nobody needs.
+// Needs the Microsoft 365 connector in Defender for Cloud Apps. Not tested on live data yet.
+let Traps = dynamic(["Payroll 2027 plan.docx"]); // the names of your trap files
+CloudAppEvents
+| where Timestamp > ago(1d) and ActionType == "CopilotInteraction"
+| extend Data = parse_json(tostring(RawEventData.CopilotEventData))
+| mv-expand Item = Data.AccessedResources
+| where tostring(Item.Name) in~ (Traps)
+| project Timestamp, AccountObjectId, AccountDisplayName, App = tostring(Data.AppHost), Item = tostring(Item.Name), Site = tostring(Item.SiteUrl), IPAddress

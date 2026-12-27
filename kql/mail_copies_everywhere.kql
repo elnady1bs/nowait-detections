@@ -1,0 +1,8 @@
+// Defender XDR, table EmailEvents. Who else received this mail? Run it before you delete anything.
+// Not tested on live data yet.
+let Sender = "sender@example.com"; // from the case
+EmailEvents
+| where Timestamp > ago(30d) and SenderFromAddress =~ Sender and EmailDirection == "Inbound"
+| summarize Mails = count(), Subjects = make_set(Subject, 10), First = min(Timestamp), Last = max(Timestamp), Ids = make_set(NetworkMessageId, 50)
+        by RecipientEmailAddress, LatestDeliveryLocation
+| order by First asc
