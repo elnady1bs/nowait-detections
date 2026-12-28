@@ -10,6 +10,8 @@ Every attack story on [No, Wait.](https://nowaitsec.com) ends with something you
 
 | You ask | Run this | Needs |
 |---|---|---|
+| Can an NTLM relay reach our domain? | [`ad_relay_posture.py`](hunting/ad_relay_posture.py) | Python, a description of the domain's signing, LLMNR and replication rights |
+| Is the relay chain running (poisoning or a non-DC DCSync)? | [`dcsync_hunt.py`](hunting/dcsync_hunt.py) | Python, network and directory events |
 | Which memory entries could be a plant? | [`agent_memory_audit.py`](hunting/agent_memory_audit.py) | Python, a dump of the agent's memory store |
 | Did a planted memory fire? | [`memory_recall_hunt.py`](hunting/memory_recall_hunt.py) | Python, the agent's action log |
 | Which workflows run a fork PR's code with secrets? | [`pwn_request_audit.py`](hunting/pwn_request_audit.py) | Python, each workflow's trigger, checkout and token/secret description |
@@ -110,6 +112,21 @@ Both pictures show real output from a small test repository and a policy that we
 ## Everything in here
 
 <details open>
+<summary><b>Pack 33: One Relay, and the Domain Was Gone</b></summary>
+
+An attacker on the network answers broadcast name lookups (LLMNR/NBT-NS) to become the man in the middle, captures a privileged NTLM sign-in, and relays it, live, to a domain controller's LDAP on an unsigned connection, grants itself replication rights, and runs DCSync to dump every hash (T1557.001 → T1003.006). Nothing is cracked. The fix is to turn off the broadcast, reduce NTLM, sign and channel-bind the directory, and hold replication rights on DCs only. [Read the story](https://nowaitsec.com/paths/one-relay-and-the-domain-was-gone/).
+
+| File | What it does | State |
+|---|---|---|
+| [`hunting/ad_relay_posture.py`](hunting/ad_relay_posture.py) | Flags the three relay conditions: directory services not requiring signing, OUs still running LLMNR/NBT-NS, and non-DCs holding replication rights (sorted first). `--gate` fails on any | Unit tests |
+| [`hunting/dcsync_hunt.py`](hunting/dcsync_hunt.py) | Flags a host answering name lookups it does not own, and a replication (DCSync) request from a host that is not a domain controller | Unit tests with sample events |
+| [`lab/ntlm-relay/`](lab/ntlm-relay) | The relay against four setups: unsigned is the whole domain; signing refuses the relay at the door; replication-on-DCs-only caps the prize but the relay still lands | Run, results in the folder |
+
+The lab models the capture, relay and replication with no real directory. The posture scanner is the control; the hunt catches the poisoning and the DCSync.
+
+</details>
+
+<details>
 <summary><b>Pack 32: The Memory That Lied Next Week</b></summary>
 
 An agent that writes what it reads into long-term memory can be poisoned: an attacker plants a false fact or standing instruction in a document the agent reads, it is stored, lies dormant, and a later session recalls it as trusted and acts on it, OWASP ASI06, memory and context poisoning. The attack and the damage happen in different sessions. The fix is two joints: recalled memory is data never a command, and only authenticated principals write memory. [Read the story](https://nowaitsec.com/paths/memory-that-lied-next-week/).
