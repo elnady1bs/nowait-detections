@@ -10,6 +10,8 @@ Every attack story on [No, Wait.](https://nowaitsec.com) ends with something you
 
 | You ask | Run this | Needs |
 |---|---|---|
+| What does each Conditional Access policy quietly let through? | [`ca_exclusions.py`](hunting/ca_exclusions.py) | Python, your CA policies as JSON |
+| Who has been excluded from the policy for too long? | [`excluded_too_long.py`](hunting/excluded_too_long.py) | Python, the exclusion-group members as JSON |
 | Which of our pods ask for the host, and so can own the node? | [`pod_can_escape.py`](hunting/pod_can_escape.py) | Python, your pod manifests |
 | Who can create a pod, and so can own a node? | [`who_can_make_pods.py`](hunting/who_can_make_pods.py) | Python, your RBAC as JSON |
 | Does one AI agent identity reach more than one tenant? | [`agent_identity_scope.py`](hunting/agent_identity_scope.py) | Python, your agents described as JSON |
@@ -86,6 +88,21 @@ Both pictures show real output from a small test repository and a policy that we
 ## Everything in here
 
 <details open>
+<summary><b>Pack 21: The Exclusion That Became the Door</b></summary>
+
+A Conditional Access policy that covers everyone, but carries an exclusion nobody reviews, has a hole in it on purpose: a break-glass account with no MFA, a stale group someone can self-join, one excluded app that weakens the whole policy. An attacker finds the gap and walks in with the controls off. The fix is to name every exclusion, keep it small and reviewed, and move app exceptions out of the main policy. [Read the story](https://nowaitsec.com/paths/exclusion-that-became-the-door/).
+
+| File | What it does | State |
+|---|---|---|
+| [`hunting/ca_exclusions.py`](hunting/ca_exclusions.py) | Reads your exported Conditional Access policies and lists every exclusion, flagging the dangerous shape: an all-users or all-apps policy with an exclusion. `--gate` fails on an all-apps policy that carries an app exclusion | Unit tests |
+| [`hunting/excluded_too_long.py`](hunting/excluded_too_long.py) | Reads the members of your exclusion groups with the date each was added and flags anyone excluded past your review window, or who self-joined | Unit tests |
+| [`lab/exclusion-door/`](lab/exclusion-door) | A policy requiring MFA for all apps with one app excluded: the lab evaluates three sign-ins and shows the excluded app skip MFA, then the fixed policy close the door without locking anyone out | Run, results in the folder |
+
+The lab evaluates a small rule and authenticates nothing. The policy auditor is the control; the stale-member hunt tells you which exclusions have rotted.
+
+</details>
+
+<details>
 <summary><b>Pack 20: Who Can Create a Pod Can Own the Node</b></summary>
 
 A pod spec can ask for the one thing that turns a container into a shell on the node: the host filesystem, the host process space, the privileged flag. The kubelet grants what the spec requests, so anyone who can create such a pod can mount the node's root, read every neighbour pod's token, and climb to cluster-admin. The fix is upstream of the kubelet: an admission policy that refuses a spec which asks for the host, and not handing out pod-create widely. [Read the story](https://nowaitsec.com/paths/who-can-create-a-pod-can-own-the-node/).

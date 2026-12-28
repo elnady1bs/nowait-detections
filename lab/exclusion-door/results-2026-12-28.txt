@@ -1,0 +1,22 @@
+The exclusion that became the door
+========================================
+
+Policy: require MFA for all apps, except legacy-reporting
+    sign in to mail            : MFA required
+    sign in to finance         : MFA required
+    sign in to legacy-reporting: granted, no MFA (excluded)   <-- the door
+
+The attacker signs in to legacy-reporting with a stolen password
+and no MFA, then uses that token's session to reach further.
+
+Fixed policy: require MFA for all apps, no exclusion
+    sign in to mail            : MFA required
+    sign in to finance         : MFA required
+    sign in to legacy-reporting: MFA required
+
+Reading it
+----------------------------------------
+One excluded app is one door with no lock. The controls reach
+every app except the one nobody reviews, and that is the one the
+attacker uses. Removing the exclusion, or moving the exception to
+its own narrow policy, closes the door without locking anyone out.
