@@ -10,6 +10,8 @@ Every attack story on [No, Wait.](https://nowaitsec.com) ends with something you
 
 | You ask | Run this | Needs |
 |---|---|---|
+| Which memory entries could be a plant? | [`agent_memory_audit.py`](hunting/agent_memory_audit.py) | Python, a dump of the agent's memory store |
+| Did a planted memory fire? | [`memory_recall_hunt.py`](hunting/memory_recall_hunt.py) | Python, the agent's action log |
 | Which workflows run a fork PR's code with secrets? | [`pwn_request_audit.py`](hunting/pwn_request_audit.py) | Python, each workflow's trigger, checkout and token/secret description |
 | Did a CI job exfiltrate a secret? | [`ci_egress_hunt.py`](hunting/ci_egress_hunt.py) | Python, a CI job log |
 | Which internal services run a privileged function on a direct call? | [`service_authz_audit.py`](hunting/service_authz_audit.py) | Python, each service's authz description |
@@ -108,6 +110,21 @@ Both pictures show real output from a small test repository and a policy that we
 ## Everything in here
 
 <details open>
+<summary><b>Pack 32: The Memory That Lied Next Week</b></summary>
+
+An agent that writes what it reads into long-term memory can be poisoned: an attacker plants a false fact or standing instruction in a document the agent reads, it is stored, lies dormant, and a later session recalls it as trusted and acts on it, OWASP ASI06, memory and context poisoning. The attack and the damage happen in different sessions. The fix is two joints: recalled memory is data never a command, and only authenticated principals write memory. [Read the story](https://nowaitsec.com/paths/memory-that-lied-next-week/).
+
+| File | What it does | State |
+|---|---|---|
+| [`hunting/agent_memory_audit.py`](hunting/agent_memory_audit.py) | Reads a dump of the memory store and flags entries with no recorded source or an untrusted one, and instruction-shaped entries. `--gate` fails on a no-source/untrusted entry | Unit tests |
+| [`hunting/memory_recall_hunt.py`](hunting/memory_recall_hunt.py) | Reads the agent's action log and flags a sensitive read or send driven by a recalled memory with no cause in the session | Unit tests with sample events |
+| [`lab/memory-poison/`](lab/memory-poison) | A planted entry against four setups: stored-and-obeyed exfiltrates; data-only recall leaves it inert; a write gate keeps it out; source tagging refuses to recall it as fact | Run, results in the folder |
+
+The lab models the store and the recall with no real model. The store audit is the control; the recall hunt catches a dormant plant when it fires.
+
+</details>
+
+<details>
 <summary><b>Pack 31: The Stranger's Pull Request That Ran as Us</b></summary>
 
 A workflow triggered by pull_request_target that also checks out the PR head runs an outside fork's code with the base repository's secrets and a write token, the pwn request (GitHub Security Lab). The fork's injected step reads and exfiltrates the secrets and can poison the build. The fix is to keep untrusted fork code out of any job that holds a secret: build fork PRs with pull_request, split secret-needing jobs, and require approval. [Read the story](https://nowaitsec.com/paths/strangers-pull-request-that-ran-as-us/).
