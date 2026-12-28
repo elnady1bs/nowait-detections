@@ -1,0 +1,40 @@
+title: Web Program Writes an SSH Key or a Timer
+id: 7b1f4c02-5e9d-4a36-9c18-d2a6e07f3b54
+status: experimental
+description: A process of a web program changes authorized_keys, a cron file or a systemd unit. The patch closes the hole, and this line lets the stranger in again.
+references:
+  - https://www.cloudsek.com/jp/blog/react2keys-react2shell-ai-powered-credential-theft
+  - https://attack.mitre.org/techniques/T1098/004/
+author: No, Wait.
+date: 2026-12-28
+tags:
+  - attack.persistence
+  - attack.t1098.004
+  - attack.t1053.003
+logsource:
+  product: linux
+  category: file_event
+detection:
+  web:
+    Image|endswith:
+      - '/node'
+      - '/next-server'
+      - '/bun'
+      - '/php-fpm'
+      - '/java'
+      - '/gunicorn'
+      - '/nginx'
+      - '/apache2'
+      - '/httpd'
+  place:
+    TargetFilename|contains:
+      - '/.ssh/authorized_keys'
+      - '/etc/cron'
+      - '/var/spool/cron'
+      - '/etc/systemd/system/'
+      - '/systemd/user/'
+  condition: web and place
+falsepositives:
+  - A control panel for servers that is written as a web program. Name it, and keep it away from the internet
+  - The rule does not see a shell that the web program started. Join it with the parent process if your tool can do it
+level: high

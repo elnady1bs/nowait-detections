@@ -1,0 +1,26 @@
+title: Somebody Opens New AI Models in the AWS Account
+id: e3a85d17-60c4-4b92-8f7e-1c5d9b20a648
+status: experimental
+description: The form for access to AI models is filled in, or a model agreement is made. A company does this a few times in its life. A thief with a stolen key does it to use the models at your cost.
+references:
+  - https://www.cloudsek.com/jp/blog/react2keys-react2shell-ai-powered-credential-theft
+  - https://attack.mitre.org/techniques/T1496/004/
+author: No, Wait.
+date: 2026-12-28
+tags:
+  - attack.impact
+  - attack.t1496.004
+logsource:
+  product: aws
+  service: cloudtrail
+detection:
+  form:
+    eventSource: bedrock.amazonaws.com
+    eventName:
+      - PutUseCaseForModelAccess
+      - CreateFoundationModelAgreement
+      - PutFoundationModelEntitlement
+  condition: form
+falsepositives:
+  - Your own cloud team, on the day when it opens a model. They know the day
+level: medium
