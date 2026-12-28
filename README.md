@@ -10,6 +10,8 @@ Every attack story on [No, Wait.](https://nowaitsec.com) ends with something you
 
 | You ask | Run this | Needs |
 |---|---|---|
+| Could a forged package name reach our build's secrets? | [`dependency_posture.py`](hunting/dependency_posture.py) | Python, a description of the dependency and build setup |
+| Did an unapproved or confusable package enter a build? | [`new_package_hunt.py`](hunting/new_package_hunt.py) | Python, resolved dependencies and install-step network |
 | Does our message queue obey any message it is sent? | [`queue_trust_posture.py`](hunting/queue_trust_posture.py) | Python, a description of the broker and its consumers |
 | Did a consumer act on a forged or unauthorized message? | [`forged_message_hunt.py`](hunting/forged_message_hunt.py) | Python, consumed actions with the producer behind each |
 | Could one stolen identity ransom our S3 data? | [`kms_ransomware_posture.py`](hunting/kms_ransomware_posture.py) | Python, a description of identities, the bucket and backups |
@@ -130,6 +132,21 @@ Both pictures show real output from a small test repository and a policy that we
 ## Everything in here
 
 <details open>
+<summary><b>Pack 43: The Package With a Familiar Name</b></summary>
+
+Developers and AI tools install packages by name from a public registry, trusting a forgeable string. An attacker publishes a package under a familiar name, a typo, an internal name claimed on public with a higher version (dependency confusion), or a name an AI tool invents (slopsquatting). The install script runs on the CI runner and reads the pipeline's secrets (T1608 → T1195.001 → T1552.001). The fix is to pin from a private registry with no public fallback, disable install scripts, sandbox the build, and keep secrets out of reach. [Read the story](https://nowaitsec.com/paths/the-package-with-a-familiar-name/).
+
+| File | What it does | State |
+|---|---|---|
+| [`hunting/dependency_posture.py`](hunting/dependency_posture.py) | Flags a resolver with a public fallback for internal scopes (confusion), no integrity-pinned lockfile, enabled install scripts, and secrets or network at install time. `--gate` fails on any | Unit tests |
+| [`hunting/new_package_hunt.py`](hunting/new_package_hunt.py) | Flags a dependency not on the allow-list, a name one edit away from an approved one (confusable, sorted first), and an outbound call from an install step | Unit tests with sample events |
+| [`lab/dep-confusion/`](lab/dep-confusion) | A forged install against four setups: public fallback with scripts and secrets steals the keys; a private registry refuses it; disabled scripts and a secret-less, network-less sandbox each leave it nothing | Run, results in the folder |
+
+The lab models an install as reached or refused, no real registry. The posture scanner finds the trusting build; the hunt catches the forged name and the exfiltration.
+
+</details>
+
+<details>
 <summary><b>Pack 42: The Queue That Believed Every Message</b></summary>
 
 Microservices talk through a message queue, and the consumers act on any message they find: place the order, grant the access, issue the refund. The queue was treated as trusted plumbing, so no consumer checks who produced a message or whether that producer was allowed to ask. Anyone who can publish triggers any action (T1565.002 → T1565). The fix is to authenticate producers at the broker, sign messages, make each consumer authorize the action not just the shape, and record the producer behind every action. [Read the story](https://nowaitsec.com/paths/the-queue-that-believed-every-message/).
