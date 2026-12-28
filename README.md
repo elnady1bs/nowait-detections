@@ -10,6 +10,8 @@ Every attack story on [No, Wait.](https://nowaitsec.com) ends with something you
 
 | You ask | Run this | Needs |
 |---|---|---|
+| Does an endpoint return or accept more fields than the screen shows? | [`api_field_diff.py`](hunting/api_field_diff.py) | Python, each endpoint's declared response and input fields vs the UI |
+| Is someone harvesting full objects or mass-assigning fields? | [`api_harvest_hunt.py`](hunting/api_harvest_hunt.py) | Python, an API access log |
 | Is device code sign-in open in our tenant? | [`device_code_policy.py`](hunting/device_code_policy.py) | Python, each tenant's device-code Conditional Access setting |
 | Did someone complete a device code lure? | [`device_code_signins.py`](hunting/device_code_signins.py) | Python, the Entra sign-in and audit log |
 | Could our ingress controller turn one Ingress into a cluster takeover? | [`ingress_controller_audit.py`](hunting/ingress_controller_audit.py) | Python, each controller's version, admission reach and secret scope |
@@ -102,6 +104,21 @@ Both pictures show real output from a small test repository and a policy that we
 ## Everything in here
 
 <details open>
+<summary><b>Pack 29: The Answer Had More Than the Screen</b></summary>
+
+An API returns the whole object and the client hides some fields (excessive data exposure), or the API binds an update to the whole body so a request can set fields the form never offered (mass assignment), both OWASP API3:2023. The client is not a security boundary, so an attacker reads the raw answer and writes the extra field. The fix is server-side allow-lists: return only the fields the caller needs, accept only the fields the caller may set. [Read the story](https://nowaitsec.com/paths/answer-had-more-than-the-screen/).
+
+| File | What it does | State |
+|---|---|---|
+| [`hunting/api_field_diff.py`](hunting/api_field_diff.py) | Compares each endpoint's declared response fields to what the UI shows and its accepted fields to what the form offers, flagging the gaps. `--gate` fails on either | Unit tests |
+| [`hunting/api_harvest_hunt.py`](hunting/api_harvest_hunt.py) | Reads an API access log and flags one caller pulling many records' full objects, and a write that sets a field the form never offers | Unit tests with sample events |
+| [`lab/api-fields/`](lab/api-fields) | The raw answer read four ways: a whole object leaks hidden fields and mass-assigns a role; a field allow-list leaves nothing extra; a writable-field list ignores the extra role | Run, results in the folder |
+
+The lab models the responses and input binding with no real service. The field diff is the control; the access-log hunt catches a harvest or a mass-assignment as it runs.
+
+</details>
+
+<details>
 <summary><b>Pack 28: The Code From the Meeting Room Screen</b></summary>
 
 Device code flow lets an attacker start a Microsoft sign-in, send the user the code (via Teams, a message, or a shared screen), and receive the user's tokens after the user enters it and passes MFA on the genuine Microsoft page, device code phishing (Storm-2372, Microsoft, Feb 2025). MFA does not help, because the token is captured after authentication. The fix is a Conditional Access policy that blocks device code flow for all but a small named group. [Read the story](https://nowaitsec.com/paths/code-from-the-meeting-room-screen/).

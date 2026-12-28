@@ -1,0 +1,21 @@
+The answer had more than the screen
+========================================
+
+The screen shows: name, city.  The record also has: email, phone, risk_flag.
+
+Whole object returned:
+    raw answer carries hidden fields: email, phone, risk_flag  <-- excessive exposure
+Response built from a field allow-list:
+    raw answer carries: name, city  <-- nothing beyond the screen
+
+Update bound to the whole body:
+    wrote: city, role  <-- 'role' was mass-assigned
+Update bound to a writable-field allow-list:
+    wrote: city  <-- 'role' ignored
+
+Reading it
+----------------------------------------
+The attacker read the raw answer every time; hiding on the client
+changed nothing. The server-built allow-list left nothing extra to
+read, and the writable list ignored the mass-assigned role. The
+server, not the screen, decides what leaves and what is accepted.
