@@ -14,6 +14,9 @@ Every attack story on [No, Wait.](https://nowaitsec.com) ends with something you
 | What can a new branch reach in our build? | [`build_reach.py`](hunting/build_reach.py) | Python, Git, PyYAML |
 | Who can borrow this AWS role from GitHub? | [`aws_trust_check.py`](hunting/aws_trust_check.py) | Python, the policy as a file |
 | Did one of our bots suddenly write with another address? | [`bot_new_email.py`](hunting/bot_new_email.py) | Python, Git |
+| Which of our service accounts would fall to Kerberoasting first? | [`weak_service_accounts.py`](hunting/weak_service_accounts.py) | Python, an export of accounts that have an SPN |
+| Did one account ask for a crowd of service tickets at once? | [`roast_bursts.py`](hunting/roast_bursts.py) | Python, the domain controller's 4769 events |
+| Did anybody touch our trap service account? | [`honeypot_spn.py`](policy/honeypot_spn.py) | Python, the 4769 events and your trap's name |
 | Can one of our customers open the records of another one? | [`two_customers.py`](policy/two_customers.py) | Python, two test customers on your own test system |
 | Which doors of our API take a number from outside? | [`doors_with_numbers.py`](hunting/doors_with_numbers.py) | Python, an OpenAPI file |
 | Is somebody counting through our customers? | [`who_counts.py`](hunting/who_counts.py) | Python, one access log |
@@ -71,6 +74,24 @@ Both pictures show real output from a small test repository and a policy that we
 ## Everything in here
 
 <details open>
+<summary><b>Pack 14: Every User Could Ask for That Password</b></summary>
+
+Any normal user can ask for a service account's ticket and crack it at home. The faster the encryption and the shorter the password, the faster it falls. [Read the story](https://nowaitsec.com/paths/every-user-could-ask-for-that-password/).
+
+| File | What it does | State |
+|---|---|---|
+| [`hunting/weak_service_accounts.py`](hunting/weak_service_accounts.py) | Reads an export of accounts that have an SPN and sorts them by how easy the ticket is to crack: RC4, old password, short password, privileged. A managed account scores zero. `--gate` exits 1 for CI | Unit tests |
+| [`hunting/roast_bursts.py`](hunting/roast_bursts.py) | Reads the domain controller's 4769 events and finds the account that asked for a crowd of different services in a short window, and how many came back with RC4. Ignores computer accounts | Unit tests with sample events |
+| [`policy/honeypot_spn.py`](policy/honeypot_spn.py) | A trap service account nobody uses: one 4769 for it is somebody roasting. Zero false positives by design | Unit tests |
+| [`kql/kerberoast_rc4_burst.kql`](kql/kerberoast_rc4_burst.kql) | The burst shape, for Microsoft Sentinel | Not tested on live data |
+| [`kql/kerberoast_honeypot_touched.kql`](kql/kerberoast_honeypot_touched.kql) | Any request for the trap, for Microsoft Sentinel | Not tested on live data |
+| [`sigma/kerberoast_rc4_ticket.yml`](sigma/kerberoast_rc4_ticket.yml) | A service ticket issued with RC4 for a real service account. T1558.003, medium | Sample events |
+| [`sigma/kerberoast_honeypot_touched.yml`](sigma/kerberoast_honeypot_touched.yml) | Somebody asked for the trap account. T1558.003, high | Sample events |
+| [`lab/every-user-password/`](lab/every-user-password) | Turns a password into a Kerberos key the way AD does (RC4 is one hash, AES is 4096 rounds) and prints how long each length takes to crack on one GPU | Run, results in the folder |
+
+</details>
+
+<details>
 <summary><b>Pack 13: Change One Number, See Another Customer</b></summary>
 
 The login asked who. Nobody asked whose. [Read the story](https://nowaitsec.com/paths/change-one-number-see-another-customer/).

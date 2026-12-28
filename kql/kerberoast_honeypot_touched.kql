@@ -1,0 +1,8 @@
+// Any request for a trap service account is an alert.
+// Azure Monitor / Microsoft Sentinel. Set the SPN to your own honeypot.
+// Not tested on live data.
+let honeypots = dynamic(["MSSQLSvc/sql-reports.corp.local:1433"]);
+SecurityEvent
+| where EventID == 4769
+| where ServiceName in~ (honeypots)
+| project TimeGenerated, TargetUserName, ServiceName, IpAddress, TicketEncryptionType

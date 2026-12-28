@@ -1,0 +1,32 @@
+title: A service ticket was issued with RC4
+id: 6a2d7f4e-0c53-4b8a-9b2a-2f1e6c4d9a14
+status: experimental
+description: >
+  A user asked for a service ticket (Event ID 4769) for a real service account,
+  and the ticket came back with RC4 encryption. In a domain that has moved to
+  AES this is rare and worth a look, because RC4 is the encryption Kerberoasting
+  tooling asks for: it cracks far faster. Tested only against the sample events
+  in tests/test_roast.py, not on live data.
+references:
+  - https://learn.microsoft.com/en-us/windows-server/security/kerberos/detect-remediate-rc4-kerberos
+  - https://attack.mitre.org/techniques/T1558/003/
+author: No, Wait.
+date: 2026-12-28
+logsource:
+  product: windows
+  service: security
+detection:
+  selection:
+    EventID: 4769
+    TicketEncryptionType:
+      - '0x17'
+      - '0x18'
+  filter_machine:
+    ServiceName|endswith: '$'
+  condition: selection and not filter_machine
+falsepositives:
+  - A genuinely old service account that still has only RC4 keys. Fix it, do not mute it.
+level: medium
+tags:
+  - attack.credential-access
+  - attack.t1558.003

@@ -1,0 +1,17 @@
+// One account, many service tickets, RC4, in a short time.
+// Azure Monitor / Microsoft Sentinel. SecurityEvent, Event ID 4769.
+// Not tested on live data. Tune the threshold to your own noise first:
+// 4769 is one of the busiest events there is.
+let window = 10m;
+let min_services = 15;
+SecurityEvent
+| where EventID == 4769
+| where TicketEncryptionType in ("0x17", "0x18")        // RC4-HMAC and the export variant
+| where ServiceName !endswith "$"                        // drop computer and managed accounts
+| where TargetUserName !endswith "$"
+| summarize services = dcount(ServiceName),
+            sample = make_set(ServiceName, 8),
+            from = make_set(IpAddress, 5)
+          by TargetUserName, bin(TimeGenerated, window)
+| where services >= min_services
+| sort by services desc
