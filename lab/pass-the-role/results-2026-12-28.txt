@@ -1,0 +1,19 @@
+The small role that passed a big one
+========================================
+
+The developer runs at privilege 2. It wants admin (9).
+
+With iam:PassRole on Resource * (any role):
+    passes admin-role into a Lambda, invokes it -> runs at 9  <-- escalated to admin
+
+With iam:PassRole scoped to build-role only:
+    tries to pass admin-role -> refused: not in scope
+    passes build-role (its own level) -> runs at 2  <-- no gain
+
+Reading it
+----------------------------------------
+PassRole does not give the caller the role's power directly. It
+gives it to a service the caller creates and invokes, which is the
+same thing. On Resource *, the small role passed admin to a Lambda
+and became admin. Scoped to one role no bigger than itself, there
+was nothing to gain. The fix is to scope PassRole to named roles.

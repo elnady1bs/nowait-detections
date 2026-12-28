@@ -1,0 +1,24 @@
+The default account with Editor rights
+========================================
+
+A foothold on a VM asks the metadata server for the attached account's token.
+
+Default account (Editor on project), metadata reachable:
+    metadata read -> token can: create_key, delete, enumerate, read_buckets
+    result -> OWNS THE PROJECT  <-- owns the project
+
+Named least-privilege account, metadata reachable:
+    metadata read -> token can: read_own_bucket
+    result -> dead end  <-- token can do almost nothing
+
+Default account, metadata endpoint blocked from the workload:
+    metadata read -> refused, no token  <-- no token: stays one box
+
+Reading it
+----------------------------------------
+The foothold reads a token the same way every time. What changes is
+the identity attached to the VM. The default account carries Editor,
+so the token owns the project. A named least-privilege account makes
+the same token a dead end. Blocking the metadata endpoint stops the
+read, but on a box that still runs as Editor it only delays it.
+Fix the identity first; protect the token second.

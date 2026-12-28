@@ -1,0 +1,28 @@
+The entry point that ran the config
+========================================
+
+A crafted Ingress annotation; the controller validates config by running it.
+
+Unpatched, admission reachable, cluster-wide secret scope:
+    ran in pod: yes, secrets read: 4  <-- code ran in the pod; token read every namespace
+    -> FULL TAKEOVER
+
+Unpatched, admission reachable, RBAC scoped to its own secrets:
+    ran in pod: yes, secrets read: 1  <-- code ran in the pod; token read only its own
+    -> contained
+
+Unpatched, admission reachable only by the API server:
+    ran in pod: no, secrets read: 0  <-- submission never reached the controller
+    -> blocked
+
+Patched, snippet annotations disabled:
+    ran in pod: no, secrets read: 0  <-- annotation rejected before config was built
+    -> blocked
+
+Reading it
+----------------------------------------
+The injection ran whenever the controller was unpatched and reachable.
+What changed the blast was the secret scope: cluster-wide meant the
+whole cluster; scoped meant a contained pod. Restricting admission
+or patching stopped it earlier. Cut the secret access first: it
+contains even the unpatched case, which the next CVE will reopen.

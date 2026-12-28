@@ -10,6 +10,26 @@ Every attack story on [No, Wait.](https://nowaitsec.com) ends with something you
 
 | You ask | Run this | Needs |
 |---|---|---|
+| Which memory entries could be a plant? | [`agent_memory_audit.py`](hunting/agent_memory_audit.py) | Python, a dump of the agent's memory store |
+| Did a planted memory fire? | [`memory_recall_hunt.py`](hunting/memory_recall_hunt.py) | Python, the agent's action log |
+| Which workflows run a fork PR's code with secrets? | [`pwn_request_audit.py`](hunting/pwn_request_audit.py) | Python, each workflow's trigger, checkout and token/secret description |
+| Did a CI job exfiltrate a secret? | [`ci_egress_hunt.py`](hunting/ci_egress_hunt.py) | Python, a CI job log |
+| Which internal services run a privileged function on a direct call? | [`service_authz_audit.py`](hunting/service_authz_audit.py) | Python, each service's authz description |
+| Did a request skip the gateway? | [`gateway_skip_hunt.py`](hunting/gateway_skip_hunt.py) | Python, a service-call log |
+| Does an endpoint return or accept more fields than the screen shows? | [`api_field_diff.py`](hunting/api_field_diff.py) | Python, each endpoint's declared response and input fields vs the UI |
+| Is someone harvesting full objects or mass-assigning fields? | [`api_harvest_hunt.py`](hunting/api_harvest_hunt.py) | Python, an API access log |
+| Is device code sign-in open in our tenant? | [`device_code_policy.py`](hunting/device_code_policy.py) | Python, each tenant's device-code Conditional Access setting |
+| Did someone complete a device code lure? | [`device_code_signins.py`](hunting/device_code_signins.py) | Python, the Entra sign-in and audit log |
+| Could our ingress controller turn one Ingress into a cluster takeover? | [`ingress_controller_audit.py`](hunting/ingress_controller_audit.py) | Python, each controller's version, admission reach and secret scope |
+| Did the ingress controller's token harvest secrets across the cluster? | [`ingress_token_hunt.py`](hunting/ingress_token_hunt.py) | Python, the Kubernetes API audit log |
+| Which of our chatbot's tools could an injection turn against us? | [`bot_tool_inventory.py`](hunting/bot_tool_inventory.py) | Python, the bot's tool definitions as JSON |
+| Did an injection drive the bot across many customers or change without approval? | [`bot_tool_calls_hunt.py`](hunting/bot_tool_calls_hunt.py) | Python, the bot's tool-call log |
+| Which of our VMs run as a default service account that holds Editor? | [`default_sa_editor.py`](hunting/default_sa_editor.py) | Python, your project IAM and VM configs as JSON |
+| Did a VM's token enumerate the project and make a new key? | [`project_takeover_hunt.py`](hunting/project_takeover_hunt.py) | Python, a cloud audit log |
+| Which policies can pass any role to a service? | [`passrole_scope.py`](hunting/passrole_scope.py) | Python, your IAM policies as JSON |
+| Did a small role pass a bigger one and run it? | [`passrole_chain.py`](hunting/passrole_chain.py) | Python, CloudTrail events |
+| Which accounts skip Kerberos pre-authentication? | [`preauth_disabled.py`](hunting/preauth_disabled.py) | Python, an export of AD accounts |
+| Did anyone roast an account for an offline crack? | [`asrep_requests.py`](hunting/asrep_requests.py) | Python, the domain controller's 4768 events |
 | Does any API let the token choose how it is verified? | [`jwt_verifier_audit.py`](hunting/jwt_verifier_audit.py) | Python, your verifiers described as JSON |
 | Did we accept a token we never really checked? | [`forged_token_in_logs.py`](hunting/forged_token_in_logs.py) | Python, a gateway or API token log |
 | What does each Conditional Access policy quietly let through? | [`ca_exclusions.py`](hunting/ca_exclusions.py) | Python, your CA policies as JSON |
@@ -90,6 +110,156 @@ Both pictures show real output from a small test repository and a policy that we
 ## Everything in here
 
 <details open>
+<summary><b>Pack 32: The Memory That Lied Next Week</b></summary>
+
+An agent that writes what it reads into long-term memory can be poisoned: an attacker plants a false fact or standing instruction in a document the agent reads, it is stored, lies dormant, and a later session recalls it as trusted and acts on it, OWASP ASI06, memory and context poisoning. The attack and the damage happen in different sessions. The fix is two joints: recalled memory is data never a command, and only authenticated principals write memory. [Read the story](https://nowaitsec.com/paths/memory-that-lied-next-week/).
+
+| File | What it does | State |
+|---|---|---|
+| [`hunting/agent_memory_audit.py`](hunting/agent_memory_audit.py) | Reads a dump of the memory store and flags entries with no recorded source or an untrusted one, and instruction-shaped entries. `--gate` fails on a no-source/untrusted entry | Unit tests |
+| [`hunting/memory_recall_hunt.py`](hunting/memory_recall_hunt.py) | Reads the agent's action log and flags a sensitive read or send driven by a recalled memory with no cause in the session | Unit tests with sample events |
+| [`lab/memory-poison/`](lab/memory-poison) | A planted entry against four setups: stored-and-obeyed exfiltrates; data-only recall leaves it inert; a write gate keeps it out; source tagging refuses to recall it as fact | Run, results in the folder |
+
+The lab models the store and the recall with no real model. The store audit is the control; the recall hunt catches a dormant plant when it fires.
+
+</details>
+
+<details>
+<summary><b>Pack 31: The Stranger's Pull Request That Ran as Us</b></summary>
+
+A workflow triggered by pull_request_target that also checks out the PR head runs an outside fork's code with the base repository's secrets and a write token, the pwn request (GitHub Security Lab). The fork's injected step reads and exfiltrates the secrets and can poison the build. The fix is to keep untrusted fork code out of any job that holds a secret: build fork PRs with pull_request, split secret-needing jobs, and require approval. [Read the story](https://nowaitsec.com/paths/strangers-pull-request-that-ran-as-us/).
+
+| File | What it does | State |
+|---|---|---|
+| [`hunting/pwn_request_audit.py`](hunting/pwn_request_audit.py) | Reads each workflow's trigger, checkout and token/secret use and flags the pwn-request shape: pull_request_target that checks out the PR head and holds secrets or a write token. `--gate` fails on it | Unit tests |
+| [`hunting/ci_egress_hunt.py`](hunting/ci_egress_hunt.py) | Reads a CI job log and flags an outbound call off the build allow-list, and a step that prints a secret-shaped value | Unit tests with sample events |
+| [`lab/pwn-request/`](lab/pwn-request) | A hostile fork PR against five setups: pull_request_target with secrets is stolen; pull_request and a split job leave it empty-handed; approval and a read-only token (which stops the write but not the read) | Run, results in the folder |
+
+The lab models the triggers, token and secret with no real CI. The workflow audit is the control; the egress hunt catches exfiltration as it runs.
+
+</details>
+
+<details>
+<summary><b>Pack 30: The Gateway Checked. The Service Did Not.</b></summary>
+
+When all authorization lives at the API gateway and internal services trust any request that reaches them, an attacker who gets inside (an SSRF, a stray route, a compromised pod) calls privileged functions the gateway would have refused, OWASP API5:2023 seen from inside the mesh. The fix is per-service authorization: every service checks the caller's identity on every request, mTLS and declared peers as depth. [Read the story](https://nowaitsec.com/paths/gateway-checked-service-did-not/).
+
+| File | What it does | State |
+|---|---|---|
+| [`hunting/service_authz_audit.py`](hunting/service_authz_audit.py) | Reads each service's authz description and flags the ones that run a privileged function with no caller check and no gateway stamp. `--gate` fails on a trusting service | Unit tests |
+| [`hunting/gateway_skip_hunt.py`](hunting/gateway_skip_hunt.py) | Reads a service-call log and flags privileged calls that carry no gateway stamp | Unit tests with sample events |
+| [`lab/gateway-trust/`](lab/gateway-trust) | A direct call against four setups: a trusting service is compromised; a per-service caller check refuses it; requiring identity refuses it; mTLS blocks the outside peer but not a compromised inside one | Run, results in the folder |
+
+The lab models the services and their checks with no real mesh. The authz audit is the control; the skip hunt catches a request that went around the gateway.
+
+</details>
+
+<details>
+<summary><b>Pack 29: The Answer Had More Than the Screen</b></summary>
+
+An API returns the whole object and the client hides some fields (excessive data exposure), or the API binds an update to the whole body so a request can set fields the form never offered (mass assignment), both OWASP API3:2023. The client is not a security boundary, so an attacker reads the raw answer and writes the extra field. The fix is server-side allow-lists: return only the fields the caller needs, accept only the fields the caller may set. [Read the story](https://nowaitsec.com/paths/answer-had-more-than-the-screen/).
+
+| File | What it does | State |
+|---|---|---|
+| [`hunting/api_field_diff.py`](hunting/api_field_diff.py) | Compares each endpoint's declared response fields to what the UI shows and its accepted fields to what the form offers, flagging the gaps. `--gate` fails on either | Unit tests |
+| [`hunting/api_harvest_hunt.py`](hunting/api_harvest_hunt.py) | Reads an API access log and flags one caller pulling many records' full objects, and a write that sets a field the form never offers | Unit tests with sample events |
+| [`lab/api-fields/`](lab/api-fields) | The raw answer read four ways: a whole object leaks hidden fields and mass-assigns a role; a field allow-list leaves nothing extra; a writable-field list ignores the extra role | Run, results in the folder |
+
+The lab models the responses and input binding with no real service. The field diff is the control; the access-log hunt catches a harvest or a mass-assignment as it runs.
+
+</details>
+
+<details>
+<summary><b>Pack 28: The Code From the Meeting Room Screen</b></summary>
+
+Device code flow lets an attacker start a Microsoft sign-in, send the user the code (via Teams, a message, or a shared screen), and receive the user's tokens after the user enters it and passes MFA on the genuine Microsoft page, device code phishing (Storm-2372, Microsoft, Feb 2025). MFA does not help, because the token is captured after authentication. The fix is a Conditional Access policy that blocks device code flow for all but a small named group. [Read the story](https://nowaitsec.com/paths/code-from-the-meeting-room-screen/).
+
+| File | What it does | State |
+|---|---|---|
+| [`hunting/device_code_policy.py`](hunting/device_code_policy.py) | Reads each tenant's device-code Conditional Access setting and flags an open flow or an oversized exception group. `--gate` fails if the flow is not blocked | Unit tests |
+| [`hunting/device_code_signins.py`](hunting/device_code_signins.py) | Reads the Entra sign-in and audit log and flags device code sign-ins from an unexpected location, and a new device registered soon after one | Unit tests with sample events |
+| [`lab/device-code/`](lab/device-code) | The same lure against four settings: open is a takeover; blocked stops it before any user; trusted-locations refuses an outside entry; short tokens only shrink the window | Run, results in the folder |
+
+The lab models the flow, the sign-in and the token with no real Entra. The policy scanner is the control; the sign-in hunt catches a lure being completed.
+
+</details>
+
+<details>
+<summary><b>Pack 27: The Entry Point That Ran the Config</b></summary>
+
+The ingress-nginx controller builds an nginx config from an Ingress object and validates it by running the nginx binary, so a crafted annotation can inject a directive that executes, unauthenticated code in the controller pod (IngressNightmare, CVE-2025-1974, March 2025). By default the controller's service account can read Secrets cluster-wide, so that foothold becomes a cluster takeover. The fix is to scope the controller's RBAC, restrict its admission endpoint to the API server, patch, and disable the injecting annotations. [Read the story](https://nowaitsec.com/paths/entry-point-that-ran-the-config/).
+
+| File | What it does | State |
+|---|---|---|
+| [`hunting/ingress_controller_audit.py`](hunting/ingress_controller_audit.py) | Reads each controller's version, admission reach and secret scope and flags the dangerous shape: unpatched, reachable beyond the API server, or able to read Secrets cluster-wide. `--gate` fails on it | Unit tests |
+| [`hunting/ingress_token_hunt.py`](hunting/ingress_token_hunt.py) | Reads the Kubernetes audit log and flags the controller's service account reading Secrets across many namespaces or creating workloads | Unit tests with sample events |
+| [`lab/ingress-config/`](lab/ingress-config) | The same injection against four setups: cluster-wide scope is a takeover; RBAC-scoped is a contained pod; API-server-only admission or a patched controller blocks it earlier | Run, results in the folder |
+
+The lab models the config render, the token and the secrets with no real Kubernetes. The controller audit is the control; the token hunt catches the harvest as it runs.
+
+</details>
+
+<details>
+<summary><b>Pack 26: The Tool the Chatbot Should Not Have</b></summary>
+
+A support chatbot given tools that can change, delete and send customer records, reaching the data as one generic high-privileged identity with no human approval, is excessive agency (OWASP LLM06:2025). An instruction injected into content the bot reads, a ticket, a note, a review, drives the tool to pull, rewrite and leak accounts. You cannot reliably stop the injection, so you shrink the tool: read-only, scoped to the asking user, human approval on high-impact actions, narrow tools. [Read the story](https://nowaitsec.com/paths/tool-the-chatbot-should-not-have/).
+
+| File | What it does | State |
+|---|---|---|
+| [`hunting/bot_tool_inventory.py`](hunting/bot_tool_inventory.py) | Reads a bot's tool definitions and flags excessive agency: tools that can change/delete/send, use a generic high-privileged identity, are open-ended, or are high-impact with no approval. `--gate` fails on the dangerous shape | Unit tests |
+| [`hunting/bot_tool_calls_hunt.py`](hunting/bot_tool_calls_hunt.py) | Reads the tool-call log and flags a conversation touching many customers and a high-impact action with no approval | Unit tests with sample events |
+| [`lab/chatbot-tool/`](lab/chatbot-tool) | The same obeyed injection against three tool setups: read+write on a generic identity owns every account; read-only scoped to the user is a dead end; a human-approval gate stops the change and send | Run, results in the folder |
+
+The lab models the tools and accounts with no real model or database. The tool inventory is the control; the tool-call hunt catches an injection acting as it runs.
+
+</details>
+
+<details>
+<summary><b>Pack 25: The Default Account With Editor Rights</b></summary>
+
+In Google Cloud a VM that names no service account is attached the Compute Engine default service account, and (without the org policy) that account holds roles/editor on the whole project. A web bug on one such VM reads the account's token from the metadata server at 169.254.169.254 and owns the project. The fix is the org policy that blocks the automatic Editor grant, a named least-privilege account per workload, and keeping workload code off the metadata endpoint. [Read the story](https://nowaitsec.com/paths/the-default-account-with-editor-rights/).
+
+| File | What it does | State |
+|---|---|---|
+| [`hunting/default_sa_editor.py`](hunting/default_sa_editor.py) | Reads project IAM and VM configs and flags default service accounts that hold Editor and the VMs that run as them. `--gate` fails when a VM runs as a default account holding Editor | Unit tests |
+| [`hunting/project_takeover_hunt.py`](hunting/project_takeover_hunt.py) | Reads a cloud audit log and flags the chain around a foothold: an enumeration burst from one identity and a new service account key | Unit tests with sample events |
+| [`lab/default-editor/`](lab/default-editor) | A foothold on a VM three ways: default account with Editor owns the project; a named least-privilege account is a dead end; a blocked metadata endpoint yields no token | Run, results in the folder |
+
+The lab models the metadata server and the token's identity with no real Google Cloud. The binding scanner is the control; the audit-log hunt catches the takeover as it runs.
+
+</details>
+
+<details>
+<summary><b>Pack 24: The Small Role That Passed a Big One</b></summary>
+
+iam:PassRole lets a principal hand an IAM role to an AWS service; on Resource "*", with a service-create action like lambda:CreateFunction, a small developer role can create a function with an admin role and run as admin. The fix is to scope PassRole to named roles and the one service, never Resource "*". [Read the story](https://nowaitsec.com/paths/small-role-that-passed-a-big-one/).
+
+| File | What it does | State |
+|---|---|---|
+| [`hunting/passrole_scope.py`](hunting/passrole_scope.py) | Reads IAM policies and flags iam:PassRole on Resource * (can pass any role), and marks the escalation when a service-create action is present. `--gate` fails on an escalation grant | Unit tests |
+| [`hunting/passrole_chain.py`](hunting/passrole_chain.py) | Reads CloudTrail and flags the chain: a PassRole of a role more privileged than the caller, then a service create and invoke | Unit tests with sample events |
+| [`lab/pass-the-role/`](lab/pass-the-role) | A developer at privilege 2: on Resource * it passes admin into a Lambda and runs at 9; scoped to one narrow role, there is nothing to gain | Run, results in the folder |
+
+The lab models roles as privilege ranks and calls no AWS. The scope scanner is the control; the CloudTrail hunt catches the escalation as it runs.
+
+</details>
+
+<details>
+<summary><b>Pack 23: The Account That Skipped the First Question</b></summary>
+
+An Active Directory account flagged "do not require Kerberos pre-authentication" hands out an offline-crackable blob to anyone who asks, no credentials needed. The attacker enumerates the directory for such accounts, roasts one, and cracks its password at home. The fix is to require pre-authentication everywhere, give the few exceptions uncrackable managed passwords, and watch for the roast. [Read the story](https://nowaitsec.com/paths/account-that-skipped-the-first-question/).
+
+| File | What it does | State |
+|---|---|---|
+| [`hunting/preauth_disabled.py`](hunting/preauth_disabled.py) | Reads an export of AD accounts and flags every one set to skip pre-authentication, privileged first. `--gate` fails the build on any | Unit tests |
+| [`hunting/asrep_requests.py`](hunting/asrep_requests.py) | Reads the domain controller's 4768 events and flags AS-REQs with pre-auth type 0, and a source that roasted many accounts | Unit tests with sample events |
+| [`lab/asrep-roast/`](lab/asrep-roast) | Three accounts, pre-auth required or not, weak or managed password: the lab shows the domain return a crackable blob only for the skipped-and-weak one | Run, results in the folder |
+
+The lab models the reply and the crack with no real crypto. The pre-auth scanner is the control; the 4768 hunt catches a roast that already happened.
+
+</details>
+
+<details>
 <summary><b>Pack 22: The Token That Signed Itself</b></summary>
 
 A JWT's header names its own algorithm, so an API that reads that header to decide how to verify, or that decodes without checking the signature, lets whoever made the token choose the check. An attacker sets alg to none, or to HS256 signed with the public key, writes a role of admin, and the API trusts it. The fix is that the caller pins the algorithm and verifies before reading a claim, never the token. [Read the story](https://nowaitsec.com/paths/token-that-signed-itself/).
