@@ -1,0 +1,11 @@
+// Microsoft Sentinel. An application signs in from an address that it did not use in the last 30 days. Not tested on live data yet.
+// The table AADServicePrincipalSignInLogs has its own switch in the diagnostic settings. If the result is empty, first check that the table is filled.
+let Was = AADServicePrincipalSignInLogs | where TimeGenerated between (ago(30d) .. ago(1d)) and ResultType == "0" | summarize Places = make_set(IPAddress, 1000) by AppId;
+AADServicePrincipalSignInLogs
+| where TimeGenerated > ago(1d) and ResultType == "0"
+| summarize First = min(TimeGenerated), Times = count(), Resources = make_set(ResourceDisplayName, 10), Keys = make_set(ServicePrincipalCredentialKeyId, 5) by AppId, ServicePrincipalName, IPAddress
+| join kind=leftouter Was on AppId
+| extend Silent = isnull(Places)
+| where Silent or not(set_has_element(Places, IPAddress))
+| project First, ServicePrincipalName, AppId, IPAddress, SilentFor30Days = Silent, Times, Resources, Keys
+| order by SilentFor30Days desc, First desc

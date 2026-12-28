@@ -1,0 +1,25 @@
+title: Machine User Makes a New Access Key
+id: 1e7d94b3-60a5-4c2f-8d17-b95c0e4f3a68
+status: experimental
+description: An identity with a long-lived key makes one more long-lived key. The first key can then be deleted and the thief stays.
+references:
+  - https://attack.mitre.org/techniques/T1098/001/
+author: No, Wait.
+date: 2026-12-28
+tags:
+  - attack.persistence
+  - attack.t1098.001
+logsource:
+  product: aws
+  service: cloudtrail
+detection:
+  made:
+    eventSource: iam.amazonaws.com
+    eventName: CreateAccessKey
+    userIdentity.accessKeyId|startswith: 'AKIA'
+  failed:
+    errorCode: '?*'
+  condition: made and not failed
+falsepositives:
+  - A script that rotates its own key. Replace it with short-lived tokens
+level: medium

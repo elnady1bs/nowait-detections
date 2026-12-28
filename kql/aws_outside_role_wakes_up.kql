@@ -1,0 +1,17 @@
+// Microsoft Sentinel, table AWSCloudTrail. Another account borrows one of your roles, after a silence of 30 days or for the first time. Not tested on live data yet.
+// Put the addresses of your vendors into Known when they give you a list.
+let Known = dynamic(["203.0.113.0/24"]);
+let Visits = AWSCloudTrail
+| where TimeGenerated > ago(90d) and EventName == "AssumeRole" and isempty(ErrorCode)
+| extend Role = tostring(parse_json(RequestParameters).roleArn)
+| where isnotempty(UserIdentityAccountId) and isnotempty(Role) and tostring(split(Role, ":")[4]) != UserIdentityAccountId;
+let Before = Visits | where TimeGenerated between (ago(90d) .. ago(1d)) | summarize Last = max(TimeGenerated) by Role, UserIdentityAccountId;
+Visits | where TimeGenerated > ago(1d)
+| summarize First = min(TimeGenerated), Times = count(), Addresses = make_set(SourceIpAddress, 20), Who = make_set(UserIdentityPrincipalid, 5) by Role, UserIdentityAccountId
+| join kind=leftouter Before on Role, UserIdentityAccountId
+| extend Silence = iff(isnull(Last), "first visit in 90 days", strcat(datetime_diff("day", First, Last), " days"))
+| where isnull(Last) or First - Last > 30d
+| mv-expand Address = Addresses to typeof(string)
+| extend FromTheVendor = ipv4_is_in_any_range(Address, Known)
+| project First, Role, Account = UserIdentityAccountId, Silence, Times, Address, FromTheVendor, Who
+| order by First desc
