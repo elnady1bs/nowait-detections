@@ -1,0 +1,16 @@
+name: A gap
+description: An attack that a rule or a script does not see
+labels: [gap]
+body:
+  - type: markdown
+    attributes: { value: "Behavior only, please. No working malware, and nothing that names a victim." }
+  - type: input
+    id: file
+    attributes: { label: "Which file should have seen it?" }
+  - type: textarea
+    id: what
+    attributes: { label: "What happens, and what trace does it leave?" }
+    validations: { required: true }
+  - type: input
+    id: source
+    attributes: { label: Public source, placeholder: A link to a report or to a lab result }

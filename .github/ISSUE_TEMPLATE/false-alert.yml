@@ -1,0 +1,18 @@
+name: False alert
+description: A rule or a script marked something normal
+labels: [false alert]
+body:
+  - type: markdown
+    attributes: { value: "Please remove names, addresses, tokens and host names of your company first. This page is public." }
+  - type: input
+    id: file
+    attributes: { label: "Which file?", placeholder: sigma/script_from_agent_config_folder.yml }
+    validations: { required: true }
+  - type: textarea
+    id: event
+    attributes: { label: "What did it mark?", description: The event or the output, cleaned }
+    validations: { required: true }
+  - type: textarea
+    id: why
+    attributes: { label: "Why is it normal for you?" }
+    validations: { required: true }

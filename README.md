@@ -1,59 +1,123 @@
-# No, Wait. detections
+<a href="https://nowaitsec.com"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/img/banner-dark.png"><img src="docs/img/banner-light.png" alt="No, Wait. detections. Small tools and rules for attacks on AI agents, assistants and build systems. On the right, example findings." width="100%"></picture></a>
 
-Rules and scripts that go with the articles on No, Wait. Each path adds one pack.
+[![tests](https://github.com/elnady1bs/nowait-detections/actions/workflows/tests.yml/badge.svg)](https://github.com/elnady1bs/nowait-detections/actions/workflows/tests.yml)
 
-## Pack 1: The Repo That Hacked the Developer
+**[Read the articles](https://nowaitsec.com/paths/)** · **[Quick start](#quick-start)** · **[All files](#everything-in-here)** · **[What is tested](#what-is-tested-and-what-is-not)** · **[Report a false alert](https://github.com/elnady1bs/nowait-detections/issues/new/choose)**
+
+Every attack story on [No, Wait.](https://nowaitsec.com) ends with something you can run. It lives here. The scripts in `hunting/` only read: they change nothing, they never run the code they look at, and they send nothing anywhere.
+
+## Start with your question
+
+| You ask | Run this | Needs |
+|---|---|---|
+| Does a repository on my disk hold a trap for a coding agent? | [`find_agent_traps.py`](hunting/find_agent_traps.py) | Python, Git |
+| What can a new branch reach in our build? | [`build_reach.py`](hunting/build_reach.py) | Python, Git, PyYAML |
+| Who can borrow this AWS role from GitHub? | [`aws_trust_check.py`](hunting/aws_trust_check.py) | Python, the policy as a file |
+| Did one of our bots suddenly write with another address? | [`bot_new_email.py`](hunting/bot_new_email.py) | Python, Git |
+| Which Office files load an outside address by themselves? | [`find_outside_links.py`](hunting/find_outside_links.py) | Python |
+| Which Copilot questions are worth a look? | [`copilot_reads.py`](hunting/copilot_reads.py) | Python, a Purview audit export |
+| Is this computer safe to clean, before I revoke a token? | [`triage_host.sh`](ir/triage_host.sh) | A shell on Linux or Mac |
+
+## Quick start
+
+```sh
+git clone https://github.com/elnady1bs/nowait-detections
+cd nowait-detections
+pip install pyyaml
+python3 hunting/build_reach.py ~/code/your-repo
+```
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="docs/img/reach-dark.png"><img src="docs/img/reach-light.png" alt="Output of build_reach.py on a small test repository: a job on the branch probe-1 can read all secrets, and the release job on main has an environment." width="780"></picture>
+
+`OPEN` means that any branch can reach it. `check` means that there is an environment in front: look at its rules, because an environment without a rule stops nobody.
+
+The same idea for the cloud. Save the trust policy of a role and see who gets in:
+
+```sh
+aws iam get-role --role-name deploy --query Role.AssumeRolePolicyDocument > trust.json
+python3 hunting/aws_trust_check.py trust.json --repo acme/shop
+```
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="docs/img/trust-dark.png"><img src="docs/img/trust-light.png" alt="Output of aws_trust_check.py: a new branch and a pull request can borrow the role, and both should be out." width="780"></picture>
+
+Both pictures show real output from a small test repository and a policy that we made.
+
+## Everything in here
+
+<details open>
+<summary><b>Pack 3: The Build That Stole Your Cloud</b></summary>
+
+A stolen bot pushes a branch, and the build hands over the keys. [Read the story](https://nowaitsec.com/paths/build-that-stole-your-cloud/).
 
 | File | What it does | State |
 |---|---|---|
-| `hunting/find_agent_traps.py` | Reads every branch of your repositories and lists files that make an agent or an editor run a command. Never checks out, never runs anything | Unit tests |
-| `ir/triage_host.sh` | Read-only look at one Linux or Mac before you revoke a token | Unit tests |
-| `sigma/*.yml` | Three rules: script from a settings folder, runtime from a hidden home folder, token monitor files | Tested with sample events, not on live data yet |
-| `kql/*.kql` | The same ideas for Defender XDR and Sentinel | Not tested yet |
-| `lab/agent-trap/` | Harmless lab: does a repository hook run, and can it read a key? | Run on 28 December 2026, results in the folder |
+| [`hunting/build_reach.py`](hunting/build_reach.py) | Lists the build jobs, on every branch, that hold secrets or a cloud token. `--new` shows only what differs from the default branch | Unit tests |
+| [`hunting/aws_trust_check.py`](hunting/aws_trust_check.py) | Tries a list of visitors against an AWS role that trusts GitHub. Knows the old and the new subject format | Unit tests, no live account yet |
+| [`hunting/bot_new_email.py`](hunting/bot_new_email.py) | Finds commits of a bot with an address that the default branch has never seen | Unit tests |
+| [`lab/build-keys/`](lab/build-keys) | Harmless model: one stolen bot, four places for the signing key | Run, results in the folder |
 
-```sh
-python3 hunting/find_agent_traps.py ~/code
-sh ir/triage_host.sh
-```
+</details>
 
-Run the tests: `pip install pysigma pyyaml pytest` and then `python3 -m pytest -q`.
+<details>
+<summary><b>Pack 2: The Email Copilot Obeyed</b></summary>
 
-## Pack 2: The Email Copilot Obeyed
+Nobody clicks, and the data leaves anyway. [Read the story](https://nowaitsec.com/paths/email-copilot-obeyed/).
 
 | File | What it does | State |
 |---|---|---|
-| `hunting/find_outside_links.py` | Lists outside addresses inside Office files, and marks the ones that load without a click | Unit tests |
-| `hunting/copilot_reads.py` | Reads a Purview audit export and shows the Copilot questions worth a look | Unit tests with sample records, not on a live export yet |
-| `kql/copilot_*.kql`, `kql/mail_copies_everywhere.kql` | Trap file read, hidden order seen, reads above normal, and who else got the mail | Not tested yet |
-| `lab/assistant-exit/` | Harmless lab: seven situations, which one lets the data out? Real browser, no AI model | Run on 28 December 2026, results in the folder |
+| [`hunting/find_outside_links.py`](hunting/find_outside_links.py) | Lists outside addresses inside Office files, and marks the ones that load without a click | Unit tests |
+| [`hunting/copilot_reads.py`](hunting/copilot_reads.py) | Reads a Purview audit export and shows the questions worth a look | Unit tests with sample records |
+| [`kql/copilot_trap_file_read.kql`](kql/copilot_trap_file_read.kql) | The assistant read a file that nobody needs | Not tested on live data |
+| [`kql/copilot_hidden_order_seen.kql`](kql/copilot_hidden_order_seen.kql) | Microsoft marked a hidden order | Not tested on live data |
+| [`kql/copilot_reads_above_normal.kql`](kql/copilot_reads_above_normal.kql) | One question read far more than this person's normal | Not tested on live data |
+| [`kql/mail_copies_everywhere.kql`](kql/mail_copies_everywhere.kql) | Who else received this mail | Not tested on live data |
+| [`lab/assistant-exit/`](lab/assistant-exit) | Harmless lab with a real browser: seven situations, which one lets the data out? | Run, results in the folder |
 
-```sh
-python3 hunting/find_outside_links.py ~/Documents --ours example.com
-python3 hunting/copilot_reads.py export.csv --canary "Payroll 2027 plan.docx"
-```
+</details>
 
-## Pack 3: The Build That Stole Your Cloud
+<details>
+<summary><b>Pack 1: The Repo That Hacked the Developer</b></summary>
+
+She opened a repository. The agent ran the rest. [Read the story](https://nowaitsec.com/paths/repo-that-hacked-the-developer/).
 
 | File | What it does | State |
 |---|---|---|
-| `hunting/build_reach.py` | Lists the build jobs, on every branch, that hold secrets or a cloud token with no environment in front | Unit tests |
-| `hunting/aws_trust_check.py` | Tries a list of visitors against an AWS role that trusts GitHub, and shows who gets in. Knows the old and the new subject format | Unit tests, no live account yet |
-| `hunting/bot_new_email.py` | Finds commits of a bot with an address that the default branch has never seen | Unit tests |
-| `lab/build-keys/` | Harmless model: one stolen bot, four places for the signing key. Real signatures, no GitHub and no cloud | Run on 28 December 2026, results in the folder |
+| [`hunting/find_agent_traps.py`](hunting/find_agent_traps.py) | Reads every branch and lists files that make an agent or an editor run a command | Unit tests |
+| [`ir/triage_host.sh`](ir/triage_host.sh) | Read-only look at one computer before you revoke a token | Unit tests |
+| [`sigma/script_from_agent_config_folder.yml`](sigma/script_from_agent_config_folder.yml) | A script starts from a settings folder of a repository. T1059, high | Sample events |
+| [`sigma/agent_starts_downloaded_runtime.yml`](sigma/agent_starts_downloaded_runtime.yml) | A JavaScript runtime starts from a hidden home folder. T1059, high | Sample events |
+| [`sigma/github_token_monitor_persistence.yml`](sigma/github_token_monitor_persistence.yml) | Files of the token monitor. T1543, critical | Sample events |
+| [`kql/agent_config_folder_script.kql`](kql/agent_config_folder_script.kql) | The first rule for Defender XDR | Not tested on live data |
+| [`kql/token_monitor_files.kql`](kql/token_monitor_files.kql) | Traces of the token monitor. Run it before you revoke | Not tested on live data |
+| [`kql/one_token_many_repos.kql`](kql/one_token_many_repos.kql) | One token pushes to many repositories in minutes | Not tested on live data |
+| [`lab/agent-trap/`](lab/agent-trap) | Harmless lab: does a repository hook run, and can it read a key? | Run, results in the folder |
+
+</details>
+
+## What is tested, and what is not
+
+| State | It means | Before you use it |
+|---|---|---|
+| Unit tests | The script passes tests with samples that we made. They run on every change | Try it on one repository or one file first |
+| Sample events | The rule fires on our events and stays quiet on normal ones that we wrote | Run it silently for a week |
+| Not tested on live data | We wrote it from the documentation. Field names can differ in your tenant | Run it by hand, open one real record and compare the names |
+| Run, results in the folder | We ran the lab. The folder has the date and the output | Run it yourself. It harms nothing |
+
+An empty result from a wrong field name looks very safe. Check one record before you trust silence.
+
+## Tell us what broke
+
+A false alert is a gift. [Open an issue](https://github.com/elnady1bs/nowait-detections/issues/new/choose) with the event, without names, addresses or keys of your company. If your fix goes in, your name goes next to it.
+
+To run the tests:
 
 ```sh
-python3 hunting/build_reach.py ~/code/shop --new
-python3 hunting/aws_trust_check.py trust.json --repo acme/shop --environment production
-python3 hunting/bot_new_email.py ~/code/shop --name bot
+pip install pysigma pyyaml pytest
+python3 -m pytest -q
 ```
-
-These need `pip install pyyaml` for the first script.
-
-## Found a false alert or a gap?
-
-Open an issue with the event, without names or addresses of your company. If your fix ships, your name goes next to it.
 
 ## License
 
-Sigma rules: [Detection Rule License 1.1](https://github.com/SigmaHQ/Detection-Rule-License). Everything else: MIT.
+Sigma rules: [Detection Rule License 1.1](https://github.com/SigmaHQ/Detection-Rule-License). Everything else: [MIT](LICENSE).
+
+Written by Mohamed Elnadi for [nowaitsec.com](https://nowaitsec.com). From the first shell to the boardroom.
