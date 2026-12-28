@@ -14,6 +14,8 @@ Every attack story on [No, Wait.](https://nowaitsec.com) ends with something you
 | What can a new branch reach in our build? | [`build_reach.py`](hunting/build_reach.py) | Python, Git, PyYAML |
 | Who can borrow this AWS role from GitHub? | [`aws_trust_check.py`](hunting/aws_trust_check.py) | Python, the policy as a file |
 | Did one of our bots suddenly write with another address? | [`bot_new_email.py`](hunting/bot_new_email.py) | Python, Git |
+| Would this service accept a token that was not meant for it? | [`token_check.py`](policy/token_check.py) | Python, a token and the expected audience |
+| Is one token being used in more services than it was meant for? | [`token_reuse.py`](hunting/token_reuse.py) | Python, a gateway or access log |
 | Does a document carry hidden instructions for an AI that reads it? | [`scan_documents.py`](hunting/scan_documents.py) | Python, the documents as files |
 | Did the assistant's answer try to link data out to a strange site? | [`answer_links_out.py`](hunting/answer_links_out.py) | Python, the logged answers |
 | Does an AWS role trust a whole GitHub org instead of one repo? | [`role_trust_is_scoped.py`](policy/role_trust_is_scoped.py) | Python, the role's trust policy as a file |
@@ -78,6 +80,21 @@ Both pictures show real output from a small test repository and a policy that we
 ## Everything in here
 
 <details open>
+<summary><b>Pack 17: The Token That Worked Everywhere</b></summary>
+
+Every service shares one issuer, so every token has a valid signature everywhere. The audience claim is the only thing that says "this one is mine", and it is the one most often skipped. [Read the story](https://nowaitsec.com/paths/token-that-worked-everywhere/).
+
+| File | What it does | State |
+|---|---|---|
+| [`policy/token_check.py`](policy/token_check.py) | A small, strict validator a service can call: it checks the algorithm, signature, expiry, issuer, audience and scope, in that order, and accepts only if all pass. A few dozen readable lines, following the JWT best-current-practice checks | Unit tests |
+| [`hunting/token_reuse.py`](hunting/token_reuse.py) | Reads a gateway or access log and flags a token used at a service that is not its audience, and a single token that reaches many different services | Unit tests with sample logs |
+| [`lab/token-everywhere/`](lab/token-everywhere) | Mints one token for the orders service and presents it to three, validating two ways: the lazy way (signature and expiry only) opens all three, the strict way opens only one | Run, results in the folder |
+
+The lab signs with a lab secret and calls no network. The validator is the control; the log hunt catches a replay that already happened.
+
+</details>
+
+<details>
 <summary><b>Pack 16: The Document That Changed Every Answer</b></summary>
 
 A poisoned document in the knowledge base carries a hidden paragraph aimed at the model, and one planted instruction flips the answers it gives everyone. [Read the story](https://nowaitsec.com/paths/document-that-changed-every-answer/).
