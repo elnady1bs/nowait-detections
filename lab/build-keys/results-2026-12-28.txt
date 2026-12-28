@@ -1,0 +1,5 @@
+Where the key lives                       Own release  Forged in the hour  Forged later  What the log shows
+1 Key in a repository secret              works        YES                 YES           nothing
+2 Key in an environment, main only        works        no                  no            -
+3 Signing service, trusts any branch      works        YES                 no            1 strange line signed, 1 refused
+4 Signing service, main and one approval  works        no                  no            0 strange line signed, 2 refused
