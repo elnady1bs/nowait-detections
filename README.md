@@ -10,6 +10,8 @@ Every attack story on [No, Wait.](https://nowaitsec.com) ends with something you
 
 | You ask | Run this | Needs |
 |---|---|---|
+| Which of our pods ask for the host, and so can own the node? | [`pod_can_escape.py`](hunting/pod_can_escape.py) | Python, your pod manifests |
+| Who can create a pod, and so can own a node? | [`who_can_make_pods.py`](hunting/who_can_make_pods.py) | Python, your RBAC as JSON |
 | Does one AI agent identity reach more than one tenant? | [`agent_identity_scope.py`](hunting/agent_identity_scope.py) | Python, your agents described as JSON |
 | Did an agent act for one tenant on another tenant's data? | [`agent_crossed_tenants.py`](hunting/agent_crossed_tenants.py) | Python, the agent's access log |
 | Do our workflows trust an action by a name that can move? | [`pin_actions.py`](hunting/pin_actions.py) | Python, your workflow files |
@@ -84,6 +86,21 @@ Both pictures show real output from a small test repository and a policy that we
 ## Everything in here
 
 <details open>
+<summary><b>Pack 20: Who Can Create a Pod Can Own the Node</b></summary>
+
+A pod spec can ask for the one thing that turns a container into a shell on the node: the host filesystem, the host process space, the privileged flag. The kubelet grants what the spec requests, so anyone who can create such a pod can mount the node's root, read every neighbour pod's token, and climb to cluster-admin. The fix is upstream of the kubelet: an admission policy that refuses a spec which asks for the host, and not handing out pod-create widely. [Read the story](https://nowaitsec.com/paths/who-can-create-a-pod-can-own-the-node/).
+
+| File | What it does | State |
+|---|---|---|
+| [`hunting/pod_can_escape.py`](hunting/pod_can_escape.py) | Reads pod and workload manifests and flags any that ask for the host: a sensitive hostPath, privileged, host namespaces, or a dangerous capability. `--gate` fails the build on any host-reaching workload | Unit tests |
+| [`hunting/who_can_make_pods.py`](hunting/who_can_make_pods.py) | Reads your RBAC as JSON and lists every subject that can create or reach pods, the ones who can own a node and who to scope down | Unit tests |
+| [`lab/pod-to-node/`](lab/pod-to-node) | A benign pod and an escape pod side by side: the scanner flags the escape, and the lab maps the neighbour-pod token paths the host mount would expose, without running anything | Run, results in the folder |
+
+The lab reads manifests and mounts nothing. The admission scanner is the control; the RBAC list tells you who to narrow.
+
+</details>
+
+<details>
 <summary><b>Pack 19: The Agent With Everybody's Keys</b></summary>
 
 A single AI agent serves many users with one broad identity, so it already holds everyone's access. One user's request, or one planted instruction, makes the agent use that ambient authority on another tenant's data: the confused deputy, now stochastic. The fix is to make the agent act on behalf of the requester, with the requester's own permissions re-checked, not as itself. [Read the story](https://nowaitsec.com/paths/agent-with-everybodys-keys/).

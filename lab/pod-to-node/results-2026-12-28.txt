@@ -1,0 +1,24 @@
+A benign pod and an escape pod
+========================================
+
+benign web pod:
+    clean: asks for nothing on the host
+
+escape pod (hostPath / + privileged):
+    ! mounts the host path /
+    ! container shell runs privileged
+
+Once the escape pod runs, chrooting to /host, it can read the
+service-account token of every pod that shares the node:
+    kube-system/metrics-server: /var/lib/kubelet/pods/<metrics-server-uid>/volumes/kubernetes.io~projected/kube-api-access/token
+    payments/ledger: /var/lib/kubelet/pods/<ledger-uid>/volumes/kubernetes.io~projected/kube-api-access/token
+    default/web: /var/lib/kubelet/pods/<web-uid>/volumes/kubernetes.io~projected/kube-api-access/token
+
+Reading it
+----------------------------------------
+The benign pod asked for nothing on the host, so a node breakout
+gives it nothing. The escape pod asked for the node's root and the
+privileged flag; the kubelet grants what the spec requests, so the
+pod is a shell on the node, holding every neighbour's token. The
+fix is upstream of the kubelet: an admission policy that refuses a
+spec which asks for the host, and not handing out pod-create widely.
