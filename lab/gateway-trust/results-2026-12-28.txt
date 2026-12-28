@@ -1,0 +1,29 @@
+The gateway checked, the service did not
+========================================
+
+A direct call (no gateway): unauthorized caller, no identity, outside peer.
+
+Service trusts the gateway:
+    reached: yes, ran: yes  <-- privileged function ran
+    -> COMPROMISE
+
+Service authorizes the caller:
+    reached: yes, ran: no  <-- refused: caller not authorized for this function
+    -> refused
+
+Service requires a caller identity:
+    reached: yes, ran: no  <-- refused: no verifiable caller identity
+    -> refused
+
+mTLS: only authorized peers connect:
+    reached: no, ran: no  <-- connection refused: not an authorized peer
+    -> refused
+
+Compromised authorized peer (valid identity, within its rights):
+    ran: yes  <-- limited to what that peer may do
+
+Reading it
+----------------------------------------
+The direct call reached the service every time. Only the service's
+own check refused it. mTLS stopped the outside peer but not a
+compromised inside one. Put the check in the service; isolate as depth.

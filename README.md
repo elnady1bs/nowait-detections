@@ -10,6 +10,8 @@ Every attack story on [No, Wait.](https://nowaitsec.com) ends with something you
 
 | You ask | Run this | Needs |
 |---|---|---|
+| Which internal services run a privileged function on a direct call? | [`service_authz_audit.py`](hunting/service_authz_audit.py) | Python, each service's authz description |
+| Did a request skip the gateway? | [`gateway_skip_hunt.py`](hunting/gateway_skip_hunt.py) | Python, a service-call log |
 | Does an endpoint return or accept more fields than the screen shows? | [`api_field_diff.py`](hunting/api_field_diff.py) | Python, each endpoint's declared response and input fields vs the UI |
 | Is someone harvesting full objects or mass-assigning fields? | [`api_harvest_hunt.py`](hunting/api_harvest_hunt.py) | Python, an API access log |
 | Is device code sign-in open in our tenant? | [`device_code_policy.py`](hunting/device_code_policy.py) | Python, each tenant's device-code Conditional Access setting |
@@ -104,6 +106,21 @@ Both pictures show real output from a small test repository and a policy that we
 ## Everything in here
 
 <details open>
+<summary><b>Pack 30: The Gateway Checked. The Service Did Not.</b></summary>
+
+When all authorization lives at the API gateway and internal services trust any request that reaches them, an attacker who gets inside (an SSRF, a stray route, a compromised pod) calls privileged functions the gateway would have refused, OWASP API5:2023 seen from inside the mesh. The fix is per-service authorization: every service checks the caller's identity on every request, mTLS and declared peers as depth. [Read the story](https://nowaitsec.com/paths/gateway-checked-service-did-not/).
+
+| File | What it does | State |
+|---|---|---|
+| [`hunting/service_authz_audit.py`](hunting/service_authz_audit.py) | Reads each service's authz description and flags the ones that run a privileged function with no caller check and no gateway stamp. `--gate` fails on a trusting service | Unit tests |
+| [`hunting/gateway_skip_hunt.py`](hunting/gateway_skip_hunt.py) | Reads a service-call log and flags privileged calls that carry no gateway stamp | Unit tests with sample events |
+| [`lab/gateway-trust/`](lab/gateway-trust) | A direct call against four setups: a trusting service is compromised; a per-service caller check refuses it; requiring identity refuses it; mTLS blocks the outside peer but not a compromised inside one | Run, results in the folder |
+
+The lab models the services and their checks with no real mesh. The authz audit is the control; the skip hunt catches a request that went around the gateway.
+
+</details>
+
+<details>
 <summary><b>Pack 29: The Answer Had More Than the Screen</b></summary>
 
 An API returns the whole object and the client hides some fields (excessive data exposure), or the API binds an update to the whole body so a request can set fields the form never offered (mass assignment), both OWASP API3:2023. The client is not a security boundary, so an attacker reads the raw answer and writes the extra field. The fix is server-side allow-lists: return only the fields the caller needs, accept only the fields the caller may set. [Read the story](https://nowaitsec.com/paths/answer-had-more-than-the-screen/).
