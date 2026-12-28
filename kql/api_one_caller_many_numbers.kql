@@ -1,0 +1,14 @@
+// Azure API Management, table ApiManagementGatewayLogs. One caller gets answers for far more different numbers than the others do at the same door. Not tested on live data yet.
+// Caller: the subscription, or the address when there is none. If your policy writes the customer into the log, use him. It is much better.
+let Many = 50;
+let D = ApiManagementGatewayLogs
+    | where TimeGenerated > ago(1h) and ResponseCode between (200 .. 299)
+    | extend Path = tostring(parse_url(Url).Path), Caller = iff(isempty(ApimSubscriptionId), CallerIpAddress, ApimSubscriptionId)
+    | extend Number = extract(@"/(\d{1,18}|[0-9a-fA-F]{8}-[0-9a-fA-F-]{27})(/|$)", 1, Path) | where isnotempty(Number)
+    | extend Door = strcat(Method, " ", replace_regex(Path, @"/(\d{1,18}|[0-9a-fA-F]{8}-[0-9a-fA-F-]{27})", @"/{n}"))
+    | summarize Numbers = dcount(Number), Requests = count(), Bytes = sum(ResponseSize), First = min(TimeGenerated), Last = max(TimeGenerated), Example = take_any(Path) by Door, Caller;
+D
+| join kind=inner (D | summarize Usual = percentile(Numbers, 50) by Door) on Door
+| where Numbers > Many and Numbers > 10 * Usual
+| project First, Last, Door, Caller, Numbers, Usual, Requests, Bytes, Example
+| order by Numbers desc

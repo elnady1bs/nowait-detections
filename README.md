@@ -14,6 +14,9 @@ Every attack story on [No, Wait.](https://nowaitsec.com) ends with something you
 | What can a new branch reach in our build? | [`build_reach.py`](hunting/build_reach.py) | Python, Git, PyYAML |
 | Who can borrow this AWS role from GitHub? | [`aws_trust_check.py`](hunting/aws_trust_check.py) | Python, the policy as a file |
 | Did one of our bots suddenly write with another address? | [`bot_new_email.py`](hunting/bot_new_email.py) | Python, Git |
+| Can one of our customers open the records of another one? | [`two_customers.py`](policy/two_customers.py) | Python, two test customers on your own test system |
+| Which doors of our API take a number from outside? | [`doors_with_numbers.py`](hunting/doors_with_numbers.py) | Python, an OpenAPI file |
+| Is somebody counting through our customers? | [`who_counts.py`](hunting/who_counts.py) | Python, one access log |
 | Which strange apps did our people let into their mail? | [`app_yes_list.py`](hunting/app_yes_list.py) | Python, two exports of Microsoft Graph |
 | Who in our company may let a strange app in? | [`who_may_say_yes.py`](policy/who_may_say_yes.py) | Python, two settings as files |
 | Which tokens of our cluster never end, and who still uses them? | [`old_tokens.py`](hunting/old_tokens.py) | Python, one list with kubectl, without any token in it |
@@ -68,6 +71,25 @@ Both pictures show real output from a small test repository and a policy that we
 ## Everything in here
 
 <details open>
+<summary><b>Pack 13: Change One Number, See Another Customer</b></summary>
+
+The login asked who. Nobody asked whose. [Read the story](https://nowaitsec.com/paths/change-one-number-see-another-customer/).
+
+| File | What it does | State |
+|---|---|---|
+| [`policy/two_customers.py`](policy/two_customers.py) | Tries each door of your API with the number of another test customer, and stops the build if one opens. Sends real requests, so only for your own test system | Unit tests, and run against the lab |
+| [`policy/every_row_asks_for_its_owner.sql`](policy/every_row_asks_for_its_owner.sql) | A rule for each row in PostgreSQL, with the two mistakes that switch it off | Run in the lab |
+| [`hunting/doors_with_numbers.py`](hunting/doors_with_numbers.py) | Reads an OpenAPI file and lists each door that takes a number or a name from outside. Writes the start of a plan for the test above | Unit tests with a sample file |
+| [`hunting/who_counts.py`](hunting/who_counts.py) | Finds one caller with far too many numbers, and one row of numbers that many callers walk together | Unit tests with sample logs |
+| [`kql/api_one_caller_many_numbers.kql`](kql/api_one_caller_many_numbers.kql) | The first shape, for Azure API Management | Not tested on live data |
+| [`kql/api_many_callers_one_row.kql`](kql/api_many_callers_one_row.kql) | The second shape: many addresses, one stair | Not tested on live data |
+| [`sigma/api_trap_number_is_asked.yml`](sigma/api_trap_number_is_asked.yml) | Somebody asks for a record that belongs to nobody. T1213, high | Sample events |
+| [`sigma/api_old_door_still_answers.yml`](sigma/api_old_door_still_answers.yml) | An old version of the API still gives answers. T1190, medium | Sample events |
+| [`lab/change-one-number/`](lab/change-one-number) | A small shop with six doors and a real PostgreSQL, built six times: which protection closes which door? | Run, results in the folder |
+
+</details>
+
+<details>
 <summary><b>Pack 12: The Consent That Outlived the Password</b></summary>
 
 He got a new password, and the app kept reading. [Read the story](https://nowaitsec.com/paths/consent-that-outlived-the-password/).

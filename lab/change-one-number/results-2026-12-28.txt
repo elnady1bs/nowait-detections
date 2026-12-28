@@ -1,0 +1,42 @@
+Run on 28 December 2026, Linux, Python 3.13.18, PostgreSQL 16.16.
+python3 lab/change-one-number/run.py
+
+Customer 7 is signed in. He owns 4 of 200 invoices. How many of the other 196 does he get at each door, or change?
+
+He counts from 1 to 200
+                                                                                      read          as a file     change        list          many at once  old version   
+1 You are signed in, that is enough                                                   196           196           196           196           196           196           
+2 Long random ids, no question                                                        0             0             0             196           0             0             
+3 The question at the main door only                                                  0             196           196           196           196           196           
+4 The question in one place for all doors                                             0             0             0             0             0             0             
+5 No question in the program, a rule in the database, and the program owns the table  196           196           196           196           196           196           
+6 The same rule, and the program does not own the table                               0             0             0             0             0             0             
+
+He has a list of all ids, for example from an old export
+                                                                                      read          as a file     change        list          many at once  old version   
+1 You are signed in, that is enough                                                   196           196           196           196           196           196           
+2 Long random ids, no question                                                        196           196           196           196           196           196           
+3 The question at the main door only                                                  0             196           196           196           196           196           
+4 The question in one place for all doors                                             0             0             0             0             0             0             
+5 No question in the program, a rule in the database, and the program owns the table  196           196           196           196           196           196           
+6 The same rule, and the program does not own the table                               0             0             0             0             0             0             
+
+Does the owner still get his own 4, at every door?
+1 You are signed in, that is enough                                                   yes
+2 Long random ids, no question                                                        yes
+3 The question at the main door only                                                  yes
+4 The question in one place for all doors                                             yes
+5 No question in the program, a rule in the database, and the program owns the table  yes
+6 The same rule, and the program does not own the table                               yes
+
+What does the small test with two customers say (policy/two_customers.py, 18 requests)?
+1 You are signed in, that is enough                                                   OPEN          OPEN          OPEN          OPEN          OPEN          OPEN          
+2 Long random ids, no question                                                        OPEN          OPEN          OPEN          OPEN          OPEN          OPEN          
+3 The question at the main door only                                                  closed        OPEN          OPEN          OPEN          OPEN          OPEN          
+4 The question in one place for all doors                                             closed        closed        closed        closed        closed        closed        
+5 No question in the program, a rule in the database, and the program owns the table  OPEN          OPEN          OPEN          OPEN          OPEN          OPEN          
+6 The same rule, and the program does not own the table                               closed        closed        closed        closed        closed        closed        
+
+The warm chair: one connection, customer 7 leaves, and the program forgets to say who comes next.
+The customer was set for the whole connection: the next visitor sees 4 invoices of customer 7
+The customer was set for one transaction:      the next visitor sees 0

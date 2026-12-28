@@ -1,0 +1,12 @@
+// Azure API Management, table ApiManagementGatewayLogs. The numbers at one door go up one by one, and each request comes from another address. This is how a thief hides from a limit for each address. Not tested on live data yet.
+ApiManagementGatewayLogs
+| where TimeGenerated > ago(1h) and ResponseCode between (200 .. 299)
+| extend Path = tostring(parse_url(Url).Path)
+| extend N = tolong(extract(@"/(\d{1,18})(/|$)", 1, Path)) | where isnotnull(N)
+| extend Door = strcat(Method, " ", replace_regex(Path, @"/\d{1,18}", @"/{n}"))
+| sort by Door asc, TimeGenerated asc, N asc
+| extend Step = iff(prev(Door) == Door, abs(N - prev(N)), long(null))
+| where Step != 0
+| summarize Steps = count(), InARow = countif(Step <= 2), Addresses = dcount(CallerIpAddress), Lowest = min(N), Highest = max(N), First = min(TimeGenerated), Last = max(TimeGenerated) by Door
+| where Steps > 50 and Addresses > 5 and InARow > 0.6 * Steps
+| order by InARow desc
