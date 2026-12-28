@@ -10,6 +10,8 @@ Every attack story on [No, Wait.](https://nowaitsec.com) ends with something you
 
 | You ask | Run this | Needs |
 |---|---|---|
+| Does our message queue obey any message it is sent? | [`queue_trust_posture.py`](hunting/queue_trust_posture.py) | Python, a description of the broker and its consumers |
+| Did a consumer act on a forged or unauthorized message? | [`forged_message_hunt.py`](hunting/forged_message_hunt.py) | Python, consumed actions with the producer behind each |
 | Could one stolen identity ransom our S3 data? | [`kms_ransomware_posture.py`](hunting/kms_ransomware_posture.py) | Python, a description of identities, the bucket and backups |
 | Is a re-encryption or key-deletion lock-up happening now? | [`reencrypt_hunt.py`](hunting/reencrypt_hunt.py) | Python, S3 and KMS CloudTrail events |
 | Can a user forge a certificate that names the admin (ESC1)? | [`adcs_template_posture.py`](hunting/adcs_template_posture.py) | Python, a description of the AD CS templates and CA |
@@ -128,6 +130,21 @@ Both pictures show real output from a small test repository and a policy that we
 ## Everything in here
 
 <details open>
+<summary><b>Pack 42: The Queue That Believed Every Message</b></summary>
+
+Microservices talk through a message queue, and the consumers act on any message they find: place the order, grant the access, issue the refund. The queue was treated as trusted plumbing, so no consumer checks who produced a message or whether that producer was allowed to ask. Anyone who can publish triggers any action (T1565.002 → T1565). The fix is to authenticate producers at the broker, sign messages, make each consumer authorize the action not just the shape, and record the producer behind every action. [Read the story](https://nowaitsec.com/paths/the-queue-that-believed-every-message/).
+
+| File | What it does | State |
+|---|---|---|
+| [`hunting/queue_trust_posture.py`](hunting/queue_trust_posture.py) | Flags a broker that accepts anonymous producers, a consumer that checks only the message shape (privileged ones first), and actions taken without recording the producer. `--gate` fails on any | Unit tests |
+| [`hunting/forged_message_hunt.py`](hunting/forged_message_hunt.py) | Flags an action taken from a message with no producer, a high-value action from the wrong producer, and a message flood | Unit tests with sample events |
+| [`lab/queue-trust/`](lab/queue-trust) | A forged privileged message against four setups: an open broker with a shape-only consumer obeys it; broker auth, producer verification, or action authorization each refuse it | Run, results in the folder |
+
+The lab models a message as obeyed or refused, no real broker. The posture scanner finds the trusting consumer; the hunt needs the producer recorded on each action, or the forgery is invisible.
+
+</details>
+
+<details>
 <summary><b>Pack 41: The Files Were Locked With Their Own Cloud Key</b></summary>
 
 Cloud ransomware runs no binary: an identity that can both read S3 data and change its encryption re-encrypts the objects under a key the owner does not control, or schedules the current key for deletion, then deletes the versions so there is no rollback (T1486 → T1490). The data sits in the bucket, unreadable. The fix is to split key use from key administration, keep an immutable backup in a separate account, and page on key deletion, which is reversible for days. [Read the story](https://nowaitsec.com/paths/the-files-were-locked-with-their-own-cloud-key/).
