@@ -10,6 +10,8 @@ Every attack story on [No, Wait.](https://nowaitsec.com) ends with something you
 
 | You ask | Run this | Needs |
 |---|---|---|
+| Is any copy of our data exposed (public backup, stray share)? | [`backup_posture.py`](hunting/backup_posture.py) | Python, a description of buckets, snapshots and backup keys |
+| Did a snapshot just get shared to an account we do not own? | [`snapshot_share_hunt.py`](hunting/snapshot_share_hunt.py) | Python, account events and your own-accounts list |
 | Can an NTLM relay reach our domain? | [`ad_relay_posture.py`](hunting/ad_relay_posture.py) | Python, a description of the domain's signing, LLMNR and replication rights |
 | Is the relay chain running (poisoning or a non-DC DCSync)? | [`dcsync_hunt.py`](hunting/dcsync_hunt.py) | Python, network and directory events |
 | Which memory entries could be a plant? | [`agent_memory_audit.py`](hunting/agent_memory_audit.py) | Python, a dump of the agent's memory store |
@@ -112,6 +114,21 @@ Both pictures show real output from a small test repository and a policy that we
 ## Everything in here
 
 <details open>
+<summary><b>Pack 34: The Bucket Was Private. The Backup Was Not.</b></summary>
+
+A bucket can be locked and its data still leak, because the attacker never read the bucket: it read a copy. Most data in a cloud account lives more than once, in a backup bucket, a snapshot, a replica, and the copies are made by a different team with looser settings. The attacker reads the open backup and shares a snapshot to an account it owns, restoring it there (T1537). Nothing crosses the company network. The fix is to lock every copy like the source: account-wide Block Public Access, sharing only to accounts you own, and own-key encryption. [Read the story](https://nowaitsec.com/paths/bucket-was-private-the-backup-was-not/).
+
+| File | What it does | State |
+|---|---|---|
+| [`hunting/backup_posture.py`](hunting/backup_posture.py) | Flags the three exposures: a backup bucket without Block Public Access, a snapshot shared to an account you do not own, and a backup key granting an outside account (active exposure sorted first). `--gate` fails on any | Unit tests |
+| [`hunting/snapshot_share_hunt.py`](hunting/snapshot_share_hunt.py) | Flags a snapshot shared to an unknown account, a backup key policy that grew an external principal, and a bulk read of a backup bucket by an unusual principal | Unit tests with sample events |
+| [`lab/snapshot-share/`](lab/snapshot-share) | The backup read and the snapshot share against four setups: no controls leaks all; Block Public Access closes the backup; share-to-own-accounts stops the share; own-key encryption makes a shared snapshot a brick | Run, results in the folder |
+
+The lab models the backup read and the account-to-account share with no real cloud. The posture scanner is the control; the hunt catches the share as it happens.
+
+</details>
+
+<details>
 <summary><b>Pack 33: One Relay, and the Domain Was Gone</b></summary>
 
 An attacker on the network answers broadcast name lookups (LLMNR/NBT-NS) to become the man in the middle, captures a privileged NTLM sign-in, and relays it, live, to a domain controller's LDAP on an unsigned connection, grants itself replication rights, and runs DCSync to dump every hash (T1557.001 → T1003.006). Nothing is cracked. The fix is to turn off the broadcast, reduce NTLM, sign and channel-bind the directory, and hold replication rights on DCs only. [Read the story](https://nowaitsec.com/paths/one-relay-and-the-domain-was-gone/).
