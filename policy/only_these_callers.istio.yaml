@@ -1,0 +1,18 @@
+# Istio. The API for orders names its callers. Everybody else is refused, also with a good certificate. Not tried in a mesh by us; the same idea is in lab/trusting-services.
+# Begin in one namespace. Look at the access log for a week first, and write the honest callers into the list.
+apiVersion: security.istio.io/v1
+kind: PeerAuthentication
+metadata: { name: certificates-only, namespace: orders }
+spec: { mtls: { mode: STRICT } }
+---
+apiVersion: security.istio.io/v1
+kind: AuthorizationPolicy
+metadata: { name: orders-callers, namespace: orders }
+spec:
+  selector: { matchLabels: { app: orders } }
+  action: ALLOW
+  rules:
+    - from: [{ source: { principals: ["cluster.local/ns/shop/sa/shop"] } }]
+      to: [{ operation: { methods: ["GET"], paths: ["/orders", "/orders/*"] } }]
+    - from: [{ source: { principals: ["cluster.local/ns/shop/sa/pictures"] } }]
+      to: [{ operation: { methods: ["GET"], paths: ["/public/*"] } }]

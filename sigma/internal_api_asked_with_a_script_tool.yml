@@ -1,0 +1,29 @@
+title: Internal API Asked With a Script Tool
+id: 90b4e7f1-2c8d-4b3a-a6e5-7d1f08c3529b
+status: experimental
+description: An internal API that is called only by your own programs is asked with curl or a Python tool. Limit the rule to the hosts of your internal APIs, or it will ring all day.
+references:
+  - https://trust.contentsquare.com/
+  - https://attack.mitre.org/techniques/T1210/
+author: No, Wait.
+date: 2026-12-28
+tags:
+  - attack.lateral-movement
+  - attack.t1210
+logsource:
+  category: webserver
+detection:
+  host:
+    cs-host|endswith: '.internal.example.com'
+  tool:
+    cs-user-agent|startswith:
+      - 'curl/'
+      - 'Wget/'
+      - 'Python-urllib/'
+      - 'python-requests/'
+      - 'Go-http-client/'
+  condition: host and tool
+falsepositives:
+  - Health checks and your own small scripts. They come from the same place each time
+  - A program of yours that never changed the name of its library
+level: medium

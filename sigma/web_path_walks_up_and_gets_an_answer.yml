@@ -1,0 +1,31 @@
+title: A Path With Dots Gets an Answer
+id: 3f6d2a90-b7c4-4e15-8a2b-51d0e9c7f468
+status: experimental
+description: A request walks up the path with ../ and the server answers with success. Scanners send thousands of these and get errors. The one with an answer is the interesting one.
+references:
+  - https://trust.contentsquare.com/
+  - https://attack.mitre.org/techniques/T1190/
+author: No, Wait.
+date: 2026-12-28
+tags:
+  - attack.initial-access
+  - attack.t1190
+logsource:
+  category: webserver
+detection:
+  path:
+    cs-uri-stem|contains:
+      - '/../'
+      - '/..;/'
+      - '%2e%2e%2f'
+      - '%2e%2e/'
+      - '..%2f'
+      - '%252e%252e'
+  good:
+    sc-status:
+      - 200
+      - 206
+  condition: path and good
+falsepositives:
+  - Old programs that build their links with dots. The link is always the same one
+level: high

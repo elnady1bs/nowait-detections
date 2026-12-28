@@ -19,6 +19,7 @@ spec.loader.exec_module(traps)
 def fits(value, text):
     if isinstance(value, SigmaRegularExpression):
         return re.search(str(value.regexp), text) is not None
+    if type(value).__name__ == "SigmaNumber": return str(value) == str(text)
     assert isinstance(value, SigmaString)
     wild = {SpecialChars.WILDCARD_MULTI: ".*", SpecialChars.WILDCARD_SINGLE: "."}
     return re.fullmatch("".join(wild.get(x) or re.escape(x) for x in value.s), text, re.I | re.S) is not None

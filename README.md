@@ -14,6 +14,9 @@ Every attack story on [No, Wait.](https://nowaitsec.com) ends with something you
 | What can a new branch reach in our build? | [`build_reach.py`](hunting/build_reach.py) | Python, Git, PyYAML |
 | Who can borrow this AWS role from GitHub? | [`aws_trust_check.py`](hunting/aws_trust_check.py) | Python, the policy as a file |
 | Did one of our bots suddenly write with another address? | [`bot_new_email.py`](hunting/bot_new_email.py) | Python, Git |
+| If a thief sits in one program, which others answer him? | [`open_inside.py`](hunting/open_inside.py) | Python, one export with kubectl |
+| Which program of ours calls another one for the first time? | [`who_calls_whom.py`](hunting/who_calls_whom.py) | Python, two access logs |
+| Which database account can read everything? | [`who_reads_what.sql`](hunting/who_reads_what.sql) | PostgreSQL |
 | Who works in our cloud faster than a person, and does something new each time? | [`pace_story.py`](hunting/pace_story.py) | Python, CloudTrail files |
 | How fast are we, compared with the known attacks? | [`time_budget.py`](hunting/time_budget.py) | Python, five numbers or a list of old alarms |
 | May a machine stop this identity by itself? | [`stop_or_call.py`](policy/stop_or_call.py) | Python, a list that people agreed on |
@@ -61,6 +64,27 @@ Both pictures show real output from a small test repository and a policy that we
 ## Everything in here
 
 <details open>
+<summary><b>Pack 10: The Service That Trusted Every Service</b></summary>
+
+A test service asked, and the internal API answered. [Read the story](https://nowaitsec.com/paths/service-that-trusted-every-service/).
+
+| File | What it does | State |
+|---|---|---|
+| [`hunting/open_inside.py`](hunting/open_inside.py) | For each service in a cluster: who can reach it by the network rules, and does a rule name its callers? Test namespaces that can call production come first | Unit tests with sample exports and with our two policy files |
+| [`hunting/who_calls_whom.py`](hunting/who_calls_whom.py) | Compares access logs with older ones: new pairs, paths with dots, callers without a name, forgotten addresses | Unit tests with sample logs |
+| [`hunting/who_reads_what.sql`](hunting/who_reads_what.sql) | PostgreSQL: which account may read which tables, and who owns them | Tested on a real PostgreSQL |
+| [`policy/one_account_per_service.sql`](policy/one_account_per_service.sql) | One database account for each service, and the database checks the customer too | Used in the lab, on a real PostgreSQL |
+| [`policy/only_these_callers.istio.yaml`](policy/only_these_callers.istio.yaml) | The API names its callers and the addresses that they may use | Not tried in a mesh. The same idea is in the lab |
+| [`policy/test_stays_out.netpol.yaml`](policy/test_stays_out.netpol.yaml) | Test namespaces cannot reach a production namespace | Not tried in a cluster |
+| [`kql/mesh_new_pair.kql`](kql/mesh_new_pair.kql) | Two services talk that never talked before | Not tested on live data |
+| [`kql/mesh_path_walks_up.kql`](kql/mesh_path_walks_up.kql) | A path with dots between your own services | Not tested on live data |
+| [`sigma/web_path_walks_up_and_gets_an_answer.yml`](sigma/web_path_walks_up_and_gets_an_answer.yml) | A path with dots, and the server says yes. T1190, high | Sample events |
+| [`sigma/internal_api_asked_with_a_script_tool.yml`](sigma/internal_api_asked_with_a_script_tool.yml) | An internal API is asked with curl or Python. T1210, medium | Sample events |
+| [`lab/trusting-services/`](lab/trusting-services) | Harmless lab: three small services with real TLS and a real PostgreSQL, five houses, four ways in | Run, results in the folder |
+
+</details>
+
+<details>
 <summary><b>Pack 9: The Attacker Is an Agent</b></summary>
 
 It does not know more than a person. It does not wait. [Read the story](https://nowaitsec.com/paths/attacker-is-an-agent/).
