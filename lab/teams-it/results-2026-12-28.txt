@@ -1,0 +1,31 @@
+The Teams message from 'IT'
+===========================
+
+An attacker poses as the help desk and tries an MFA prompt and a remote tool.
+
+Open external messaging, approvable MFA, tools allowed:
+    reached: yes, MFA approved: yes, tool installed: yes
+    <-- the user was reached and approved MFA prompt and installed remote tool
+    -> ATTACKER IN
+
+External messaging restricted:
+    reached: no, MFA approved: no, tool installed: no
+    <-- external messaging restricted: the lure never reached the user
+    -> blocked
+
+Lure reaches, but phishing-resistant MFA (tool still allowed):
+    reached: yes, MFA approved: no, tool installed: yes
+    <-- the user was reached and installed remote tool
+    -> ATTACKER IN
+
+Lure reaches, but MFA hardened and remote tools blocked:
+    reached: yes, MFA approved: no, tool installed: no
+    <-- the lure reached the user, but neither payoff could land
+    -> blocked
+
+Reading it
+---------------------------
+Restricting external messaging stops the lure reaching the user.
+Once it reaches, each payoff is its own door: phishing-resistant MFA
+shuts the prompt, blocking remote tools shuts the install. Closing one
+is not enough; the attacker takes the other. Both must be closed.

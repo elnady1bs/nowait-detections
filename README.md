@@ -10,6 +10,8 @@ Every attack story on [No, Wait.](https://nowaitsec.com) ends with something you
 
 | You ask | Run this | Needs |
 |---|---|---|
+| Can a stranger pose as IT in our chat tool and get in? | [`teams_phish_posture.py`](hunting/teams_phish_posture.py) | Python, a description of the Teams, MFA, and endpoint setup |
+| Was an MFA prompt approved with no sign-in the user started? | [`mfa_abuse_hunt.py`](hunting/mfa_abuse_hunt.py) | Python, sign-in events, remote-tool launches, and chat messages |
 | Will a vendor role act for anyone who names it? | [`vendor_role_posture.py`](hunting/vendor_role_posture.py) | Python, a description of a cross-account vendor role |
 | Was the vendor role assumed without the secret word? | [`vendor_assume_hunt.py`](hunting/vendor_assume_hunt.py) | Python, assume-role events and cross-account copies |
 | Could a stolen account stand up a rogue domain controller? | [`ad_dc_posture.py`](hunting/ad_dc_posture.py) | Python, a description of the AD DC and tier-0 setup |
@@ -146,6 +148,21 @@ Both pictures show real output from a small test repository and a policy that we
 ## Everything in here
 
 <details open>
+<summary><b>Pack 51: The Teams Message From "IT"</b></summary>
+
+Anti-phishing training and gateways watch email, so an attacker messages staff in Teams posing as the help desk, from an outside tenant the company left open, and talks them into approving an MFA prompt or installing a remote-access tool (T1566.003 → T1621 → T1219). The fix is to restrict and label external Teams senders, use phishing-resistant MFA (number matching or FIDO2), block unapproved remote tools, and train staff that IT will never ask this in chat. [Read the story](https://nowaitsec.com/paths/the-teams-message-from-it/).
+
+| File | What it does | State |
+|---|---|---|
+| [`hunting/teams_phish_posture.py`](hunting/teams_phish_posture.py) | Flags Teams open to outside messages (sorted first), approvable MFA, unblocked remote tools, and no training or alerting. `--gate` fails on any | Unit tests |
+| [`hunting/mfa_abuse_hunt.py`](hunting/mfa_abuse_hunt.py) | Flags an MFA approval with no sign-in the user started (sorted first), a remote-tool launch after a chat, and an external sender posing as IT | Unit tests with sample events |
+| [`lab/teams-it/`](lab/teams-it) | A help-desk lure against setups: open and approvable lets the attacker in; restricting messaging stops the lure; and once it reaches, each payoff (the MFA prompt, the remote tool) must be closed on its own | Run, results in the folder |
+
+The lab models the lure reaching and each payoff landing or not, no real user. The posture scanner finds the email-only blind spot; the hunt catches the approval with no sign-in and the tool after a chat.
+
+</details>
+
+<details>
 <summary><b>Pack 50: The Vendor Role Without a Secret Word</b></summary>
 
 A cross-account role a SaaS vendor can assume is a confused deputy unless it requires a shared ExternalId proving the request is yours. Without it, the vendor assumes your role for anyone who names it, another customer or anyone who learns your role ARN, and reads and exfiltrates your data as itself (T1199 → T1078.004 → T1537). The fix is to require a shared ExternalId, pin the vendor's exact principal, scope the role to least privilege, and alert on an odd assume or cross-account copy. [Read the story](https://nowaitsec.com/paths/the-vendor-role-without-a-secret-word/).
