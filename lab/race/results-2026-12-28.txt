@@ -1,0 +1,17 @@
+Run on 28 December 2026, Python 3.13.18.
+python3 lab/race/run.py
+
+Rhythm check: 94 actions take 12.6 minutes in our model, 12.7 in the report of AWS.
+
+What we have                                              Stop, in minutes    Actions in all      Customers copied        Still has a living key
+1 Log files, a rule, a person who stops one identity      21.4                49                  100%                    100%
+2 Log files, a rule, a machine that stops one identity    9.9                 49                  100%                    100%
+3 Fast road for changes only, machine                     3.2                 24                  29%                     0%
+4 Fast road with reading too, machine                     2.2                 18                  11%                     0%
+5 A trap among the secrets, fast road, machine            3.4                 26                  25%                     0%
+6 Small rights, and nobody looks                          never               32                  0%                      100%
+7 Small rights, trap, fast road, machine                  3.3                 26                  0%                      0%
+
+In line 1 the customers were copied after 4.5 minutes, in half of the races even earlier.
+
+The numbers belong to our model and to the times that we chose. Read the difference between the lines, not the single number.

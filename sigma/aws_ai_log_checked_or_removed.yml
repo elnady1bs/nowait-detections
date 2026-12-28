@@ -1,0 +1,25 @@
+title: Somebody Asks if AI Use Is Logged, or Switches the Log Off
+id: a81e4f29-6c0b-47d3-95ea-2b7f3d1c0e64
+status: experimental
+description: Before a thief uses your AI models, he asks if the use is written down. Sysdig saw this question in an intrusion of November 2025. Switching the log off is the louder version.
+references:
+  - https://www.sysdig.com/blog/ai-assisted-cloud-intrusion-achieves-admin-access-in-8-minutes
+  - https://attack.mitre.org/techniques/T1496/004/
+author: No, Wait.
+date: 2026-12-28
+tags:
+  - attack.impact
+  - attack.t1496.004
+logsource:
+  product: aws
+  service: cloudtrail
+detection:
+  ask:
+    eventSource: bedrock.amazonaws.com
+    eventName:
+      - GetModelInvocationLoggingConfiguration
+      - DeleteModelInvocationLoggingConfiguration
+  condition: ask
+falsepositives:
+  - Tools that check your cloud settings ask this each day. Leave them out by their role
+level: medium

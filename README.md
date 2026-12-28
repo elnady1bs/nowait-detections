@@ -14,6 +14,9 @@ Every attack story on [No, Wait.](https://nowaitsec.com) ends with something you
 | What can a new branch reach in our build? | [`build_reach.py`](hunting/build_reach.py) | Python, Git, PyYAML |
 | Who can borrow this AWS role from GitHub? | [`aws_trust_check.py`](hunting/aws_trust_check.py) | Python, the policy as a file |
 | Did one of our bots suddenly write with another address? | [`bot_new_email.py`](hunting/bot_new_email.py) | Python, Git |
+| Who works in our cloud faster than a person, and does something new each time? | [`pace_story.py`](hunting/pace_story.py) | Python, CloudTrail files |
+| How fast are we, compared with the known attacks? | [`time_budget.py`](hunting/time_budget.py) | Python, five numbers or a list of old alarms |
+| May a machine stop this identity by itself? | [`stop_or_call.py`](policy/stop_or_call.py) | Python, a list that people agreed on |
 | Which of our applications still carry the weak version? | [`weak_app.py`](hunting/weak_app.py) | Python, your code folder |
 | Did somebody work inside our web server? | [`web_process_story.py`](hunting/web_process_story.py) | Python, exported events |
 | A stranger was in this server. Which key do we change first? | [`rotate_list.py`](hunting/rotate_list.py) | Python, only the names of the settings |
@@ -58,6 +61,27 @@ Both pictures show real output from a small test repository and a policy that we
 ## Everything in here
 
 <details open>
+<summary><b>Pack 9: The Attacker Is an Agent</b></summary>
+
+It does not know more than a person. It does not wait. [Read the story](https://nowaitsec.com/paths/attacker-is-an-agent/).
+
+| File | What it does | State |
+|---|---|---|
+| [`hunting/pace_story.py`](hunting/pace_story.py) | Finds identities that are fast, new and stubborn at the same time. A backup that repeats itself stays quiet | Unit tests with sample records |
+| [`hunting/time_budget.py`](hunting/time_budget.py) | Adds up your minutes from the first action to the stop, and puts them next to seven public cases | Unit tests |
+| [`policy/stop_or_call.py`](policy/stop_or_call.py) | Answers stop or call for one identity, from a list with owners and end dates | Unit tests |
+| [`policy/may_a_machine_stop_it.example.json`](policy/may_a_machine_stop_it.example.json) | The list, as an example | Used in the unit tests |
+| [`policy/stop_open_sessions.example.json`](policy/stop_open_sessions.example.json) | Refuses every session of a role that is older than now | The known pattern of AWS, not tried in a live account by us |
+| [`kql/aws_fast_and_new.kql`](kql/aws_fast_and_new.kql) | Fifteen different new actions in two minutes | Not tested on live data |
+| [`kql/aws_trap_key_used.kql`](kql/aws_trap_key_used.kql) | A key or a secret that no program needs is used. Fits a near-real-time rule | Not tested on live data |
+| [`kql/graph_many_questions_fast.kql`](kql/graph_many_questions_fast.kql) | Many different kinds of questions to Microsoft Graph, some refused | Not tested on live data |
+| [`sigma/aws_trap_secret_touched.yml`](sigma/aws_trap_secret_touched.yml) | Somebody touches a trap secret. T1555.006, high | Sample events |
+| [`sigma/aws_ai_log_checked_or_removed.yml`](sigma/aws_ai_log_checked_or_removed.yml) | Somebody asks if AI use is logged. T1496.004, medium | Sample events |
+| [`lab/race/`](lab/race) | A race between an agent-like loop and seven ways to stop it. A model with a clock, no AI and no cloud | Run, results in the folder |
+
+</details>
+
+<details>
 <summary><b>Pack 8: One Unpatched App, 50,000 Keys</b></summary>
 
 The hole was closed in minutes. The keys still worked. [Read the story](https://nowaitsec.com/paths/one-unpatched-app/).

@@ -1,0 +1,6 @@
+[
+  {"match": "*:user/*", "machine": "stop", "why": "A long-lived key that rings can wait in the off position. One click brings it back", "owner": "cloud team", "until": "2027-06-30"},
+  {"match": "*:role/web-*", "machine": "stop", "why": "The page shows an error for some minutes. The owner agreed", "owner": "shop team", "until": "2027-06-30"},
+  {"match": "*:role/payment-*", "machine": "call", "why": "Payments stop for all customers. The person on call decides in five minutes", "owner": "payment team", "until": "2027-03-31"},
+  {"match": "*:role/emergency-*", "machine": "call", "why": "We need it to repair everything else", "owner": "CISO", "until": "2027-03-31"}
+]

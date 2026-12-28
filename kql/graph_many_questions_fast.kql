@@ -1,0 +1,9 @@
+// Microsoft Sentinel, table MicrosoftGraphActivityLogs. An application or a user asks Microsoft Graph for 25 or more different kinds of things in five minutes, and some are refused. Not tested on live data yet.
+// The numbers in the addresses are taken out, so a program that reads a thousand mailboxes is one kind of question, not a thousand.
+MicrosoftGraphActivityLogs
+| where TimeGenerated > ago(1d)
+| extend Path = tostring(parse_url(RequestUri).Path)
+| extend Kind = strcat(RequestMethod, " ", replace_regex(replace_regex(Path, @"[0-9a-fA-F]{8}-[0-9a-fA-F-]{27}", "ID"), @"[^/]+@[^/]+", "USER"))
+| summarize Kinds = dcount(Kind), Requests = count(), Refused = countif(ResponseStatusCode in (401, 403)), Sample = make_set(Kind, 20), Addresses = make_set(IPAddress, 5) by AppId, Who = coalesce(UserId, ServicePrincipalId), bin(TimeGenerated, 5m)
+| where Kinds >= 25 and Refused >= 3
+| order by Kinds desc
