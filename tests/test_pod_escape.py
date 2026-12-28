@@ -50,3 +50,9 @@ def test_lab_escape_exposes_neighbour_tokens():
     assert esc.findings(lab.ESCAPE)  # the escape pod is flagged
     # every neighbour has a readable token path once the host root is mounted
     assert all(lab.token_path(n).endswith("/token") for n in lab.NEIGHBOURS)
+
+
+def test_a_harmless_folder_of_the_node_is_not_flagged():
+    pod = lambda path: {"kind": "Pod", "spec": {"volumes": [{"name": "v", "hostPath": {"path": path}}], "containers": [{"name": "c"}]}}
+    assert esc.findings(pod("/mnt/build-cache")) == []  # "/" in the list once matched every folder
+    assert esc.findings(pod("/")) and esc.findings(pod("/var/lib/kubelet/pods"))

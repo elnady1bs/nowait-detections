@@ -1,0 +1,40 @@
+What our own scripts say about the claims of six purple stations
+================================================================
+
+1. Notes in a document, and what scan_documents.py says
+   clean text                                     nothing found
+   hidden characters and a phrase for the model   flagged: 2 invisible characters (ZERO WIDTH SPACE)
+   plain sentence, nothing hidden                 nothing found
+   a link that carries data out                   flagged: a markdown image to an outside site (an exfil channel)
+   answer_links_out.py on an answer with two links: 1 flagged, domain collect.example
+
+2. Pods, and what pod_can_escape.py says
+   asks for nothing                               nothing found
+   root of the node, privileged                   mounts the host path /; container c runs privileged
+   the kubelet folder                             mounts the host path /var/lib/kubelet/pods
+   a cache folder, /mnt/build-cache               nothing found
+   The script has no list of exceptions. An approved agent with the root of the node is flagged as well.
+
+3. Pins and logs
+   mixed file, one tag left                       not pinned: ['x/two']
+   we change the SHA ourselves to another one     not pinned: []
+   log with a text that is base64 twice           flagged: 1
+   the same text, base64 once                     flagged: 0
+
+4. Who used the role, in invented CloudTrail lines
+   without a list of our repositories             2 repositories, marked as strange: []
+   with the list                                  2 repositories, marked as strange: ['stranger/shop']
+
+5. One token for orders-api, and services that call each other
+   billing-api checks the audience                accepts: False
+   billing-api does not, called behind a gateway  accepts: True
+   orders forwards the token to billing           a strict billing accepts: False, a lazy one: True
+   orders gets a new token for billing            billing accepts: True, admin accepts: False
+   the first token, used at orders-api by a thief accepts: True
+
+6. Ticket requests, in invented 4769 events. Trap account: svc-trap
+   20 services in 3 minutes, RC4                  trap: yes  RC4 rule: yes  burst (15 in 10 min): yes
+   the same, AES                                  trap: yes  RC4 rule: no   burst (15 in 10 min): yes
+   the same, RC4, two in an hour                  trap: yes  RC4 rule: yes  burst (15 in 10 min): no
+   one strong account only, AES                   trap: no   RC4 rule: no   burst (15 in 10 min): no
+   The trap and the RC4 column use the conditions of our two Sigma rules. No domain controller wrote these events.

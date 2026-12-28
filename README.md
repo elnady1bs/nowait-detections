@@ -639,6 +639,7 @@ A pod spec can ask for the one thing that turns a container into a shell on the 
 | [`hunting/pod_can_escape.py`](hunting/pod_can_escape.py) | Reads pod and workload manifests and flags any that ask for the host: a sensitive hostPath, privileged, host namespaces, or a dangerous capability. `--gate` fails the build on any host-reaching workload | Unit tests |
 | [`hunting/who_can_make_pods.py`](hunting/who_can_make_pods.py) | Reads your RBAC as JSON and lists every subject that can create or reach pods, the ones who can own a node and who to scope down | Unit tests |
 | [`lab/pod-to-node/`](lab/pod-to-node) | A benign pod and an escape pod side by side: the scanner flags the escape, and the lab maps the neighbour-pod token paths the host mount would expose, without running anything | Run, results in the folder |
+| [`lab/purple-checks/`](lab/purple-checks) | Runs six groups of our own scripts on invented samples and writes down what they catch and what they miss, for the purple stations that make claims about them | Run, results in the folder |
 
 The lab reads manifests and mounts nothing. The admission scanner is the control; the RBAC list tells you who to narrow.
 
