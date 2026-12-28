@@ -1,0 +1,25 @@
+title: Tool Server of an AI Assistant Starts a Program From a Temporary Folder
+id: 7c1f0d5e-3b0a-4a0e-9b7f-5f6c2b8a4d31
+status: experimental
+description: A Python or Node process with mcp in its command line starts a program that lies in a temporary folder. The bad release 0.18.1 of zotero-mcp-server did this on 10 December 2026.
+references:
+  - https://www.stepsecurity.io/blog/zotero-mcp-server-pypi-compromised
+  - https://www.endorlabs.com/learn/zotero-mcp-server-0-18-1-a-hijacked-maintainer-account-turned-a-popular-mcp-server-into-a-macos-and-windows-dropper
+author: No, Wait.
+date: 2026-12-28
+tags:
+  - attack.execution
+  - attack.t1204
+logsource:
+  category: process_creation
+detection:
+  server:
+    ParentCommandLine|contains: mcp
+  temp:
+    Image|contains: ['\AppData\Local\Temp\', '/var/folders/', '/private/tmp/', '/tmp/', '/dev/shm/']
+  runner:
+    Image|contains: ['\uv\', '/uv/', '/.tmp/', '/_npx/']
+  condition: server and temp and not runner
+falsepositives:
+  - A tool server that unpacks a browser or a helper into a temporary folder
+level: high

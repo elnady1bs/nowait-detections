@@ -14,6 +14,9 @@ Every attack story on [No, Wait.](https://nowaitsec.com) ends with something you
 | What can a new branch reach in our build? | [`build_reach.py`](hunting/build_reach.py) | Python, Git, PyYAML |
 | Who can borrow this AWS role from GitHub? | [`aws_trust_check.py`](hunting/aws_trust_check.py) | Python, the policy as a file |
 | Did one of our bots suddenly write with another address? | [`bot_new_email.py`](hunting/bot_new_email.py) | Python, Git |
+| Which tool servers do our AI assistants start, and can they change without us? | [`mcp_inventory.py`](hunting/mcp_inventory.py) | Python 3.11 |
+| Is the bad version of a package on this disk? | [`package_on_disk.py`](hunting/package_on_disk.py) | Python |
+| Did a tool server change the text that our agent obeys? | [`tool_text_changed.py`](hunting/tool_text_changed.py) | Python, two saved tool lists |
 | Which Office files load an outside address by themselves? | [`find_outside_links.py`](hunting/find_outside_links.py) | Python |
 | Which Copilot questions are worth a look? | [`copilot_reads.py`](hunting/copilot_reads.py) | Python, a Purview audit export |
 | Is this computer safe to clean, before I revoke a token? | [`triage_host.sh`](ir/triage_host.sh) | A shell on Linux or Mac |
@@ -45,6 +48,24 @@ Both pictures show real output from a small test repository and a policy that we
 ## Everything in here
 
 <details open>
+<summary><b>Pack 4: The MCP Server You Trusted</b></summary>
+
+Nobody installed anything. The assistant started, and it brought the new release. [Read the story](https://nowaitsec.com/paths/mcp-server-you-trusted/).
+
+| File | What it does | State |
+|---|---|---|
+| [`hunting/mcp_inventory.py`](hunting/mcp_inventory.py) | Lists the tool servers in the settings of known assistants, and marks each one that takes a new release by itself. Never prints a key | Unit tests |
+| [`hunting/package_on_disk.py`](hunting/package_on_disk.py) | Finds one version of a Python or npm package on a disk without starting it | Unit tests, and one real clean package |
+| [`hunting/tool_text_changed.py`](hunting/tool_text_changed.py) | Compares two saved answers to `tools/list`, also the text inside the fields | Unit tests |
+| [`sigma/tool_server_starts_program_from_temp.yml`](sigma/tool_server_starts_program_from_temp.yml) | A tool server starts a program from a temporary folder. T1204, high | Sample events |
+| [`sigma/tool_server_removes_download_mark.yml`](sigma/tool_server_removes_download_mark.yml) | A tool server removes the download mark of macOS. T1553.001, high | Sample events |
+| [`kql/tool_server_starts_program_from_temp.kql`](kql/tool_server_starts_program_from_temp.kql) | The first rule for Defender XDR | Not tested on live data |
+| [`kql/tool_servers_without_version.kql`](kql/tool_servers_without_version.kql) | A list of tool servers that start without a fixed version | Not tested on live data |
+| [`lab/mcp-update/`](lab/mcp-update) | Harmless lab: a new release appears. Which start command brings it to you? | Run, results in the folder |
+
+</details>
+
+<details>
 <summary><b>Pack 3: The Build That Stole Your Cloud</b></summary>
 
 A stolen bot pushes a branch, and the build hands over the keys. [Read the story](https://nowaitsec.com/paths/build-that-stole-your-cloud/).

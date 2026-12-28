@@ -1,0 +1,23 @@
+title: Tool Server Removes the Download Mark of macOS
+id: 2e0b8a6d-4f57-4c0f-8a63-9d1c7be0a5f2
+status: experimental
+description: xattr removes com.apple.quarantine, and the parent has mcp in its command line. The mark is what makes macOS check a downloaded program.
+references:
+  - https://www.stepsecurity.io/blog/zotero-mcp-server-pypi-compromised
+author: No, Wait.
+date: 2026-12-28
+tags:
+  - attack.t1553.001
+logsource:
+  category: process_creation
+  product: macos
+detection:
+  mark:
+    Image|endswith: /xattr
+    CommandLine|contains: com.apple.quarantine
+  server:
+    ParentCommandLine|contains: mcp
+  condition: mark and server
+falsepositives:
+  - An installer script with mcp in its path
+level: high

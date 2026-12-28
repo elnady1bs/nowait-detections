@@ -1,0 +1,13 @@
+Run on 28 December 2026, Linux. python3 lab/mcp-update/run.py
+
+uv 0.11.32 (x86_64-unknown-linux-gnu), npm 11.21.3
+Start command                           first start   next start    new computer   could read the false key
+uvx lab-tool                            1.0.0         1.0.1         1.0.1          yes
+uvx lab-tool@latest                     1.0.0         1.0.1         1.0.1          yes
+uvx lab-tool@1.0.0                      1.0.0         1.0.0         1.0.0          yes
+uvx --exclude-newer "7 days" lab-tool   1.0.0         1.0.0         1.0.0          yes
+npx -y lab-tool                         1.0.0         1.0.1         1.0.1          yes
+npx -y lab-tool@latest                  1.0.0         1.0.1         1.0.1          yes
+npx -y lab-tool@1.0.0                   1.0.0         1.0.0         1.0.0          yes
+npx -y --min-release-age=7 lab-tool     1.0.0         1.0.0         1.0.0          yes
+in a closed box, bad version: {"v": "1.0.1", "key": "no"}
