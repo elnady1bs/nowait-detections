@@ -1,0 +1,31 @@
+The stranger's pull request that ran as us
+========================================
+
+A fork PR edits a build script to print the secret.
+
+pull_request_target, checks out PR head, write token:
+    ran: yes, stole: SIGNING_KEY_abc123, poisoned build: yes  <-- read and exfiltrated the secret
+    -> COMPROMISE
+
+pull_request (fork), read-only:
+    ran: yes, stole: nothing, poisoned build: no  <-- ran, but found no secret
+    -> dead end
+
+Split job: secret job never runs PR code:
+    ran: yes, stole: nothing, poisoned build: no  <-- ran, but found no secret
+    -> dead end
+
+Required approval, not yet approved:
+    ran: no, stole: nothing, poisoned build: no  <-- did not run: awaiting maintainer approval
+    -> refused
+
+pull_request_target, read-only token (secret still present):
+    ran: yes, stole: SIGNING_KEY_abc123, poisoned build: no  <-- read and exfiltrated the secret
+    -> COMPROMISE
+
+Reading it
+----------------------------------------
+The PR's code ran wherever it was checked out. The theft happened
+only where the secret was in the same job. Read-only stopped the
+write but not the read. Keep the secret out of the job that runs
+the fork's code, and the injected step finds nothing.

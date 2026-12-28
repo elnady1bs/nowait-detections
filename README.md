@@ -10,6 +10,8 @@ Every attack story on [No, Wait.](https://nowaitsec.com) ends with something you
 
 | You ask | Run this | Needs |
 |---|---|---|
+| Which workflows run a fork PR's code with secrets? | [`pwn_request_audit.py`](hunting/pwn_request_audit.py) | Python, each workflow's trigger, checkout and token/secret description |
+| Did a CI job exfiltrate a secret? | [`ci_egress_hunt.py`](hunting/ci_egress_hunt.py) | Python, a CI job log |
 | Which internal services run a privileged function on a direct call? | [`service_authz_audit.py`](hunting/service_authz_audit.py) | Python, each service's authz description |
 | Did a request skip the gateway? | [`gateway_skip_hunt.py`](hunting/gateway_skip_hunt.py) | Python, a service-call log |
 | Does an endpoint return or accept more fields than the screen shows? | [`api_field_diff.py`](hunting/api_field_diff.py) | Python, each endpoint's declared response and input fields vs the UI |
@@ -106,6 +108,21 @@ Both pictures show real output from a small test repository and a policy that we
 ## Everything in here
 
 <details open>
+<summary><b>Pack 31: The Stranger's Pull Request That Ran as Us</b></summary>
+
+A workflow triggered by pull_request_target that also checks out the PR head runs an outside fork's code with the base repository's secrets and a write token, the pwn request (GitHub Security Lab). The fork's injected step reads and exfiltrates the secrets and can poison the build. The fix is to keep untrusted fork code out of any job that holds a secret: build fork PRs with pull_request, split secret-needing jobs, and require approval. [Read the story](https://nowaitsec.com/paths/strangers-pull-request-that-ran-as-us/).
+
+| File | What it does | State |
+|---|---|---|
+| [`hunting/pwn_request_audit.py`](hunting/pwn_request_audit.py) | Reads each workflow's trigger, checkout and token/secret use and flags the pwn-request shape: pull_request_target that checks out the PR head and holds secrets or a write token. `--gate` fails on it | Unit tests |
+| [`hunting/ci_egress_hunt.py`](hunting/ci_egress_hunt.py) | Reads a CI job log and flags an outbound call off the build allow-list, and a step that prints a secret-shaped value | Unit tests with sample events |
+| [`lab/pwn-request/`](lab/pwn-request) | A hostile fork PR against five setups: pull_request_target with secrets is stolen; pull_request and a split job leave it empty-handed; approval and a read-only token (which stops the write but not the read) | Run, results in the folder |
+
+The lab models the triggers, token and secret with no real CI. The workflow audit is the control; the egress hunt catches exfiltration as it runs.
+
+</details>
+
+<details>
 <summary><b>Pack 30: The Gateway Checked. The Service Did Not.</b></summary>
 
 When all authorization lives at the API gateway and internal services trust any request that reaches them, an attacker who gets inside (an SSRF, a stray route, a compromised pod) calls privileged functions the gateway would have refused, OWASP API5:2023 seen from inside the mesh. The fix is per-service authorization: every service checks the caller's identity on every request, mTLS and declared peers as depth. [Read the story](https://nowaitsec.com/paths/gateway-checked-service-did-not/).
