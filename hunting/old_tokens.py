@@ -37,7 +37,7 @@ def main():
     a = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter); a.add_argument("file"); a.add_argument("--admins", nargs="*", default=[]); a.add_argument("--today", type=DAY, default=datetime.date.today()); a = a.parse_args()
     rows = look(read(open(a.file).read()), a.today, a.admins)
     for r in rows:
-        print(f"{'BIG RIGHTS  ' if r['admin'] else ''}{r['who']}, secret {r['name']}\n  made {r['age']} days ago, last used {'never' if r['quiet'] is None else 'today' if r['quiet'] < 1 else str(r['quiet']) + ' days ago'}\n  {r['do']}")
+        print(f"{'BIG RIGHTS  ' if r['admin'] else ''}{r['who']}, secret {r['name']}\n  made {r['age']} days ago, last used {'never' if r['quiet'] is None else 'today' if r['quiet'] < 1 else 'yesterday' if r['quiet'] == 1 else str(r['quiet']) + ' days ago'}\n  {r['do']}")
     print(f"\n{len(rows)} tokens without an end." if rows else "No token without an end.")
     if any(r["rank"] in (1, -3) for r in rows): print("To stop one and keep the way back: kubectl label secret NAME -n NAMESPACE kubernetes.io/legacy-token-invalid-since=" + a.today.isoformat())
     sys.exit(1 if rows else 0)
