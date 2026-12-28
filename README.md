@@ -10,6 +10,26 @@ Every attack story on [No, Wait.](https://nowaitsec.com) ends with something you
 
 | You ask | Run this | Needs |
 |---|---|---|
+| Can a bot out-buy our customers for the whole inventory? | [`purchase_bot_posture.py`](hunting/purchase_bot_posture.py) | Python, a description of the purchase-flow setup |
+| Did purchases complete faster than a human can? | [`purchase_velocity_hunt.py`](hunting/purchase_velocity_hunt.py) | Python, purchase timings, sources, and resale sightings |
+| Can a stranger pose as IT in our chat tool and get in? | [`teams_phish_posture.py`](hunting/teams_phish_posture.py) | Python, a description of the Teams, MFA, and endpoint setup |
+| Was an MFA prompt approved with no sign-in the user started? | [`mfa_abuse_hunt.py`](hunting/mfa_abuse_hunt.py) | Python, sign-in events, remote-tool launches, and chat messages |
+| Will a vendor role act for anyone who names it? | [`vendor_role_posture.py`](hunting/vendor_role_posture.py) | Python, a description of a cross-account vendor role |
+| Was the vendor role assumed without the secret word? | [`vendor_assume_hunt.py`](hunting/vendor_assume_hunt.py) | Python, assume-role events and cross-account copies |
+| Could a stolen account stand up a rogue domain controller? | [`ad_dc_posture.py`](hunting/ad_dc_posture.py) | Python, a description of the AD DC and tier-0 setup |
+| Is a machine replicating that is not one of our DCs? | [`rogue_dc_hunt.py`](hunting/rogue_dc_hunt.py) | Python, the known-DC list, replication events, and privileged changes |
+| Does the image we run match the image we signed? | [`image_trust_posture.py`](hunting/image_trust_posture.py) | Python, a description of the deploy, admission, and registry setup |
+| Is a running digest different from the one we signed? | [`image_digest_hunt.py`](hunting/image_digest_hunt.py) | Python, signed vs running digests, and registry events |
+| Does loading a model run code on our boxes? | [`model_load_posture.py`](hunting/model_load_posture.py) | Python, a description of the model-load setup |
+| Did a model load spawn a process or open a socket? | [`model_load_hunt.py`](hunting/model_load_hunt.py) | Python, model loads marked with spawn and source |
+| Could a pasted link aim our server at the cloud keys? | [`fetch_posture.py`](hunting/fetch_posture.py) | Python, a description of a URL-fetch feature |
+| Did a server-side fetch reach a link-local address? | [`ssrf_fetch_hunt.py`](hunting/ssrf_fetch_hunt.py) | Python, fetches resolved to their final IP, and role calls |
+| Could one stolen VM token read our whole vault? | [`vault_identity_posture.py`](hunting/vault_identity_posture.py) | Python, a description of the VM identity's setup |
+| Did a VM read a secret it never reads, or many at once? | [`vault_read_hunt.py`](hunting/vault_read_hunt.py) | Python, a per-identity baseline and the vault reads seen |
+| Can a web page command our AI browser agent? | [`agent_action_posture.py`](hunting/agent_action_posture.py) | Python, a description of the agent's setup |
+| Did the agent take a sensitive action no user asked for? | [`agent_action_hunt.py`](hunting/agent_action_hunt.py) | Python, agent actions with the instruction behind each |
+| Could a forged package name reach our build's secrets? | [`dependency_posture.py`](hunting/dependency_posture.py) | Python, a description of the dependency and build setup |
+| Did an unapproved or confusable package enter a build? | [`new_package_hunt.py`](hunting/new_package_hunt.py) | Python, resolved dependencies and install-step network |
 | Does our message queue obey any message it is sent? | [`queue_trust_posture.py`](hunting/queue_trust_posture.py) | Python, a description of the broker and its consumers |
 | Did a consumer act on a forged or unauthorized message? | [`forged_message_hunt.py`](hunting/forged_message_hunt.py) | Python, consumed actions with the producer behind each |
 | Could one stolen identity ransom our S3 data? | [`kms_ransomware_posture.py`](hunting/kms_ransomware_posture.py) | Python, a description of identities, the bucket and backups |
@@ -130,6 +150,156 @@ Both pictures show real output from a small test repository and a policy that we
 ## Everything in here
 
 <details open>
+<summary><b>Pack 52: The Bot That Bought Every Ticket</b></summary>
+
+Scalping is business-logic abuse: the purchase flow does exactly what it is built to do, bought at machine speed from an army of accounts, driving the purchase API directly past the page's defenses, carting and checking out faster than a human, then reselling (T1583.006 → T1119 → T1657). The fix is to require verified accounts and stop mass signups, enforce bot defense, a fair queue, and per-customer caps on the API itself, and detect machine-speed buying and the resale pattern. [Read the story](https://nowaitsec.com/paths/the-bot-that-bought-every-ticket/).
+
+| File | What it does | State |
+|---|---|---|
+| [`hunting/purchase_bot_posture.py`](hunting/purchase_bot_posture.py) | Flags controls only on the page not the API (sorted first), no server-side per-customer cap, mass signup not stopped, and no velocity/resale detection. `--gate` fails on any | Unit tests |
+| [`hunting/purchase_velocity_hunt.py`](hunting/purchase_velocity_hunt.py) | Flags a purchase faster than a human can (sorted first), multiple purchases from one shared network, and inventory appearing on a resale site | Unit tests with sample events |
+| [`lab/purchase-bot/`](lab/purchase-bot) | A bot harvest against setups: page-only controls lose the sale; API controls block the machine-speed buying; and a per-customer cap bounds the take only once mass signup is also stopped | Run, results in the folder |
+
+The lab models the harvest succeeding or not, no real store. The posture scanner finds the page-only blind spot; the hunt catches the superhuman purchase and the resale pattern.
+
+</details>
+
+<details>
+<summary><b>Pack 51: The Teams Message From "IT"</b></summary>
+
+Anti-phishing training and gateways watch email, so an attacker messages staff in Teams posing as the help desk, from an outside tenant the company left open, and talks them into approving an MFA prompt or installing a remote-access tool (T1566.003 → T1621 → T1219). The fix is to restrict and label external Teams senders, use phishing-resistant MFA (number matching or FIDO2), block unapproved remote tools, and train staff that IT will never ask this in chat. [Read the story](https://nowaitsec.com/paths/the-teams-message-from-it/).
+
+| File | What it does | State |
+|---|---|---|
+| [`hunting/teams_phish_posture.py`](hunting/teams_phish_posture.py) | Flags Teams open to outside messages (sorted first), approvable MFA, unblocked remote tools, and no training or alerting. `--gate` fails on any | Unit tests |
+| [`hunting/mfa_abuse_hunt.py`](hunting/mfa_abuse_hunt.py) | Flags an MFA approval with no sign-in the user started (sorted first), a remote-tool launch after a chat, and an external sender posing as IT | Unit tests with sample events |
+| [`lab/teams-it/`](lab/teams-it) | A help-desk lure against setups: open and approvable lets the attacker in; restricting messaging stops the lure; and once it reaches, each payoff (the MFA prompt, the remote tool) must be closed on its own | Run, results in the folder |
+
+The lab models the lure reaching and each payoff landing or not, no real user. The posture scanner finds the email-only blind spot; the hunt catches the approval with no sign-in and the tool after a chat.
+
+</details>
+
+<details>
+<summary><b>Pack 50: The Vendor Role Without a Secret Word</b></summary>
+
+A cross-account role a SaaS vendor can assume is a confused deputy unless it requires a shared ExternalId proving the request is yours. Without it, the vendor assumes your role for anyone who names it, another customer or anyone who learns your role ARN, and reads and exfiltrates your data as itself (T1199 → T1078.004 → T1537). The fix is to require a shared ExternalId, pin the vendor's exact principal, scope the role to least privilege, and alert on an odd assume or cross-account copy. [Read the story](https://nowaitsec.com/paths/the-vendor-role-without-a-secret-word/).
+
+| File | What it does | State |
+|---|---|---|
+| [`hunting/vendor_role_posture.py`](hunting/vendor_role_posture.py) | Flags a role with no ExternalId condition (sorted first), a broad principal, broad permissions, and no odd-assume alert. `--gate` fails on any | Unit tests |
+| [`hunting/vendor_assume_hunt.py`](hunting/vendor_assume_hunt.py) | Flags an assume with no ExternalId (sorted first), an assume from a non-vendor account, and data copied to an account you do not own | Unit tests with sample events |
+| [`lab/vendor-deputy/`](lab/vendor-deputy) | A confused-deputy and a direct assume against setups: no controls lets the attacker in; the ExternalId stops the deputy, the principal pin stops the direct assume, and the real vendor still gets in | Run, results in the folder |
+
+The lab models the assume succeeding or not, no real cloud. The posture scanner finds the confused-deputy role; the hunt catches the assume with no secret word and the data leaving to an account you do not own.
+
+</details>
+
+<details>
+<summary><b>Pack 49: The Computer That Said It Was a Domain Controller</b></summary>
+
+Domain controllers accept each other's replicated changes by role, so an attacker with high privilege can register a rogue DC, push a change (a new Domain Admin, SID history, a GPO) straight into the directory through replication, bypassing the tools that write change logs, and DCSync every hash (T1207 → T1484.001 → T1003.006). The fix is to hold DC-registration and replication rights in a tiny tiered set, accept replication only from known DCs, make changes through logged tools, and alert on an unknown replication peer. [Read the story](https://nowaitsec.com/paths/the-computer-that-said-it-was-a-domain-controller/).
+
+| File | What it does | State |
+|---|---|---|
+| [`hunting/ad_dc_posture.py`](hunting/ad_dc_posture.py) | Flags broadly-held DC-registration rights (sorted first), replication accepted from any peer, no state-vs-log reconciliation, and unprotected tier-0. `--gate` fails on any | Unit tests |
+| [`hunting/rogue_dc_hunt.py`](hunting/rogue_dc_hunt.py) | Flags replication from a machine not on the known-DC list (sorted first) and a privileged change with no change-log record | Unit tests with sample events |
+| [`lab/rogue-dc/`](lab/rogue-dc) | A rogue-DC push against four setups: broad rights with no peer check and no reconciliation lands a silent change; tiered rights, known-peers-only replication, or reconciliation each block or reveal it | Run, results in the folder |
+
+The lab models the rogue registration, the push, and the detection as happening or not, no real AD. The posture scanner finds the broad-privilege gap; the hunt catches the peer that is not a DC and the change with no log.
+
+</details>
+
+<details>
+<summary><b>Pack 48: The Image Was Signed. The Tag Moved.</b></summary>
+
+An image digest names exact bytes and cannot move; a tag is a label that can be repointed. Signing signs the digest, but deploying by tag lets an attacker with push access move the tag to their image, and a loose admission check (a signature exists for the reference) passes it while the real signature sits on the old digest (T1525 → T1610 → T1059.004). The fix is to deploy by digest, verify the exact signed digest at admission, make tags immutable, and alert on a running digest that differs from the signed one. [Read the story](https://nowaitsec.com/paths/the-image-was-signed-the-tag-moved/).
+
+| File | What it does | State |
+|---|---|---|
+| [`hunting/image_trust_posture.py`](hunting/image_trust_posture.py) | Flags deploying by a movable tag (sorted first), admission checking only that a signature exists, mutable tags, and no mismatch alert. `--gate` fails on any | Unit tests |
+| [`hunting/image_digest_hunt.py`](hunting/image_digest_hunt.py) | Flags a workload whose running digest is not the signed one (sorted first), a tag move or push-over, and a push by an unexpected identity | Unit tests with sample events |
+| [`lab/image-swap/`](lab/image-swap) | A tag-move against four setups: mutable tags with a tag deploy and a signature-exists check runs the swap; immutable tags, a digest pin, or signed-digest admission each stop it | Run, results in the folder |
+
+The lab models the tag move and the swapped run as happening or not, no real cluster. The posture scanner finds the sign-one-run-another gap; the hunt catches the running digest that is not the signed one.
+
+</details>
+
+<details>
+<summary><b>Pack 47: The Model File That Ran Code</b></summary>
+
+Many model formats (pickle, PyTorch .pt, joblib, old Keras) execute code when deserialized, so loading an untrusted model from a hub runs the attacker's code on the training or serving box, which holds cloud credentials, data, and GPUs (T1195.002 → T1204 → T1059.006). The fix is to load only a non-executing format such as safetensors, sandbox any executing load, verify provenance, and alert on a load that spawns a process. [Read the story](https://nowaitsec.com/paths/the-model-file-that-ran-code/).
+
+| File | What it does | State |
+|---|---|---|
+| [`hunting/model_load_posture.py`](hunting/model_load_posture.py) | Flags loading an executing format (the code path, sorted first), no sandbox for untrusted loads, no provenance verification, and no alert on a load that spawns. `--gate` fails on any | Unit tests |
+| [`hunting/model_load_hunt.py`](hunting/model_load_hunt.py) | Flags a model load that spawned a process or opened a connection (sorted first) and a load from an unverified source | Unit tests with sample events |
+| [`lab/model-load/`](lab/model-load) | A poisoned, unsigned model against four setups: an executing format loaded raw steals the keys; provenance verification, a non-executing format, or a sandbox each stop it | Run, results in the folder |
+
+The lab models the load running code and stealing as happening or not, no real model. The posture scanner finds the executing load path; the hunt catches the load that behaved like a program.
+
+</details>
+
+<details>
+<summary><b>Pack 46: The Link Preview That Read the Cloud Keys</b></summary>
+
+A feature that fetches a user-supplied URL (a link preview, a webhook, an avatar import) makes a request from inside your network with the server's cloud identity. Point it at the metadata address and the server returns the cloud keys, which read the cloud storage the role can see (T1190 → T1552.005 → T1530). The fix is to allow-list the destination, block the app's egress to the metadata and internal ranges, decide on the final IP not the typed string, and require IMDSv2. [Read the story](https://nowaitsec.com/paths/the-link-preview-that-read-the-cloud-keys/).
+
+| File | What it does | State |
+|---|---|---|
+| [`hunting/fetch_posture.py`](hunting/fetch_posture.py) | Flags a fetcher with no destination allow-list (sorted first), open egress to internal ranges, validation of the typed string instead of the final IP, and no IMDSv2. `--gate` fails on any | Unit tests |
+| [`hunting/ssrf_fetch_hunt.py`](hunting/ssrf_fetch_hunt.py) | Flags a server-side fetch whose final IP is link-local, loopback, or private (sorted first) and an app-role call from a place it never used, with a small internal-IP classifier | Unit tests with sample events |
+| [`lab/ssrf-fetch/`](lab/ssrf-fetch) | A redirect-to-metadata fetch against four setups: no final-IP check with open egress steals the keys; the final-IP check, the egress block, or IMDSv2 each stop it | Run, results in the folder |
+
+The lab models the fetch reaching metadata and the token as granted or denied, no real network. The posture scanner finds the over-permissive fetcher; the hunt catches the fetch that resolved inside.
+
+</details>
+
+<details>
+<summary><b>Pack 45: The VM That Could Read the Vault</b></summary>
+
+A cloud VM has an identity (an IAM role or managed identity) that reads a secret from the vault without a password. That identity is often granted read on the whole vault, so an attacker who reaches the box and asks the metadata address for the VM's token can read every secret, not the one the service uses (T1190 → T1552.005 → T1555.006). The fix is to scope the identity to its named secrets, require IMDSv2 so an SSRF cannot mint the token, keep secrets short-lived, and alert on broad reads. [Read the story](https://nowaitsec.com/paths/the-vm-that-could-read-the-vault/).
+
+| File | What it does | State |
+|---|---|---|
+| [`hunting/vault_identity_posture.py`](hunting/vault_identity_posture.py) | Flags a wildcard vault grant (the blast radius, sorted first), a metadata service that is not IMDSv2-only, long-lived secrets, and no per-identity read alert. `--gate` fails on any | Unit tests |
+| [`hunting/vault_read_hunt.py`](hunting/vault_read_hunt.py) | Flags a read of a secret outside an identity's normal set (sorted first), a read count above its baseline, and a metadata call from an unexpected caller | Unit tests with sample events |
+| [`lab/vm-vault/`](lab/vm-vault) | An SSRF-to-vault chain against four setups: old metadata with a wildcard role drains the vault; IMDSv2 stops the token; a scoped role bounds the read to one secret; both together leave nothing | Run, results in the folder |
+
+The lab models token theft and the read as reached or refused, no real cloud. The posture scanner finds the over-broad identity; the hunt catches the read that does not fit the identity's baseline.
+
+</details>
+
+<details>
+<summary><b>Pack 44: The Browser Agent That Clicked for You</b></summary>
+
+An AI browser agent reads the open web and acts in the user's signed-in sessions, so its authority is the user's. A page carries a hidden instruction aimed at the agent, which cannot tell the page's content from the user's instruction and obeys it, sending, sharing, or granting access as the user (T1566 → T1185 → T1567). The fix is to separate instruction from content in the agent's code, gate sensitive actions on explicit user consent, scope the agent's sessions, and sanitize fetched content. [Read the story](https://nowaitsec.com/paths/the-browser-agent-that-clicked-for-you/).
+
+| File | What it does | State |
+|---|---|---|
+| [`hunting/agent_action_posture.py`](hunting/agent_action_posture.py) | Flags an agent with no structural separation of instruction from content (a page can command it, sorted first), no consent gate on sensitive actions, full ambient sessions, no content sanitization, and no per-action instruction log. `--gate` fails on any | Unit tests |
+| [`hunting/agent_action_hunt.py`](hunting/agent_action_hunt.py) | Flags a sensitive action with no user instruction behind it (the hijack, sorted first) and an action that sent data to a destination taken from page content | Unit tests with sample events |
+| [`lab/agent-injection/`](lab/agent-injection) | A page-injected instruction against four setups: a prompt-only rule with no gate acts as the user; structural separation stops the command; a consent gate stops a bent model's sensitive action; a non-sensitive action still slips the gate | Run, results in the folder |
+
+The lab models an action as taken or not, no real browser. The posture scanner finds the trusting agent; the hunt catches the action no user asked for.
+
+</details>
+
+<details>
+<summary><b>Pack 43: The Package With a Familiar Name</b></summary>
+
+Developers and AI tools install packages by name from a public registry, trusting a forgeable string. An attacker publishes a package under a familiar name, a typo, an internal name claimed on public with a higher version (dependency confusion), or a name an AI tool invents (slopsquatting). The install script runs on the CI runner and reads the pipeline's secrets (T1608 → T1195.001 → T1552.001). The fix is to pin from a private registry with no public fallback, disable install scripts, sandbox the build, and keep secrets out of reach. [Read the story](https://nowaitsec.com/paths/the-package-with-a-familiar-name/).
+
+| File | What it does | State |
+|---|---|---|
+| [`hunting/dependency_posture.py`](hunting/dependency_posture.py) | Flags a resolver with a public fallback for internal scopes (confusion), no integrity-pinned lockfile, enabled install scripts, and secrets or network at install time. `--gate` fails on any | Unit tests |
+| [`hunting/new_package_hunt.py`](hunting/new_package_hunt.py) | Flags a dependency not on the allow-list, a name one edit away from an approved one (confusable, sorted first), and an outbound call from an install step | Unit tests with sample events |
+| [`lab/dep-confusion/`](lab/dep-confusion) | A forged install against four setups: public fallback with scripts and secrets steals the keys; a private registry refuses it; disabled scripts and a secret-less, network-less sandbox each leave it nothing | Run, results in the folder |
+
+The lab models an install as reached or refused, no real registry. The posture scanner finds the trusting build; the hunt catches the forged name and the exfiltration.
+
+</details>
+
+<details>
 <summary><b>Pack 42: The Queue That Believed Every Message</b></summary>
 
 Microservices talk through a message queue, and the consumers act on any message they find: place the order, grant the access, issue the refund. The queue was treated as trusted plumbing, so no consumer checks who produced a message or whether that producer was allowed to ask. Anyone who can publish triggers any action (T1565.002 → T1565). The fix is to authenticate producers at the broker, sign messages, make each consumer authorize the action not just the shape, and record the producer behind every action. [Read the story](https://nowaitsec.com/paths/the-queue-that-believed-every-message/).

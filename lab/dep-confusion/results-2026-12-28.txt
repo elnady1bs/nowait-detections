@@ -1,0 +1,31 @@
+The package with a familiar name
+==================================
+
+An attacker publishes a forged name with a malicious install script.
+
+Public fallback, scripts on, secrets and network present:
+    installed: yes, secrets stolen: yes
+    <-- install script read the secrets and exfiltrated them
+    -> KEYS STOLEN
+
+Private registry, no public fallback:
+    installed: no, secrets stolen: no
+    <-- private registry refused the forged name
+    -> nothing taken
+
+Resolves, but install scripts disabled:
+    installed: yes, secrets stolen: no
+    <-- package installed, but install scripts are disabled
+    -> nothing taken
+
+Scripts run, but sandbox has no secrets and no network:
+    installed: yes, secrets stolen: no
+    <-- install script ran, but found no secrets in the sandbox
+    -> nothing taken
+
+Reading it
+----------------------------------
+A private registry with no public fallback stops the forged name
+resolving. Disabling install scripts stops the payload running. A
+sandbox with no secrets and no network leaves it nothing to take.
+Any one of these turns a forged name into a dud.
