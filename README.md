@@ -10,6 +10,8 @@ Every attack story on [No, Wait.](https://nowaitsec.com) ends with something you
 
 | You ask | Run this | Needs |
 |---|---|---|
+| Will a downloaded key sink us when it leaks? | [`key_hygiene_posture.py`](hunting/key_hygiene_posture.py) | Python, a description of the service-account key setup |
+| Was a service-account key used from a new place, or found in a repo? | [`leaked_key_hunt.py`](hunting/leaked_key_hunt.py) | Python, repo findings, key usages, and cross-account copies |
 | Can a bot out-buy our customers for the whole inventory? | [`purchase_bot_posture.py`](hunting/purchase_bot_posture.py) | Python, a description of the purchase-flow setup |
 | Did purchases complete faster than a human can? | [`purchase_velocity_hunt.py`](hunting/purchase_velocity_hunt.py) | Python, purchase timings, sources, and resale sightings |
 | Can a stranger pose as IT in our chat tool and get in? | [`teams_phish_posture.py`](hunting/teams_phish_posture.py) | Python, a description of the Teams, MFA, and endpoint setup |
@@ -150,6 +152,21 @@ Both pictures show real output from a small test repository and a policy that we
 ## Everything in here
 
 <details open>
+<summary><b>Pack 53: The Key File in the Notebook</b></summary>
+
+A downloadable service-account key is a file with no expiry and no binding, so it travels, into a repo, a drive, a laptop, and keeps authenticating as the account forever; because the account is usually over-scoped, a leaked copy reads the whole data lake (T1552.001 → T1078.004 → T1537). The fix is short-lived workload identity instead of downloadable keys, binding and least privilege, secret scanning of repos and history, and an alert on a key used from a new place. [Read the story](https://nowaitsec.com/paths/the-key-file-in-the-notebook/).
+
+| File | What it does | State |
+|---|---|---|
+| [`hunting/key_hygiene_posture.py`](hunting/key_hygiene_posture.py) | Flags downloadable long-lived keys allowed (sorted first), no secret scanning, broad account scope, and no new-source alert. `--gate` fails on any | Unit tests |
+| [`hunting/leaked_key_hunt.py`](hunting/leaked_key_hunt.py) | Flags a key file found in a repo or git history (sorted first), a key used from a source the workload never uses, and a cross-account copy | Unit tests with sample events |
+| [`lab/notebook-key/`](lab/notebook-key) | A leaked key against setups: a downloadable key on a broad account reads the lake; short-lived identity leaves no key, secret scanning catches it before use, and least privilege bounds a used key to one bucket | Run, results in the folder |
+
+The lab models the key existing, being used or caught, and the read, no real cloud. The posture scanner finds the downloadable-key gap; the hunt catches the key in a repo and the key used from a new place.
+
+</details>
+
+<details>
 <summary><b>Pack 52: The Bot That Bought Every Ticket</b></summary>
 
 Scalping is business-logic abuse: the purchase flow does exactly what it is built to do, bought at machine speed from an army of accounts, driving the purchase API directly past the page's defenses, carting and checking out faster than a human, then reselling (T1583.006 → T1119 → T1657). The fix is to require verified accounts and stop mass signups, enforce bot defense, a fair queue, and per-customer caps on the API itself, and detect machine-speed buying and the resale pattern. [Read the story](https://nowaitsec.com/paths/the-bot-that-bought-every-ticket/).
