@@ -14,6 +14,8 @@ Every attack story on [No, Wait.](https://nowaitsec.com) ends with something you
 | What can a new branch reach in our build? | [`build_reach.py`](hunting/build_reach.py) | Python, Git, PyYAML |
 | Who can borrow this AWS role from GitHub? | [`aws_trust_check.py`](hunting/aws_trust_check.py) | Python, the policy as a file |
 | Did one of our bots suddenly write with another address? | [`bot_new_email.py`](hunting/bot_new_email.py) | Python, Git |
+| Which tokens of our cluster never end, and who still uses them? | [`old_tokens.py`](hunting/old_tokens.py) | Python, one list with kubectl, without any token in it |
+| Who carries which token, and did one leave the house? | [`token_story.py`](hunting/token_story.py) | Python, the Kubernetes audit log |
 | If a thief sits in one program, which others answer him? | [`open_inside.py`](hunting/open_inside.py) | Python, one export with kubectl |
 | Which program of ours calls another one for the first time? | [`who_calls_whom.py`](hunting/who_calls_whom.py) | Python, two access logs |
 | Which database account can read everything? | [`who_reads_what.sql`](hunting/who_reads_what.sql) | PostgreSQL |
@@ -64,6 +66,25 @@ Both pictures show real output from a small test repository and a policy that we
 ## Everything in here
 
 <details open>
+<summary><b>Pack 11: The Token Every Pod Carried</b></summary>
+
+The pod asked for an hour. It got a year, and any address could use it. [Read the story](https://nowaitsec.com/paths/token-every-pod-carried/).
+
+| File | What it does | State |
+|---|---|---|
+| [`hunting/old_tokens.py`](hunting/old_tokens.py) | Lists the tokens without an end, their age and the day of the last use. Says which one to stop first. The list has no token in it | Unit tests with a sample list |
+| [`hunting/token_story.py`](hunting/token_story.py) | Puts the calls together by token: from a pod, ordered by hand, or old. Shows a token that came from outside, or from two addresses | Tested with the log of a real API server |
+| [`policy/no_eternal_tokens.vap.yaml`](policy/no_eternal_tokens.vap.yaml) | Nobody can make a secret with a token that never ends, also not through a helper program | Tried on a real API server, in the lab |
+| [`policy/token_with_an_address.pod.yaml`](policy/token_with_an_address.pod.yaml) | A pod without the default token, and with one for a single receiver, good for ten minutes | Accepted by a real API server. No node ran it |
+| [`kql/aks_token_from_two_places.kql`](kql/aks_token_from_two_places.kql) | One token, two addresses | Not tested on live data |
+| [`kql/aks_eternal_token_ordered.kql`](kql/aks_eternal_token_ordered.kql) | A token without an end is made or used | Not tested on live data |
+| [`sigma/k8s_token_ordered_by_somebody.yml`](sigma/k8s_token_ordered_by_somebody.yml) | Somebody who is not a node orders a token. T1528, medium | Sample events |
+| [`sigma/k8s_token_without_an_end_is_used.yml`](sigma/k8s_token_without_an_end_is_used.yml) | An old token opens the cluster. T1528, medium | Sample events |
+| [`lab/token-without-address/`](lab/token-without-address) | Harmless lab: four kinds of tokens, five receivers, and what ends each token. A real API server, no machines | Run, results in the folder |
+
+</details>
+
+<details>
 <summary><b>Pack 10: The Service That Trusted Every Service</b></summary>
 
 A test service asked, and the internal API answered. [Read the story](https://nowaitsec.com/paths/service-that-trusted-every-service/).
