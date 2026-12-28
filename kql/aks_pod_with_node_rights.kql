@@ -1,0 +1,10 @@
+// Microsoft Sentinel, table AKSAudit (diagnostic setting kube-audit, resource-specific). A service account starts a pod with rights on the node. Not tested on live data yet.
+// The table kube-audit-admin has the same event and costs less, because it leaves out the reading.
+union isfuzzy=true AKSAudit, AKSAuditAdmin
+| where TimeGenerated > ago(1d) and Verb == "create"
+| extend Who = tostring(User.username), What = tostring(ObjectRef.resource), Body = tostring(RequestObject)
+| where Who startswith "system:serviceaccount:" and Who !startswith "system:serviceaccount:kube-system:"
+| where What in ("pods", "deployments", "daemonsets", "statefulsets", "jobs", "cronjobs")
+| where Body has_any ("\"privileged\":true", "\"hostPath\"", "\"hostPID\":true", "\"hostNetwork\":true")
+| project TimeGenerated, Who, What, Place = strcat(ObjectRef.namespace, "/", ObjectRef.name), Code = toint(ResponseStatus.code), SourceIps, UserAgent, Body
+| order by TimeGenerated desc

@@ -1,0 +1,24 @@
+title: Service Account Asks What It Is Allowed to Do
+id: 2c9e6a47-81d5-4f0b-a3c7-e40b9d15f826
+status: experimental
+description: The token of a pod asks the cluster for the list of its own rights. A program knows what it needs. A person with a stolen token does not.
+references:
+  - https://attack.mitre.org/techniques/T1613/
+author: No, Wait.
+date: 2026-12-28
+tags:
+  - attack.discovery
+  - attack.t1613
+logsource:
+  product: kubernetes
+  service: audit
+detection:
+  ask:
+    objectRef.resource: selfsubjectrulesreviews
+    user.username|startswith: 'system:serviceaccount:'
+  system:
+    user.username|startswith: 'system:serviceaccount:kube-system:'
+  condition: ask and not system
+falsepositives:
+  - Dashboards and some operators ask at the start. They do it each time, so learn their names
+level: medium

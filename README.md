@@ -14,6 +14,8 @@ Every attack story on [No, Wait.](https://nowaitsec.com) ends with something you
 | What can a new branch reach in our build? | [`build_reach.py`](hunting/build_reach.py) | Python, Git, PyYAML |
 | Who can borrow this AWS role from GitHub? | [`aws_trust_check.py`](hunting/aws_trust_check.py) | Python, the policy as a file |
 | Did one of our bots suddenly write with another address? | [`bot_new_email.py`](hunting/bot_new_email.py) | Python, Git |
+| If a thief sits in this pod, what does he have? | [`pod_reach.py`](hunting/pod_reach.py) | Python, one export with kubectl |
+| What did the token of this pod do in our cluster? | [`cluster_audit_story.py`](hunting/cluster_audit_story.py) | Python, the Kubernetes audit log |
 | Which AWS users and roles belong to nobody, and what could a thief do with them? | [`identity_owners.py`](hunting/identity_owners.py) | Python, two exports of AWS IAM |
 | Which Entra applications have no owner, or a secret that nobody expected? | [`app_secrets.py`](hunting/app_secrets.py) | Python, an export of Microsoft Graph |
 | A vendor borrowed one of our AWS roles. What did it read? | [`role_story.py`](hunting/role_story.py) | Python, CloudTrail files |
@@ -53,6 +55,26 @@ Both pictures show real output from a small test repository and a policy that we
 ## Everything in here
 
 <details open>
+<summary><b>Pack 7: The Pod That Opened the Cloud</b></summary>
+
+One web application, one token that it never used. [Read the story](https://nowaitsec.com/paths/pod-that-opened-the-cloud/).
+
+| File | What it does | State |
+|---|---|---|
+| [`hunting/pod_reach.py`](hunting/pod_reach.py) | For each pod: its token, its rights, the ways to the node and to stronger accounts, and whose tokens lie on the same node | Unit tests with a sample export |
+| [`hunting/cluster_audit_story.py`](hunting/cluster_audit_story.py) | Reads the audit log, tells what each service account did, and what to close first | Tested with the log of a real API server |
+| [`kql/aks_pod_with_node_rights.kql`](kql/aks_pod_with_node_rights.kql) | A service account starts a pod with rights on the node | Not tested on live data |
+| [`kql/aks_account_asks_then_acts.kql`](kql/aks_account_asks_then_acts.kql) | An account asks for its rights, then it reads or starts something | Not tested on live data |
+| [`kql/aws_node_keys_used_outside.kql`](kql/aws_node_keys_used_outside.kql) | The cloud keys of a server are used from another network | Not tested on live data |
+| [`sigma/k8s_account_starts_pod_with_node_disk.yml`](sigma/k8s_account_starts_pod_with_node_disk.yml) | The first query as a rule. T1610, T1611, high | Sample events |
+| [`sigma/k8s_account_asks_for_its_rights.yml`](sigma/k8s_account_asks_for_its_rights.yml) | A pod token asks what it may do. T1613, medium | Sample events |
+| [`policy/pods_no_stronger_account.vap.yaml`](policy/pods_no_stronger_account.vap.yaml) | Who starts a pod may not give it an account that can do more than he can | Tested on a real API server, 1.38 |
+| [`policy/no_road_to_metadata.netpol.yaml`](policy/no_road_to_metadata.netpol.yaml) | Pods may not reach the metadata address of the node | Not tried in a cluster. The same idea is in the lab |
+| [`lab/pod-to-cloud/`](lab/pod-to-cloud) | Harmless lab in two parts: a real API server without nodes, and real network rules for the metadata address | Run, results in the folder |
+
+</details>
+
+<details>
 <summary><b>Pack 6: The Identity Nobody Owns</b></summary>
 
 The contract with the vendor ended. The role did not. [Read the story](https://nowaitsec.com/paths/identity-nobody-owns/).

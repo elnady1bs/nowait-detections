@@ -1,0 +1,37 @@
+# Kubernetes ValidatingAdmissionPolicy. Who starts a pod may not give it an account that can do more than he can himself.
+# Without it, the right to "create pods" in a namespace is also the right to use each account in this namespace. "baseline" and "restricted" do not close this.
+# First set validationActions to [Audit], look for a week, then change it to [Deny]. Needs Kubernetes 1.30 or newer.
+apiVersion: admissionregistration.k8s.io/v1
+kind: ValidatingAdmissionPolicy
+metadata: { name: pods-no-stronger-account }
+spec:
+  failurePolicy: Fail
+  matchConstraints:
+    resourceRules:
+      - { apiGroups: [""], apiVersions: ["*"], operations: ["CREATE", "UPDATE"], resources: ["pods", "replicationcontrollers"] }
+      - { apiGroups: ["apps"], apiVersions: ["*"], operations: ["CREATE", "UPDATE"], resources: ["deployments", "replicasets", "statefulsets", "daemonsets"] }
+      - { apiGroups: ["batch"], apiVersions: ["*"], operations: ["CREATE", "UPDATE"], resources: ["jobs", "cronjobs"] }
+  # The controllers of the cluster start pods for others. What they start was checked when the deployment came in.
+  matchConditions:
+    - { name: not-the-controllers, expression: "!request.userInfo.username.startsWith('system:serviceaccount:kube-system:') && request.userInfo.username != 'system:kube-controller-manager' && !request.userInfo.username.startsWith('system:node:')" }
+  variables:
+    - { name: spec, expression: "object.kind == 'Pod' ? object.spec : object.kind == 'CronJob' ? object.spec.jobTemplate.spec.template.spec : object.spec.template.spec" }
+    - { name: account, expression: "has(variables.spec.serviceAccountName) && variables.spec.serviceAccountName != '' ? variables.spec.serviceAccountName : 'default'" }
+    - { name: his, expression: "authorizer.serviceAccount(request.namespace, variables.account)" }
+  validations:
+    - expression: "!variables.his.group('').resource('secrets').check('list').allowed() || authorizer.group('').resource('secrets').check('list').allowed()"
+      message: "This account can read all secrets of the cluster, and you cannot. Ask its owner."
+    - expression: "!variables.his.group('').resource('pods').check('create').allowed() || authorizer.group('').resource('pods').check('create').allowed()"
+      message: "This account can start pods everywhere, and you cannot. Ask its owner."
+    - expression: "!variables.his.group('rbac.authorization.k8s.io').resource('clusterrolebindings').check('create').allowed() || authorizer.group('rbac.authorization.k8s.io').resource('clusterrolebindings').check('create').allowed()"
+      message: "This account can give rights to others, and you cannot. Ask its owner."
+---
+apiVersion: admissionregistration.k8s.io/v1
+kind: ValidatingAdmissionPolicyBinding
+metadata: { name: pods-no-stronger-account }
+spec:
+  policyName: pods-no-stronger-account
+  validationActions: [Deny]
+  matchResources:
+    namespaceSelector:
+      matchExpressions: [{ key: kubernetes.io/metadata.name, operator: NotIn, values: [kube-system] }]
