@@ -1,0 +1,36 @@
+title: Person Lets an App Read Mail, Files or Chats
+id: 5e8a2c71-9b3d-4f06-b7e2-14c9d06a83f5
+status: experimental
+description: A person, not an admin, says yes to an app that may read mail, files or chats. The app keeps this right when the person gets a new password.
+references:
+  - https://attack.mitre.org/techniques/T1671/
+  - https://learn.microsoft.com/en-us/security/compass/incident-response-playbook-app-consent
+author: No, Wait.
+date: 2026-12-28
+tags:
+  - attack.persistence
+  - attack.t1671
+  - attack.credential-access
+  - attack.t1528
+logsource:
+  product: azure
+  service: auditlogs
+detection:
+  said_yes:
+    OperationName: 'Consent to application'
+    TargetResources|contains: '[] =>'
+  rights:
+    TargetResources|contains:
+      - 'Mail.Read'
+      - 'Mail.Send'
+      - 'MailboxSettings.'
+      - 'Files.Read'
+      - 'Sites.Read'
+      - 'Chat.Read'
+      - 'EWS.AccessAsUser'
+      - 'EAS.AccessAsUser'
+      - 'full_access'
+  condition: said_yes and rights
+falsepositives:
+  - A mail program on a new phone. Learn the ids of the programs that you allow
+level: medium

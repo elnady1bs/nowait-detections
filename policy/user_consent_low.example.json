@@ -1,0 +1,8 @@
+{
+  "defaultUserRolePermissions": {
+    "permissionGrantPoliciesAssigned": [
+      "managePermissionGrantsForSelf.microsoft-user-default-low",
+      "managePermissionGrantsForOwnedResource.PUT-YOUR-OTHER-LINES-HERE"
+    ]
+  }
+}

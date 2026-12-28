@@ -1,0 +1,24 @@
+A model of the written rules, not a test of Entra ID.
+
+What we do after the yes                    Right now   Two hours later, the app is               The user opens        
+                                                        on a phone   phone+passkey   on a server  the link again
+Nothing                                     READS       READS        READS           READS        in, no question
+The user changes the password               READS       no           READS           READS        in, no question
+Admin sets a new password (Entra portal)    READS       no           no              READS        in, no question
+Admin sets a new password (M365 portal)     READS       no           no              no           in, no question
+Admin ends all sessions                     READS       no           no              no           in, no question
+The yes is taken back                       READS       no           no              no           in, after a question
+The app is switched off                     READS       no           no              no           refused
+The app is deleted                          READS       no           no              no           in, after a question
+Users may not say yes any more              READS       READS        READS           READS        in, no question
+
+Two steps together, app on a server
+Admin ends all sessions + The yes is taken back                         READS   no      in, after a question
+The yes is taken back + Users may not say yes any more                  READS   no      refused
+The app is switched off + The yes is taken back                         READS   no      refused
+
+If the setting had been different before the click
+Everybody may say yes to everything         strange app that wants the mail: in, after a question
+Only checked publishers, only small rights  strange app that wants the mail: refused
+An admin says yes                           strange app that wants the mail: refused
+Only checked publishers, only small rights  calendar helper of a checked publisher that wants the name: in, after a question

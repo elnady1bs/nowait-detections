@@ -1,0 +1,26 @@
+title: The Rule for Who May Say Yes to Apps Is Changed
+id: a91d6f38-0c57-4b2e-8f64-7e3b52d9c016
+status: experimental
+description: Somebody changes the setting that says who may let new apps in. It is a rare change, and a thief with an admin account can use it to open the door for others.
+references:
+  - https://learn.microsoft.com/en-gb/entra/identity/enterprise-apps/configure-user-consent
+author: No, Wait.
+date: 2026-12-28
+tags:
+  - attack.defense-evasion
+  - attack.persistence
+  - attack.t1671
+logsource:
+  product: azure
+  service: auditlogs
+detection:
+  change:
+    OperationName: 'Update authorization policy'
+  what:
+    TargetResources|contains:
+      - 'PermissionGrantPolic'
+      - 'AllowUserConsentForRiskyApps'
+  condition: change and what
+falsepositives:
+  - Your own project that closes this door. Then you know the hour and the name
+level: high
