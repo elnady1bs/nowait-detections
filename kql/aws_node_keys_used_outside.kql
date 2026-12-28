@@ -1,0 +1,10 @@
+// Microsoft Sentinel, table AWSCloudTrail. The keys of a server are used from an address that is not yours. Not tested on live data yet.
+// The session name of such keys is the number of the server, i-0123... Put the public addresses of your networks (NAT gateways) into Mine.
+let Mine = dynamic(["203.0.113.0/24"]);
+AWSCloudTrail
+| where TimeGenerated > ago(1d) and UserIdentityType == "AssumedRole"
+| extend Server = tostring(split(UserIdentityPrincipalid, ":")[1])
+| where Server matches regex @"^i-[0-9a-f]{8,17}$"
+| where SourceIpAddress matches regex @"^\d+\.\d+\.\d+\.\d+$" and not(ipv4_is_private(SourceIpAddress)) and not(ipv4_is_in_any_range(SourceIpAddress, Mine))
+| summarize First = min(TimeGenerated), Last = max(TimeGenerated), Calls = count(), Refused = countif(isnotempty(ErrorCode)), What = make_set(EventName, 20), Tools = make_set(UserAgent, 5) by Server, Role = SessionIssuerUserName, SourceIpAddress
+| order by First desc

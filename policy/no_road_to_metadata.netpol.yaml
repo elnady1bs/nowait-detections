@@ -1,0 +1,11 @@
+# Pods of this namespace may go everywhere except to the metadata address of the node. Needs a network plugin that enforces network policies.
+# It does not reach pods with hostNetwork: true. The level "baseline" refuses those.
+# An egress policy closes everything that it does not name. This one names all of IPv4. If your pods use IPv6, add it, or they lose it.
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata: { name: no-road-to-metadata, namespace: CHANGE-ME }
+spec:
+  podSelector: {}
+  policyTypes: [Egress]
+  egress:
+    - to: [{ ipBlock: { cidr: 0.0.0.0/0, except: [169.254.169.254/32] } }]

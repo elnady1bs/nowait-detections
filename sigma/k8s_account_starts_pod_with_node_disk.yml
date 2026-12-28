@@ -1,0 +1,28 @@
+title: Service Account Starts a Pod With Rights on the Node
+id: 7f1b5c92-0d3e-4a68-b9f4-52c6d8e07a13
+status: experimental
+description: An account that belongs to a pod starts a new pod that is privileged or takes the disk of the node. In autumn 2026 this was the step from one web application to the whole cluster.
+references:
+  - https://www.wiz.io/blog/agentic-attacks-artex-offensive-ai-frameworks
+author: No, Wait.
+date: 2026-12-28
+tags:
+  - attack.privilege-escalation
+  - attack.t1610
+  - attack.t1611
+logsource:
+  product: kubernetes
+  service: audit
+detection:
+  start:
+    verb: create
+    objectRef.resource: ['pods', 'deployments', 'daemonsets', 'statefulsets', 'jobs', 'cronjobs']
+    user.username|startswith: 'system:serviceaccount:'
+  host:
+    requestObject|contains: ['"privileged":true', '"hostPath":', '"hostPID":true', '"hostNetwork":true']
+  system:
+    user.username|startswith: 'system:serviceaccount:kube-system:'
+  condition: start and host and not system
+falsepositives:
+  - A deployment tool that installs agents for logging or security. Put its account on a list
+level: high

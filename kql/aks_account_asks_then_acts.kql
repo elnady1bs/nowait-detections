@@ -1,0 +1,8 @@
+// Microsoft Sentinel, table AKSAudit. An account asks for its rights, and within an hour it reads secrets or starts something. Not tested on live data yet.
+let A = AKSAudit | where TimeGenerated > ago(1d) | extend Who = tostring(User.username), What = tostring(ObjectRef.resource), Code = toint(ResponseStatus.code)
+| where Who startswith "system:serviceaccount:" and Who !startswith "system:serviceaccount:kube-system:";
+A | where What in ("selfsubjectrulesreviews", "selfsubjectaccessreviews") | summarize Asked = min(TimeGenerated), Times = count() by Who, bin(TimeGenerated, 1h)
+| join kind=inner (A | where (What == "secrets" and Verb in ("get", "list")) or (Verb == "create" and What in ("pods", "deployments", "daemonsets", "jobs", "cronjobs", "serviceaccounts")) | project ActTime = TimeGenerated, Who, Act = strcat(Verb, " ", What, " ", tostring(ObjectRef.namespace), "/", tostring(ObjectRef.name)), Code, SourceIps, UserAgent) on Who
+| where ActTime between (Asked .. Asked + 1h)
+| summarize First = min(ActTime), Acts = make_set(Act, 20), Refused = countif(Code == 403), Tools = make_set(UserAgent, 5), Addresses = make_set(SourceIps, 5) by Who, Asked
+| order by First desc

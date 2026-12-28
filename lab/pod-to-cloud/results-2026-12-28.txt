@@ -1,0 +1,21 @@
+Run on 28 December 2026, Linux. etcd 3.5.1, kube-apiserver built from the source of v1.38.0.
+python3 lab/pod-to-cloud/cluster.py --bin FOLDER
+
+Kubernetes API server v1.38.0
+
+Controls                                        Token in pod  Pod with the node’s disk  Pod with a stronger account  Reads all secrets  Still in after the web pod is deleted
+1 As it often is: the web pod may start pods    yes           YES                       YES                          YES                YES
+2 The namespace has the level “baseline”        yes           no                        YES                          YES                YES
+3 Nobody may use a stronger account             yes           YES                       no                           no                 no
+4 Both                                          yes           no                        no                           no                 no
+5 The web pod may start nothing                 yes           no                        no                           no                 no
+6 The web pod has no token                      no            no                        no                           no                 no
+
+After the web pod was deleted, its token still worked for about 10 seconds.
+
+sudo python3 lab/pod-to-cloud/hop.py
+
+Setting of the node                       A normal pod gets   A pod on the network of the node gets
+Two hops allowed                          keys                keys
+One hop allowed                           nothing             keys
+Two hops, and a network rule for pods     nothing             keys
