@@ -10,6 +10,8 @@ Every attack story on [No, Wait.](https://nowaitsec.com) ends with something you
 
 | You ask | Run this | Needs |
 |---|---|---|
+| Which policies can pass any role to a service? | [`passrole_scope.py`](hunting/passrole_scope.py) | Python, your IAM policies as JSON |
+| Did a small role pass a bigger one and run it? | [`passrole_chain.py`](hunting/passrole_chain.py) | Python, CloudTrail events |
 | Which accounts skip Kerberos pre-authentication? | [`preauth_disabled.py`](hunting/preauth_disabled.py) | Python, an export of AD accounts |
 | Did anyone roast an account for an offline crack? | [`asrep_requests.py`](hunting/asrep_requests.py) | Python, the domain controller's 4768 events |
 | Does any API let the token choose how it is verified? | [`jwt_verifier_audit.py`](hunting/jwt_verifier_audit.py) | Python, your verifiers described as JSON |
@@ -92,6 +94,21 @@ Both pictures show real output from a small test repository and a policy that we
 ## Everything in here
 
 <details open>
+<summary><b>Pack 24: The Small Role That Passed a Big One</b></summary>
+
+iam:PassRole lets a principal hand an IAM role to an AWS service; on Resource "*", with a service-create action like lambda:CreateFunction, a small developer role can create a function with an admin role and run as admin. The fix is to scope PassRole to named roles and the one service, never Resource "*". [Read the story](https://nowaitsec.com/paths/small-role-that-passed-a-big-one/).
+
+| File | What it does | State |
+|---|---|---|
+| [`hunting/passrole_scope.py`](hunting/passrole_scope.py) | Reads IAM policies and flags iam:PassRole on Resource * (can pass any role), and marks the escalation when a service-create action is present. `--gate` fails on an escalation grant | Unit tests |
+| [`hunting/passrole_chain.py`](hunting/passrole_chain.py) | Reads CloudTrail and flags the chain: a PassRole of a role more privileged than the caller, then a service create and invoke | Unit tests with sample events |
+| [`lab/pass-the-role/`](lab/pass-the-role) | A developer at privilege 2: on Resource * it passes admin into a Lambda and runs at 9; scoped to one narrow role, there is nothing to gain | Run, results in the folder |
+
+The lab models roles as privilege ranks and calls no AWS. The scope scanner is the control; the CloudTrail hunt catches the escalation as it runs.
+
+</details>
+
+<details>
 <summary><b>Pack 23: The Account That Skipped the First Question</b></summary>
 
 An Active Directory account flagged "do not require Kerberos pre-authentication" hands out an offline-crackable blob to anyone who asks, no credentials needed. The attacker enumerates the directory for such accounts, roasts one, and cracks its password at home. The fix is to require pre-authentication everywhere, give the few exceptions uncrackable managed passwords, and watch for the roast. [Read the story](https://nowaitsec.com/paths/account-that-skipped-the-first-question/).
