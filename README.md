@@ -10,6 +10,8 @@ Every attack story on [No, Wait.](https://nowaitsec.com) ends with something you
 
 | You ask | Run this | Needs |
 |---|---|---|
+| Can a user forge a certificate that names the admin (ESC1)? | [`adcs_template_posture.py`](hunting/adcs_template_posture.py) | Python, a description of the AD CS templates and CA |
+| Was a certificate issued whose subject is not its requester? | [`cert_forgery_hunt.py`](hunting/cert_forgery_hunt.py) | Python, AD CS issuance and Kerberos logon events |
 | Is our GitOps repo an unguarded cluster-admin path? | [`gitops_posture.py`](hunting/gitops_posture.py) | Python, a description of the GitOps setup |
 | Did the controller deploy something unapproved or privileged? | [`sync_approval_hunt.py`](hunting/sync_approval_hunt.py) | Python, controller sync events with approval status |
 | Is any admin endpoint open to a normal user? | [`function_authz_posture.py`](hunting/function_authz_posture.py) | Python, a description of the API's routes |
@@ -124,6 +126,21 @@ Both pictures show real output from a small test repository and a policy that we
 ## Everything in here
 
 <details open>
+<summary><b>Pack 40: The Certificate That Made Anyone an Admin</b></summary>
+
+In AD CS, one template left logon-capable, broadly enrollable, and letting the requester supply the subject name (ESC1) is a master key: a low-privileged user enrols a certificate naming the domain admin, the CA issues it, and PKINIT logs them on as the admin (T1649). A certificate outlives a password, so a reset does not evict it, and stealing the CA key mints certs for anyone forever. The fix is to build the subject from the directory, restrict enrolment, and protect the CA key. [Read the story](https://nowaitsec.com/paths/the-certificate-that-made-anyone-an-admin/).
+
+| File | What it does | State |
+|---|---|---|
+| [`hunting/adcs_template_posture.py`](hunting/adcs_template_posture.py) | Flags ESC1 templates and the ones that let a requester name the subject on a logon cert, plus an exportable CA key and issuance auditing left off. `--gate` fails on any | Unit tests |
+| [`hunting/cert_forgery_hunt.py`](hunting/cert_forgery_hunt.py) | Flags a certificate whose subject is not its requester (minus known enrolment agents), an odd privileged PKINIT logon, and a CA key export | Unit tests with sample events |
+| [`lab/adcs-esc1/`](lab/adcs-esc1) | The enrol-and-use against four setups: ESC1 issues and a password reset does not evict it; revoking the cert does; a fixed template and approval block issuance | Run, results in the folder |
+
+The lab models enrolment as issued or refused, no real CA. The posture scanner finds the dangerous template; the hunt needs issuance auditing on, or the mismatch is invisible.
+
+</details>
+
+<details>
 <summary><b>Pack 39: The Git Repo Was the Real Cluster Admin</b></summary>
 
 GitOps makes the deploy repo the control plane: Argo CD or Flux applies whatever is in it, usually with cluster-admin. So whoever can land a change in the repo administers the cluster, without a cluster login. An attacker gets a buried ClusterRoleBinding merged, the controller applies it with cluster-admin, and the attacker reads the cluster's secrets and pivots (T1195.002 → T1072 → T1610). The fix is to scope the controller, guard the repo path, and verify signatures. [Read the story](https://nowaitsec.com/paths/the-git-repo-was-the-real-cluster-admin/).

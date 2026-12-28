@@ -1,0 +1,27 @@
+The certificate that made anyone an admin
+==========================================
+
+A user enrols a logon certificate naming the domain admin, then uses it.
+
+Requester names the subject, no approval; responder resets the password:
+    certificate issued: yes, still admin: yes
+    <-- response did not revoke it: still logging on as admin
+
+Requester names the subject, no approval; responder revokes the certificate:
+    certificate issued: yes, still admin: no
+    <-- response revoked the certificate: access ended
+
+Subject built from the account (template fixed):
+    certificate issued: no, still admin: no
+    <-- template builds the subject from the account: cannot name the admin
+
+Requester names the subject, but enrolment needs approval:
+    certificate issued: no, still admin: no
+    <-- enrolment held for approval: not issued on demand
+
+Reading it
+------------------------------------------
+Building the subject from the account, or requiring approval, stops
+the certificate being issued at all. Once a forged certificate
+exists, resetting the admin password does nothing; only revoking
+the certificate evicts it. Fix the template, and revoke, do not reset.
