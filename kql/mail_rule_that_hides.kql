@@ -1,0 +1,10 @@
+// Microsoft Sentinel, table OfficeActivity. A new mail rule that deletes, hides or sends away.
+// Not tested on live data yet. A rule made in the Outlook program can arrive as UpdateInboxRules with other fields.
+OfficeActivity
+| where TimeGenerated > ago(14d) and Operation in~ ("New-InboxRule", "Set-InboxRule", "UpdateInboxRules")
+| extend P = tostring(Parameters)
+| extend Hides = P has_any ("DeleteMessage", "MarkAsRead", "RSS", "Archive", "Conversation History", "Junk"), Sends = P has_any ("ForwardTo", "RedirectTo", "ForwardAsAttachmentTo"),
+         Watches = P has_any ("invoice", "payment", "bank", "password", "security", "MFA", "phish")
+| where Hides or Sends
+| project TimeGenerated, UserId, ClientIP, Operation, Hides, Sends, Watches, P
+| order by Watches desc, TimeGenerated desc

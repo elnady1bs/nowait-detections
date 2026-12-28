@@ -1,0 +1,7 @@
+// Microsoft Sentinel or Log Analytics. Who really uses the short code? Run it before you block it.
+// Not tested on live data yet.
+union isfuzzy=true SigninLogs, AADNonInteractiveUserSignInLogs
+| where TimeGenerated > ago(30d) and ResultType == "0"
+| where AuthenticationProtocol =~ "deviceCode" or OriginalTransferMethod =~ "deviceCodeFlow"
+| summarize Times = count(), Last = max(TimeGenerated), Addresses = dcount(IPAddress), Agents = make_set(UserAgent, 3) by UserPrincipalName, AppDisplayName, ResourceDisplayName
+| order by Times desc

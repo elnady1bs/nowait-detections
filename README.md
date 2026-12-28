@@ -14,6 +14,8 @@ Every attack story on [No, Wait.](https://nowaitsec.com) ends with something you
 | What can a new branch reach in our build? | [`build_reach.py`](hunting/build_reach.py) | Python, Git, PyYAML |
 | Who can borrow this AWS role from GitHub? | [`aws_trust_check.py`](hunting/aws_trust_check.py) | Python, the policy as a file |
 | Did one of our bots suddenly write with another address? | [`bot_new_email.py`](hunting/bot_new_email.py) | Python, Git |
+| A short code was typed. Did a stranger add a device? | [`device_code_story.py`](hunting/device_code_story.py) | Python, exported Entra records |
+| Does our rule against the short code cover everything? | [`check_access_rules.py`](policy/check_access_rules.py) | Python, exported Conditional Access policies |
 | Which tool servers do our AI assistants start, and can they change without us? | [`mcp_inventory.py`](hunting/mcp_inventory.py) | Python 3.11 |
 | Is the bad version of a package on this disk? | [`package_on_disk.py`](hunting/package_on_disk.py) | Python |
 | Did a tool server change the text that our agent obeys? | [`tool_text_changed.py`](hunting/tool_text_changed.py) | Python, two saved tool lists |
@@ -48,6 +50,26 @@ Both pictures show real output from a small test repository and a policy that we
 ## Everything in here
 
 <details open>
+<summary><b>Pack 5: MFA Passed. The Session Didn’t Care.</b></summary>
+
+She signed in on the real page, with the real second factor. The session went to somebody else. [Read the story](https://nowaitsec.com/paths/mfa-passed-session-didnt-care/).
+
+| File | What it does | State |
+|---|---|---|
+| [`hunting/device_code_story.py`](hunting/device_code_story.py) | Reads exported sign-in and audit records, tells the story of each user, and prints what to close, in order | Unit tests with sample records |
+| [`kql/device_code_then_new_device.kql`](kql/device_code_then_new_device.kql) | A short code, and a new device within an hour | Not tested on live data |
+| [`kql/device_code_who_uses_it.kql`](kql/device_code_who_uses_it.kql) | Who really needs the short code? Run it before you block it | Not tested on live data |
+| [`kql/device_still_signs_in.kql`](kql/device_still_signs_in.kql) | You ended the sessions. Does the device come back? | Not tested on live data |
+| [`kql/mail_rule_that_hides.kql`](kql/mail_rule_that_hides.kql) | A new mail rule that deletes, hides or sends away | Not tested on live data |
+| [`sigma/entra_new_device_from_known_tool.yml`](sigma/entra_new_device_from_known_tool.yml) | A new device with the name or build of a known tool. T1098.005, high | Sample events |
+| [`sigma/entra_short_code_for_new_device.yml`](sigma/entra_short_code_for_new_device.yml) | A short code through the Authentication Broker. T1528, medium | Sample events |
+| [`policy/block_device_code.report_only.json`](policy/block_device_code.report_only.json) | A Conditional Access policy that only reports. Put your emergency group in first | Not tried in a tenant |
+| [`policy/check_access_rules.py`](policy/check_access_rules.py) | Reads your exported rules and says what the block against the short code leaves open | Unit tests |
+| [`lab/session-theft/`](lab/session-theft) | Harmless lab with a real browser: three tricks against four ways to sign in | Run, results in the folder |
+
+</details>
+
+<details>
 <summary><b>Pack 4: The MCP Server You Trusted</b></summary>
 
 Nobody installed anything. The assistant started, and it brought the new release. [Read the story](https://nowaitsec.com/paths/mcp-server-you-trusted/).

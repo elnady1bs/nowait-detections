@@ -1,0 +1,9 @@
+// Microsoft Sentinel or Log Analytics. You ended the sessions. Does the strange device come back? Run it the next day, and the day after.
+// These sign-ins are not interactive. They are not in the first view of the portal. Not tested on live data yet.
+let Names = dynamic(["MH-0000000000000000"]); // the device names from the case
+AADNonInteractiveUserSignInLogs
+| where TimeGenerated > ago(7d) and ResultType == "0"
+| extend Device = tostring(parse_json(tostring(DeviceDetail)).displayName)
+| where Device in~ (Names)
+| summarize First = min(TimeGenerated), Last = max(TimeGenerated), Times = count(), Apps = make_set(AppDisplayName, 10) by UserPrincipalName, Device, IPAddress
+| order by Last desc
