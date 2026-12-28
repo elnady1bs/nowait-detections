@@ -10,6 +10,8 @@ Every attack story on [No, Wait.](https://nowaitsec.com) ends with something you
 
 | You ask | Run this | Needs |
 |---|---|---|
+| Who are our hidden admins (owners of privileged apps)? | [`app_owner_posture.py`](hunting/app_owner_posture.py) | Python, app registrations with permissions and owners |
+| Did an app owner mint a secret and crown itself? | [`credential_chain_hunt.py`](hunting/credential_chain_hunt.py) | Python, Entra audit and sign-in events |
 | Can one customer's RAG question reach another's data? | [`tenant_filter_posture.py`](hunting/tenant_filter_posture.py) | Python, a description of the retrieval setup |
 | Did a retrieval return or plant a chunk across tenants? | [`cross_tenant_hunt.py`](hunting/cross_tenant_hunt.py) | Python, retrieval events with a source-tenant field |
 | Which pods can become their node (privileged, host-mounting)? | [`pod_privilege_posture.py`](hunting/pod_privilege_posture.py) | Python, pod specs and your exception list |
@@ -118,6 +120,21 @@ Both pictures show real output from a small test repository and a policy that we
 ## Everything in here
 
 <details open>
+<summary><b>Pack 37: The App Owner Was the Real Admin</b></summary>
+
+In Entra, an app registration can hold tenant-wide Graph permissions, and an owner can add a new secret to it and sign in as the app. So the owner of a privileged app is a directory admin who holds no admin role and passes every role review. An attacker who phishes that owner mints a secret, becomes the app, and grants itself a role to stay (T1098.001 → T1098.003). The fix is to shrink the app's permissions, separate who can key it, and block roles to service principals. [Read the story](https://nowaitsec.com/paths/the-app-owner-was-the-real-admin/).
+
+| File | What it does | State |
+|---|---|---|
+| [`hunting/app_owner_posture.py`](hunting/app_owner_posture.py) | Joins privileged app registrations against their owners and flags the hidden admins: a tenant-wide app with a standing user owner (write sorts first) and an app that can be assigned a directory role. `--gate` fails on any | Unit tests |
+| [`hunting/credential_chain_hunt.py`](hunting/credential_chain_hunt.py) | Flags the takeover chain on a privileged app: an unplanned credential added, a sign-in using it, then a role granted by the app; passes planned rotations | Unit tests with sample events |
+| [`lab/app-owner/`](lab/app-owner) | The owner path against four setups: full path crowns itself; least privilege reaches little; a separated key blocks it; no role-to-service-principal stops the persistence | Run, results in the folder |
+
+The lab models the keying, the become and the crown with counts, no real tenant. The posture scanner finds the hidden admins; the hunt catches the chain.
+
+</details>
+
+<details>
 <summary><b>Pack 36: Two Customers, One Memory</b></summary>
 
 A multi-tenant RAG assistant puts every customer's documents into one shared vector index. A nearest-neighbour search ranks by distance, not by owner, so a customer can ask an ordinary question and get back another customer's chunk, surfaced through the assistant's answer, and can plant a chunk that is retrieved into someone else's session (OWASP LLM08:2025). The boundary has to live inside the search, not in the prompt, which is read after the chunk was already returned. [Read the story](https://nowaitsec.com/paths/two-customers-one-memory/).
