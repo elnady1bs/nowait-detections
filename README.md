@@ -10,6 +10,8 @@ Every attack story on [No, Wait.](https://nowaitsec.com) ends with something you
 
 | You ask | Run this | Needs |
 |---|---|---|
+| Could a pasted link aim our server at the cloud keys? | [`fetch_posture.py`](hunting/fetch_posture.py) | Python, a description of a URL-fetch feature |
+| Did a server-side fetch reach a link-local address? | [`ssrf_fetch_hunt.py`](hunting/ssrf_fetch_hunt.py) | Python, fetches resolved to their final IP, and role calls |
 | Could one stolen VM token read our whole vault? | [`vault_identity_posture.py`](hunting/vault_identity_posture.py) | Python, a description of the VM identity's setup |
 | Did a VM read a secret it never reads, or many at once? | [`vault_read_hunt.py`](hunting/vault_read_hunt.py) | Python, a per-identity baseline and the vault reads seen |
 | Can a web page command our AI browser agent? | [`agent_action_posture.py`](hunting/agent_action_posture.py) | Python, a description of the agent's setup |
@@ -136,6 +138,21 @@ Both pictures show real output from a small test repository and a policy that we
 ## Everything in here
 
 <details open>
+<summary><b>Pack 46: The Link Preview That Read the Cloud Keys</b></summary>
+
+A feature that fetches a user-supplied URL (a link preview, a webhook, an avatar import) makes a request from inside your network with the server's cloud identity. Point it at the metadata address and the server returns the cloud keys, which read the cloud storage the role can see (T1190 → T1552.005 → T1530). The fix is to allow-list the destination, block the app's egress to the metadata and internal ranges, decide on the final IP not the typed string, and require IMDSv2. [Read the story](https://nowaitsec.com/paths/the-link-preview-that-read-the-cloud-keys/).
+
+| File | What it does | State |
+|---|---|---|
+| [`hunting/fetch_posture.py`](hunting/fetch_posture.py) | Flags a fetcher with no destination allow-list (sorted first), open egress to internal ranges, validation of the typed string instead of the final IP, and no IMDSv2. `--gate` fails on any | Unit tests |
+| [`hunting/ssrf_fetch_hunt.py`](hunting/ssrf_fetch_hunt.py) | Flags a server-side fetch whose final IP is link-local, loopback, or private (sorted first) and an app-role call from a place it never used, with a small internal-IP classifier | Unit tests with sample events |
+| [`lab/ssrf-fetch/`](lab/ssrf-fetch) | A redirect-to-metadata fetch against four setups: no final-IP check with open egress steals the keys; the final-IP check, the egress block, or IMDSv2 each stop it | Run, results in the folder |
+
+The lab models the fetch reaching metadata and the token as granted or denied, no real network. The posture scanner finds the over-permissive fetcher; the hunt catches the fetch that resolved inside.
+
+</details>
+
+<details>
 <summary><b>Pack 45: The VM That Could Read the Vault</b></summary>
 
 A cloud VM has an identity (an IAM role or managed identity) that reads a secret from the vault without a password. That identity is often granted read on the whole vault, so an attacker who reaches the box and asks the metadata address for the VM's token can read every secret, not the one the service uses (T1190 → T1552.005 → T1555.006). The fix is to scope the identity to its named secrets, require IMDSv2 so an SSRF cannot mint the token, keep secrets short-lived, and alert on broad reads. [Read the story](https://nowaitsec.com/paths/the-vm-that-could-read-the-vault/).

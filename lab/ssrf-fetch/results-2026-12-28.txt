@@ -1,0 +1,31 @@
+The link preview that read the cloud keys
+==========================================
+
+An attacker aims a server-side fetch at the metadata address.
+
+No final-IP check, open egress, old metadata:
+    reached metadata: yes, token: yes
+    <-- the fetch read the cloud keys and the token read the storage
+    -> CLOUD KEYS STOLEN
+
+Final-IP check on the fetch:
+    reached metadata: no, token: no
+    <-- the final-IP check refused the fetch: the redirect resolved to an internal address
+    -> nothing taken
+
+No final-IP check, but egress to internal blocked:
+    reached metadata: no, token: no
+    <-- egress policy dropped the request to the metadata address
+    -> nothing taken
+
+Reaches metadata, but IMDSv2 required:
+    reached metadata: yes, token: no
+    <-- the fetch reached metadata, but IMDSv2 denied the token
+    -> nothing taken
+
+Reading it
+------------------------------------------
+Checking the final IP beats the redirect, so the fetch never reaches
+metadata. Blocking the app's egress drops the request even when
+validation slips. IMDSv2 denies the token even if the request lands.
+Any one layer prevents the full breach; the string filter alone does not.
