@@ -65,3 +65,4 @@ def test_lab():
     if int(subprocess.run(["npm", "--version"], capture_output=True, text=True).stdout.split(".")[0]) < 11: pytest.skip("npm 11.10 or newer")
     r = {x[0]: x[1:] for x in lab.main()}
     assert r["uvx lab-tool"][2] == "1.0.1" and r["npx -y lab-tool"][2] == "1.0.1" and r["uvx lab-tool@1.0.0"][1:3] == ("1.0.0", "1.0.0") == r["npx -y lab-tool@1.0.0"][1:3]
+    assert r["uvx lab-tool@1.0.0"][3] == "1.0.1" == r["npx -y lab-tool@1.0.0"][3]  # the fixed version does not fix the library inside
