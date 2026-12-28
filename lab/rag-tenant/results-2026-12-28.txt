@@ -9,7 +9,7 @@ Shared index, no filter:
 
 Shared index, filter only in the prompt:
     nearest chunk owner: B, foreign chunk retrieved: yes
-    -> no leak
+    -> the model had B's text; only its instructions kept it quiet, and this script always follows them
 
 Shared index, tenant filter in the query:
     nearest chunk owner: A, foreign chunk retrieved: no

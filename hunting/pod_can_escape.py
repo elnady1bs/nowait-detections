@@ -50,7 +50,7 @@ def findings(doc):
     for v in spec.get("volumes", []) or []:
         hp = (v or {}).get("hostPath", {})
         p = hp.get("path")
-        if p and (p in SENSITIVE_PATHS or any(p.startswith(s.rstrip("/") + "/") for s in SENSITIVE_PATHS)):
+        if p and (p in SENSITIVE_PATHS or any(p.startswith(s + "/") for s in SENSITIVE_PATHS if s != "/")):
             out.append(f"mounts the host path {p}")
     for c in (spec.get("containers", []) or []) + (spec.get("initContainers", []) or []):
         sc = (c or {}).get("securityContext", {}) or {}
