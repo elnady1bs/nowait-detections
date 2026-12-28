@@ -10,6 +10,8 @@ Every attack story on [No, Wait.](https://nowaitsec.com) ends with something you
 
 | You ask | Run this | Needs |
 |---|---|---|
+| Could a stolen account stand up a rogue domain controller? | [`ad_dc_posture.py`](hunting/ad_dc_posture.py) | Python, a description of the AD DC and tier-0 setup |
+| Is a machine replicating that is not one of our DCs? | [`rogue_dc_hunt.py`](hunting/rogue_dc_hunt.py) | Python, the known-DC list, replication events, and privileged changes |
 | Does the image we run match the image we signed? | [`image_trust_posture.py`](hunting/image_trust_posture.py) | Python, a description of the deploy, admission, and registry setup |
 | Is a running digest different from the one we signed? | [`image_digest_hunt.py`](hunting/image_digest_hunt.py) | Python, signed vs running digests, and registry events |
 | Does loading a model run code on our boxes? | [`model_load_posture.py`](hunting/model_load_posture.py) | Python, a description of the model-load setup |
@@ -142,6 +144,21 @@ Both pictures show real output from a small test repository and a policy that we
 ## Everything in here
 
 <details open>
+<summary><b>Pack 49: The Computer That Said It Was a Domain Controller</b></summary>
+
+Domain controllers accept each other's replicated changes by role, so an attacker with high privilege can register a rogue DC, push a change (a new Domain Admin, SID history, a GPO) straight into the directory through replication, bypassing the tools that write change logs, and DCSync every hash (T1207 → T1484.001 → T1003.006). The fix is to hold DC-registration and replication rights in a tiny tiered set, accept replication only from known DCs, make changes through logged tools, and alert on an unknown replication peer. [Read the story](https://nowaitsec.com/paths/the-computer-that-said-it-was-a-domain-controller/).
+
+| File | What it does | State |
+|---|---|---|
+| [`hunting/ad_dc_posture.py`](hunting/ad_dc_posture.py) | Flags broadly-held DC-registration rights (sorted first), replication accepted from any peer, no state-vs-log reconciliation, and unprotected tier-0. `--gate` fails on any | Unit tests |
+| [`hunting/rogue_dc_hunt.py`](hunting/rogue_dc_hunt.py) | Flags replication from a machine not on the known-DC list (sorted first) and a privileged change with no change-log record | Unit tests with sample events |
+| [`lab/rogue-dc/`](lab/rogue-dc) | A rogue-DC push against four setups: broad rights with no peer check and no reconciliation lands a silent change; tiered rights, known-peers-only replication, or reconciliation each block or reveal it | Run, results in the folder |
+
+The lab models the rogue registration, the push, and the detection as happening or not, no real AD. The posture scanner finds the broad-privilege gap; the hunt catches the peer that is not a DC and the change with no log.
+
+</details>
+
+<details>
 <summary><b>Pack 48: The Image Was Signed. The Tag Moved.</b></summary>
 
 An image digest names exact bytes and cannot move; a tag is a label that can be repointed. Signing signs the digest, but deploying by tag lets an attacker with push access move the tag to their image, and a loose admission check (a signature exists for the reference) passes it while the real signature sits on the old digest (T1525 → T1610 → T1059.004). The fix is to deploy by digest, verify the exact signed digest at admission, make tags immutable, and alert on a running digest that differs from the signed one. [Read the story](https://nowaitsec.com/paths/the-image-was-signed-the-tag-moved/).

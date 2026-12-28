@@ -1,0 +1,31 @@
+The computer that said it was a domain controller
+=================================================
+
+An attacker with a stolen privileged account tries for a rogue DC.
+
+Broad DC rights, any peer, no reconciliation:
+    registered a rogue DC: yes, change landed: yes, seen: no
+    <-- the change landed silently: no peer check, no reconciliation
+    -> SILENT AD CHANGE
+
+DC-registration rights tiered:
+    registered a rogue DC: no, change landed: no, seen: no
+    <-- the stolen account was not in the tiny set that can register a DC
+    -> blocked or seen
+
+Replication accepted from known DCs only:
+    registered a rogue DC: yes, change landed: no, seen: yes
+    <-- the rogue DC's replication was refused: it is not a known DC
+    -> blocked or seen
+
+Change lands, but state is reconciled against the log:
+    registered a rogue DC: yes, change landed: yes, seen: yes
+    <-- the change landed, but reconciliation flagged a change with no log
+    -> blocked or seen
+
+Reading it
+-------------------------------------------------
+Tiered DC-registration rights stop the rogue DC being stood up.
+Accepting replication only from known DCs refuses its push. Reconciling
+state against the log sees a landed change. Only broad rights with no
+peer check and no reconciliation give a change that lands unseen.
