@@ -10,6 +10,8 @@ Every attack story on [No, Wait.](https://nowaitsec.com) ends with something you
 
 | You ask | Run this | Needs |
 |---|---|---|
+| Could our ingress controller turn one Ingress into a cluster takeover? | [`ingress_controller_audit.py`](hunting/ingress_controller_audit.py) | Python, each controller's version, admission reach and secret scope |
+| Did the ingress controller's token harvest secrets across the cluster? | [`ingress_token_hunt.py`](hunting/ingress_token_hunt.py) | Python, the Kubernetes API audit log |
 | Which of our chatbot's tools could an injection turn against us? | [`bot_tool_inventory.py`](hunting/bot_tool_inventory.py) | Python, the bot's tool definitions as JSON |
 | Did an injection drive the bot across many customers or change without approval? | [`bot_tool_calls_hunt.py`](hunting/bot_tool_calls_hunt.py) | Python, the bot's tool-call log |
 | Which of our VMs run as a default service account that holds Editor? | [`default_sa_editor.py`](hunting/default_sa_editor.py) | Python, your project IAM and VM configs as JSON |
@@ -98,6 +100,21 @@ Both pictures show real output from a small test repository and a policy that we
 ## Everything in here
 
 <details open>
+<summary><b>Pack 27: The Entry Point That Ran the Config</b></summary>
+
+The ingress-nginx controller builds an nginx config from an Ingress object and validates it by running the nginx binary, so a crafted annotation can inject a directive that executes, unauthenticated code in the controller pod (IngressNightmare, CVE-2025-1974, March 2025). By default the controller's service account can read Secrets cluster-wide, so that foothold becomes a cluster takeover. The fix is to scope the controller's RBAC, restrict its admission endpoint to the API server, patch, and disable the injecting annotations. [Read the story](https://nowaitsec.com/paths/entry-point-that-ran-the-config/).
+
+| File | What it does | State |
+|---|---|---|
+| [`hunting/ingress_controller_audit.py`](hunting/ingress_controller_audit.py) | Reads each controller's version, admission reach and secret scope and flags the dangerous shape: unpatched, reachable beyond the API server, or able to read Secrets cluster-wide. `--gate` fails on it | Unit tests |
+| [`hunting/ingress_token_hunt.py`](hunting/ingress_token_hunt.py) | Reads the Kubernetes audit log and flags the controller's service account reading Secrets across many namespaces or creating workloads | Unit tests with sample events |
+| [`lab/ingress-config/`](lab/ingress-config) | The same injection against four setups: cluster-wide scope is a takeover; RBAC-scoped is a contained pod; API-server-only admission or a patched controller blocks it earlier | Run, results in the folder |
+
+The lab models the config render, the token and the secrets with no real Kubernetes. The controller audit is the control; the token hunt catches the harvest as it runs.
+
+</details>
+
+<details>
 <summary><b>Pack 26: The Tool the Chatbot Should Not Have</b></summary>
 
 A support chatbot given tools that can change, delete and send customer records, reaching the data as one generic high-privileged identity with no human approval, is excessive agency (OWASP LLM06:2025). An instruction injected into content the bot reads, a ticket, a note, a review, drives the tool to pull, rewrite and leak accounts. You cannot reliably stop the injection, so you shrink the tool: read-only, scoped to the asking user, human approval on high-impact actions, narrow tools. [Read the story](https://nowaitsec.com/paths/tool-the-chatbot-should-not-have/).
