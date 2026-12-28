@@ -1,0 +1,31 @@
+The image was signed, the tag moved
+===================================
+
+An attacker with push access moves a deployed tag to a bad image.
+
+Mutable tags, deploy by tag, signature-exists check:
+    tag moved: yes, swapped image ran: yes
+    <-- the cluster pulled the moved tag and ran the attacker's image
+    -> SWAPPED IMAGE RUNNING
+
+Registry tags immutable:
+    tag moved: no, swapped image ran: no
+    <-- the registry refused to repoint the immutable tag
+    -> ran the signed image, or nothing
+
+Deploy pinned to the signed digest:
+    tag moved: yes, swapped image ran: no
+    <-- digest-pinned deploy ignored the moved tag and ran the signed image
+    -> ran the signed image, or nothing
+
+Deploy by tag, but admission verifies the signed digest:
+    tag moved: yes, swapped image ran: no
+    <-- admission refused the swapped digest: it was not the signed one
+    -> ran the signed image, or nothing
+
+Reading it
+-----------------------------------
+Immutable tags stop the move at the registry. A digest-pinned deploy
+ignores the moved tag. Admission that verifies the exact signed digest
+refuses the swap. Any one layer runs the signed image; a tag deploy
+with only a signature-exists check runs the attacker's.

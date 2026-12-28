@@ -10,6 +10,8 @@ Every attack story on [No, Wait.](https://nowaitsec.com) ends with something you
 
 | You ask | Run this | Needs |
 |---|---|---|
+| Does the image we run match the image we signed? | [`image_trust_posture.py`](hunting/image_trust_posture.py) | Python, a description of the deploy, admission, and registry setup |
+| Is a running digest different from the one we signed? | [`image_digest_hunt.py`](hunting/image_digest_hunt.py) | Python, signed vs running digests, and registry events |
 | Does loading a model run code on our boxes? | [`model_load_posture.py`](hunting/model_load_posture.py) | Python, a description of the model-load setup |
 | Did a model load spawn a process or open a socket? | [`model_load_hunt.py`](hunting/model_load_hunt.py) | Python, model loads marked with spawn and source |
 | Could a pasted link aim our server at the cloud keys? | [`fetch_posture.py`](hunting/fetch_posture.py) | Python, a description of a URL-fetch feature |
@@ -140,6 +142,21 @@ Both pictures show real output from a small test repository and a policy that we
 ## Everything in here
 
 <details open>
+<summary><b>Pack 48: The Image Was Signed. The Tag Moved.</b></summary>
+
+An image digest names exact bytes and cannot move; a tag is a label that can be repointed. Signing signs the digest, but deploying by tag lets an attacker with push access move the tag to their image, and a loose admission check (a signature exists for the reference) passes it while the real signature sits on the old digest (T1525 → T1610 → T1059.004). The fix is to deploy by digest, verify the exact signed digest at admission, make tags immutable, and alert on a running digest that differs from the signed one. [Read the story](https://nowaitsec.com/paths/the-image-was-signed-the-tag-moved/).
+
+| File | What it does | State |
+|---|---|---|
+| [`hunting/image_trust_posture.py`](hunting/image_trust_posture.py) | Flags deploying by a movable tag (sorted first), admission checking only that a signature exists, mutable tags, and no mismatch alert. `--gate` fails on any | Unit tests |
+| [`hunting/image_digest_hunt.py`](hunting/image_digest_hunt.py) | Flags a workload whose running digest is not the signed one (sorted first), a tag move or push-over, and a push by an unexpected identity | Unit tests with sample events |
+| [`lab/image-swap/`](lab/image-swap) | A tag-move against four setups: mutable tags with a tag deploy and a signature-exists check runs the swap; immutable tags, a digest pin, or signed-digest admission each stop it | Run, results in the folder |
+
+The lab models the tag move and the swapped run as happening or not, no real cluster. The posture scanner finds the sign-one-run-another gap; the hunt catches the running digest that is not the signed one.
+
+</details>
+
+<details>
 <summary><b>Pack 47: The Model File That Ran Code</b></summary>
 
 Many model formats (pickle, PyTorch .pt, joblib, old Keras) execute code when deserialized, so loading an untrusted model from a hub runs the attacker's code on the training or serving box, which holds cloud credentials, data, and GPUs (T1195.002 → T1204 → T1059.006). The fix is to load only a non-executing format such as safetensors, sandbox any executing load, verify provenance, and alert on a load that spawns a process. [Read the story](https://nowaitsec.com/paths/the-model-file-that-ran-code/).
