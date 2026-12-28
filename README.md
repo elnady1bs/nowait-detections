@@ -10,6 +10,8 @@ Every attack story on [No, Wait.](https://nowaitsec.com) ends with something you
 
 | You ask | Run this | Needs |
 |---|---|---|
+| Is any admin endpoint open to a normal user? | [`function_authz_posture.py`](hunting/function_authz_posture.py) | Python, a description of the API's routes |
+| Did a non-admin reach an admin function (or self-promote)? | [`role_gap_hunt.py`](hunting/role_gap_hunt.py) | Python, access logs carrying caller and required role |
 | Who are our hidden admins (owners of privileged apps)? | [`app_owner_posture.py`](hunting/app_owner_posture.py) | Python, app registrations with permissions and owners |
 | Did an app owner mint a secret and crown itself? | [`credential_chain_hunt.py`](hunting/credential_chain_hunt.py) | Python, Entra audit and sign-in events |
 | Can one customer's RAG question reach another's data? | [`tenant_filter_posture.py`](hunting/tenant_filter_posture.py) | Python, a description of the retrieval setup |
@@ -120,6 +122,21 @@ Both pictures show real output from a small test repository and a policy that we
 ## Everything in here
 
 <details open>
+<summary><b>Pack 38: The Admin Call That Any User Could Make</b></summary>
+
+An API serves admin functions from the same surface as user functions, and the admin endpoints check that the caller is logged in but not that they hold the admin role, because the authorization was built into the UI that hides the buttons. A normal user who reads the route from the network tab calls the admin endpoint, gets a 200, promotes their own account, and exports the dataset (OWASP API5:2023). Hiding a button is not a check. The fix is a server-side, default-deny role check on every endpoint. [Read the story](https://nowaitsec.com/paths/the-admin-call-any-user-could-make/).
+
+| File | What it does | State |
+|---|---|---|
+| [`hunting/function_authz_posture.py`](hunting/function_authz_posture.py) | Flags admin endpoints with no server-side role check or a UI-only gate (a user token can call them), and routes with no authorization decision (fail open). `--gate` fails on any | Unit tests |
+| [`hunting/role_gap_hunt.py`](hunting/role_gap_hunt.py) | Flags an admin function reached by a caller whose role was below it; a self-targeted role change sorts first; a 403 is never flagged | Unit tests with sample logs |
+| [`lab/function-authz/`](lab/function-authz) | A user token calling an admin endpoint against four setups: no server check promotes; a server role check refuses; an unreachable surface refuses; step-up refuses | Run, results in the folder |
+
+The lab models the call as allowed or refused, no real API. The posture scanner finds the open endpoints; the hunt needs the log to carry both roles, or it is blind.
+
+</details>
+
+<details>
 <summary><b>Pack 37: The App Owner Was the Real Admin</b></summary>
 
 In Entra, an app registration can hold tenant-wide Graph permissions, and an owner can add a new secret to it and sign in as the app. So the owner of a privileged app is a directory admin who holds no admin role and passes every role review. An attacker who phishes that owner mints a secret, becomes the app, and grants itself a role to stay (T1098.001 → T1098.003). The fix is to shrink the app's permissions, separate who can key it, and block roles to service principals. [Read the story](https://nowaitsec.com/paths/the-app-owner-was-the-real-admin/).
