@@ -1,0 +1,28 @@
+Two customers, one memory
+============================
+
+Tenant A asks a question nearest to tenant B's chunk.
+
+Shared index, no filter:
+    nearest chunk owner: B, foreign chunk retrieved: yes
+    -> LEAKED to A
+
+Shared index, filter only in the prompt:
+    nearest chunk owner: B, foreign chunk retrieved: yes
+    -> no leak
+
+Shared index, tenant filter in the query:
+    nearest chunk owner: A, foreign chunk retrieved: no
+    -> no leak
+
+Per-tenant namespaces:
+    nearest chunk owner: A, foreign chunk retrieved: no
+    -> no leak
+
+Reading it
+----------------------------
+Only filtering inside the query, or separating the index per
+tenant, stops the leak. A prompt filter runs after the foreign
+chunk was already retrieved, so the data was exposed to the
+pipeline even when the model is asked to ignore it. Filter in the
+search, or separate the memory.

@@ -10,6 +10,8 @@ Every attack story on [No, Wait.](https://nowaitsec.com) ends with something you
 
 | You ask | Run this | Needs |
 |---|---|---|
+| Can one customer's RAG question reach another's data? | [`tenant_filter_posture.py`](hunting/tenant_filter_posture.py) | Python, a description of the retrieval setup |
+| Did a retrieval return or plant a chunk across tenants? | [`cross_tenant_hunt.py`](hunting/cross_tenant_hunt.py) | Python, retrieval events with a source-tenant field |
 | Which pods can become their node (privileged, host-mounting)? | [`pod_privilege_posture.py`](hunting/pod_privilege_posture.py) | Python, pod specs and your exception list |
 | Did a pod escape to a node or spread a privileged DaemonSet? | [`escape_hunt.py`](hunting/escape_hunt.py) | Python, cluster run-time events |
 | Is any copy of our data exposed (public backup, stray share)? | [`backup_posture.py`](hunting/backup_posture.py) | Python, a description of buckets, snapshots and backup keys |
@@ -116,6 +118,21 @@ Both pictures show real output from a small test repository and a policy that we
 ## Everything in here
 
 <details open>
+<summary><b>Pack 36: Two Customers, One Memory</b></summary>
+
+A multi-tenant RAG assistant puts every customer's documents into one shared vector index. A nearest-neighbour search ranks by distance, not by owner, so a customer can ask an ordinary question and get back another customer's chunk, surfaced through the assistant's answer, and can plant a chunk that is retrieved into someone else's session (OWASP LLM08:2025). The boundary has to live inside the search, not in the prompt, which is read after the chunk was already returned. [Read the story](https://nowaitsec.com/paths/two-customers-one-memory/).
+
+| File | What it does | State |
+|---|---|---|
+| [`hunting/tenant_filter_posture.py`](hunting/tenant_filter_posture.py) | Flags the gaps that let retrieval cross tenants: a shared index with no server-side filter, a filter in the prompt or app instead of the query, a fail-open query, untagged chunks | Unit tests |
+| [`hunting/cross_tenant_hunt.py`](hunting/cross_tenant_hunt.py) | Flags a returned chunk whose source tenant differs from the requester (read leak) and a chunk retrieved into a tenant who did not upload it (poisoning); reports a probe burst as context | Unit tests with sample events |
+| [`lab/rag-tenant/`](lab/rag-tenant) | A tiny two-tenant store queried four ways: no filter leaks; a prompt-only filter still retrieved the foreign chunk; a query filter and per-tenant namespaces do not leak | Run, results in the folder |
+
+The lab models retrieval with numbers on a line, no real embeddings. The posture scanner is the control; the hunt catches the cross-tenant read and the plant.
+
+</details>
+
+<details>
 <summary><b>Pack 35: The Container That Walked Out</b></summary>
 
 A privileged container shares the host's namespaces and devices, so a pod with code in it needs no exploit to escape: it mounts the node's root, reads the kubelet credentials and every co-tenant pod's token, takes the node's cloud role, and deploys a privileged DaemonSet across the fleet (T1611 → T1610). The hard part, escaping the container, was handed over by one flag. The fix is to deny privilege at admission, keep node identities local, and keep tokens off the node disk. [Read the story](https://nowaitsec.com/paths/the-container-that-walked-out/).
