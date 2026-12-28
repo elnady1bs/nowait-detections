@@ -10,6 +10,8 @@ Every attack story on [No, Wait.](https://nowaitsec.com) ends with something you
 
 | You ask | Run this | Needs |
 |---|---|---|
+| Do our workflows trust an action by a name that can move? | [`pin_actions.py`](hunting/pin_actions.py) | Python, your workflow files |
+| Did a workflow print its secrets into the build log? | [`secret_dump_in_logs.py`](hunting/secret_dump_in_logs.py) | Python, a workflow run log |
 | Does a repository on my disk hold a trap for a coding agent? | [`find_agent_traps.py`](hunting/find_agent_traps.py) | Python, Git |
 | What can a new branch reach in our build? | [`build_reach.py`](hunting/build_reach.py) | Python, Git, PyYAML |
 | Who can borrow this AWS role from GitHub? | [`aws_trust_check.py`](hunting/aws_trust_check.py) | Python, the policy as a file |
@@ -80,6 +82,21 @@ Both pictures show real output from a small test repository and a policy that we
 ## Everything in here
 
 <details open>
+<summary><b>Pack 18: The Action Tag That Moved Overnight</b></summary>
+
+A workflow trusts a third-party action by a tag like `@v4`. The tag is a label the runner looks up fresh each run, so when the owner's token is stolen and the tag is moved to new code, the next build runs that code with your secrets. A full commit SHA names one commit forever. [Read the story](https://nowaitsec.com/paths/action-tag-that-moved-overnight/).
+
+| File | What it does | State |
+|---|---|---|
+| [`hunting/pin_actions.py`](hunting/pin_actions.py) | Reads your workflow files and lists every third-party action with how it is pinned: by a full commit SHA, which cannot move, or by a tag or branch, which can. `--gate` fails the build if any third-party action is not SHA-pinned | Unit tests |
+| [`hunting/secret_dump_in_logs.py`](hunting/secret_dump_in_logs.py) | Reads a workflow run log and flags a long base64 blob that decodes to more base64, the double-encoding signature of the real secret dump | Unit tests |
+| [`lab/moved-tag/`](lab/moved-tag) | Keeps a tiny registry of what each reference resolves to, moves the tag the way the attacker did, and shows the tag-pinned workflow run the new code while the SHA-pinned one does not | Run, results in the folder |
+
+The lab resolves labels in a table and calls no network. The scanner is the control; the log hunt catches the dump that the moved action left behind.
+
+</details>
+
+<details>
 <summary><b>Pack 17: The Token That Worked Everywhere</b></summary>
 
 Every service shares one issuer, so every token has a valid signature everywhere. The audience claim is the only thing that says "this one is mine", and it is the one most often skipped. [Read the story](https://nowaitsec.com/paths/token-that-worked-everywhere/).

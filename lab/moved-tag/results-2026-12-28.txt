@@ -1,0 +1,30 @@
+A moving tag versus a pinned commit
+============================================
+
+Before the attack, both workflows run the real action:
+  pinned by tag  (uses: ...@v45)
+      runs 0a1b2c3: detect changed files (the real action)
+  pinned by SHA (uses: ...@0a1b2c3...)
+      runs 0a1b2c3: detect changed files (the real action)
+
+Now the attacker steals the owner's token and moves the tag v45
+to the malicious commit, the way it happened in March 2025:
+
+  pinned by tag  (uses: ...@v45)
+      runs 0e58ed8: dump the runner's memory to the log (the malicious commit)  <-- now runs malicious code
+  pinned by SHA (uses: ...@0a1b2c3...)
+      runs 0a1b2c3: detect changed files (the real action)  <-- unchanged
+
+What the scanner says about each pin
+--------------------------------------------
+  pinned by tag  (uses: ...@v45): tag (can move)
+  pinned by SHA (uses: ...@0a1b2c3...): sha (immutable)
+
+Reading it
+--------------------------------------------
+The tag is a label the runner looks up every time it starts, so
+when the attacker moves it, the next run of the tag-pinned
+workflow executes the new code, with your secrets. The SHA names
+one commit forever, so moving the tag changes nothing for it. The
+fix is to replace every third-party tag with its commit SHA, and
+keep the version in a trailing comment for humans.
