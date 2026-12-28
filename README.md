@@ -17,7 +17,7 @@ python3 hunting/find_agent_traps.py ~/code
 sh ir/triage_host.sh
 ```
 
-Run the tests: `pip install pysigma pytest` and then `python3 -m pytest -q`.
+Run the tests: `pip install pysigma pyyaml pytest` and then `python3 -m pytest -q`.
 
 ## Pack 2: The Email Copilot Obeyed
 
@@ -32,6 +32,23 @@ Run the tests: `pip install pysigma pytest` and then `python3 -m pytest -q`.
 python3 hunting/find_outside_links.py ~/Documents --ours example.com
 python3 hunting/copilot_reads.py export.csv --canary "Payroll 2027 plan.docx"
 ```
+
+## Pack 3: The Build That Stole Your Cloud
+
+| File | What it does | State |
+|---|---|---|
+| `hunting/build_reach.py` | Lists the build jobs, on every branch, that hold secrets or a cloud token with no environment in front | Unit tests |
+| `hunting/aws_trust_check.py` | Tries a list of visitors against an AWS role that trusts GitHub, and shows who gets in. Knows the old and the new subject format | Unit tests, no live account yet |
+| `hunting/bot_new_email.py` | Finds commits of a bot with an address that the default branch has never seen | Unit tests |
+| `lab/build-keys/` | Harmless model: one stolen bot, four places for the signing key. Real signatures, no GitHub and no cloud | Run on 28 December 2026, results in the folder |
+
+```sh
+python3 hunting/build_reach.py ~/code/shop --new
+python3 hunting/aws_trust_check.py trust.json --repo acme/shop --environment production
+python3 hunting/bot_new_email.py ~/code/shop --name bot
+```
+
+These need `pip install pyyaml` for the first script.
 
 ## Found a false alert or a gap?
 
