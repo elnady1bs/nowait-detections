@@ -1,0 +1,4 @@
+[
+  {"name": "papers", "owner": "research tools team", "why": "find sources", "until": "2027-06-30", "command": ["uvx", "zotero-mcp-server@0.18.0", "serve"]},
+  {"name": "tickets", "owner": "platform team", "why": "read tickets in the editor", "until": "2027-06-30", "url": "https://mcp.example.com/*"}
+]

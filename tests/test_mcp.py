@@ -66,3 +66,13 @@ def test_lab():
     r = {x[0]: x[1:] for x in lab.main()}
     assert r["uvx lab-tool"][2] == "1.0.1" and r["npx -y lab-tool"][2] == "1.0.1" and r["uvx lab-tool@1.0.0"][1:3] == ("1.0.0", "1.0.0") == r["npx -y lab-tool@1.0.0"][1:3]
     assert r["uvx lab-tool@1.0.0"][3] == "1.0.1" == r["npx -y lab-tool@1.0.0"][3]  # the fixed version does not fix the library inside
+
+
+def test_policy():
+    pol = load("policy/tool_list.py"); import datetime; day = datetime.date(2026, 12, 28); rows = json.loads((ROOT / "policy/approved.example.json").read_text())
+    assert pol.check(rows, day) == [] and pol.settings(rows)["allowedMcpServers"][0] == {"serverCommand": ["uvx", "zotero-mcp-server@0.18.0", "serve"]}
+    assert "ended on" in pol.check(rows, datetime.date(2027, 7, 1))[0]
+    bad = [{**rows[0], "command": ["uvx", "zotero-mcp-server", "serve"]}, {**rows[0], "owner": ""}, {**rows[1], "url": "https://*.example.com/x"}]
+    assert [b.split(": ")[1].split(",")[0] for b in pol.check(bad, day)] == ["zotero-mcp-server", "no owner", "the address must name one host"]
+    found = [{"name": "x", "file": "f", "state": s, "what": w} for s, w in (inv.judge({"command": "uvx", "args": ["zotero-mcp-server@0.18.0"]}), inv.judge({"command": "npx", "args": ["other"]}))]
+    assert [f["what"] for f in pol.unknown(rows, found)] == ["other, takes the newest"]

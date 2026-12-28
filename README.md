@@ -61,6 +61,7 @@ Nobody installed anything. The assistant started, and it brought the new release
 | [`sigma/tool_server_removes_download_mark.yml`](sigma/tool_server_removes_download_mark.yml) | A tool server removes the download mark of macOS. T1553.001, high | Sample events |
 | [`kql/tool_server_starts_program_from_temp.kql`](kql/tool_server_starts_program_from_temp.kql) | The first rule for Defender XDR | Not tested on live data |
 | [`kql/tool_servers_without_version.kql`](kql/tool_servers_without_version.kql) | A list of tool servers that start without a fixed version | Not tested on live data |
+| [`policy/tool_list.py`](policy/tool_list.py) | One list of approved tool servers. Refuses an entry without owner, version or end date, writes the managed settings for Claude Code, and compares the list with what is really there | Unit tests, settings not tried on a managed computer |
 | [`lab/mcp-update/`](lab/mcp-update) | Harmless lab: a new release appears. Which start command brings it to you? | Run, results in the folder |
 
 </details>
