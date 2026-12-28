@@ -1,0 +1,11 @@
+// Defender XDR, advanced hunting. A tool server of an AI assistant starts a program from a temporary folder.
+// Not tested on live data yet. Run it by hand first, then compare the names with one real record.
+DeviceProcessEvents
+| where Timestamp > ago(30d)
+| where InitiatingProcessCommandLine has_any ("mcp", "zotero-mcp")
+| where InitiatingProcessFileName matches regex @"(?i)^(python[\d.]*|node|bun|deno|uv|uvx)(\.exe)?$" or InitiatingProcessCommandLine has "zotero-mcp"
+| where FolderPath matches regex @"(?i)(\\AppData\\Local\\Temp\\|/var/folders/|/private/tmp/|^/tmp/)"
+| where not(FolderPath matches regex @"(?i)([\\/]uv[\\/]|_npx)")
+| project Timestamp, DeviceName, AccountName, FileName, FolderPath, SHA256, ProcessCommandLine,
+          InitiatingProcessFileName, InitiatingProcessCommandLine, InitiatingProcessParentFileName
+| order by Timestamp desc

@@ -1,0 +1,9 @@
+// Defender XDR, advanced hunting. Tool servers that start without a fixed version. This is a list for an owner, not an alert.
+// Not tested on live data yet. A package without mcp in its name is missed. hunting/mcp_inventory.py reads the settings and finds those.
+DeviceProcessEvents
+| where Timestamp > ago(14d)
+| where FileName matches regex @"(?i)^(uvx?|npx|bunx|node|npm)(\.exe|\.cmd)?$"
+| where ProcessCommandLine has_any ("npx", "uvx", "bunx", "npm exec", "uv tool run") and ProcessCommandLine contains "mcp"
+| where not(ProcessCommandLine matches regex @"(@|==)v?\d+\.\d+")
+| summarize Computers = dcount(DeviceId), People = dcount(AccountName), Last = max(Timestamp) by ProcessCommandLine
+| order by Computers desc
