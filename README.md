@@ -15,6 +15,7 @@ Every attack story on [No, Wait.](https://nowaitsec.com) ends with something you
 | Who can borrow this AWS role from GitHub? | [`aws_trust_check.py`](hunting/aws_trust_check.py) | Python, the policy as a file |
 | Did one of our bots suddenly write with another address? | [`bot_new_email.py`](hunting/bot_new_email.py) | Python, Git |
 | A short code was typed. Did a stranger add a device? | [`device_code_story.py`](hunting/device_code_story.py) | Python, exported Entra records |
+| Does our rule against the short code cover everything? | [`check_access_rules.py`](policy/check_access_rules.py) | Python, exported Conditional Access policies |
 | Which tool servers do our AI assistants start, and can they change without us? | [`mcp_inventory.py`](hunting/mcp_inventory.py) | Python 3.11 |
 | Is the bad version of a package on this disk? | [`package_on_disk.py`](hunting/package_on_disk.py) | Python |
 | Did a tool server change the text that our agent obeys? | [`tool_text_changed.py`](hunting/tool_text_changed.py) | Python, two saved tool lists |
@@ -63,6 +64,7 @@ She signed in on the real page, with the real second factor. The session went to
 | [`sigma/entra_new_device_from_known_tool.yml`](sigma/entra_new_device_from_known_tool.yml) | A new device with the name or build of a known tool. T1098.005, high | Sample events |
 | [`sigma/entra_short_code_for_new_device.yml`](sigma/entra_short_code_for_new_device.yml) | A short code through the Authentication Broker. T1528, medium | Sample events |
 | [`policy/block_device_code.report_only.json`](policy/block_device_code.report_only.json) | A Conditional Access policy that only reports. Put your emergency group in first | Not tried in a tenant |
+| [`policy/check_access_rules.py`](policy/check_access_rules.py) | Reads your exported rules and says what the block against the short code leaves open | Unit tests |
 | [`lab/session-theft/`](lab/session-theft) | Harmless lab with a real browser: three tricks against four ways to sign in | Run, results in the folder |
 
 </details>

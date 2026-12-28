@@ -65,3 +65,11 @@ def test_lab():
     if not any(map(shutil.which, ("google-chrome", "chromium", "chrome"))): pytest.skip("no Chrome")
     got = {n: "".join("x" if v == "in" else "." for v in r.values()) for n, r in load("lab/session-theft/run.py").main()}
     assert list(got.values()) == ["xxx", ".xx", "..x", "..."]
+
+
+def test_access_rules():
+    c = load("policy/check_access_rules.py"); p = json.loads((ROOT / "policy/block_device_code.report_only.json").read_text())
+    assert [x for x in c.holes(p) if "count" not in x] == ["it only reports"]
+    p["state"] = "enabled"; assert [x for x in c.holes(p) if "count" not in x] == []
+    p["conditions"]["applications"]["includeApplications"] = ["Office365"]; assert any("new computers" in x for x in c.holes(p))
+    assert c.check([{"displayName": "MFA for all", "conditions": {}}]) == []
