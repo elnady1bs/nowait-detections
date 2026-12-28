@@ -10,6 +10,8 @@ Every attack story on [No, Wait.](https://nowaitsec.com) ends with something you
 
 | You ask | Run this | Needs |
 |---|---|---|
+| Could one stolen identity ransom our S3 data? | [`kms_ransomware_posture.py`](hunting/kms_ransomware_posture.py) | Python, a description of identities, the bucket and backups |
+| Is a re-encryption or key-deletion lock-up happening now? | [`reencrypt_hunt.py`](hunting/reencrypt_hunt.py) | Python, S3 and KMS CloudTrail events |
 | Can a user forge a certificate that names the admin (ESC1)? | [`adcs_template_posture.py`](hunting/adcs_template_posture.py) | Python, a description of the AD CS templates and CA |
 | Was a certificate issued whose subject is not its requester? | [`cert_forgery_hunt.py`](hunting/cert_forgery_hunt.py) | Python, AD CS issuance and Kerberos logon events |
 | Is our GitOps repo an unguarded cluster-admin path? | [`gitops_posture.py`](hunting/gitops_posture.py) | Python, a description of the GitOps setup |
@@ -126,6 +128,21 @@ Both pictures show real output from a small test repository and a policy that we
 ## Everything in here
 
 <details open>
+<summary><b>Pack 41: The Files Were Locked With Their Own Cloud Key</b></summary>
+
+Cloud ransomware runs no binary: an identity that can both read S3 data and change its encryption re-encrypts the objects under a key the owner does not control, or schedules the current key for deletion, then deletes the versions so there is no rollback (T1486 → T1490). The data sits in the bucket, unreadable. The fix is to split key use from key administration, keep an immutable backup in a separate account, and page on key deletion, which is reversible for days. [Read the story](https://nowaitsec.com/paths/the-files-were-locked-with-their-own-cloud-key/).
+
+| File | What it does | State |
+|---|---|---|
+| [`hunting/kms_ransomware_posture.py`](hunting/kms_ransomware_posture.py) | Flags an identity that can both read the data and destroy or swap its key, plus the absence of an immutable off-reach backup and reliance on same-bucket versioning. `--gate` fails on any | Unit tests |
+| [`hunting/reencrypt_hunt.py`](hunting/reencrypt_hunt.py) | Flags a re-encryption surge under a foreign key, bulk version deletion with versioning suspended, and a key-deletion scheduling (the reversible countdown, sorted first) | Unit tests with sample events |
+| [`lab/cloud-ransomware/`](lab/cloud-ransomware) | The lock-up against four setups: no backup and no cancel loses the data; splitting the key stops the lock; an immutable backup recovers; cancelling the key deletion in time recovers | Run, results in the folder |
+
+The lab models objects as readable or locked, no real cloud. The posture scanner finds the ransomable setup; the hunt catches the slow, loud lock-up in CloudTrail.
+
+</details>
+
+<details>
 <summary><b>Pack 40: The Certificate That Made Anyone an Admin</b></summary>
 
 In AD CS, one template left logon-capable, broadly enrollable, and letting the requester supply the subject name (ESC1) is a master key: a low-privileged user enrols a certificate naming the domain admin, the CA issues it, and PKINIT logs them on as the admin (T1649). A certificate outlives a password, so a reset does not evict it, and stealing the CA key mints certs for anyone forever. The fix is to build the subject from the directory, restrict enrolment, and protect the CA key. [Read the story](https://nowaitsec.com/paths/the-certificate-that-made-anyone-an-admin/).

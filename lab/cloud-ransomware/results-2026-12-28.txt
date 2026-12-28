@@ -1,0 +1,32 @@
+The files were locked with their own cloud key
+==============================================
+
+A compromised identity tries to ransom the bucket's data.
+
+Identity can destroy the key, no backup, not cancelled:
+    objects locked: 100,000, recovered: 0
+    <-- locked, no backup, key deletion not cancelled: data lost
+    -> DATA LOST
+
+Identity cannot destroy the key (duties split):
+    objects locked: 0, recovered: 100,000
+    <-- identity cannot destroy the key: data stays readable
+    -> recovered
+
+Identity can destroy the key, but an immutable backup exists:
+    objects locked: 100,000, recovered: 100,000
+    <-- locked, but restored from the immutable separate-account copy
+    -> recovered
+
+Identity can destroy the key, no backup, but cancelled in time:
+    objects locked: 100,000, recovered: 100,000
+    <-- locked, but the scheduled key deletion was cancelled in time
+    -> recovered
+
+Reading it
+----------------------------------------------
+Splitting the key so the data identity cannot destroy it stops the
+lock entirely. An immutable off-reach backup recovers even a full
+lock. And because a scheduled key deletion is reversible for days,
+cancelling it in time recovers too. Split the key, keep a copy out
+of reach, and watch for the deletion you can still cancel.
