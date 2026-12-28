@@ -10,6 +10,8 @@ Every attack story on [No, Wait.](https://nowaitsec.com) ends with something you
 
 | You ask | Run this | Needs |
 |---|---|---|
+| Is our GitOps repo an unguarded cluster-admin path? | [`gitops_posture.py`](hunting/gitops_posture.py) | Python, a description of the GitOps setup |
+| Did the controller deploy something unapproved or privileged? | [`sync_approval_hunt.py`](hunting/sync_approval_hunt.py) | Python, controller sync events with approval status |
 | Is any admin endpoint open to a normal user? | [`function_authz_posture.py`](hunting/function_authz_posture.py) | Python, a description of the API's routes |
 | Did a non-admin reach an admin function (or self-promote)? | [`role_gap_hunt.py`](hunting/role_gap_hunt.py) | Python, access logs carrying caller and required role |
 | Who are our hidden admins (owners of privileged apps)? | [`app_owner_posture.py`](hunting/app_owner_posture.py) | Python, app registrations with permissions and owners |
@@ -122,6 +124,21 @@ Both pictures show real output from a small test repository and a policy that we
 ## Everything in here
 
 <details open>
+<summary><b>Pack 39: The Git Repo Was the Real Cluster Admin</b></summary>
+
+GitOps makes the deploy repo the control plane: Argo CD or Flux applies whatever is in it, usually with cluster-admin. So whoever can land a change in the repo administers the cluster, without a cluster login. An attacker gets a buried ClusterRoleBinding merged, the controller applies it with cluster-admin, and the attacker reads the cluster's secrets and pivots (T1195.002 → T1072 → T1610). The fix is to scope the controller, guard the repo path, and verify signatures. [Read the story](https://nowaitsec.com/paths/the-git-repo-was-the-real-cluster-admin/).
+
+| File | What it does | State |
+|---|---|---|
+| [`hunting/gitops_posture.py`](hunting/gitops_posture.py) | Flags the gaps: a cluster-admin controller (one change is total), a synced branch with no required review or signed commits, and a controller that does not verify signatures. `--gate` fails on any | Unit tests |
+| [`hunting/sync_approval_hunt.py`](hunting/sync_approval_hunt.py) | Flags a sync with no matching approval, a sync that deployed a privileged resource, and the controller token used off the controller | Unit tests with sample events |
+| [`lab/gitops/`](lab/gitops) | A landed manifest against four setups: no guard with a cluster-admin controller takes the cluster; required review blocks it; signature verification blocks it; a scoped controller caps it to one app | Run, results in the folder |
+
+The lab models the landed change and its blast radius with counts, no real cluster. The posture scanner finds the unguarded path; the hunt needs the sync-to-approval link, or it is blind.
+
+</details>
+
+<details>
 <summary><b>Pack 38: The Admin Call That Any User Could Make</b></summary>
 
 An API serves admin functions from the same surface as user functions, and the admin endpoints check that the caller is logged in but not that they hold the admin role, because the authorization was built into the UI that hides the buttons. A normal user who reads the route from the network tab calls the admin endpoint, gets a 200, promotes their own account, and exports the dataset (OWASP API5:2023). Hiding a button is not a check. The fix is a server-side, default-deny role check on every endpoint. [Read the story](https://nowaitsec.com/paths/the-admin-call-any-user-could-make/).
