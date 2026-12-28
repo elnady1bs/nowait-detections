@@ -10,6 +10,8 @@ Every attack story on [No, Wait.](https://nowaitsec.com) ends with something you
 
 | You ask | Run this | Needs |
 |---|---|---|
+| Which accounts skip Kerberos pre-authentication? | [`preauth_disabled.py`](hunting/preauth_disabled.py) | Python, an export of AD accounts |
+| Did anyone roast an account for an offline crack? | [`asrep_requests.py`](hunting/asrep_requests.py) | Python, the domain controller's 4768 events |
 | Does any API let the token choose how it is verified? | [`jwt_verifier_audit.py`](hunting/jwt_verifier_audit.py) | Python, your verifiers described as JSON |
 | Did we accept a token we never really checked? | [`forged_token_in_logs.py`](hunting/forged_token_in_logs.py) | Python, a gateway or API token log |
 | What does each Conditional Access policy quietly let through? | [`ca_exclusions.py`](hunting/ca_exclusions.py) | Python, your CA policies as JSON |
@@ -90,6 +92,21 @@ Both pictures show real output from a small test repository and a policy that we
 ## Everything in here
 
 <details open>
+<summary><b>Pack 23: The Account That Skipped the First Question</b></summary>
+
+An Active Directory account flagged "do not require Kerberos pre-authentication" hands out an offline-crackable blob to anyone who asks, no credentials needed. The attacker enumerates the directory for such accounts, roasts one, and cracks its password at home. The fix is to require pre-authentication everywhere, give the few exceptions uncrackable managed passwords, and watch for the roast. [Read the story](https://nowaitsec.com/paths/account-that-skipped-the-first-question/).
+
+| File | What it does | State |
+|---|---|---|
+| [`hunting/preauth_disabled.py`](hunting/preauth_disabled.py) | Reads an export of AD accounts and flags every one set to skip pre-authentication, privileged first. `--gate` fails the build on any | Unit tests |
+| [`hunting/asrep_requests.py`](hunting/asrep_requests.py) | Reads the domain controller's 4768 events and flags AS-REQs with pre-auth type 0, and a source that roasted many accounts | Unit tests with sample events |
+| [`lab/asrep-roast/`](lab/asrep-roast) | Three accounts, pre-auth required or not, weak or managed password: the lab shows the domain return a crackable blob only for the skipped-and-weak one | Run, results in the folder |
+
+The lab models the reply and the crack with no real crypto. The pre-auth scanner is the control; the 4768 hunt catches a roast that already happened.
+
+</details>
+
+<details>
 <summary><b>Pack 22: The Token That Signed Itself</b></summary>
 
 A JWT's header names its own algorithm, so an API that reads that header to decide how to verify, or that decodes without checking the signature, lets whoever made the token choose the check. An attacker sets alg to none, or to HS256 signed with the public key, writes a role of admin, and the API trusts it. The fix is that the caller pins the algorithm and verifies before reading a claim, never the token. [Read the story](https://nowaitsec.com/paths/token-that-signed-itself/).

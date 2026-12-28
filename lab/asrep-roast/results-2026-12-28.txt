@@ -1,0 +1,15 @@
+The account that skipped the first question
+============================================
+
+svc-legacy    : pre-auth skipped -> CRACKED: Summer2024  <-- password recovered
+svc-managed   : pre-auth skipped -> blob returned, but password uncrackable
+svc-normal    : pre-auth required -> DC returns nothing to crack
+
+Reading it
+--------------------------------------------
+svc-legacy skipped the first question and had a weak password,
+so the domain handed out a blob and it cracked. svc-managed also
+skipped it, but its managed password made the blob useless.
+svc-normal had the same weak password, but pre-authentication
+meant the domain handed out nothing. The fix is to require
+pre-authentication; the backstop is an uncrackable password.
