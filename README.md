@@ -14,6 +14,8 @@ Every attack story on [No, Wait.](https://nowaitsec.com) ends with something you
 | What can a new branch reach in our build? | [`build_reach.py`](hunting/build_reach.py) | Python, Git, PyYAML |
 | Who can borrow this AWS role from GitHub? | [`aws_trust_check.py`](hunting/aws_trust_check.py) | Python, the policy as a file |
 | Did one of our bots suddenly write with another address? | [`bot_new_email.py`](hunting/bot_new_email.py) | Python, Git |
+| Does a document carry hidden instructions for an AI that reads it? | [`scan_documents.py`](hunting/scan_documents.py) | Python, the documents as files |
+| Did the assistant's answer try to link data out to a strange site? | [`answer_links_out.py`](hunting/answer_links_out.py) | Python, the logged answers |
 | Does an AWS role trust a whole GitHub org instead of one repo? | [`role_trust_is_scoped.py`](policy/role_trust_is_scoped.py) | Python, the role's trust policy as a file |
 | Which GitHub repos have actually borrowed our roles? | [`who_assumed_the_role.py`](hunting/who_assumed_the_role.py) | Python, CloudTrail events |
 | Which of our service accounts would fall to Kerberoasting first? | [`weak_service_accounts.py`](hunting/weak_service_accounts.py) | Python, an export of accounts that have an SPN |
@@ -76,6 +78,21 @@ Both pictures show real output from a small test repository and a policy that we
 ## Everything in here
 
 <details open>
+<summary><b>Pack 16: The Document That Changed Every Answer</b></summary>
+
+A poisoned document in the knowledge base carries a hidden paragraph aimed at the model, and one planted instruction flips the answers it gives everyone. [Read the story](https://nowaitsec.com/paths/document-that-changed-every-answer/).
+
+| File | What it does | State |
+|---|---|---|
+| [`hunting/scan_documents.py`](hunting/scan_documents.py) | Reads a document and flags the two things a poison hides: invisible characters and white-on-white or zero-size markup, and phrases that address the model instead of the reader. `--gate` keeps a poisoned document out of the index | Unit tests |
+| [`hunting/answer_links_out.py`](hunting/answer_links_out.py) | Reads logged assistant answers and flags links or images to domains not on the allow-list, the channel used to carry stolen data out | Unit tests with sample answers |
+| [`lab/poisoned-document/`](lab/poisoned-document) | Asks the same question of a clean corpus and a poisoned one, with a tiny offline retriever and a deliberately unguarded stand-in model, and shows the answer flip and the scanner catch it | Run, results in the folder |
+
+The stand-in model in the lab is a few lines of our own and calls no real model. It follows a hidden instruction on purpose, to show what an unguarded system does.
+
+</details>
+
+<details>
 <summary><b>Pack 15: The Role Any Repository Could Take</b></summary>
 
 The audience is the same for every AWS customer, so the subject is the whole lock. Miss it, and any repository on GitHub can mint credentials. [Read the story](https://nowaitsec.com/paths/role-any-repository-could-take/).
