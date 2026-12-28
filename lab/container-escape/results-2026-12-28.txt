@@ -1,0 +1,31 @@
+The container that walked out
+================================
+
+A pod tries to reach the node, its tokens, and then the fleet.
+
+Privileged allowed, node identity broad, tokens on disk:
+    escaped: yes, tokens read: 40, fleet: yes
+    <-- escaped to the node; read 40 tokens; deployed across the fleet
+    -> FLEET GONE
+
+Restricted Pod Security Standard (no privilege):
+    escaped: no, tokens read: 0, fleet: no
+    <-- admission refused the privileged pod: no escape
+    -> held at the door
+
+Privileged allowed, but node identity is local:
+    escaped: yes, tokens read: 40, fleet: no
+    <-- escaped to the node; read 40 tokens; node identity stayed local
+    -> escaped, contained
+
+Privileged allowed, but tokens are kept off disk:
+    escaped: yes, tokens read: 0, fleet: no
+    <-- escaped to the node; found no tokens on disk; node identity stayed local
+    -> escaped, contained
+
+Reading it
+--------------------------------
+Denying privilege at admission is the only setup where nothing
+escapes. A local node identity caps the escape to one node; keeping
+tokens off disk leaves the escape with little to steal. Deny the
+privilege first; the rest is for the pod you had to let keep it.

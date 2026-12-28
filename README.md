@@ -10,6 +10,8 @@ Every attack story on [No, Wait.](https://nowaitsec.com) ends with something you
 
 | You ask | Run this | Needs |
 |---|---|---|
+| Which pods can become their node (privileged, host-mounting)? | [`pod_privilege_posture.py`](hunting/pod_privilege_posture.py) | Python, pod specs and your exception list |
+| Did a pod escape to a node or spread a privileged DaemonSet? | [`escape_hunt.py`](hunting/escape_hunt.py) | Python, cluster run-time events |
 | Is any copy of our data exposed (public backup, stray share)? | [`backup_posture.py`](hunting/backup_posture.py) | Python, a description of buckets, snapshots and backup keys |
 | Did a snapshot just get shared to an account we do not own? | [`snapshot_share_hunt.py`](hunting/snapshot_share_hunt.py) | Python, account events and your own-accounts list |
 | Can an NTLM relay reach our domain? | [`ad_relay_posture.py`](hunting/ad_relay_posture.py) | Python, a description of the domain's signing, LLMNR and replication rights |
@@ -114,6 +116,21 @@ Both pictures show real output from a small test repository and a policy that we
 ## Everything in here
 
 <details open>
+<summary><b>Pack 35: The Container That Walked Out</b></summary>
+
+A privileged container shares the host's namespaces and devices, so a pod with code in it needs no exploit to escape: it mounts the node's root, reads the kubelet credentials and every co-tenant pod's token, takes the node's cloud role, and deploys a privileged DaemonSet across the fleet (T1611 → T1610). The hard part, escaping the container, was handed over by one flag. The fix is to deny privilege at admission, keep node identities local, and keep tokens off the node disk. [Read the story](https://nowaitsec.com/paths/the-container-that-walked-out/).
+
+| File | What it does | State |
+|---|---|---|
+| [`hunting/pod_privilege_posture.py`](hunting/pod_privilege_posture.py) | Flags every pod that is privileged, shares a host namespace, or mounts the host filesystem without a recorded exception (privileged sorts first). `--gate` fails on any | Unit tests |
+| [`hunting/escape_hunt.py`](hunting/escape_hunt.py) | Flags a container process on a node, a pod reading another pod's token, and a privileged pod or DaemonSet created off the deploy pipeline | Unit tests with sample events |
+| [`lab/container-escape/`](lab/container-escape) | The escape against four setups: no controls takes the fleet; a restricted Pod Security Standard denies the escape; a local node identity contains it to one node; tokens off disk leave nothing to steal | Run, results in the folder |
+
+The lab models the escape, the token theft and the fleet spread with no real cluster. The posture scanner is the control; the hunt catches the walk-out and the spread.
+
+</details>
+
+<details>
 <summary><b>Pack 34: The Bucket Was Private. The Backup Was Not.</b></summary>
 
 A bucket can be locked and its data still leak, because the attacker never read the bucket: it read a copy. Most data in a cloud account lives more than once, in a backup bucket, a snapshot, a replica, and the copies are made by a different team with looser settings. The attacker reads the open backup and shares a snapshot to an account it owns, restoring it there (T1537). Nothing crosses the company network. The fix is to lock every copy like the source: account-wide Block Public Access, sharing only to accounts you own, and own-key encryption. [Read the story](https://nowaitsec.com/paths/bucket-was-private-the-backup-was-not/).
