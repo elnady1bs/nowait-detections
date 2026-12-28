@@ -1,0 +1,32 @@
+Build the same role five ways: who can walk in?
+========================================================
+The gate reads the policy. The door test asks each repo whether its
+OIDC token would be accepted. No token is minted; this is offline.
+
+1. aud only, no sub
+  gate: FAILS the gate (worst score 5) -- no sub condition: any repository on GitHub can assume this role
+  can walk in: our own job on main, our own PR, another repo, same org, a spoof repo, same name, new org, a stranger's repo
+
+2. org wildcard repo:acme/*
+  gate: FAILS the gate (worst score 4) -- org-wide (repo:acme/*): any repository in the org, a spoof repo too
+  can walk in: our own job on main, our own PR, another repo, same org
+
+3. branch wildcard :*
+  gate: warn (worst score 2) -- branch-wide (repo:acme/shop:*): any branch or pull request of this repo
+  can walk in: our own job on main, our own PR
+
+4. scoped to main
+  gate: passes (worst score 0) -- scoped, exact (repo:acme/shop:ref:refs/heads/main)
+  can walk in: our own job on main
+
+5. scoped, immutable ids
+  gate: passes (worst score 0) -- scoped, exact (repo:acme@111/shop@222:ref:refs/heads/main)
+  can walk in: nobody
+
+Reading it
+--------------------------------------------------------
+Case 1 lets a stranger in. Case 2 lets any repo in the org in,
+including one an attacker makes. Case 3 still lets our own PR in,
+which is a smaller door but a real one. Cases 4 and 5 let in only
+our main branch; the immutable ids in case 5 also survive a repo
+being deleted and its name taken by someone else.

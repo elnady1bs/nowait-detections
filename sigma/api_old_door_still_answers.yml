@@ -1,0 +1,30 @@
+title: An Old API Door Still Answers
+id: d27b9e84-5f0c-4a61-b3d8-7e9046c1f2ab
+status: experimental
+description: An address of an old API version gives an answer, although it should be switched off. Old doors keep old mistakes. Change the list to the versions that you switched off.
+references:
+  - https://www.acma.gov.au/acma-statement-2022-optus-data-breach
+  - https://attack.mitre.org/techniques/T1190/
+author: No, Wait.
+date: 2026-12-28
+tags:
+  - attack.initial-access
+  - attack.t1190
+logsource:
+  category: webserver
+detection:
+  old:
+    cs-uri-stem|contains:
+      - '/api/v0/'
+      - '/api/v1/'
+      - '/api/beta/'
+      - '/api/old/'
+  good:
+    sc-status:
+      - 200
+      - 201
+      - 206
+  condition: old and good
+falsepositives:
+  - A partner who never changed to the new version. That is worth a phone call too
+level: medium

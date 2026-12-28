@@ -1,0 +1,26 @@
+title: A honeypot service account was asked for
+id: 2c9b1a60-7e44-4d1f-8a3c-5d0b9e2f4a71
+status: experimental
+description: >
+  A service ticket (Event ID 4769) was requested for a trap service account that
+  no real client uses. There is no honest reason to ask for it, so this is
+  somebody enumerating or roasting service accounts. Set ServiceName to your own
+  honeypot. Tested only against the sample events in tests/test_roast.py.
+references:
+  - https://adsecurity.org/?p=3513
+author: No, Wait.
+date: 2026-12-28
+logsource:
+  product: windows
+  service: security
+detection:
+  selection:
+    EventID: 4769
+    ServiceName: 'MSSQLSvc/sql-reports.corp.local:1433'
+  condition: selection
+falsepositives:
+  - None by design, as long as the account is a real trap that nothing uses.
+level: high
+tags:
+  - attack.credential-access
+  - attack.t1558.003

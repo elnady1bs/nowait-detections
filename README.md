@@ -10,10 +10,24 @@ Every attack story on [No, Wait.](https://nowaitsec.com) ends with something you
 
 | You ask | Run this | Needs |
 |---|---|---|
+| Do our workflows trust an action by a name that can move? | [`pin_actions.py`](hunting/pin_actions.py) | Python, your workflow files |
+| Did a workflow print its secrets into the build log? | [`secret_dump_in_logs.py`](hunting/secret_dump_in_logs.py) | Python, a workflow run log |
 | Does a repository on my disk hold a trap for a coding agent? | [`find_agent_traps.py`](hunting/find_agent_traps.py) | Python, Git |
 | What can a new branch reach in our build? | [`build_reach.py`](hunting/build_reach.py) | Python, Git, PyYAML |
 | Who can borrow this AWS role from GitHub? | [`aws_trust_check.py`](hunting/aws_trust_check.py) | Python, the policy as a file |
 | Did one of our bots suddenly write with another address? | [`bot_new_email.py`](hunting/bot_new_email.py) | Python, Git |
+| Would this service accept a token that was not meant for it? | [`token_check.py`](policy/token_check.py) | Python, a token and the expected audience |
+| Is one token being used in more services than it was meant for? | [`token_reuse.py`](hunting/token_reuse.py) | Python, a gateway or access log |
+| Does a document carry hidden instructions for an AI that reads it? | [`scan_documents.py`](hunting/scan_documents.py) | Python, the documents as files |
+| Did the assistant's answer try to link data out to a strange site? | [`answer_links_out.py`](hunting/answer_links_out.py) | Python, the logged answers |
+| Does an AWS role trust a whole GitHub org instead of one repo? | [`role_trust_is_scoped.py`](policy/role_trust_is_scoped.py) | Python, the role's trust policy as a file |
+| Which GitHub repos have actually borrowed our roles? | [`who_assumed_the_role.py`](hunting/who_assumed_the_role.py) | Python, CloudTrail events |
+| Which of our service accounts would fall to Kerberoasting first? | [`weak_service_accounts.py`](hunting/weak_service_accounts.py) | Python, an export of accounts that have an SPN |
+| Did one account ask for a crowd of service tickets at once? | [`roast_bursts.py`](hunting/roast_bursts.py) | Python, the domain controller's 4769 events |
+| Did anybody touch our trap service account? | [`honeypot_spn.py`](policy/honeypot_spn.py) | Python, the 4769 events and your trap's name |
+| Can one of our customers open the records of another one? | [`two_customers.py`](policy/two_customers.py) | Python, two test customers on your own test system |
+| Which doors of our API take a number from outside? | [`doors_with_numbers.py`](hunting/doors_with_numbers.py) | Python, an OpenAPI file |
+| Is somebody counting through our customers? | [`who_counts.py`](hunting/who_counts.py) | Python, one access log |
 | Which strange apps did our people let into their mail? | [`app_yes_list.py`](hunting/app_yes_list.py) | Python, two exports of Microsoft Graph |
 | Who in our company may let a strange app in? | [`who_may_say_yes.py`](policy/who_may_say_yes.py) | Python, two settings as files |
 | Which tokens of our cluster never end, and who still uses them? | [`old_tokens.py`](hunting/old_tokens.py) | Python, one list with kubectl, without any token in it |
@@ -68,6 +82,103 @@ Both pictures show real output from a small test repository and a policy that we
 ## Everything in here
 
 <details open>
+<summary><b>Pack 18: The Action Tag That Moved Overnight</b></summary>
+
+A workflow trusts a third-party action by a tag like `@v4`. The tag is a label the runner looks up fresh each run, so when the owner's token is stolen and the tag is moved to new code, the next build runs that code with your secrets. A full commit SHA names one commit forever. [Read the story](https://nowaitsec.com/paths/action-tag-that-moved-overnight/).
+
+| File | What it does | State |
+|---|---|---|
+| [`hunting/pin_actions.py`](hunting/pin_actions.py) | Reads your workflow files and lists every third-party action with how it is pinned: by a full commit SHA, which cannot move, or by a tag or branch, which can. `--gate` fails the build if any third-party action is not SHA-pinned | Unit tests |
+| [`hunting/secret_dump_in_logs.py`](hunting/secret_dump_in_logs.py) | Reads a workflow run log and flags a long base64 blob that decodes to more base64, the double-encoding signature of the real secret dump | Unit tests |
+| [`lab/moved-tag/`](lab/moved-tag) | Keeps a tiny registry of what each reference resolves to, moves the tag the way the attacker did, and shows the tag-pinned workflow run the new code while the SHA-pinned one does not | Run, results in the folder |
+
+The lab resolves labels in a table and calls no network. The scanner is the control; the log hunt catches the dump that the moved action left behind.
+
+</details>
+
+<details>
+<summary><b>Pack 17: The Token That Worked Everywhere</b></summary>
+
+Every service shares one issuer, so every token has a valid signature everywhere. The audience claim is the only thing that says "this one is mine", and it is the one most often skipped. [Read the story](https://nowaitsec.com/paths/token-that-worked-everywhere/).
+
+| File | What it does | State |
+|---|---|---|
+| [`policy/token_check.py`](policy/token_check.py) | A small, strict validator a service can call: it checks the algorithm, signature, expiry, issuer, audience and scope, in that order, and accepts only if all pass. A few dozen readable lines, following the JWT best-current-practice checks | Unit tests |
+| [`hunting/token_reuse.py`](hunting/token_reuse.py) | Reads a gateway or access log and flags a token used at a service that is not its audience, and a single token that reaches many different services | Unit tests with sample logs |
+| [`lab/token-everywhere/`](lab/token-everywhere) | Mints one token for the orders service and presents it to three, validating two ways: the lazy way (signature and expiry only) opens all three, the strict way opens only one | Run, results in the folder |
+
+The lab signs with a lab secret and calls no network. The validator is the control; the log hunt catches a replay that already happened.
+
+</details>
+
+<details>
+<summary><b>Pack 16: The Document That Changed Every Answer</b></summary>
+
+A poisoned document in the knowledge base carries a hidden paragraph aimed at the model, and one planted instruction flips the answers it gives everyone. [Read the story](https://nowaitsec.com/paths/document-that-changed-every-answer/).
+
+| File | What it does | State |
+|---|---|---|
+| [`hunting/scan_documents.py`](hunting/scan_documents.py) | Reads a document and flags the two things a poison hides: invisible characters and white-on-white or zero-size markup, and phrases that address the model instead of the reader. `--gate` keeps a poisoned document out of the index | Unit tests |
+| [`hunting/answer_links_out.py`](hunting/answer_links_out.py) | Reads logged assistant answers and flags links or images to domains not on the allow-list, the channel used to carry stolen data out | Unit tests with sample answers |
+| [`lab/poisoned-document/`](lab/poisoned-document) | Asks the same question of a clean corpus and a poisoned one, with a tiny offline retriever and a deliberately unguarded stand-in model, and shows the answer flip and the scanner catch it | Run, results in the folder |
+
+The stand-in model in the lab is a few lines of our own and calls no real model. It follows a hidden instruction on purpose, to show what an unguarded system does.
+
+</details>
+
+<details>
+<summary><b>Pack 15: The Role Any Repository Could Take</b></summary>
+
+The audience is the same for every AWS customer, so the subject is the whole lock. Miss it, and any repository on GitHub can mint credentials. [Read the story](https://nowaitsec.com/paths/role-any-repository-could-take/).
+
+| File | What it does | State |
+|---|---|---|
+| [`policy/role_trust_is_scoped.py`](policy/role_trust_is_scoped.py) | Reads a role trust policy and fails when the GitHub subject is missing (any repo on GitHub), org-wide (`repo:org/*`, any repo in the org), or branch-wide (`:*`). `--gate` exits 1 for CI | Unit tests |
+| [`hunting/who_assumed_the_role.py`](hunting/who_assumed_the_role.py) | Reads CloudTrail `AssumeRoleWithWebIdentity` events and lists, per role, which repositories borrowed it, flagging the ones not on your allow-list | Unit tests with sample events |
+| [`lab/role-any-repo/`](lab/role-any-repo) | Builds the same role five ways (aud-only, org-wildcard, branch-wildcard, scoped, immutable ids), runs the gate on each, and asks a spoof repo whether its token would be accepted | Run, results in the folder |
+
+It extends [`hunting/aws_trust_check.py`](hunting/aws_trust_check.py) from pack 3, which tries tokens against a policy; this pack lints the policy itself.
+
+</details>
+
+<details>
+<summary><b>Pack 14: Every User Could Ask for That Password</b></summary>
+
+Any normal user can ask for a service account's ticket and crack it at home. The faster the encryption and the shorter the password, the faster it falls. [Read the story](https://nowaitsec.com/paths/every-user-could-ask-for-that-password/).
+
+| File | What it does | State |
+|---|---|---|
+| [`hunting/weak_service_accounts.py`](hunting/weak_service_accounts.py) | Reads an export of accounts that have an SPN and sorts them by how easy the ticket is to crack: RC4, old password, short password, privileged. A managed account scores zero. `--gate` exits 1 for CI | Unit tests |
+| [`hunting/roast_bursts.py`](hunting/roast_bursts.py) | Reads the domain controller's 4769 events and finds the account that asked for a crowd of different services in a short window, and how many came back with RC4. Ignores computer accounts | Unit tests with sample events |
+| [`policy/honeypot_spn.py`](policy/honeypot_spn.py) | A trap service account nobody uses: one 4769 for it is somebody roasting. Zero false positives by design | Unit tests |
+| [`kql/kerberoast_rc4_burst.kql`](kql/kerberoast_rc4_burst.kql) | The burst shape, for Microsoft Sentinel | Not tested on live data |
+| [`kql/kerberoast_honeypot_touched.kql`](kql/kerberoast_honeypot_touched.kql) | Any request for the trap, for Microsoft Sentinel | Not tested on live data |
+| [`sigma/kerberoast_rc4_ticket.yml`](sigma/kerberoast_rc4_ticket.yml) | A service ticket issued with RC4 for a real service account. T1558.003, medium | Sample events |
+| [`sigma/kerberoast_honeypot_touched.yml`](sigma/kerberoast_honeypot_touched.yml) | Somebody asked for the trap account. T1558.003, high | Sample events |
+| [`lab/every-user-password/`](lab/every-user-password) | Turns a password into a Kerberos key the way AD does (RC4 is one hash, AES is 4096 rounds) and prints how long each length takes to crack on one GPU | Run, results in the folder |
+
+</details>
+
+<details>
+<summary><b>Pack 13: Change One Number, See Another Customer</b></summary>
+
+The login asked who. Nobody asked whose. [Read the story](https://nowaitsec.com/paths/change-one-number-see-another-customer/).
+
+| File | What it does | State |
+|---|---|---|
+| [`policy/two_customers.py`](policy/two_customers.py) | Tries each door of your API with the number of another test customer, and stops the build if one opens. Sends real requests, so only for your own test system | Unit tests, and run against the lab |
+| [`policy/every_row_asks_for_its_owner.sql`](policy/every_row_asks_for_its_owner.sql) | A rule for each row in PostgreSQL, with the two mistakes that switch it off | Run in the lab |
+| [`hunting/doors_with_numbers.py`](hunting/doors_with_numbers.py) | Reads an OpenAPI file and lists each door that takes a number or a name from outside. Writes the start of a plan for the test above | Unit tests with a sample file |
+| [`hunting/who_counts.py`](hunting/who_counts.py) | Finds one caller with far too many numbers, and one row of numbers that many callers walk together | Unit tests with sample logs |
+| [`kql/api_one_caller_many_numbers.kql`](kql/api_one_caller_many_numbers.kql) | The first shape, for Azure API Management | Not tested on live data |
+| [`kql/api_many_callers_one_row.kql`](kql/api_many_callers_one_row.kql) | The second shape: many addresses, one stair | Not tested on live data |
+| [`sigma/api_trap_number_is_asked.yml`](sigma/api_trap_number_is_asked.yml) | Somebody asks for a record that belongs to nobody. T1213, high | Sample events |
+| [`sigma/api_old_door_still_answers.yml`](sigma/api_old_door_still_answers.yml) | An old version of the API still gives answers. T1190, medium | Sample events |
+| [`lab/change-one-number/`](lab/change-one-number) | A small shop with six doors and a real PostgreSQL, built six times: which protection closes which door? | Run, results in the folder |
+
+</details>
+
+<details>
 <summary><b>Pack 12: The Consent That Outlived the Password</b></summary>
 
 He got a new password, and the app kept reading. [Read the story](https://nowaitsec.com/paths/consent-that-outlived-the-password/).

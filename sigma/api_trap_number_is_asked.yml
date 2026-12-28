@@ -1,0 +1,30 @@
+title: Somebody Asks for a Trap Number
+id: 6c1f0a7d-93be-4d52-8e4a-1b7f25c9d083
+status: experimental
+description: A few invoice numbers belong to nobody. No page links to them and no program needs them. Whoever asks for one is trying numbers. Put your own trap numbers here, spread over the whole range, and keep the list secret.
+references:
+  - https://owasp.org/API-Security/editions/2023/en/0xa1-broken-object-level-authorization/
+  - https://attack.mitre.org/techniques/T1190/
+author: No, Wait.
+date: 2026-12-28
+tags:
+  - attack.collection
+  - attack.t1213
+logsource:
+  category: webserver
+detection:
+  door:
+    cs-uri-stem|contains: '/invoices/'
+  trap:
+    - cs-uri-stem|endswith:
+        - '/100417'
+        - '/218863'
+        - '/355029'
+    - cs-uri-stem|contains:
+        - '/100417/'
+        - '/218863/'
+        - '/355029/'
+  condition: door and trap
+falsepositives:
+  - Your own test with two customers, and a backup or search robot that walks through everything. Give both a name
+level: high

@@ -1,0 +1,29 @@
+One token for orders-api, presented to three services
+======================================================
+The token was minted for orders-api only.
+
+orders-api
+  lazy   (signature + expiry only): ACCEPT
+  strict (+ issuer, audience, scope): ACCEPT  -- all checks pass
+
+billing-api
+  lazy   (signature + expiry only): ACCEPT
+  strict (+ issuer, audience, scope): reject  -- audience 'orders-api' is not this service ('billing-api')
+
+admin-api
+  lazy   (signature + expiry only): ACCEPT
+  strict (+ issuer, audience, scope): reject  -- audience 'orders-api' is not this service ('admin-api')
+
+Blast radius
+------------------------------------------------------
+  lazy validation:   the token opens 3 services: orders-api, billing-api, admin-api
+  strict validation: the token opens 1 service: orders-api
+
+Reading it
+------------------------------------------------------
+Every service shares one issuer, so every token has a valid
+signature everywhere. The lazy check passes on all three, so a
+token stolen from the orders service opens billing and admin too.
+The strict check reads the audience claim and sees the token was
+minted for orders-api, so billing and admin refuse it. One line of
+validation is the difference between one service and three.

@@ -1,0 +1,31 @@
+Kerberos key cost, measured on this machine
+====================================================
+python 3.13.18 (one core)
+RC4-HMAC  key = one MD4            :     16571 ns per guess
+AES256    key = PBKDF2-SHA1 x4096  :   1025428 ns per guess
+
+The point is not these two numbers (this MD4 is plain Python and
+slow). The point is the shape: RC4 is ONE hash per guess, AES is
+4096 rounds per guess, by design. An attacker asks for an RC4
+ticket exactly to skip those 4096 rounds.
+
+Average time to crack a random service-account password,
+RC4 ticket, one RTX 5090 at 4.1 billion guesses a second
+(public hashcat figure; AES would move every cell far to the right)
+
+  len |            a-z |        a-z 0-9 |    a-z A-Z 0-9 |  all + symbols
+  -----------------------------------------------------------------------
+    8 |           25 s |          6 min |        7 hours |         9 days
+   10 |        5 hours |         5 days |        3 years |      232 years
+   12 |       135 days |       18 years |   12,476 years | longer than the universe
+   14 |      249 years |   23,747 years | longer than the universe | longer than the universe
+   20 | longer than the universe | longer than the universe | longer than the universe | longer than the universe
+   25 | longer than the universe | longer than the universe | longer than the universe | longer than the universe
+
+Reading it
+----------------------------------------------------
+The 12-character, all-symbols line is where a password starts to
+hold on RC4. Microsoft's floor for a hand-set service account is
+14 characters. A gMSA password is 120 random characters, off this
+table on any encryption type. Long password OR AES helps; with
+both, the ticket the attacker carried home is useless.
