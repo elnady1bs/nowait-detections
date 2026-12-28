@@ -1,0 +1,16 @@
+The token that signed itself
+========================================
+
+token                               naive verifier   strict verifier
+genuine (RS256, real key)                  accepts           accepts
+forged (alg none)                          accepts           rejects  <-- forgery let in
+forged (HS256 w/ public key)               accepts           rejects  <-- forgery let in
+
+Reading it
+----------------------------------------
+The naive verifier let the token choose the check. For alg none
+it checked nothing; for HS256 it used the public key as the
+secret, which the attacker also has. Both forged admin tokens
+were accepted. The strict verifier pinned RS256 and checked the
+real signer's key, so only the genuine token passed. The fix is
+that the caller names the algorithm, never the token.

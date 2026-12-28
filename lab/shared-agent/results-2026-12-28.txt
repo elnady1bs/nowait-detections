@@ -1,0 +1,22 @@
+One request, two agents
+========================================
+
+A user of tenant "acme" asks for invoices/globex-01 (owned by globex).
+
+Pooled agent (one broad identity over both tenants):
+    answered  <-- returns globex's invoice to an acme user
+
+Scoped broker (acts on behalf of the acme user, their rights):
+    refused: not the requester's tenant  <-- the asker has no right to globex
+
+The asker's own request, for their own invoice, still works:
+    broker on invoices/acme-01: answered
+
+Reading it
+----------------------------------------
+The pooled agent never asked whose request it was serving; it
+asked only whether it, the agent, could reach the data, and it
+could reach everyone's. The broker carried the asker's own
+permission to the data and re-checked it, so the cross-tenant
+read failed while the asker's real work still went through. The
+fix is to make the agent act for the requester, not as itself.

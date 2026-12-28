@@ -10,6 +10,14 @@ Every attack story on [No, Wait.](https://nowaitsec.com) ends with something you
 
 | You ask | Run this | Needs |
 |---|---|---|
+| Does any API let the token choose how it is verified? | [`jwt_verifier_audit.py`](hunting/jwt_verifier_audit.py) | Python, your verifiers described as JSON |
+| Did we accept a token we never really checked? | [`forged_token_in_logs.py`](hunting/forged_token_in_logs.py) | Python, a gateway or API token log |
+| What does each Conditional Access policy quietly let through? | [`ca_exclusions.py`](hunting/ca_exclusions.py) | Python, your CA policies as JSON |
+| Who has been excluded from the policy for too long? | [`excluded_too_long.py`](hunting/excluded_too_long.py) | Python, the exclusion-group members as JSON |
+| Which of our pods ask for the host, and so can own the node? | [`pod_can_escape.py`](hunting/pod_can_escape.py) | Python, your pod manifests |
+| Who can create a pod, and so can own a node? | [`who_can_make_pods.py`](hunting/who_can_make_pods.py) | Python, your RBAC as JSON |
+| Does one AI agent identity reach more than one tenant? | [`agent_identity_scope.py`](hunting/agent_identity_scope.py) | Python, your agents described as JSON |
+| Did an agent act for one tenant on another tenant's data? | [`agent_crossed_tenants.py`](hunting/agent_crossed_tenants.py) | Python, the agent's access log |
 | Do our workflows trust an action by a name that can move? | [`pin_actions.py`](hunting/pin_actions.py) | Python, your workflow files |
 | Did a workflow print its secrets into the build log? | [`secret_dump_in_logs.py`](hunting/secret_dump_in_logs.py) | Python, a workflow run log |
 | Does a repository on my disk hold a trap for a coding agent? | [`find_agent_traps.py`](hunting/find_agent_traps.py) | Python, Git |
@@ -82,6 +90,66 @@ Both pictures show real output from a small test repository and a policy that we
 ## Everything in here
 
 <details open>
+<summary><b>Pack 22: The Token That Signed Itself</b></summary>
+
+A JWT's header names its own algorithm, so an API that reads that header to decide how to verify, or that decodes without checking the signature, lets whoever made the token choose the check. An attacker sets alg to none, or to HS256 signed with the public key, writes a role of admin, and the API trusts it. The fix is that the caller pins the algorithm and verifies before reading a claim, never the token. [Read the story](https://nowaitsec.com/paths/token-that-signed-itself/).
+
+| File | What it does | State |
+|---|---|---|
+| [`hunting/jwt_verifier_audit.py`](hunting/jwt_verifier_audit.py) | Reads your token verifiers described as JSON and flags the unsafe ones: decode without verify, alg from the header, accepts none, no pinned algorithm, one key serving two algorithms. `--gate` fails the build on any | Unit tests |
+| [`hunting/forged_token_in_logs.py`](hunting/forged_token_in_logs.py) | Reads a gateway or API log of presented tokens and flags any accepted with alg none, without a verified signature, or with an algorithm other than the expected one | Unit tests with sample logs |
+| [`lab/signed-itself/`](lab/signed-itself) | A naive verifier that trusts the token's alg and a strict one that pins RS256, against three tokens: the naive one accepts both an alg-none and a key-confusion forgery; the strict one rejects both and passes only the genuine token | Run, results in the folder |
+
+The lab models the verification logic and uses no real crypto. The verifier audit is the control; the log hunt catches a forgery that was already accepted.
+
+</details>
+
+<details>
+<summary><b>Pack 21: The Exclusion That Became the Door</b></summary>
+
+A Conditional Access policy that covers everyone, but carries an exclusion nobody reviews, has a hole in it on purpose: a break-glass account with no MFA, a stale group someone can self-join, one excluded app that weakens the whole policy. An attacker finds the gap and walks in with the controls off. The fix is to name every exclusion, keep it small and reviewed, and move app exceptions out of the main policy. [Read the story](https://nowaitsec.com/paths/exclusion-that-became-the-door/).
+
+| File | What it does | State |
+|---|---|---|
+| [`hunting/ca_exclusions.py`](hunting/ca_exclusions.py) | Reads your exported Conditional Access policies and lists every exclusion, flagging the dangerous shape: an all-users or all-apps policy with an exclusion. `--gate` fails on an all-apps policy that carries an app exclusion | Unit tests |
+| [`hunting/excluded_too_long.py`](hunting/excluded_too_long.py) | Reads the members of your exclusion groups with the date each was added and flags anyone excluded past your review window, or who self-joined | Unit tests |
+| [`lab/exclusion-door/`](lab/exclusion-door) | A policy requiring MFA for all apps with one app excluded: the lab evaluates three sign-ins and shows the excluded app skip MFA, then the fixed policy close the door without locking anyone out | Run, results in the folder |
+
+The lab evaluates a small rule and authenticates nothing. The policy auditor is the control; the stale-member hunt tells you which exclusions have rotted.
+
+</details>
+
+<details>
+<summary><b>Pack 20: Who Can Create a Pod Can Own the Node</b></summary>
+
+A pod spec can ask for the one thing that turns a container into a shell on the node: the host filesystem, the host process space, the privileged flag. The kubelet grants what the spec requests, so anyone who can create such a pod can mount the node's root, read every neighbour pod's token, and climb to cluster-admin. The fix is upstream of the kubelet: an admission policy that refuses a spec which asks for the host, and not handing out pod-create widely. [Read the story](https://nowaitsec.com/paths/who-can-create-a-pod-can-own-the-node/).
+
+| File | What it does | State |
+|---|---|---|
+| [`hunting/pod_can_escape.py`](hunting/pod_can_escape.py) | Reads pod and workload manifests and flags any that ask for the host: a sensitive hostPath, privileged, host namespaces, or a dangerous capability. `--gate` fails the build on any host-reaching workload | Unit tests |
+| [`hunting/who_can_make_pods.py`](hunting/who_can_make_pods.py) | Reads your RBAC as JSON and lists every subject that can create or reach pods, the ones who can own a node and who to scope down | Unit tests |
+| [`lab/pod-to-node/`](lab/pod-to-node) | A benign pod and an escape pod side by side: the scanner flags the escape, and the lab maps the neighbour-pod token paths the host mount would expose, without running anything | Run, results in the folder |
+
+The lab reads manifests and mounts nothing. The admission scanner is the control; the RBAC list tells you who to narrow.
+
+</details>
+
+<details>
+<summary><b>Pack 19: The Agent With Everybody's Keys</b></summary>
+
+A single AI agent serves many users with one broad identity, so it already holds everyone's access. One user's request, or one planted instruction, makes the agent use that ambient authority on another tenant's data: the confused deputy, now stochastic. The fix is to make the agent act on behalf of the requester, with the requester's own permissions re-checked, not as itself. [Read the story](https://nowaitsec.com/paths/agent-with-everybodys-keys/).
+
+| File | What it does | State |
+|---|---|---|
+| [`hunting/agent_identity_scope.py`](hunting/agent_identity_scope.py) | Reads your agents described as JSON and flags any whose one identity reaches more than one tenant without acting for the requester. `--gate` fails the build on a pooled cross-tenant identity | Unit tests |
+| [`hunting/agent_crossed_tenants.py`](hunting/agent_crossed_tenants.py) | Reads the agent's access log and flags every action where a request from one tenant touched another tenant's resource, with an allow-list for legitimate cross-tenant roles | Unit tests with sample logs |
+| [`lab/shared-agent/`](lab/shared-agent) | One request from tenant A for tenant B's invoice, answered two ways: the pooled agent returns it; the scoped broker, acting for the requester, refuses it while still serving the requester's own data | Run, results in the folder |
+
+The lab resolves permissions in a table and calls no network. The broker is the control; the log hunt catches a crossing that already happened.
+
+</details>
+
+<details>
 <summary><b>Pack 18: The Action Tag That Moved Overnight</b></summary>
 
 A workflow trusts a third-party action by a tag like `@v4`. The tag is a label the runner looks up fresh each run, so when the owner's token is stolen and the tag is moved to new code, the next build runs that code with your secrets. A full commit SHA names one commit forever. [Read the story](https://nowaitsec.com/paths/action-tag-that-moved-overnight/).
