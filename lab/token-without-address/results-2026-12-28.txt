@@ -1,0 +1,50 @@
+Kubernetes API server v1.38.0
+
+[1] The cluster itself
+[2] Vault, asks the cluster, forgets its name
+[3] Vault, asks and says its name
+[4] Vault, checks alone, forgets its name
+[5] Vault, checks alone and looks for its name
+
+How long it lives
+  In each pod by default                                    365 days
+  For Vault only, tied to the pod, 10 minutes               10 minutes
+  Made by hand for the cluster, tied to nothing, 24 hours   24 hours
+  Old token in a secret                                     never ends
+
+1. All is normal                                            [1]  [2]  [3]  [4]  [5]
+  In each pod by default                                    IN   IN   no   IN   no
+  For Vault only, tied to the pod, 10 minutes               no   no   IN   IN   IN
+  Made by hand for the cluster, tied to nothing, 24 hours   IN   IN   no   IN   no
+  Old token in a secret                                     IN   IN   no   IN   no
+
+2. The pod is deleted                                       [1]  [2]  [3]  [4]  [5]
+  In each pod by default                                    no   no   no   IN   no
+  For Vault only, tied to the pod, 10 minutes               no   no   no   IN   IN
+  Made by hand for the cluster, tied to nothing, 24 hours   IN   IN   no   IN   no
+  Old token in a secret                                     IN   IN   no   IN   no
+
+3. The secret is deleted too                                [1]  [2]  [3]  [4]  [5]
+  In each pod by default                                    no   no   no   IN   no
+  For Vault only, tied to the pod, 10 minutes               no   no   no   IN   IN
+  Made by hand for the cluster, tied to nothing, 24 hours   IN   IN   no   IN   no
+  Old token in a secret                                     no   no   no   IN   no
+
+4. The account too, and it is made again with the same name [1]  [2]  [3]  [4]  [5]
+  In each pod by default                                    no   no   no   IN   no
+  For Vault only, tied to the pod, 10 minutes               no   no   no   IN   IN
+  Made by hand for the cluster, tied to nothing, 24 hours   no   no   no   IN   no
+  Old token in a secret                                     no   no   no   IN   no
+
+The soft way for the old token, before its secret was deleted
+  With the label kubernetes.io/legacy-token-invalid-since, it opens the cluster       no
+  The label is taken away, it opens the cluster                                       YES
+
+The two files in policy/
+  Without the policy, a helper that may create secrets orders a token without an end  YES
+  With the policy, the helper orders one                                              no
+  With the policy, the administrator orders one                                       no
+  With the policy, a normal secret                                                    YES
+  The pod from policy/ still gets a token for the cluster                             no
+
+The pod asks for 3607 seconds, about an hour. By default the cluster gives 365 days. With --service-account-extend-token-expiration=false it gives 60 minutes.

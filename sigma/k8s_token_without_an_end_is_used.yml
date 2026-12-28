@@ -1,0 +1,22 @@
+title: Kubernetes Token Without an End Is Used
+id: 7d1f0b3e-52c9-4a86-9e14-c83b6a5f2d70
+status: experimental
+description: An old token from a secret opens the cluster. It has no end and it belongs to no pod, so a copy works from anywhere until somebody deletes the secret.
+references:
+  - https://attack.mitre.org/techniques/T1528/
+  - https://kubernetes.io/docs/reference/access-authn-authz/service-accounts-admin/
+author: No, Wait.
+date: 2026-12-28
+tags:
+  - attack.credential-access
+  - attack.t1528
+logsource:
+  product: kubernetes
+  service: audit
+detection:
+  token:
+    annotations.authentication.k8s.io/legacy-token|startswith: 'system:serviceaccount:'
+  condition: token
+falsepositives:
+  - CI systems and dashboards that were connected years ago. Replace them, and the rule becomes quiet
+level: medium

@@ -1,0 +1,33 @@
+title: Kubernetes Token Ordered by Somebody Who Is Not a Node
+id: b04e9c62-1a7d-4d35-8f2b-6e0d97c4a158
+status: experimental
+description: The nodes order tokens for their pods all day. Here a person or a program orders a token for a service account. It works outside the cluster, and it can live longer than the visit.
+references:
+  - https://attack.mitre.org/techniques/T1528/
+  - https://attack.mitre.org/techniques/T1098/
+author: No, Wait.
+date: 2026-12-28
+tags:
+  - attack.credential-access
+  - attack.t1528
+  - attack.persistence
+  - attack.t1098
+logsource:
+  product: kubernetes
+  service: audit
+detection:
+  order:
+    verb: create
+    objectRef.resource: serviceaccounts
+    objectRef.subresource: token
+    responseStatus.code: 201
+  node:
+    user.username|startswith: 'system:node:'
+  system:
+    user.username|startswith:
+      - 'system:serviceaccount:kube-system:'
+      - 'system:kube-'
+  condition: order and not node and not system
+falsepositives:
+  - Some controllers order tokens for others, for example secret operators and GitOps tools. Learn their names and add them
+level: medium

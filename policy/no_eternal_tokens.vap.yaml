@@ -1,0 +1,20 @@
+# Kubernetes ValidatingAdmissionPolicy. Nobody may create a secret that Kubernetes fills with a token without an end.
+# It also stops programs that create secrets for others. Such a program can have the right to create secrets, and does not look at the type. That was CVE-2026-42876 in External Secrets Operator before 2.4.1.
+# First set validationActions to [Audit] and look for a week: some CI systems and dashboards still ask for such a secret. Then change it to [Deny]. Needs Kubernetes 1.30 or newer.
+# It does not touch secrets that exist already. Find these with hunting/old_tokens.py.
+apiVersion: admissionregistration.k8s.io/v1
+kind: ValidatingAdmissionPolicy
+metadata: { name: no-eternal-tokens }
+spec:
+  failurePolicy: Fail
+  matchConstraints:
+    resourceRules:
+      - { apiGroups: [""], apiVersions: ["*"], operations: ["CREATE"], resources: ["secrets"] }
+  validations:
+    - expression: "!has(object.type) || object.type != 'kubernetes.io/service-account-token'"
+      message: "This secret would hold a token that never ends. Ask for a short one: kubectl create token ACCOUNT --duration=1h --audience=RECEIVER"
+---
+apiVersion: admissionregistration.k8s.io/v1
+kind: ValidatingAdmissionPolicyBinding
+metadata: { name: no-eternal-tokens }
+spec: { policyName: no-eternal-tokens, validationActions: [Deny] }

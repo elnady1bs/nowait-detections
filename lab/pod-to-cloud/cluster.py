@@ -15,14 +15,14 @@ def port():
 
 
 class Cluster:
-    def __init__(self, folder, audit=None):
+    def __init__(self, folder, audit=None, more=()):
         b = pathlib.Path(folder); d = self.d = tempfile.mkdtemp(); self.admin, self.port, e, peer = secrets.token_hex(16), port(), port(), port(); self.ps = []
         subprocess.run(["openssl", "genrsa", "-out", d + "/sa.key", "2048"], check=True, capture_output=True)
         open(d + "/tokens.csv", "w").write(f'{self.admin},lab-admin,1,"system:masters"\n'); self.audit = str(pathlib.Path(audit).resolve()) if audit else d + "/audit.log"
         json.dump({"apiVersion": "audit.k8s.io/v1", "kind": "Policy", "omitStages": ["RequestReceived"], "rules": [{"level": "None", "users": ["system:apiserver"]}, {"level": "Metadata", "resources": [{"group": "", "resources": ["secrets", "serviceaccounts/token"]}]}, {"level": "Request"}]}, open(d + "/audit.yaml", "w"))
         def start(*a): self.ps.append(subprocess.Popen(a, stdout=open(d + "/log", "a"), stderr=subprocess.STDOUT))
         start(b / "etcd", "--data-dir", d + "/etcd", "--listen-client-urls", f"http://127.0.0.1:{e}", "--advertise-client-urls", f"http://127.0.0.1:{e}", "--listen-peer-urls", f"http://127.0.0.1:{peer}")
-        start(b / "kube-apiserver", f"--etcd-servers=http://127.0.0.1:{e}", "--bind-address=127.0.0.1", f"--secure-port={self.port}", f"--cert-dir={d}/certs", f"--token-auth-file={d}/tokens.csv", "--authorization-mode=Node,RBAC", "--anonymous-auth=false", "--allow-privileged=true", "--service-account-issuer=https://lab.invalid", f"--service-account-key-file={d}/sa.key", f"--service-account-signing-key-file={d}/sa.key", "--service-cluster-ip-range=10.96.0.0/24", f"--audit-policy-file={d}/audit.yaml", f"--audit-log-path={self.audit}")
+        start(b / "kube-apiserver", f"--etcd-servers=http://127.0.0.1:{e}", "--bind-address=127.0.0.1", f"--secure-port={self.port}", f"--cert-dir={d}/certs", f"--token-auth-file={d}/tokens.csv", "--authorization-mode=Node,RBAC", "--anonymous-auth=false", "--allow-privileged=true", "--service-account-issuer=https://lab.invalid", f"--service-account-key-file={d}/sa.key", f"--service-account-signing-key-file={d}/sa.key", "--service-cluster-ip-range=10.96.0.0/24", f"--audit-policy-file={d}/audit.yaml", f"--audit-log-path={self.audit}", *more)
         for _ in range(240):
             if any(p.poll() is not None for p in self.ps): break
             try:

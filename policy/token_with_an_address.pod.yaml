@@ -1,0 +1,16 @@
+# A pod without the default token. It gets one other token: good for ten minutes, and only for the receiver "vault". The machine renews the file by itself.
+# The program must read the file again each time. If it reads it once at the start, it is locked out after ten minutes.
+# The receiver has to look for its own name in the token. If it does not, this file changes nothing. The lab shows both.
+apiVersion: v1
+kind: Pod
+metadata: { name: web }
+spec:
+  serviceAccountName: web
+  automountServiceAccountToken: false
+  containers:
+    - name: web
+      image: example.invalid/web:1
+      volumeMounts: [{ name: for-vault, mountPath: /var/run/tokens, readOnly: true }]
+  volumes:
+    - name: for-vault
+      projected: { sources: [{ serviceAccountToken: { path: vault, audience: vault, expirationSeconds: 600 } }] }
