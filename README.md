@@ -10,6 +10,8 @@ Every attack story on [No, Wait.](https://nowaitsec.com) ends with something you
 
 | You ask | Run this | Needs |
 |---|---|---|
+| Does loading a model run code on our boxes? | [`model_load_posture.py`](hunting/model_load_posture.py) | Python, a description of the model-load setup |
+| Did a model load spawn a process or open a socket? | [`model_load_hunt.py`](hunting/model_load_hunt.py) | Python, model loads marked with spawn and source |
 | Could a pasted link aim our server at the cloud keys? | [`fetch_posture.py`](hunting/fetch_posture.py) | Python, a description of a URL-fetch feature |
 | Did a server-side fetch reach a link-local address? | [`ssrf_fetch_hunt.py`](hunting/ssrf_fetch_hunt.py) | Python, fetches resolved to their final IP, and role calls |
 | Could one stolen VM token read our whole vault? | [`vault_identity_posture.py`](hunting/vault_identity_posture.py) | Python, a description of the VM identity's setup |
@@ -138,6 +140,21 @@ Both pictures show real output from a small test repository and a policy that we
 ## Everything in here
 
 <details open>
+<summary><b>Pack 47: The Model File That Ran Code</b></summary>
+
+Many model formats (pickle, PyTorch .pt, joblib, old Keras) execute code when deserialized, so loading an untrusted model from a hub runs the attacker's code on the training or serving box, which holds cloud credentials, data, and GPUs (T1195.002 → T1204 → T1059.006). The fix is to load only a non-executing format such as safetensors, sandbox any executing load, verify provenance, and alert on a load that spawns a process. [Read the story](https://nowaitsec.com/paths/the-model-file-that-ran-code/).
+
+| File | What it does | State |
+|---|---|---|
+| [`hunting/model_load_posture.py`](hunting/model_load_posture.py) | Flags loading an executing format (the code path, sorted first), no sandbox for untrusted loads, no provenance verification, and no alert on a load that spawns. `--gate` fails on any | Unit tests |
+| [`hunting/model_load_hunt.py`](hunting/model_load_hunt.py) | Flags a model load that spawned a process or opened a connection (sorted first) and a load from an unverified source | Unit tests with sample events |
+| [`lab/model-load/`](lab/model-load) | A poisoned, unsigned model against four setups: an executing format loaded raw steals the keys; provenance verification, a non-executing format, or a sandbox each stop it | Run, results in the folder |
+
+The lab models the load running code and stealing as happening or not, no real model. The posture scanner finds the executing load path; the hunt catches the load that behaved like a program.
+
+</details>
+
+<details>
 <summary><b>Pack 46: The Link Preview That Read the Cloud Keys</b></summary>
 
 A feature that fetches a user-supplied URL (a link preview, a webhook, an avatar import) makes a request from inside your network with the server's cloud identity. Point it at the metadata address and the server returns the cloud keys, which read the cloud storage the role can see (T1190 → T1552.005 → T1530). The fix is to allow-list the destination, block the app's egress to the metadata and internal ranges, decide on the final IP not the typed string, and require IMDSv2. [Read the story](https://nowaitsec.com/paths/the-link-preview-that-read-the-cloud-keys/).

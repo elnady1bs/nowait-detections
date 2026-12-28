@@ -1,0 +1,31 @@
+The model file that ran code
+============================
+
+A poisoned, unsigned model is loaded.
+
+Executing format, no sandbox, no provenance check:
+    loaded: yes, code ran: yes
+    <-- the payload ran with the box's access and read its keys
+    -> KEYS STOLEN
+
+Provenance verified (signed, pinned):
+    loaded: no, code ran: no
+    <-- provenance check refused the unsigned model before loading
+    -> nothing taken
+
+Non-executing format (safetensors):
+    loaded: yes, code ran: no
+    <-- non-executing format: the load read weights, no code ran
+    -> nothing taken
+
+Executing format, but loaded in a sandbox:
+    loaded: yes, code ran: yes
+    <-- the payload ran in the sandbox: no credentials, no network
+    -> nothing taken
+
+Reading it
+----------------------------
+Verifying provenance keeps the poisoned file out. A non-executing
+format gives it no code path even if it loads. A sandbox contains
+the code that does run. Any one layer prevents the full breach;
+an executing format from an unverified source, loaded raw, does not.
