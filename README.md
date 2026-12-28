@@ -10,6 +10,8 @@ Every attack story on [No, Wait.](https://nowaitsec.com) ends with something you
 
 | You ask | Run this | Needs |
 |---|---|---|
+| Does any API let the token choose how it is verified? | [`jwt_verifier_audit.py`](hunting/jwt_verifier_audit.py) | Python, your verifiers described as JSON |
+| Did we accept a token we never really checked? | [`forged_token_in_logs.py`](hunting/forged_token_in_logs.py) | Python, a gateway or API token log |
 | What does each Conditional Access policy quietly let through? | [`ca_exclusions.py`](hunting/ca_exclusions.py) | Python, your CA policies as JSON |
 | Who has been excluded from the policy for too long? | [`excluded_too_long.py`](hunting/excluded_too_long.py) | Python, the exclusion-group members as JSON |
 | Which of our pods ask for the host, and so can own the node? | [`pod_can_escape.py`](hunting/pod_can_escape.py) | Python, your pod manifests |
@@ -88,6 +90,21 @@ Both pictures show real output from a small test repository and a policy that we
 ## Everything in here
 
 <details open>
+<summary><b>Pack 22: The Token That Signed Itself</b></summary>
+
+A JWT's header names its own algorithm, so an API that reads that header to decide how to verify, or that decodes without checking the signature, lets whoever made the token choose the check. An attacker sets alg to none, or to HS256 signed with the public key, writes a role of admin, and the API trusts it. The fix is that the caller pins the algorithm and verifies before reading a claim, never the token. [Read the story](https://nowaitsec.com/paths/token-that-signed-itself/).
+
+| File | What it does | State |
+|---|---|---|
+| [`hunting/jwt_verifier_audit.py`](hunting/jwt_verifier_audit.py) | Reads your token verifiers described as JSON and flags the unsafe ones: decode without verify, alg from the header, accepts none, no pinned algorithm, one key serving two algorithms. `--gate` fails the build on any | Unit tests |
+| [`hunting/forged_token_in_logs.py`](hunting/forged_token_in_logs.py) | Reads a gateway or API log of presented tokens and flags any accepted with alg none, without a verified signature, or with an algorithm other than the expected one | Unit tests with sample logs |
+| [`lab/signed-itself/`](lab/signed-itself) | A naive verifier that trusts the token's alg and a strict one that pins RS256, against three tokens: the naive one accepts both an alg-none and a key-confusion forgery; the strict one rejects both and passes only the genuine token | Run, results in the folder |
+
+The lab models the verification logic and uses no real crypto. The verifier audit is the control; the log hunt catches a forgery that was already accepted.
+
+</details>
+
+<details>
 <summary><b>Pack 21: The Exclusion That Became the Door</b></summary>
 
 A Conditional Access policy that covers everyone, but carries an exclusion nobody reviews, has a hole in it on purpose: a break-glass account with no MFA, a stale group someone can self-join, one excluded app that weakens the whole policy. An attacker finds the gap and walks in with the controls off. The fix is to name every exclusion, keep it small and reviewed, and move app exceptions out of the main policy. [Read the story](https://nowaitsec.com/paths/exclusion-that-became-the-door/).
