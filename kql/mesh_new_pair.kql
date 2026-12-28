@@ -1,0 +1,12 @@
+// Azure Monitor, table ContainerLogV2, with the access log of Istio written as JSON. Two services talk that did not talk in the 14 days before. Not tested on live data yet.
+// The field names are the ones of the Istio log in JSON. If yours are different, open one line and compare.
+let Base = ContainerLogV2
+    | where TimeGenerated > ago(15d) and ContainerName == "istio-proxy"
+    | extend L = parse_json(tostring(LogMessage)) | where isnotempty(L.path)
+    | extend Caller = extract(@"/ns/([^/]+/sa/.+)$", 1, tostring(L.downstream_peer_uri_san)), Called = tostring(split(tostring(L.authority), ":")[0]), Code = toint(L.response_code), Path = tostring(split(tostring(L.path), "?")[0]);
+let Old = Base | where TimeGenerated < ago(1h) | distinct Caller, Called;
+Base
+| where TimeGenerated > ago(1h)
+| join kind=leftanti Old on Caller, Called
+| summarize First = min(TimeGenerated), Requests = count(), Answered = countif(Code between (200 .. 399)), Paths = make_set(Path, 20), Tools = make_set(tostring(L.user_agent), 5) by Caller = iff(isempty(Caller), "no name", Caller), Called
+| order by Answered desc

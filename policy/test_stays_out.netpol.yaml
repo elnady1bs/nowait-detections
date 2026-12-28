@@ -1,0 +1,10 @@
+# Kubernetes. Nobody from a namespace with the label stage=test comes into this production namespace. Needs a network plugin that enforces policies. Not tried in a cluster by us.
+# A policy like this closes everything that it does not name. So it names the other stages. Label your namespaces first: kubectl label namespace shop stage=production
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata: { name: test-stays-out, namespace: orders }
+spec:
+  podSelector: {}
+  policyTypes: [Ingress]
+  ingress:
+    - from: [{ namespaceSelector: { matchLabels: { stage: production } } }]

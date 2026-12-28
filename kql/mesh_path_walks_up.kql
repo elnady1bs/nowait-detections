@@ -1,0 +1,9 @@
+// Azure Monitor, table ContainerLogV2, with the access log of Istio written as JSON. A path with ../ in it, plain or written in codes, between your own services. Not tested on live data yet.
+// Many proxies clean the path before they write it. Then you see it only at the first door, so ask the log of your front proxy the same question.
+ContainerLogV2
+| where TimeGenerated > ago(1d) and ContainerName == "istio-proxy"
+| extend L = parse_json(tostring(LogMessage)) | extend Path = tostring(L.path)
+| extend Clean = url_decode(url_decode(Path))
+| where Clean matches regex @"(^|[/\\])\.\.([/\\;]|$)"
+| project TimeGenerated, PodNamespace, PodName, Path, Code = toint(L.response_code), Bytes = tolong(L.bytes_sent), Caller = tostring(L.downstream_peer_uri_san), Tool = tostring(L.user_agent)
+| order by TimeGenerated desc

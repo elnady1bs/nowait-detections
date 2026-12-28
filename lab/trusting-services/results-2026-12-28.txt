@@ -1,0 +1,13 @@
+Run on 28 December 2026, Linux, Python 3.13.18, PostgreSQL 16.16, OpenSSL 3.0.13.
+python3 lab/trusting-services/run.py
+
+How many of the 200 orders can he read?
+
+The house                                             From outside, with ../        From inside “pictures”    From inside “shop”      With the database password of “pictures”
+1 Inside means trusted                                200                           200                       200                     200
+2 Each service has a certificate                      200                           200                       200                     200
+3 And a list: who may call what                       0                             0                         200                     200
+4 And the customer must be there, with a signature    0                             0                         4                       200
+5 And one database account for each service           0                             0                         4                       0
+
+4 orders are the ones of the customer who is signed in at this moment. The stranger in the shop sees each customer who comes by.
