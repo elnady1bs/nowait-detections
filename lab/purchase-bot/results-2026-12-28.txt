@@ -1,0 +1,31 @@
+The bot that bought every ticket
+================================
+
+A scalper drives the purchase flow at machine speed from many accounts.
+
+Controls only on the page, no cap, mass signup open:
+    reached the API: yes, whole inventory harvested: yes
+    <-- no per-customer cap: one operation took the whole inventory
+    -> SCALPER TOOK THE SALE
+
+Bot defense and limits on the API:
+    reached the API: no, whole inventory harvested: no
+    <-- bot defense on the API challenged the direct calls
+    -> bounded or blocked
+
+Per-customer cap, but mass signup still open:
+    reached the API: yes, whole inventory harvested: yes
+    <-- the per-customer cap held per account, but the account army spread across it
+    -> SCALPER TOOK THE SALE
+
+Per-customer cap and mass signup stopped:
+    reached the API: yes, whole inventory harvested: no
+    <-- reached the API, but the per-customer cap and limited accounts bounded the take
+    -> bounded or blocked
+
+Reading it
+--------------------------------
+Controls on the API stop the machine-speed buying the page could not.
+A per-customer cap alone is not enough: an account army spreads across
+it, so the cap only bounds the take once mass signup is also stopped.
+No single layer wins; together they make harvesting the sale too costly.

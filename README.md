@@ -10,6 +10,8 @@ Every attack story on [No, Wait.](https://nowaitsec.com) ends with something you
 
 | You ask | Run this | Needs |
 |---|---|---|
+| Can a bot out-buy our customers for the whole inventory? | [`purchase_bot_posture.py`](hunting/purchase_bot_posture.py) | Python, a description of the purchase-flow setup |
+| Did purchases complete faster than a human can? | [`purchase_velocity_hunt.py`](hunting/purchase_velocity_hunt.py) | Python, purchase timings, sources, and resale sightings |
 | Can a stranger pose as IT in our chat tool and get in? | [`teams_phish_posture.py`](hunting/teams_phish_posture.py) | Python, a description of the Teams, MFA, and endpoint setup |
 | Was an MFA prompt approved with no sign-in the user started? | [`mfa_abuse_hunt.py`](hunting/mfa_abuse_hunt.py) | Python, sign-in events, remote-tool launches, and chat messages |
 | Will a vendor role act for anyone who names it? | [`vendor_role_posture.py`](hunting/vendor_role_posture.py) | Python, a description of a cross-account vendor role |
@@ -148,6 +150,21 @@ Both pictures show real output from a small test repository and a policy that we
 ## Everything in here
 
 <details open>
+<summary><b>Pack 52: The Bot That Bought Every Ticket</b></summary>
+
+Scalping is business-logic abuse: the purchase flow does exactly what it is built to do, bought at machine speed from an army of accounts, driving the purchase API directly past the page's defenses, carting and checking out faster than a human, then reselling (T1583.006 → T1119 → T1657). The fix is to require verified accounts and stop mass signups, enforce bot defense, a fair queue, and per-customer caps on the API itself, and detect machine-speed buying and the resale pattern. [Read the story](https://nowaitsec.com/paths/the-bot-that-bought-every-ticket/).
+
+| File | What it does | State |
+|---|---|---|
+| [`hunting/purchase_bot_posture.py`](hunting/purchase_bot_posture.py) | Flags controls only on the page not the API (sorted first), no server-side per-customer cap, mass signup not stopped, and no velocity/resale detection. `--gate` fails on any | Unit tests |
+| [`hunting/purchase_velocity_hunt.py`](hunting/purchase_velocity_hunt.py) | Flags a purchase faster than a human can (sorted first), multiple purchases from one shared network, and inventory appearing on a resale site | Unit tests with sample events |
+| [`lab/purchase-bot/`](lab/purchase-bot) | A bot harvest against setups: page-only controls lose the sale; API controls block the machine-speed buying; and a per-customer cap bounds the take only once mass signup is also stopped | Run, results in the folder |
+
+The lab models the harvest succeeding or not, no real store. The posture scanner finds the page-only blind spot; the hunt catches the superhuman purchase and the resale pattern.
+
+</details>
+
+<details>
 <summary><b>Pack 51: The Teams Message From "IT"</b></summary>
 
 Anti-phishing training and gateways watch email, so an attacker messages staff in Teams posing as the help desk, from an outside tenant the company left open, and talks them into approving an MFA prompt or installing a remote-access tool (T1566.003 → T1621 → T1219). The fix is to restrict and label external Teams senders, use phishing-resistant MFA (number matching or FIDO2), block unapproved remote tools, and train staff that IT will never ask this in chat. [Read the story](https://nowaitsec.com/paths/the-teams-message-from-it/).
