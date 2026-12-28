@@ -10,6 +10,8 @@ Every attack story on [No, Wait.](https://nowaitsec.com) ends with something you
 
 | You ask | Run this | Needs |
 |---|---|---|
+| Which of our VMs run as a default service account that holds Editor? | [`default_sa_editor.py`](hunting/default_sa_editor.py) | Python, your project IAM and VM configs as JSON |
+| Did a VM's token enumerate the project and make a new key? | [`project_takeover_hunt.py`](hunting/project_takeover_hunt.py) | Python, a cloud audit log |
 | Which policies can pass any role to a service? | [`passrole_scope.py`](hunting/passrole_scope.py) | Python, your IAM policies as JSON |
 | Did a small role pass a bigger one and run it? | [`passrole_chain.py`](hunting/passrole_chain.py) | Python, CloudTrail events |
 | Which accounts skip Kerberos pre-authentication? | [`preauth_disabled.py`](hunting/preauth_disabled.py) | Python, an export of AD accounts |
@@ -94,6 +96,21 @@ Both pictures show real output from a small test repository and a policy that we
 ## Everything in here
 
 <details open>
+<summary><b>Pack 25: The Default Account With Editor Rights</b></summary>
+
+In Google Cloud a VM that names no service account is attached the Compute Engine default service account, and (without the org policy) that account holds roles/editor on the whole project. A web bug on one such VM reads the account's token from the metadata server at 169.254.169.254 and owns the project. The fix is the org policy that blocks the automatic Editor grant, a named least-privilege account per workload, and keeping workload code off the metadata endpoint. [Read the story](https://nowaitsec.com/paths/the-default-account-with-editor-rights/).
+
+| File | What it does | State |
+|---|---|---|
+| [`hunting/default_sa_editor.py`](hunting/default_sa_editor.py) | Reads project IAM and VM configs and flags default service accounts that hold Editor and the VMs that run as them. `--gate` fails when a VM runs as a default account holding Editor | Unit tests |
+| [`hunting/project_takeover_hunt.py`](hunting/project_takeover_hunt.py) | Reads a cloud audit log and flags the chain around a foothold: an enumeration burst from one identity and a new service account key | Unit tests with sample events |
+| [`lab/default-editor/`](lab/default-editor) | A foothold on a VM three ways: default account with Editor owns the project; a named least-privilege account is a dead end; a blocked metadata endpoint yields no token | Run, results in the folder |
+
+The lab models the metadata server and the token's identity with no real Google Cloud. The binding scanner is the control; the audit-log hunt catches the takeover as it runs.
+
+</details>
+
+<details>
 <summary><b>Pack 24: The Small Role That Passed a Big One</b></summary>
 
 iam:PassRole lets a principal hand an IAM role to an AWS service; on Resource "*", with a service-create action like lambda:CreateFunction, a small developer role can create a function with an admin role and run as admin. The fix is to scope PassRole to named roles and the one service, never Resource "*". [Read the story](https://nowaitsec.com/paths/small-role-that-passed-a-big-one/).
