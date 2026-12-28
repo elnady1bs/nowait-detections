@@ -1,0 +1,7 @@
+// Microsoft Sentinel, table AWSCloudTrail. Somebody uses a key, or reads a secret, that no program needs. Not tested on live data yet.
+// Good as a near-real-time rule: one table, no join. Write the numbers of your traps here. A refused try counts as much as a good one.
+let TrapKeys = dynamic(["AKIA-NUMBER-OF-YOUR-TRAP"]);
+let TrapSecrets = dynamic(["prod/old-admin-key"]);
+AWSCloudTrail
+| where UserIdentityAccessKeyId in (TrapKeys) or (EventName in ("GetSecretValue", "DescribeSecret") and RequestParameters has_any (TrapSecrets))
+| project TimeGenerated, EventName, EventSource, Who = coalesce(SessionIssuerArn, UserIdentityArn), UserIdentityAccessKeyId, SourceIpAddress, UserAgent, ErrorCode, AWSRegion

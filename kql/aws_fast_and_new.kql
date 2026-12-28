@@ -1,0 +1,13 @@
+// Microsoft Sentinel, table AWSCloudTrail. An identity does 15 or more different things in two minutes that it never did in the 14 days before. Not tested on live data yet.
+// Deployment tools do this on the day when somebody changes them. Look at Refused and at the address. This query needs a join, so it can not be a near-real-time rule. The trap query can.
+let Many = 15;
+let Base = AWSCloudTrail
+    | where TimeGenerated > ago(15d) and isempty(UserIdentityInvokedBy)
+    | extend Who = coalesce(SessionIssuerArn, UserIdentityArn), What = strcat(EventSource, " ", EventName);
+let Old = Base | where TimeGenerated < ago(1h) | distinct Who, What;
+Base
+| where TimeGenerated > ago(1h)
+| join kind=leftanti Old on Who, What
+| summarize Different = dcount(What), Refused = countif(isnotempty(ErrorCode)), First = min(TimeGenerated), Last = max(TimeGenerated), Sample = make_set(What, 20), Addresses = make_set(SourceIpAddress, 5) by Who, bin(TimeGenerated, 2m)
+| where Different >= Many
+| order by Different desc
