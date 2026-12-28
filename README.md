@@ -10,6 +10,8 @@ Every attack story on [No, Wait.](https://nowaitsec.com) ends with something you
 
 | You ask | Run this | Needs |
 |---|---|---|
+| Does one AI agent identity reach more than one tenant? | [`agent_identity_scope.py`](hunting/agent_identity_scope.py) | Python, your agents described as JSON |
+| Did an agent act for one tenant on another tenant's data? | [`agent_crossed_tenants.py`](hunting/agent_crossed_tenants.py) | Python, the agent's access log |
 | Do our workflows trust an action by a name that can move? | [`pin_actions.py`](hunting/pin_actions.py) | Python, your workflow files |
 | Did a workflow print its secrets into the build log? | [`secret_dump_in_logs.py`](hunting/secret_dump_in_logs.py) | Python, a workflow run log |
 | Does a repository on my disk hold a trap for a coding agent? | [`find_agent_traps.py`](hunting/find_agent_traps.py) | Python, Git |
@@ -82,6 +84,21 @@ Both pictures show real output from a small test repository and a policy that we
 ## Everything in here
 
 <details open>
+<summary><b>Pack 19: The Agent With Everybody's Keys</b></summary>
+
+A single AI agent serves many users with one broad identity, so it already holds everyone's access. One user's request, or one planted instruction, makes the agent use that ambient authority on another tenant's data: the confused deputy, now stochastic. The fix is to make the agent act on behalf of the requester, with the requester's own permissions re-checked, not as itself. [Read the story](https://nowaitsec.com/paths/agent-with-everybodys-keys/).
+
+| File | What it does | State |
+|---|---|---|
+| [`hunting/agent_identity_scope.py`](hunting/agent_identity_scope.py) | Reads your agents described as JSON and flags any whose one identity reaches more than one tenant without acting for the requester. `--gate` fails the build on a pooled cross-tenant identity | Unit tests |
+| [`hunting/agent_crossed_tenants.py`](hunting/agent_crossed_tenants.py) | Reads the agent's access log and flags every action where a request from one tenant touched another tenant's resource, with an allow-list for legitimate cross-tenant roles | Unit tests with sample logs |
+| [`lab/shared-agent/`](lab/shared-agent) | One request from tenant A for tenant B's invoice, answered two ways: the pooled agent returns it; the scoped broker, acting for the requester, refuses it while still serving the requester's own data | Run, results in the folder |
+
+The lab resolves permissions in a table and calls no network. The broker is the control; the log hunt catches a crossing that already happened.
+
+</details>
+
+<details>
 <summary><b>Pack 18: The Action Tag That Moved Overnight</b></summary>
 
 A workflow trusts a third-party action by a tag like `@v4`. The tag is a label the runner looks up fresh each run, so when the owner's token is stolen and the tag is moved to new code, the next build runs that code with your secrets. A full commit SHA names one commit forever. [Read the story](https://nowaitsec.com/paths/action-tag-that-moved-overnight/).
