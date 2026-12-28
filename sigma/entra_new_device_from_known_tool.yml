@@ -1,0 +1,28 @@
+title: New Entra ID Device With the Name or Build of a Known Tool
+id: 5b7f4a0e-1c3d-4e52-9a66-0c8f2d7b9e14
+status: experimental
+description: A device is added to Microsoft Entra ID, and its name or its Windows build is the default of a research tool. Seen in 305 organizations in November 2026.
+references:
+  - https://www.huntress.com/blog/device-code-phishing-m365-registrations
+  - https://www.exaforce.com/threat-intelligence/device-code-phishing-rogue-entra-id-device-registration
+author: No, Wait.
+date: 2026-12-28
+tags:
+  - attack.persistence
+  - attack.t1098.005
+logsource:
+  product: azure
+  service: auditlogs
+detection:
+  added:
+    OperationName: ['Register device', 'Add device']
+  name:
+    TargetResources|re: '(MH-[0-9A-F]{16}|GraphSpy)'
+  build:
+    TargetResources|contains: '10.0.19041.928'
+  script:
+    AdditionalDetails|contains: 'python-requests'
+  condition: added and (name or build or script)
+falsepositives:
+  - A test by your own red team
+level: high

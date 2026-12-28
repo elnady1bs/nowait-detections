@@ -1,0 +1,16 @@
+// Microsoft Sentinel or Log Analytics. A short code, and a new device within an hour. This is the pair that matters.
+// Not tested on live data yet. Open one "Register device" record first and compare the names.
+let Codes = union isfuzzy=true SigninLogs, AADNonInteractiveUserSignInLogs
+| where TimeGenerated > ago(14d) and ResultType == "0"
+| where AuthenticationProtocol =~ "deviceCode" or OriginalTransferMethod =~ "deviceCodeFlow"
+| project CodeTime = TimeGenerated, User = tolower(UserPrincipalName), App = AppDisplayName, CodeIP = IPAddress;
+let Devices = AuditLogs
+| where TimeGenerated > ago(14d) and OperationName in~ ("Register device", "Add device", "Add registered owner to device")
+| extend Text = strcat(tostring(InitiatedBy), tostring(TargetResources), tostring(AdditionalDetails))
+| extend User = tolower(extract(@"([\w.+'-]+@[\w-]+\.[\w.-]+)", 1, Text)), Device = tostring(TargetResources[0].displayName)
+| project DeviceTime = TimeGenerated, User, Device, OperationName, FromTool = Text matches regex @"(MH-[0-9A-F]{16}|GraphSpy|10\.0\.19041\.928|python-requests)";
+Codes | join kind=inner Devices on User
+| where DeviceTime between (CodeTime .. CodeTime + 1h)
+| summarize arg_min(DeviceTime, *) by User, Device
+| project User, CodeTime, App, CodeIP, DeviceTime, Device, FromTool
+| order by DeviceTime desc

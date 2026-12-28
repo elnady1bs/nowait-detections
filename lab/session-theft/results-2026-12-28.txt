@@ -1,0 +1,8 @@
+Run on 28 December 2026, Linux. python3 lab/session-theft/run.py
+
+Chrome 159.0.8154.112
+How she signs in                        false page    short code    copied session
+Code from an app                        in            in            in            
+Passkey                                 out           in            in            
+Passkey, device code blocked            out           out           in            
+The same, session tied to the device    out           out           out           

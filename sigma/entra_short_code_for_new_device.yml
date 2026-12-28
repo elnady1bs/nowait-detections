@@ -1,0 +1,24 @@
+title: Short Code Sign-in Through the Authentication Broker
+id: 9d2c6e31-7a48-4b0f-8f15-3e6a1b5c7d20
+status: experimental
+description: A user signs in with a device code, and the app is Microsoft Authentication Broker. With this app a stranger can add his own device.
+references:
+  - https://www.huntress.com/blog/device-code-phishing-m365-registrations
+  - https://learn.microsoft.com/entra/identity/conditional-access/concept-authentication-flows
+author: No, Wait.
+date: 2026-12-28
+tags:
+  - attack.credential-access
+  - attack.t1528
+logsource:
+  product: azure
+  service: signinlogs
+detection:
+  code:
+    AuthenticationProtocol: deviceCode
+    AppDisplayName: Microsoft Authentication Broker
+    ResultType: '0'
+  condition: code
+falsepositives:
+  - Meeting room devices that sign in with a code
+level: medium

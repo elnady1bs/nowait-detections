@@ -1,0 +1,11 @@
+{
+  "displayName": "Block sign-in with a short code (report only)",
+  "state": "enabledForReportingButNotEnforced",
+  "conditions": {
+    "users": { "includeUsers": ["All"], "excludeGroups": ["ID-OF-THE-GROUP-WITH-YOUR-EMERGENCY-ACCOUNTS"] },
+    "applications": { "includeApplications": ["All"] },
+    "clientAppTypes": ["all"],
+    "authenticationFlows": { "transferMethods": "deviceCodeFlow" }
+  },
+  "grantControls": { "operator": "OR", "builtInControls": ["block"] }
+}
