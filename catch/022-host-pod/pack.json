@@ -147,5 +147,59 @@
  "folder": "catch/022-host-pod",
  "hand": [
   "sentinel"
- ]
+ ],
+ "results": {
+  "v1": {
+   "request-label.jsonl": [
+    "privileged"
+   ],
+   "request-no-label.jsonl": [
+    "privileged"
+   ],
+   "metadata-label.jsonl": [],
+   "metadata-no-label.jsonl": []
+  },
+  "v2": {
+   "request-label.jsonl": [
+    "privileged",
+    "host-disk",
+    "host-processes",
+    "init-container"
+   ],
+   "request-no-label.jsonl": [
+    "privileged",
+    "host-disk",
+    "host-processes",
+    "init-container"
+   ],
+   "metadata-label.jsonl": [],
+   "metadata-no-label.jsonl": []
+  },
+  "v3": {
+   "request-label.jsonl": [
+    "privileged",
+    "host-disk",
+    "host-processes",
+    "init-container",
+    "capability",
+    "deployment",
+    "cron-job",
+    "node-agent",
+    "storage-driver"
+   ],
+   "request-no-label.jsonl": [],
+   "metadata-label.jsonl": [
+    "privileged",
+    "host-disk",
+    "host-processes",
+    "init-container",
+    "capability",
+    "deployment",
+    "cron-job",
+    "node-agent",
+    "storage-driver"
+   ],
+   "metadata-no-label.jsonl": []
+  }
+ }
 }

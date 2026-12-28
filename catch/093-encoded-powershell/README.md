@@ -16,6 +16,6 @@ Which accounts start PowerShell with a coded command, and what do the commands s
 | [card.md](card.md) | An exercise for one hour |
 | [history/](history) | The versions that failed |
 
-Evidence: public dataset. splunk/attack_data, T1059.001 and T1027. The spellings with two dashes and long dashes are ours, and PowerShell 7.4.6 on Linux accepted them. We kept process starts only, and the fields that the rules read. Very long command lines are cut after 400 characters. Licence: Apache 2.0.
+Evidence: public dataset. splunk/attack_data, T1059.001 and T1027. We kept process starts only, and the fields that the rules read. Very long command lines are cut after 400 characters. Eight more lines are written by us. A real PowerShell 7.4.6 on Linux said which of them it accepts. Licence: Apache 2.0.
 
 The story is on [No, Wait.](https://nowaitsec.com/catch/encoded-powershell/)
