@@ -1,0 +1,8 @@
+// Microsoft Sentinel, table AzureActivity. One application deletes, or asks for storage keys, ten times or more in ten minutes. Not tested on live data yet.
+AzureActivity
+| where TimeGenerated > ago(1d)
+| where OperationNameValue endswith "/DELETE" or OperationNameValue endswith "/LISTKEYS/ACTION"
+| where tostring(parse_json(Authorization).evidence.principalType) =~ "ServicePrincipal" or Caller !has "@"
+| summarize First = min(TimeGenerated), Last = max(TimeGenerated), Different = dcount(_ResourceId), Worked = countif(ActivityStatusValue =~ "Success"), Operations = make_set(OperationNameValue, 10), Address = make_set(CallerIpAddress, 5) by Caller, bin(TimeGenerated, 10m)
+| where Different >= 10
+| order by Different desc

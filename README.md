@@ -14,6 +14,9 @@ Every attack story on [No, Wait.](https://nowaitsec.com) ends with something you
 | What can a new branch reach in our build? | [`build_reach.py`](hunting/build_reach.py) | Python, Git, PyYAML |
 | Who can borrow this AWS role from GitHub? | [`aws_trust_check.py`](hunting/aws_trust_check.py) | Python, the policy as a file |
 | Did one of our bots suddenly write with another address? | [`bot_new_email.py`](hunting/bot_new_email.py) | Python, Git |
+| Which AWS users and roles belong to nobody, and what could a thief do with them? | [`identity_owners.py`](hunting/identity_owners.py) | Python, two exports of AWS IAM |
+| Which Entra applications have no owner, or a secret that nobody expected? | [`app_secrets.py`](hunting/app_secrets.py) | Python, an export of Microsoft Graph |
+| A vendor borrowed one of our AWS roles. What did it read? | [`role_story.py`](hunting/role_story.py) | Python, CloudTrail files |
 | A short code was typed. Did a stranger add a device? | [`device_code_story.py`](hunting/device_code_story.py) | Python, exported Entra records |
 | Does our rule against the short code cover everything? | [`check_access_rules.py`](policy/check_access_rules.py) | Python, exported Conditional Access policies |
 | Which tool servers do our AI assistants start, and can they change without us? | [`mcp_inventory.py`](hunting/mcp_inventory.py) | Python 3.11 |
@@ -50,6 +53,30 @@ Both pictures show real output from a small test repository and a policy that we
 ## Everything in here
 
 <details open>
+<summary><b>Pack 6: The Identity Nobody Owns</b></summary>
+
+The contract with the vendor ended. The role did not. [Read the story](https://nowaitsec.com/paths/identity-nobody-owns/).
+
+| File | What it does | State |
+|---|---|---|
+| [`hunting/identity_owners.py`](hunting/identity_owners.py) | Lists AWS users and roles without an owner or without use, and says what each one could reach | Unit tests with sample exports |
+| [`hunting/app_secrets.py`](hunting/app_secrets.py) | Entra applications with no owner, a second secret, or a secret from last week. Reads names and dates, never a secret | Unit tests with sample exports |
+| [`hunting/role_story.py`](hunting/role_story.py) | Reads CloudTrail and tells what another account did with your role, and what to change now | Unit tests with sample records |
+| [`kql/aws_outside_role_wakes_up.kql`](kql/aws_outside_role_wakes_up.kql) | A vendor role is used after a long silence | Not tested on live data |
+| [`kql/aws_many_secrets_one_session.kql`](kql/aws_many_secrets_one_session.kql) | One session reads many different secrets | Not tested on live data |
+| [`kql/entra_app_adds_a_secret.kql`](kql/entra_app_adds_a_secret.kql) | A secret is added to an application, and an application did it | Not tested on live data |
+| [`kql/entra_app_from_a_new_place.kql`](kql/entra_app_from_a_new_place.kql) | An application signs in from an address that it never used | Not tested on live data |
+| [`kql/azure_app_deletes_many.kql`](kql/azure_app_deletes_many.kql) | One application deletes many things in minutes | Not tested on live data |
+| [`sigma/aws_secret_scanner_tries_keys.yml`](sigma/aws_secret_scanner_tries_keys.yml) | A secret scanner asks AWS which keys still work. T1078.004, high | Sample events |
+| [`sigma/aws_new_key_by_a_machine.yml`](sigma/aws_new_key_by_a_machine.yml) | A long-lived key makes one more. T1098.001, medium | Sample events |
+| [`sigma/entra_app_adds_a_secret.yml`](sigma/entra_app_adds_a_secret.yml) | An application adds a secret to an application. T1098.001, high | Sample events |
+| [`policy/vendor_role_trust.example.json`](policy/vendor_role_trust.example.json) | A trust for one identity of the vendor, from its own addresses only | Used in the lab, not in a live account |
+| [`policy/no_new_keys.scp.json`](policy/no_new_keys.scp.json) | An organization policy: no new long-lived keys, and nobody cuts the logs. Create the two exception roles first | Used in the lab, not in a live account |
+| [`lab/forgotten-key/`](lab/forgotten-key) | Harmless lab with a small AWS on your computer: four ways in, six sets of controls | Run, results in the folder |
+
+</details>
+
+<details>
 <summary><b>Pack 5: MFA Passed. The Session Didn’t Care.</b></summary>
 
 She signed in on the real page, with the real second factor. The session went to somebody else. [Read the story](https://nowaitsec.com/paths/mfa-passed-session-didnt-care/).

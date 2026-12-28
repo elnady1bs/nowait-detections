@@ -1,0 +1,9 @@
+28 December 2026. moto 5.2.7, Python 3.13.18. Command: python3 lab/forgotten-key/run.py
+
+Controls                                                  Role nobody uses   Role in daily use   Old key in a file   Next day, after the clean-up
+1 The right code is enough (external ID)                  READS IT           READS IT            READS IT            READS IT
+2 The same, and the old key is deleted after the alarm    READS IT           READS IT            READS IT            READS IT
+3 The vendor must come from its own address               out                out                 READS IT            READS IT
+4 Unused for 90 days means off                            out                READS IT            out                 out
+5 Nobody can make a new key                               READS IT           READS IT            READS IT            out
+6 Numbers 3, 4 and 5 together                             out                out                 out                 out
