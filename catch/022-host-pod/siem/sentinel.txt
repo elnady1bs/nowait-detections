@@ -1,0 +1,6 @@
+// Written by hand. The converted query put the field name in quotation marks, so its check was always true. Not run in Sentinel.
+AKSAudit
+| where Verb == "create" and toint(ResponseStatus.code) == 201
+| extend Verdict = tostring(Annotations["pod-security.kubernetes.io/audit-violations"])
+| where isnotempty(Verdict)
+| project TimeGenerated, Namespace = tostring(ObjectRef.namespace), Kind = tostring(ObjectRef.resource), Name = tostring(ObjectRef.name), User, Verdict

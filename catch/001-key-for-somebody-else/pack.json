@@ -1,0 +1,137 @@
+{
+ "no": 1,
+ "slug": "key-for-somebody-else",
+ "title": "The Key Had Another Name on It",
+ "technique": [
+  "T1098.001"
+ ],
+ "review": "2027-06-29",
+ "log": "cloudtrail",
+ "rules": [
+  [
+   "v1",
+   "history/v1.yml",
+   "every new key"
+  ],
+  [
+   "v2",
+   "history/v2.yml",
+   "a user, and another name"
+  ],
+  [
+   "v3",
+   "rule.yml",
+   "any caller, another name, really made"
+  ]
+ ],
+ "hunt": {
+  "question": "Who made an access key for somebody else in the last 90 days, and did that person ask for it?",
+  "how": [
+   "Take every CreateAccessKey event where the name in the request is not the name of the caller. Include callers that work through a role.",
+   "Group them by caller. Most companies have two or three callers who do this as their job.",
+   "For the rest, ask the person whose name is on the key. Do not ask the caller first."
+  ],
+  "normal": "A few keys a month, made by the same few people or by one pipeline, for service users with known names.",
+  "strange": "A caller who never did it before. A key for a user with more rights than the caller. Two keys for one user within minutes."
+ },
+ "triage": [
+  "Whose name is on the key, and does that person know about it?",
+  "Which rights does that user have that the caller does not have?",
+  "Was the key used? Search for its id in the log, and look at the address and the program.",
+  "What did the caller do in the hour before? Look for lists of users and policies.",
+  "Turn the key off before you delete it. Then the log still tells you who tries to use it."
+ ],
+ "source": {
+  "need": "CloudTrail management events. They are recorded without any setup, and you can search 90 days in Event history.",
+  "on": "A trail, or another copy that leaves the account, because 90 days are over before most investigations begin.",
+  "trap": "IAM events are written in US East (N. Virginia), wherever you work. In another region the search is empty and looks like good news.",
+  "cost": "The first copy of management events in a trail costs nothing at AWS. Storage and your SIEM cost money.",
+  "check": "Make a key for a test user, wait 15 minutes, and search for it. Write down how long it took."
+ },
+ "safe": [
+  "Make a test user with no rights at all.",
+  "From your own user, make an access key for the test user.",
+  "Wait for the alert, and write down the minutes.",
+  "Turn the key off, then delete the key and the user."
+ ],
+ "noise": [
+  {
+   "what": "An administrator makes a key for a service from the console, through an admin role",
+   "do": "List the people who may do it. Alert on everyone else."
+  },
+  {
+   "what": "A pipeline that replaces old keys",
+   "do": "Allow the one role, and only for users whose name starts with your prefix for services."
+  },
+  {
+   "what": "A test tool, such as Atomic Red Team",
+   "do": "Allow it for the days of the test, with an end date."
+  }
+ ],
+ "evades": [
+  {
+   "what": "He makes a key for himself",
+   "why": "The name is his own, or it is missing. The rule skips it on purpose.",
+   "next": "A second rule: a new key for a user who already has one.",
+   "seen": "cloudtrail.jsonl",
+   "ids": "a key for himself"
+  },
+  {
+   "what": "He sets a password and not a key",
+   "why": "The event has another name: CreateLoginProfile or UpdateLoginProfile.",
+   "next": "The same question for these two events.",
+   "seen": "cloudtrail.jsonl",
+   "ids": "a password for somebody else"
+  },
+  {
+   "what": "He tries and is refused",
+   "why": "The rule only wants keys that were really made.",
+   "next": "A quiet report: who was refused, more than twice in a day.",
+   "seen": "cloudtrail.jsonl",
+   "ids": "refused: AccessDenied"
+  }
+ ],
+ "card": [
+  [
+   "Search for all new keys of the last week",
+   "A list, and nobody is surprised by it"
+  ],
+  [
+   "Make a key for a test user",
+   "An alert within 20 minutes, with both names"
+  ],
+  [
+   "Make a key for yourself",
+   "No alert, and you know why"
+  ],
+  [
+   "Do the first one again through a role",
+   "The same alert"
+  ],
+  [
+   "Turn the key off",
+   "The person on call can do it alone"
+  ]
+ ],
+ "evidence": {
+  "label": "Public dataset",
+  "source": "splunk/attack_data, T1078, aws_createaccesskey, aws_createloginprofile and aws_updateloginprofile",
+  "url": "https://github.com/splunk/attack_data/tree/5950536c6392deaf5332da997ce41c48f4ac4e05/datasets/attack_techniques/T1078/aws_createaccesskey",
+  "licence": "Apache 2.0",
+  "commit": "5950536c6392deaf5332da997ce41c48f4ac4e05",
+  "changes": "We removed copies of the same event, eight events about encryption keys and the sign-ins. We kept the fields that the rules read. Names of people, addresses, account numbers and key ids are replaced.",
+  "files": [
+   {
+    "name": "cloudtrail.jsonl",
+    "sha256": "9f996f9ead10413d59b8a79608026fe92699c0857bc23f8960afe7deab76f5aa",
+    "lines": 58
+   }
+  ]
+ },
+ "folder": "catch/001-key-for-somebody-else",
+ "hand": [
+  "elastic",
+  "sentinel",
+  "splunk"
+ ]
+}

@@ -1,0 +1,151 @@
+{
+ "no": 22,
+ "slug": "host-pod",
+ "title": "The Pod That Asked for the Host",
+ "technique": [
+  "T1610",
+  "T1611"
+ ],
+ "review": "2027-06-29",
+ "log": "audit",
+ "rules": [
+  [
+   "v1",
+   "history/v1.yml",
+   "privileged, in a pod"
+  ],
+  [
+   "v2",
+   "history/v2.yml",
+   "five ways to ask, in a pod"
+  ],
+  [
+   "v3",
+   "rule.yml",
+   "the verdict of the API server"
+  ]
+ ],
+ "hunt": {
+  "question": "Which workloads broke the baseline in the last 30 days, and who let them in?",
+  "how": [
+   "Put the label pod-security.kubernetes.io/audit=baseline on every namespace that has no rule. It refuses nothing.",
+   "Wait for a week of normal work.",
+   "Take every event with the annotation audit-violations. Group by namespace, then by account.",
+   "For each line, find an owner or take the workload away."
+  ],
+  "normal": "The same few agents for logs, storage and network, each time a node or a version changes.",
+  "strange": "A pod that a person started with kubectl. A name such as debug or test. A namespace that has no agent."
+ },
+ "triage": [
+  "Was it accepted? Look at the code: 201 is in, 403 is a try.",
+  "Who asked: a person, a pipeline, or the account of a pod?",
+  "What does it want: the disk, the processes, or everything? The annotation says it in one sentence.",
+  "On which node did it start, and which other pods are there?",
+  "What else did this account create in the last hour?"
+ ],
+ "source": {
+  "need": "The audit log of the API server. Our rule works at the smallest useful level, Metadata.",
+  "on": "At a cloud provider, the audit log is a setting for the cluster, and it is often off. The label on the namespace is a second switch.",
+  "trap": "Without the label, the annotation is not written. The rule is silent and the dashboard is green.",
+  "cost": "Level Metadata writes much less than level Request. Reading events are most of the volume, so leave them out first.",
+  "check": "Send the test pod below as a real request in a test namespace, and look for the annotation."
+ },
+ "safe": [
+  "Make a namespace for the test, with the audit label and no enforce label.",
+  "Create a pod that mounts /tmp of the node and uses an image that does not exist. It is accepted and never starts.",
+  "Wait for the alert, and write down the minutes.",
+  "Delete the namespace."
+ ],
+ "noise": [
+  {
+   "what": "A log agent with a folder of the node",
+   "do": "Allow this account, in this namespace, with this name."
+  },
+  {
+   "what": "A storage or network driver that is privileged",
+   "do": "The same. Look at it again when the version changes."
+  }
+ ],
+ "evades": [
+  {
+   "what": "A namespace without the label",
+   "why": "No label, no annotation.",
+   "next": "A nightly list of namespaces without it. An alert when somebody takes the label away.",
+   "seen": "request-no-label.jsonl",
+   "ids": "privileged"
+  },
+  {
+   "what": "An exempt user or namespace",
+   "why": "The API server does not judge them at all. It writes the annotation “exempt” instead.",
+   "next": "Look for that annotation, and keep the list of exempt names very short."
+  },
+  {
+   "what": "A pod that never passes the API server",
+   "why": "Somebody who is on the node can put a file into the folder for static pods.",
+   "next": "Watch that folder on the node."
+  },
+  {
+   "what": "A refused try",
+   "why": "The rule wants accepted requests.",
+   "next": "A quiet report of 403 answers, by account.",
+   "seen": "request-label.jsonl",
+   "ids": "privileged, in the namespace with the rule"
+  }
+ ],
+ "card": [
+  [
+   "List the namespaces without an audit label",
+   "None, or each one has a reason"
+  ],
+  [
+   "Create the test pod in a test namespace",
+   "An alert with the namespace and the account"
+  ],
+  [
+   "Put the same pod inside a Deployment",
+   "The same alert"
+  ],
+  [
+   "Create an ordinary pod",
+   "Silence"
+  ],
+  [
+   "Take the label away",
+   "A second alert: somebody changed the namespace"
+  ]
+ ],
+ "evidence": {
+  "label": "Recorded in our lab",
+  "source": "A real Kubernetes API server, v1.38.0, on one machine and without a node",
+  "url": "https://github.com/elnady1bs/nowait-detections/blob/main/catch/022-host-pod/record.py",
+  "licence": "MIT",
+  "commit": "",
+  "changes": "The same twelve requests, sent four times. No pod ever started, because there is no node. No controller ran, so a Deployment made no pods.",
+  "files": [
+   {
+    "name": "request-label.jsonl",
+    "sha256": "1337ba2eb8948c5d1c889f47a65b052094083f8e281b4d2dc3d275f0ed2251c0",
+    "lines": 12
+   },
+   {
+    "name": "request-no-label.jsonl",
+    "sha256": "179715929f14716be4b615e46bd7868df3aeebc6404b2dbce541f984cad498cd",
+    "lines": 12
+   },
+   {
+    "name": "metadata-label.jsonl",
+    "sha256": "e1b3766b76e4ca169244540983cbd42b4971c4b16fffb076af1a24fe85861ed5",
+    "lines": 12
+   },
+   {
+    "name": "metadata-no-label.jsonl",
+    "sha256": "9ce5f090b9c14e6d8fbd782c5c0ea389a06a834b999036432baf2dc950816e6b",
+    "lines": 12
+   }
+  ]
+ },
+ "folder": "catch/022-host-pod",
+ "hand": [
+  "sentinel"
+ ]
+}
