@@ -1,0 +1,11 @@
+// Microsoft Sentinel. A person said yes to an app, and the app may now read mail, files or chats. New apps and apps with few users come first. Not tested on live data yet.
+let Root = dynamic(["Mail.", "MailboxSettings.", "Contacts.", "People.", "Files.", "Notes.", "Sites.", "Chat.", "EWS.", "EAS.", "IMAP.", "POP.", "full_access", "user_impersonation", "Directory.AccessAsUser"]);
+let Yes = AuditLogs | where TimeGenerated > ago(90d) and OperationName =~ "Consent to application" and Result =~ "success"
+| mv-expand P = TargetResources[0].modifiedProperties
+| extend Name = tostring(P.displayName), New = tostring(P.newValue)
+| summarize Said = take_anyif(New, Name == "ConsentAction.Permissions"), Admin = take_anyif(New, Name == "ConsentContext.IsAdminConsent"), Reason = take_anyif(New, Name == "ConsentAction.Reason") by TimeGenerated, CorrelationId, Person = tostring(InitiatedBy.user.userPrincipalName), Address = tostring(InitiatedBy.user.ipAddress), App = tostring(TargetResources[0].displayName), AppObject = tostring(TargetResources[0].id)
+| extend After = tostring(split(Said, "=>")[1]);
+Yes | summarize People = dcount(Person), FirstYes = min(TimeGenerated) by AppObject
+| join kind=inner (Yes | where TimeGenerated > ago(1d) and After has_any (Root)) on AppObject
+| project TimeGenerated, Person, Address, App, AppObject, People, FirstYes, Admin, Offline = After has "offline_access", MicrosoftSaysRisky = Reason has "Risky application", After
+| order by MicrosoftSaysRisky desc, People asc, TimeGenerated desc

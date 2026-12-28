@@ -14,6 +14,8 @@ Every attack story on [No, Wait.](https://nowaitsec.com) ends with something you
 | What can a new branch reach in our build? | [`build_reach.py`](hunting/build_reach.py) | Python, Git, PyYAML |
 | Who can borrow this AWS role from GitHub? | [`aws_trust_check.py`](hunting/aws_trust_check.py) | Python, the policy as a file |
 | Did one of our bots suddenly write with another address? | [`bot_new_email.py`](hunting/bot_new_email.py) | Python, Git |
+| Which strange apps did our people let into their mail? | [`app_yes_list.py`](hunting/app_yes_list.py) | Python, two exports of Microsoft Graph |
+| Who in our company may let a strange app in? | [`who_may_say_yes.py`](policy/who_may_say_yes.py) | Python, two settings as files |
 | Which tokens of our cluster never end, and who still uses them? | [`old_tokens.py`](hunting/old_tokens.py) | Python, one list with kubectl, without any token in it |
 | Who carries which token, and did one leave the house? | [`token_story.py`](hunting/token_story.py) | Python, the Kubernetes audit log |
 | If a thief sits in one program, which others answer him? | [`open_inside.py`](hunting/open_inside.py) | Python, one export with kubectl |
@@ -66,6 +68,24 @@ Both pictures show real output from a small test repository and a policy that we
 ## Everything in here
 
 <details open>
+<summary><b>Pack 12: The Consent That Outlived the Password</b></summary>
+
+He got a new password, and the app kept reading. [Read the story](https://nowaitsec.com/paths/consent-that-outlived-the-password/).
+
+| File | What it does | State |
+|---|---|---|
+| [`hunting/app_yes_list.py`](hunting/app_yes_list.py) | Lists the apps from outside that people said yes to, what they may read, and how strange they are. Finds names that are written with other letters | Unit tests with sample exports |
+| [`policy/who_may_say_yes.py`](policy/who_may_say_yes.py) | Reads two settings and says who may let a new app in, and if anybody gets the questions | Unit tests with sample settings |
+| [`policy/user_consent_low.example.json`](policy/user_consent_low.example.json) | The setting: only checked publishers, only small rights | From the documentation of Microsoft, not tried in a tenant |
+| [`kql/entra_new_app_may_read_mail.kql`](kql/entra_new_app_may_read_mail.kql) | A person said yes to an app that may read mail or files. New apps first | Not tested on live data |
+| [`kql/graph_app_reads_after_new_password.kql`](kql/graph_app_reads_after_new_password.kql) | An app still reads an hour after the new password | Not tested on live data |
+| [`sigma/entra_person_lets_app_read_mail.yml`](sigma/entra_person_lets_app_read_mail.yml) | The first query as a rule. T1671, medium | Sample events |
+| [`sigma/entra_rule_for_yes_is_changed.yml`](sigma/entra_rule_for_yes_is_changed.yml) | Somebody changes who may say yes. T1671, high | Sample events |
+| [`lab/consent-model/`](lab/consent-model) | A model of the rules that Microsoft writes down: what ends the access of an app, and what only looks like it | Run, results in the folder. It is a model, not a test of Entra ID |
+
+</details>
+
+<details>
 <summary><b>Pack 11: The Token Every Pod Carried</b></summary>
 
 The pod asked for an hour. It got a year, and any address could use it. [Read the story](https://nowaitsec.com/paths/token-every-pod-carried/).
