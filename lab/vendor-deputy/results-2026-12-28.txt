@@ -1,0 +1,31 @@
+The vendor role without a secret word
+=====================================
+
+An attacker tries to reach your account through the shared vendor.
+
+Confused deputy, no ExternalId, no principal pin:
+    assumed (attacker): yes
+    <-- the role was assumed
+    -> ATTACKER IN YOUR ACCOUNT
+
+ExternalId required (vendor can't present yours for the attacker):
+    assumed (attacker): no
+    <-- the ExternalId condition refused a request that could not present your word
+    -> blocked
+
+Direct assume from the attacker's account, principal pinned:
+    assumed (attacker): no
+    <-- the principal pin denied an assume from a non-vendor account
+    -> blocked
+
+The real vendor acting for you, with your ExternalId:
+    assumed (you): yes
+    <-- the role was assumed
+    -> legitimate access
+
+Reading it
+-------------------------------------
+Requiring an ExternalId stops the confused deputy: the vendor cannot
+present your secret word for someone else's request. Pinning the
+principal stops a direct assume from another account. The real vendor,
+with your ExternalId, still gets in; only the attacker is blocked.

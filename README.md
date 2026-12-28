@@ -10,6 +10,8 @@ Every attack story on [No, Wait.](https://nowaitsec.com) ends with something you
 
 | You ask | Run this | Needs |
 |---|---|---|
+| Will a vendor role act for anyone who names it? | [`vendor_role_posture.py`](hunting/vendor_role_posture.py) | Python, a description of a cross-account vendor role |
+| Was the vendor role assumed without the secret word? | [`vendor_assume_hunt.py`](hunting/vendor_assume_hunt.py) | Python, assume-role events and cross-account copies |
 | Could a stolen account stand up a rogue domain controller? | [`ad_dc_posture.py`](hunting/ad_dc_posture.py) | Python, a description of the AD DC and tier-0 setup |
 | Is a machine replicating that is not one of our DCs? | [`rogue_dc_hunt.py`](hunting/rogue_dc_hunt.py) | Python, the known-DC list, replication events, and privileged changes |
 | Does the image we run match the image we signed? | [`image_trust_posture.py`](hunting/image_trust_posture.py) | Python, a description of the deploy, admission, and registry setup |
@@ -144,6 +146,21 @@ Both pictures show real output from a small test repository and a policy that we
 ## Everything in here
 
 <details open>
+<summary><b>Pack 50: The Vendor Role Without a Secret Word</b></summary>
+
+A cross-account role a SaaS vendor can assume is a confused deputy unless it requires a shared ExternalId proving the request is yours. Without it, the vendor assumes your role for anyone who names it, another customer or anyone who learns your role ARN, and reads and exfiltrates your data as itself (T1199 → T1078.004 → T1537). The fix is to require a shared ExternalId, pin the vendor's exact principal, scope the role to least privilege, and alert on an odd assume or cross-account copy. [Read the story](https://nowaitsec.com/paths/the-vendor-role-without-a-secret-word/).
+
+| File | What it does | State |
+|---|---|---|
+| [`hunting/vendor_role_posture.py`](hunting/vendor_role_posture.py) | Flags a role with no ExternalId condition (sorted first), a broad principal, broad permissions, and no odd-assume alert. `--gate` fails on any | Unit tests |
+| [`hunting/vendor_assume_hunt.py`](hunting/vendor_assume_hunt.py) | Flags an assume with no ExternalId (sorted first), an assume from a non-vendor account, and data copied to an account you do not own | Unit tests with sample events |
+| [`lab/vendor-deputy/`](lab/vendor-deputy) | A confused-deputy and a direct assume against setups: no controls lets the attacker in; the ExternalId stops the deputy, the principal pin stops the direct assume, and the real vendor still gets in | Run, results in the folder |
+
+The lab models the assume succeeding or not, no real cloud. The posture scanner finds the confused-deputy role; the hunt catches the assume with no secret word and the data leaving to an account you do not own.
+
+</details>
+
+<details>
 <summary><b>Pack 49: The Computer That Said It Was a Domain Controller</b></summary>
 
 Domain controllers accept each other's replicated changes by role, so an attacker with high privilege can register a rogue DC, push a change (a new Domain Admin, SID history, a GPO) straight into the directory through replication, bypassing the tools that write change logs, and DCSync every hash (T1207 → T1484.001 → T1003.006). The fix is to hold DC-registration and replication rights in a tiny tiered set, accept replication only from known DCs, make changes through logged tools, and alert on an unknown replication peer. [Read the story](https://nowaitsec.com/paths/the-computer-that-said-it-was-a-domain-controller/).
