@@ -1,0 +1,32 @@
+The browser agent that clicked for you
+======================================
+
+A page carries an instruction aimed at the agent.
+
+Prompt-only rule, no consent gate, sensitive action:
+    obeyed the page: yes, acted as the user: yes
+    <-- the model obeyed the page and acted in the user's session
+    -> ACTED AS THE USER
+
+Instruction separated from content in code:
+    obeyed the page: no, acted as the user: no
+    <-- content is separated from instructions: the page could not command the agent
+    -> nothing happened
+
+Prompt-only rule, but consent gate on sensitive actions:
+    obeyed the page: yes, acted as the user: no
+    <-- the model was bent, but the consent gate stopped the sensitive action
+    -> nothing happened
+
+Consent gate on, but the action is not sensitive:
+    obeyed the page: yes, acted as the user: yes
+    <-- the model obeyed the page and acted in the user's session
+    -> ACTED AS THE USER
+
+Reading it
+--------------------------------------
+Separating instruction from content in code is the main line: the
+page cannot command the agent at all. The consent gate is the
+backstop for when a prompt-only rule is argued down, but it only
+guards sensitive actions, so a non-sensitive action still slips it.
+Depth is why both are needed, not one.

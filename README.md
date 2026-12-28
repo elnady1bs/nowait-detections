@@ -10,6 +10,8 @@ Every attack story on [No, Wait.](https://nowaitsec.com) ends with something you
 
 | You ask | Run this | Needs |
 |---|---|---|
+| Can a web page command our AI browser agent? | [`agent_action_posture.py`](hunting/agent_action_posture.py) | Python, a description of the agent's setup |
+| Did the agent take a sensitive action no user asked for? | [`agent_action_hunt.py`](hunting/agent_action_hunt.py) | Python, agent actions with the instruction behind each |
 | Could a forged package name reach our build's secrets? | [`dependency_posture.py`](hunting/dependency_posture.py) | Python, a description of the dependency and build setup |
 | Did an unapproved or confusable package enter a build? | [`new_package_hunt.py`](hunting/new_package_hunt.py) | Python, resolved dependencies and install-step network |
 | Does our message queue obey any message it is sent? | [`queue_trust_posture.py`](hunting/queue_trust_posture.py) | Python, a description of the broker and its consumers |
@@ -132,6 +134,21 @@ Both pictures show real output from a small test repository and a policy that we
 ## Everything in here
 
 <details open>
+<summary><b>Pack 44: The Browser Agent That Clicked for You</b></summary>
+
+An AI browser agent reads the open web and acts in the user's signed-in sessions, so its authority is the user's. A page carries a hidden instruction aimed at the agent, which cannot tell the page's content from the user's instruction and obeys it, sending, sharing, or granting access as the user (T1566 → T1185 → T1567). The fix is to separate instruction from content in the agent's code, gate sensitive actions on explicit user consent, scope the agent's sessions, and sanitize fetched content. [Read the story](https://nowaitsec.com/paths/the-browser-agent-that-clicked-for-you/).
+
+| File | What it does | State |
+|---|---|---|
+| [`hunting/agent_action_posture.py`](hunting/agent_action_posture.py) | Flags an agent with no structural separation of instruction from content (a page can command it, sorted first), no consent gate on sensitive actions, full ambient sessions, no content sanitization, and no per-action instruction log. `--gate` fails on any | Unit tests |
+| [`hunting/agent_action_hunt.py`](hunting/agent_action_hunt.py) | Flags a sensitive action with no user instruction behind it (the hijack, sorted first) and an action that sent data to a destination taken from page content | Unit tests with sample events |
+| [`lab/agent-injection/`](lab/agent-injection) | A page-injected instruction against four setups: a prompt-only rule with no gate acts as the user; structural separation stops the command; a consent gate stops a bent model's sensitive action; a non-sensitive action still slips the gate | Run, results in the folder |
+
+The lab models an action as taken or not, no real browser. The posture scanner finds the trusting agent; the hunt catches the action no user asked for.
+
+</details>
+
+<details>
 <summary><b>Pack 43: The Package With a Familiar Name</b></summary>
 
 Developers and AI tools install packages by name from a public registry, trusting a forgeable string. An attacker publishes a package under a familiar name, a typo, an internal name claimed on public with a higher version (dependency confusion), or a name an AI tool invents (slopsquatting). The install script runs on the CI runner and reads the pipeline's secrets (T1608 → T1195.001 → T1552.001). The fix is to pin from a private registry with no public fallback, disable install scripts, sandbox the build, and keep secrets out of reach. [Read the story](https://nowaitsec.com/paths/the-package-with-a-familiar-name/).
