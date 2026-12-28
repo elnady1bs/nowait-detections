@@ -1,0 +1,31 @@
+The VM that could read the vault
+================================
+
+An attacker has reached the VM and tries to reach the vault.
+
+Old metadata (request-only), wildcard role:
+    token minted: yes, secrets read: all
+    <-- wildcard role: the token reads every secret in the vault
+    -> WHOLE VAULT STOLEN
+
+IMDSv2 required, wildcard role:
+    token minted: no, secrets read: none
+    <-- IMDSv2 required: the SSRF could not mint a token
+    -> bounded or nothing
+
+Old metadata, role scoped to named secrets:
+    token minted: yes, secrets read: one
+    <-- scoped role: the token reads only the workload's one secret
+    -> bounded or nothing
+
+IMDSv2 required and role scoped:
+    token minted: no, secrets read: none
+    <-- IMDSv2 required: the SSRF could not mint a token
+    -> bounded or nothing
+
+Reading it
+--------------------------------
+IMDSv2 stops the SSRF from minting the token: no token, no read. A
+scoped role bounds the read to the one secret the workload uses, so
+even a stolen token is not the vault. Either layer alone prevents the
+full breach; both together leave the attacker with nothing.

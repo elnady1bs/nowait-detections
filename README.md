@@ -10,6 +10,8 @@ Every attack story on [No, Wait.](https://nowaitsec.com) ends with something you
 
 | You ask | Run this | Needs |
 |---|---|---|
+| Could one stolen VM token read our whole vault? | [`vault_identity_posture.py`](hunting/vault_identity_posture.py) | Python, a description of the VM identity's setup |
+| Did a VM read a secret it never reads, or many at once? | [`vault_read_hunt.py`](hunting/vault_read_hunt.py) | Python, a per-identity baseline and the vault reads seen |
 | Can a web page command our AI browser agent? | [`agent_action_posture.py`](hunting/agent_action_posture.py) | Python, a description of the agent's setup |
 | Did the agent take a sensitive action no user asked for? | [`agent_action_hunt.py`](hunting/agent_action_hunt.py) | Python, agent actions with the instruction behind each |
 | Could a forged package name reach our build's secrets? | [`dependency_posture.py`](hunting/dependency_posture.py) | Python, a description of the dependency and build setup |
@@ -134,6 +136,21 @@ Both pictures show real output from a small test repository and a policy that we
 ## Everything in here
 
 <details open>
+<summary><b>Pack 45: The VM That Could Read the Vault</b></summary>
+
+A cloud VM has an identity (an IAM role or managed identity) that reads a secret from the vault without a password. That identity is often granted read on the whole vault, so an attacker who reaches the box and asks the metadata address for the VM's token can read every secret, not the one the service uses (T1190 → T1552.005 → T1555.006). The fix is to scope the identity to its named secrets, require IMDSv2 so an SSRF cannot mint the token, keep secrets short-lived, and alert on broad reads. [Read the story](https://nowaitsec.com/paths/the-vm-that-could-read-the-vault/).
+
+| File | What it does | State |
+|---|---|---|
+| [`hunting/vault_identity_posture.py`](hunting/vault_identity_posture.py) | Flags a wildcard vault grant (the blast radius, sorted first), a metadata service that is not IMDSv2-only, long-lived secrets, and no per-identity read alert. `--gate` fails on any | Unit tests |
+| [`hunting/vault_read_hunt.py`](hunting/vault_read_hunt.py) | Flags a read of a secret outside an identity's normal set (sorted first), a read count above its baseline, and a metadata call from an unexpected caller | Unit tests with sample events |
+| [`lab/vm-vault/`](lab/vm-vault) | An SSRF-to-vault chain against four setups: old metadata with a wildcard role drains the vault; IMDSv2 stops the token; a scoped role bounds the read to one secret; both together leave nothing | Run, results in the folder |
+
+The lab models token theft and the read as reached or refused, no real cloud. The posture scanner finds the over-broad identity; the hunt catches the read that does not fit the identity's baseline.
+
+</details>
+
+<details>
 <summary><b>Pack 44: The Browser Agent That Clicked for You</b></summary>
 
 An AI browser agent reads the open web and acts in the user's signed-in sessions, so its authority is the user's. A page carries a hidden instruction aimed at the agent, which cannot tell the page's content from the user's instruction and obeys it, sending, sharing, or granting access as the user (T1566 → T1185 → T1567). The fix is to separate instruction from content in the agent's code, gate sensitive actions on explicit user consent, scope the agent's sessions, and sanitize fetched content. [Read the story](https://nowaitsec.com/paths/the-browser-agent-that-clicked-for-you/).
