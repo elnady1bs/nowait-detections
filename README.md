@@ -10,6 +10,8 @@ Every attack story on [No, Wait.](https://nowaitsec.com) ends with something you
 
 | You ask | Run this | Needs |
 |---|---|---|
+| Which of our chatbot's tools could an injection turn against us? | [`bot_tool_inventory.py`](hunting/bot_tool_inventory.py) | Python, the bot's tool definitions as JSON |
+| Did an injection drive the bot across many customers or change without approval? | [`bot_tool_calls_hunt.py`](hunting/bot_tool_calls_hunt.py) | Python, the bot's tool-call log |
 | Which of our VMs run as a default service account that holds Editor? | [`default_sa_editor.py`](hunting/default_sa_editor.py) | Python, your project IAM and VM configs as JSON |
 | Did a VM's token enumerate the project and make a new key? | [`project_takeover_hunt.py`](hunting/project_takeover_hunt.py) | Python, a cloud audit log |
 | Which policies can pass any role to a service? | [`passrole_scope.py`](hunting/passrole_scope.py) | Python, your IAM policies as JSON |
@@ -96,6 +98,21 @@ Both pictures show real output from a small test repository and a policy that we
 ## Everything in here
 
 <details open>
+<summary><b>Pack 26: The Tool the Chatbot Should Not Have</b></summary>
+
+A support chatbot given tools that can change, delete and send customer records, reaching the data as one generic high-privileged identity with no human approval, is excessive agency (OWASP LLM06:2025). An instruction injected into content the bot reads, a ticket, a note, a review, drives the tool to pull, rewrite and leak accounts. You cannot reliably stop the injection, so you shrink the tool: read-only, scoped to the asking user, human approval on high-impact actions, narrow tools. [Read the story](https://nowaitsec.com/paths/tool-the-chatbot-should-not-have/).
+
+| File | What it does | State |
+|---|---|---|
+| [`hunting/bot_tool_inventory.py`](hunting/bot_tool_inventory.py) | Reads a bot's tool definitions and flags excessive agency: tools that can change/delete/send, use a generic high-privileged identity, are open-ended, or are high-impact with no approval. `--gate` fails on the dangerous shape | Unit tests |
+| [`hunting/bot_tool_calls_hunt.py`](hunting/bot_tool_calls_hunt.py) | Reads the tool-call log and flags a conversation touching many customers and a high-impact action with no approval | Unit tests with sample events |
+| [`lab/chatbot-tool/`](lab/chatbot-tool) | The same obeyed injection against three tool setups: read+write on a generic identity owns every account; read-only scoped to the user is a dead end; a human-approval gate stops the change and send | Run, results in the folder |
+
+The lab models the tools and accounts with no real model or database. The tool inventory is the control; the tool-call hunt catches an injection acting as it runs.
+
+</details>
+
+<details>
 <summary><b>Pack 25: The Default Account With Editor Rights</b></summary>
 
 In Google Cloud a VM that names no service account is attached the Compute Engine default service account, and (without the org policy) that account holds roles/editor on the whole project. A web bug on one such VM reads the account's token from the metadata server at 169.254.169.254 and owns the project. The fix is the org policy that blocks the automatic Editor grant, a named least-privilege account per workload, and keeping workload code off the metadata endpoint. [Read the story](https://nowaitsec.com/paths/the-default-account-with-editor-rights/).
