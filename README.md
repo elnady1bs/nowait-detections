@@ -14,6 +14,8 @@ Every attack story on [No, Wait.](https://nowaitsec.com) ends with something you
 | What can a new branch reach in our build? | [`build_reach.py`](hunting/build_reach.py) | Python, Git, PyYAML |
 | Who can borrow this AWS role from GitHub? | [`aws_trust_check.py`](hunting/aws_trust_check.py) | Python, the policy as a file |
 | Did one of our bots suddenly write with another address? | [`bot_new_email.py`](hunting/bot_new_email.py) | Python, Git |
+| Does an AWS role trust a whole GitHub org instead of one repo? | [`role_trust_is_scoped.py`](policy/role_trust_is_scoped.py) | Python, the role's trust policy as a file |
+| Which GitHub repos have actually borrowed our roles? | [`who_assumed_the_role.py`](hunting/who_assumed_the_role.py) | Python, CloudTrail events |
 | Which of our service accounts would fall to Kerberoasting first? | [`weak_service_accounts.py`](hunting/weak_service_accounts.py) | Python, an export of accounts that have an SPN |
 | Did one account ask for a crowd of service tickets at once? | [`roast_bursts.py`](hunting/roast_bursts.py) | Python, the domain controller's 4769 events |
 | Did anybody touch our trap service account? | [`honeypot_spn.py`](policy/honeypot_spn.py) | Python, the 4769 events and your trap's name |
@@ -74,6 +76,21 @@ Both pictures show real output from a small test repository and a policy that we
 ## Everything in here
 
 <details open>
+<summary><b>Pack 15: The Role Any Repository Could Take</b></summary>
+
+The audience is the same for every AWS customer, so the subject is the whole lock. Miss it, and any repository on GitHub can mint credentials. [Read the story](https://nowaitsec.com/paths/role-any-repository-could-take/).
+
+| File | What it does | State |
+|---|---|---|
+| [`policy/role_trust_is_scoped.py`](policy/role_trust_is_scoped.py) | Reads a role trust policy and fails when the GitHub subject is missing (any repo on GitHub), org-wide (`repo:org/*`, any repo in the org), or branch-wide (`:*`). `--gate` exits 1 for CI | Unit tests |
+| [`hunting/who_assumed_the_role.py`](hunting/who_assumed_the_role.py) | Reads CloudTrail `AssumeRoleWithWebIdentity` events and lists, per role, which repositories borrowed it, flagging the ones not on your allow-list | Unit tests with sample events |
+| [`lab/role-any-repo/`](lab/role-any-repo) | Builds the same role five ways (aud-only, org-wildcard, branch-wildcard, scoped, immutable ids), runs the gate on each, and asks a spoof repo whether its token would be accepted | Run, results in the folder |
+
+It extends [`hunting/aws_trust_check.py`](hunting/aws_trust_check.py) from pack 3, which tries tokens against a policy; this pack lints the policy itself.
+
+</details>
+
+<details>
 <summary><b>Pack 14: Every User Could Ask for That Password</b></summary>
 
 Any normal user can ask for a service account's ticket and crack it at home. The faster the encryption and the shorter the password, the faster it falls. [Read the story](https://nowaitsec.com/paths/every-user-could-ask-for-that-password/).
