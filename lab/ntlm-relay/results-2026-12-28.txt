@@ -1,0 +1,27 @@
+One relay, and the domain was gone
+========================================
+
+The attacker captures a privileged NTLM sign-in and relays it to the directory.
+
+LLMNR on, directory unsigned, replication spread:
+    relayed: yes, hashes dumped: 5000  <-- granted replication and ran DCSync: whole domain dumped
+    -> DOMAIN GONE
+
+Directory signed (SMB signing + LDAP channel binding):
+    relayed: no, hashes dumped: 0  <-- relay refused: session not bound to the real client
+    -> held
+
+Replication rights on domain controllers only:
+    relayed: yes, hashes dumped: 0  <-- relay landed, but could not grant replication (DCs only)
+    -> held
+
+Directory signed AND replication on DCs only:
+    relayed: no, hashes dumped: 0  <-- relay refused: session not bound to the real client
+    -> held
+
+Reading it
+----------------------------------------
+The sign-in was captured every time. Signing refused the relay at
+the directory, whoever was caught. Replication-on-DCs-only blocked
+the domain-wide dump but let the relay land. Sign the directory
+and kill the broadcast first; restrict replication to cap the prize.

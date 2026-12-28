@@ -1,0 +1,23 @@
+The queue that believed every message
+======================================
+
+An attacker publishes a forged 'grant admin' message to the queue.
+
+Open broker, consumer checks shape only:
+    -> OBEYED (forged action performed)  <-- consumer obeyed a well-formed forged message
+
+Broker authenticates producers:
+    -> refused  <-- broker refused the unauthenticated producer: cannot publish
+
+Open broker, but consumer verifies the producer:
+    -> refused  <-- consumer rejected a message with no verified producer
+
+Open broker, consumer authorizes the action:
+    -> refused  <-- consumer refused: the producer was not authorized for the action
+
+Reading it
+--------------------------------------
+Only shape-checking consumers obey the forgery. Authenticating the
+producer at the broker, verifying the producer at the consumer, or
+authorizing the action each refuse it. A well-formed message is not
+authority; verify who sent it and whether they could ask.

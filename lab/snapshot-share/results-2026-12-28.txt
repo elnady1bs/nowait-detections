@@ -1,0 +1,28 @@
+The bucket was private. The backup was not.
+============================================
+
+A weak foothold cannot open the locked bucket, so it reaches for a copy.
+
+No controls on the copies:
+    records taken: 1,800,000 of 1,800,000  <-- read the open backup bucket; snapshot shared and restored in the attacker's account
+    -> DATA LEFT
+
+Account-wide Block Public Access:
+    records taken: 900,000 of 1,800,000  <-- backup bucket refused: account Block Public Access; snapshot shared and restored in the attacker's account
+    -> DATA LEFT
+
+Block Public + share only to own accounts:
+    records taken: 0 of 1,800,000  <-- backup bucket refused: account Block Public Access; snapshot share denied: not an approved account
+    -> nothing taken
+
+Block Public + own-key encryption (share lands, key does not):
+    records taken: 0 of 1,800,000  <-- backup bucket refused: account Block Public Access; snapshot shared, but unreadable without the key
+    -> nothing taken
+
+Reading it
+--------------------------------------------
+The locked bucket was never the way in; the copies were. Block Public
+Access closed the open backup. Share-to-own-accounts stopped the
+snapshot going to a stranger. Own-key encryption made a shared
+snapshot a brick. Lock every copy like the source, or the copy is
+the way out.

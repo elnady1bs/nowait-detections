@@ -10,6 +10,26 @@ Every attack story on [No, Wait.](https://nowaitsec.com) ends with something you
 
 | You ask | Run this | Needs |
 |---|---|---|
+| Does our message queue obey any message it is sent? | [`queue_trust_posture.py`](hunting/queue_trust_posture.py) | Python, a description of the broker and its consumers |
+| Did a consumer act on a forged or unauthorized message? | [`forged_message_hunt.py`](hunting/forged_message_hunt.py) | Python, consumed actions with the producer behind each |
+| Could one stolen identity ransom our S3 data? | [`kms_ransomware_posture.py`](hunting/kms_ransomware_posture.py) | Python, a description of identities, the bucket and backups |
+| Is a re-encryption or key-deletion lock-up happening now? | [`reencrypt_hunt.py`](hunting/reencrypt_hunt.py) | Python, S3 and KMS CloudTrail events |
+| Can a user forge a certificate that names the admin (ESC1)? | [`adcs_template_posture.py`](hunting/adcs_template_posture.py) | Python, a description of the AD CS templates and CA |
+| Was a certificate issued whose subject is not its requester? | [`cert_forgery_hunt.py`](hunting/cert_forgery_hunt.py) | Python, AD CS issuance and Kerberos logon events |
+| Is our GitOps repo an unguarded cluster-admin path? | [`gitops_posture.py`](hunting/gitops_posture.py) | Python, a description of the GitOps setup |
+| Did the controller deploy something unapproved or privileged? | [`sync_approval_hunt.py`](hunting/sync_approval_hunt.py) | Python, controller sync events with approval status |
+| Is any admin endpoint open to a normal user? | [`function_authz_posture.py`](hunting/function_authz_posture.py) | Python, a description of the API's routes |
+| Did a non-admin reach an admin function (or self-promote)? | [`role_gap_hunt.py`](hunting/role_gap_hunt.py) | Python, access logs carrying caller and required role |
+| Who are our hidden admins (owners of privileged apps)? | [`app_owner_posture.py`](hunting/app_owner_posture.py) | Python, app registrations with permissions and owners |
+| Did an app owner mint a secret and crown itself? | [`credential_chain_hunt.py`](hunting/credential_chain_hunt.py) | Python, Entra audit and sign-in events |
+| Can one customer's RAG question reach another's data? | [`tenant_filter_posture.py`](hunting/tenant_filter_posture.py) | Python, a description of the retrieval setup |
+| Did a retrieval return or plant a chunk across tenants? | [`cross_tenant_hunt.py`](hunting/cross_tenant_hunt.py) | Python, retrieval events with a source-tenant field |
+| Which pods can become their node (privileged, host-mounting)? | [`pod_privilege_posture.py`](hunting/pod_privilege_posture.py) | Python, pod specs and your exception list |
+| Did a pod escape to a node or spread a privileged DaemonSet? | [`escape_hunt.py`](hunting/escape_hunt.py) | Python, cluster run-time events |
+| Is any copy of our data exposed (public backup, stray share)? | [`backup_posture.py`](hunting/backup_posture.py) | Python, a description of buckets, snapshots and backup keys |
+| Did a snapshot just get shared to an account we do not own? | [`snapshot_share_hunt.py`](hunting/snapshot_share_hunt.py) | Python, account events and your own-accounts list |
+| Can an NTLM relay reach our domain? | [`ad_relay_posture.py`](hunting/ad_relay_posture.py) | Python, a description of the domain's signing, LLMNR and replication rights |
+| Is the relay chain running (poisoning or a non-DC DCSync)? | [`dcsync_hunt.py`](hunting/dcsync_hunt.py) | Python, network and directory events |
 | Which memory entries could be a plant? | [`agent_memory_audit.py`](hunting/agent_memory_audit.py) | Python, a dump of the agent's memory store |
 | Did a planted memory fire? | [`memory_recall_hunt.py`](hunting/memory_recall_hunt.py) | Python, the agent's action log |
 | Which workflows run a fork PR's code with secrets? | [`pwn_request_audit.py`](hunting/pwn_request_audit.py) | Python, each workflow's trigger, checkout and token/secret description |
@@ -110,6 +130,156 @@ Both pictures show real output from a small test repository and a policy that we
 ## Everything in here
 
 <details open>
+<summary><b>Pack 42: The Queue That Believed Every Message</b></summary>
+
+Microservices talk through a message queue, and the consumers act on any message they find: place the order, grant the access, issue the refund. The queue was treated as trusted plumbing, so no consumer checks who produced a message or whether that producer was allowed to ask. Anyone who can publish triggers any action (T1565.002 → T1565). The fix is to authenticate producers at the broker, sign messages, make each consumer authorize the action not just the shape, and record the producer behind every action. [Read the story](https://nowaitsec.com/paths/the-queue-that-believed-every-message/).
+
+| File | What it does | State |
+|---|---|---|
+| [`hunting/queue_trust_posture.py`](hunting/queue_trust_posture.py) | Flags a broker that accepts anonymous producers, a consumer that checks only the message shape (privileged ones first), and actions taken without recording the producer. `--gate` fails on any | Unit tests |
+| [`hunting/forged_message_hunt.py`](hunting/forged_message_hunt.py) | Flags an action taken from a message with no producer, a high-value action from the wrong producer, and a message flood | Unit tests with sample events |
+| [`lab/queue-trust/`](lab/queue-trust) | A forged privileged message against four setups: an open broker with a shape-only consumer obeys it; broker auth, producer verification, or action authorization each refuse it | Run, results in the folder |
+
+The lab models a message as obeyed or refused, no real broker. The posture scanner finds the trusting consumer; the hunt needs the producer recorded on each action, or the forgery is invisible.
+
+</details>
+
+<details>
+<summary><b>Pack 41: The Files Were Locked With Their Own Cloud Key</b></summary>
+
+Cloud ransomware runs no binary: an identity that can both read S3 data and change its encryption re-encrypts the objects under a key the owner does not control, or schedules the current key for deletion, then deletes the versions so there is no rollback (T1486 → T1490). The data sits in the bucket, unreadable. The fix is to split key use from key administration, keep an immutable backup in a separate account, and page on key deletion, which is reversible for days. [Read the story](https://nowaitsec.com/paths/the-files-were-locked-with-their-own-cloud-key/).
+
+| File | What it does | State |
+|---|---|---|
+| [`hunting/kms_ransomware_posture.py`](hunting/kms_ransomware_posture.py) | Flags an identity that can both read the data and destroy or swap its key, plus the absence of an immutable off-reach backup and reliance on same-bucket versioning. `--gate` fails on any | Unit tests |
+| [`hunting/reencrypt_hunt.py`](hunting/reencrypt_hunt.py) | Flags a re-encryption surge under a foreign key, bulk version deletion with versioning suspended, and a key-deletion scheduling (the reversible countdown, sorted first) | Unit tests with sample events |
+| [`lab/cloud-ransomware/`](lab/cloud-ransomware) | The lock-up against four setups: no backup and no cancel loses the data; splitting the key stops the lock; an immutable backup recovers; cancelling the key deletion in time recovers | Run, results in the folder |
+
+The lab models objects as readable or locked, no real cloud. The posture scanner finds the ransomable setup; the hunt catches the slow, loud lock-up in CloudTrail.
+
+</details>
+
+<details>
+<summary><b>Pack 40: The Certificate That Made Anyone an Admin</b></summary>
+
+In AD CS, one template left logon-capable, broadly enrollable, and letting the requester supply the subject name (ESC1) is a master key: a low-privileged user enrols a certificate naming the domain admin, the CA issues it, and PKINIT logs them on as the admin (T1649). A certificate outlives a password, so a reset does not evict it, and stealing the CA key mints certs for anyone forever. The fix is to build the subject from the directory, restrict enrolment, and protect the CA key. [Read the story](https://nowaitsec.com/paths/the-certificate-that-made-anyone-an-admin/).
+
+| File | What it does | State |
+|---|---|---|
+| [`hunting/adcs_template_posture.py`](hunting/adcs_template_posture.py) | Flags ESC1 templates and the ones that let a requester name the subject on a logon cert, plus an exportable CA key and issuance auditing left off. `--gate` fails on any | Unit tests |
+| [`hunting/cert_forgery_hunt.py`](hunting/cert_forgery_hunt.py) | Flags a certificate whose subject is not its requester (minus known enrolment agents), an odd privileged PKINIT logon, and a CA key export | Unit tests with sample events |
+| [`lab/adcs-esc1/`](lab/adcs-esc1) | The enrol-and-use against four setups: ESC1 issues and a password reset does not evict it; revoking the cert does; a fixed template and approval block issuance | Run, results in the folder |
+
+The lab models enrolment as issued or refused, no real CA. The posture scanner finds the dangerous template; the hunt needs issuance auditing on, or the mismatch is invisible.
+
+</details>
+
+<details>
+<summary><b>Pack 39: The Git Repo Was the Real Cluster Admin</b></summary>
+
+GitOps makes the deploy repo the control plane: Argo CD or Flux applies whatever is in it, usually with cluster-admin. So whoever can land a change in the repo administers the cluster, without a cluster login. An attacker gets a buried ClusterRoleBinding merged, the controller applies it with cluster-admin, and the attacker reads the cluster's secrets and pivots (T1195.002 → T1072 → T1610). The fix is to scope the controller, guard the repo path, and verify signatures. [Read the story](https://nowaitsec.com/paths/the-git-repo-was-the-real-cluster-admin/).
+
+| File | What it does | State |
+|---|---|---|
+| [`hunting/gitops_posture.py`](hunting/gitops_posture.py) | Flags the gaps: a cluster-admin controller (one change is total), a synced branch with no required review or signed commits, and a controller that does not verify signatures. `--gate` fails on any | Unit tests |
+| [`hunting/sync_approval_hunt.py`](hunting/sync_approval_hunt.py) | Flags a sync with no matching approval, a sync that deployed a privileged resource, and the controller token used off the controller | Unit tests with sample events |
+| [`lab/gitops/`](lab/gitops) | A landed manifest against four setups: no guard with a cluster-admin controller takes the cluster; required review blocks it; signature verification blocks it; a scoped controller caps it to one app | Run, results in the folder |
+
+The lab models the landed change and its blast radius with counts, no real cluster. The posture scanner finds the unguarded path; the hunt needs the sync-to-approval link, or it is blind.
+
+</details>
+
+<details>
+<summary><b>Pack 38: The Admin Call That Any User Could Make</b></summary>
+
+An API serves admin functions from the same surface as user functions, and the admin endpoints check that the caller is logged in but not that they hold the admin role, because the authorization was built into the UI that hides the buttons. A normal user who reads the route from the network tab calls the admin endpoint, gets a 200, promotes their own account, and exports the dataset (OWASP API5:2023). Hiding a button is not a check. The fix is a server-side, default-deny role check on every endpoint. [Read the story](https://nowaitsec.com/paths/the-admin-call-any-user-could-make/).
+
+| File | What it does | State |
+|---|---|---|
+| [`hunting/function_authz_posture.py`](hunting/function_authz_posture.py) | Flags admin endpoints with no server-side role check or a UI-only gate (a user token can call them), and routes with no authorization decision (fail open). `--gate` fails on any | Unit tests |
+| [`hunting/role_gap_hunt.py`](hunting/role_gap_hunt.py) | Flags an admin function reached by a caller whose role was below it; a self-targeted role change sorts first; a 403 is never flagged | Unit tests with sample logs |
+| [`lab/function-authz/`](lab/function-authz) | A user token calling an admin endpoint against four setups: no server check promotes; a server role check refuses; an unreachable surface refuses; step-up refuses | Run, results in the folder |
+
+The lab models the call as allowed or refused, no real API. The posture scanner finds the open endpoints; the hunt needs the log to carry both roles, or it is blind.
+
+</details>
+
+<details>
+<summary><b>Pack 37: The App Owner Was the Real Admin</b></summary>
+
+In Entra, an app registration can hold tenant-wide Graph permissions, and an owner can add a new secret to it and sign in as the app. So the owner of a privileged app is a directory admin who holds no admin role and passes every role review. An attacker who phishes that owner mints a secret, becomes the app, and grants itself a role to stay (T1098.001 → T1098.003). The fix is to shrink the app's permissions, separate who can key it, and block roles to service principals. [Read the story](https://nowaitsec.com/paths/the-app-owner-was-the-real-admin/).
+
+| File | What it does | State |
+|---|---|---|
+| [`hunting/app_owner_posture.py`](hunting/app_owner_posture.py) | Joins privileged app registrations against their owners and flags the hidden admins: a tenant-wide app with a standing user owner (write sorts first) and an app that can be assigned a directory role. `--gate` fails on any | Unit tests |
+| [`hunting/credential_chain_hunt.py`](hunting/credential_chain_hunt.py) | Flags the takeover chain on a privileged app: an unplanned credential added, a sign-in using it, then a role granted by the app; passes planned rotations | Unit tests with sample events |
+| [`lab/app-owner/`](lab/app-owner) | The owner path against four setups: full path crowns itself; least privilege reaches little; a separated key blocks it; no role-to-service-principal stops the persistence | Run, results in the folder |
+
+The lab models the keying, the become and the crown with counts, no real tenant. The posture scanner finds the hidden admins; the hunt catches the chain.
+
+</details>
+
+<details>
+<summary><b>Pack 36: Two Customers, One Memory</b></summary>
+
+A multi-tenant RAG assistant puts every customer's documents into one shared vector index. A nearest-neighbour search ranks by distance, not by owner, so a customer can ask an ordinary question and get back another customer's chunk, surfaced through the assistant's answer, and can plant a chunk that is retrieved into someone else's session (OWASP LLM08:2025). The boundary has to live inside the search, not in the prompt, which is read after the chunk was already returned. [Read the story](https://nowaitsec.com/paths/two-customers-one-memory/).
+
+| File | What it does | State |
+|---|---|---|
+| [`hunting/tenant_filter_posture.py`](hunting/tenant_filter_posture.py) | Flags the gaps that let retrieval cross tenants: a shared index with no server-side filter, a filter in the prompt or app instead of the query, a fail-open query, untagged chunks | Unit tests |
+| [`hunting/cross_tenant_hunt.py`](hunting/cross_tenant_hunt.py) | Flags a returned chunk whose source tenant differs from the requester (read leak) and a chunk retrieved into a tenant who did not upload it (poisoning); reports a probe burst as context | Unit tests with sample events |
+| [`lab/rag-tenant/`](lab/rag-tenant) | A tiny two-tenant store queried four ways: no filter leaks; a prompt-only filter still retrieved the foreign chunk; a query filter and per-tenant namespaces do not leak | Run, results in the folder |
+
+The lab models retrieval with numbers on a line, no real embeddings. The posture scanner is the control; the hunt catches the cross-tenant read and the plant.
+
+</details>
+
+<details>
+<summary><b>Pack 35: The Container That Walked Out</b></summary>
+
+A privileged container shares the host's namespaces and devices, so a pod with code in it needs no exploit to escape: it mounts the node's root, reads the kubelet credentials and every co-tenant pod's token, takes the node's cloud role, and deploys a privileged DaemonSet across the fleet (T1611 → T1610). The hard part, escaping the container, was handed over by one flag. The fix is to deny privilege at admission, keep node identities local, and keep tokens off the node disk. [Read the story](https://nowaitsec.com/paths/the-container-that-walked-out/).
+
+| File | What it does | State |
+|---|---|---|
+| [`hunting/pod_privilege_posture.py`](hunting/pod_privilege_posture.py) | Flags every pod that is privileged, shares a host namespace, or mounts the host filesystem without a recorded exception (privileged sorts first). `--gate` fails on any | Unit tests |
+| [`hunting/escape_hunt.py`](hunting/escape_hunt.py) | Flags a container process on a node, a pod reading another pod's token, and a privileged pod or DaemonSet created off the deploy pipeline | Unit tests with sample events |
+| [`lab/container-escape/`](lab/container-escape) | The escape against four setups: no controls takes the fleet; a restricted Pod Security Standard denies the escape; a local node identity contains it to one node; tokens off disk leave nothing to steal | Run, results in the folder |
+
+The lab models the escape, the token theft and the fleet spread with no real cluster. The posture scanner is the control; the hunt catches the walk-out and the spread.
+
+</details>
+
+<details>
+<summary><b>Pack 34: The Bucket Was Private. The Backup Was Not.</b></summary>
+
+A bucket can be locked and its data still leak, because the attacker never read the bucket: it read a copy. Most data in a cloud account lives more than once, in a backup bucket, a snapshot, a replica, and the copies are made by a different team with looser settings. The attacker reads the open backup and shares a snapshot to an account it owns, restoring it there (T1537). Nothing crosses the company network. The fix is to lock every copy like the source: account-wide Block Public Access, sharing only to accounts you own, and own-key encryption. [Read the story](https://nowaitsec.com/paths/bucket-was-private-the-backup-was-not/).
+
+| File | What it does | State |
+|---|---|---|
+| [`hunting/backup_posture.py`](hunting/backup_posture.py) | Flags the three exposures: a backup bucket without Block Public Access, a snapshot shared to an account you do not own, and a backup key granting an outside account (active exposure sorted first). `--gate` fails on any | Unit tests |
+| [`hunting/snapshot_share_hunt.py`](hunting/snapshot_share_hunt.py) | Flags a snapshot shared to an unknown account, a backup key policy that grew an external principal, and a bulk read of a backup bucket by an unusual principal | Unit tests with sample events |
+| [`lab/snapshot-share/`](lab/snapshot-share) | The backup read and the snapshot share against four setups: no controls leaks all; Block Public Access closes the backup; share-to-own-accounts stops the share; own-key encryption makes a shared snapshot a brick | Run, results in the folder |
+
+The lab models the backup read and the account-to-account share with no real cloud. The posture scanner is the control; the hunt catches the share as it happens.
+
+</details>
+
+<details>
+<summary><b>Pack 33: One Relay, and the Domain Was Gone</b></summary>
+
+An attacker on the network answers broadcast name lookups (LLMNR/NBT-NS) to become the man in the middle, captures a privileged NTLM sign-in, and relays it, live, to a domain controller's LDAP on an unsigned connection, grants itself replication rights, and runs DCSync to dump every hash (T1557.001 → T1003.006). Nothing is cracked. The fix is to turn off the broadcast, reduce NTLM, sign and channel-bind the directory, and hold replication rights on DCs only. [Read the story](https://nowaitsec.com/paths/one-relay-and-the-domain-was-gone/).
+
+| File | What it does | State |
+|---|---|---|
+| [`hunting/ad_relay_posture.py`](hunting/ad_relay_posture.py) | Flags the three relay conditions: directory services not requiring signing, OUs still running LLMNR/NBT-NS, and non-DCs holding replication rights (sorted first). `--gate` fails on any | Unit tests |
+| [`hunting/dcsync_hunt.py`](hunting/dcsync_hunt.py) | Flags a host answering name lookups it does not own, and a replication (DCSync) request from a host that is not a domain controller | Unit tests with sample events |
+| [`lab/ntlm-relay/`](lab/ntlm-relay) | The relay against four setups: unsigned is the whole domain; signing refuses the relay at the door; replication-on-DCs-only caps the prize but the relay still lands | Run, results in the folder |
+
+The lab models the capture, relay and replication with no real directory. The posture scanner is the control; the hunt catches the poisoning and the DCSync.
+
+</details>
+
+<details>
 <summary><b>Pack 32: The Memory That Lied Next Week</b></summary>
 
 An agent that writes what it reads into long-term memory can be poisoned: an attacker plants a false fact or standing instruction in a document the agent reads, it is stored, lies dormant, and a later session recalls it as trusted and acts on it, OWASP ASI06, memory and context poisoning. The attack and the damage happen in different sessions. The fix is two joints: recalled memory is data never a command, and only authenticated principals write memory. [Read the story](https://nowaitsec.com/paths/memory-that-lied-next-week/).

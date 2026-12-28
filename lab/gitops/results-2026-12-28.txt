@@ -1,0 +1,31 @@
+The git repo was the real cluster admin
+========================================
+
+An attacker lands a privileged manifest in the deploy repo.
+
+No review, no signature check, cluster-admin controller:
+    applied: yes, resources reachable: 10,000
+    <-- applied cluster-wide (controller is cluster-admin)
+    -> CLUSTER GONE
+
+Required review on the synced branch:
+    applied: no, resources reachable: 0
+    <-- required review blocked the change
+    -> blocked
+
+No review, but the controller verifies signatures:
+    applied: no, resources reachable: 0
+    <-- controller refused an unsigned change
+    -> blocked
+
+No review, no signature check, but a scoped controller:
+    applied: yes, resources reachable: 100
+    <-- applied within one app (controller is scoped)
+    -> contained to one app
+
+Reading it
+----------------------------------------
+Required review or signature verification blocks the change from
+being applied. A scoped controller does not block it, but caps it
+to one app instead of the whole cluster. Guard the repo path, and
+never let the controller be cluster-admin.

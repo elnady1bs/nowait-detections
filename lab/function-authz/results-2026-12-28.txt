@@ -1,0 +1,23 @@
+The admin call that any user could make
+========================================
+
+A plain user token calls POST /admin/users/self/role.
+
+No server role check, admin reachable:
+    -> PROMOTED (admin taken over)  <-- admin function ran for a plain user token
+
+Server checks the role, default deny:
+    -> refused  <-- server refused: caller is not an admin
+
+Admin surface not reachable by a user token:
+    -> refused  <-- admin surface not reachable by a user token
+
+Reachable, no role check, but step-up required:
+    -> refused  <-- reached the function, but step-up was required
+
+Reading it
+----------------------------------------
+Only a server-side role check, an unreachable admin surface, or
+step-up stops the call. Hiding the button does nothing: the API
+answers whoever calls it. Check the role on the server, default
+deny, and keep the worst functions behind step-up.

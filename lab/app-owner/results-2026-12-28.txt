@@ -1,0 +1,31 @@
+The app owner was the real admin
+==================================
+
+An attacker who owns a privileged app tries to key it and crown itself.
+
+Tenant-wide app, owner can key it, role-assignable:
+    objects reached: 10,000, self-crowned: yes
+    <-- became the app; reached 10000 objects; granted itself a privileged role
+    -> ADMIN + PERSISTENCE
+
+Least-privilege app (no tenant-wide power):
+    objects reached: 50, self-crowned: no
+    <-- became the app; reached 50 objects; could not grant a role
+    -> little reached
+
+Tenant-wide app, but only a controlled process can key it:
+    objects reached: 0, self-crowned: no
+    <-- could not add a credential: not permitted
+    -> little reached
+
+Tenant-wide app, keyed, but no role to a service principal:
+    objects reached: 10,000, self-crowned: no
+    <-- became the app; reached 10000 objects; could not grant a role
+    -> reached data, no persistence
+
+Reading it
+----------------------------------
+Shrinking the app's permissions makes becoming it small. Separating
+who can key it stops the owner minting a credential. Blocking roles
+to service principals stops the app crowning itself. Shrink and
+separate first; the rest caps what a keyed app can still do.
