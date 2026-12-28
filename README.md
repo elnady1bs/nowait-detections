@@ -10,6 +10,8 @@ Every attack story on [No, Wait.](https://nowaitsec.com) ends with something you
 
 | You ask | Run this | Needs |
 |---|---|---|
+| Is device code sign-in open in our tenant? | [`device_code_policy.py`](hunting/device_code_policy.py) | Python, each tenant's device-code Conditional Access setting |
+| Did someone complete a device code lure? | [`device_code_signins.py`](hunting/device_code_signins.py) | Python, the Entra sign-in and audit log |
 | Could our ingress controller turn one Ingress into a cluster takeover? | [`ingress_controller_audit.py`](hunting/ingress_controller_audit.py) | Python, each controller's version, admission reach and secret scope |
 | Did the ingress controller's token harvest secrets across the cluster? | [`ingress_token_hunt.py`](hunting/ingress_token_hunt.py) | Python, the Kubernetes API audit log |
 | Which of our chatbot's tools could an injection turn against us? | [`bot_tool_inventory.py`](hunting/bot_tool_inventory.py) | Python, the bot's tool definitions as JSON |
@@ -100,6 +102,21 @@ Both pictures show real output from a small test repository and a policy that we
 ## Everything in here
 
 <details open>
+<summary><b>Pack 28: The Code From the Meeting Room Screen</b></summary>
+
+Device code flow lets an attacker start a Microsoft sign-in, send the user the code (via Teams, a message, or a shared screen), and receive the user's tokens after the user enters it and passes MFA on the genuine Microsoft page, device code phishing (Storm-2372, Microsoft, Feb 2025). MFA does not help, because the token is captured after authentication. The fix is a Conditional Access policy that blocks device code flow for all but a small named group. [Read the story](https://nowaitsec.com/paths/code-from-the-meeting-room-screen/).
+
+| File | What it does | State |
+|---|---|---|
+| [`hunting/device_code_policy.py`](hunting/device_code_policy.py) | Reads each tenant's device-code Conditional Access setting and flags an open flow or an oversized exception group. `--gate` fails if the flow is not blocked | Unit tests |
+| [`hunting/device_code_signins.py`](hunting/device_code_signins.py) | Reads the Entra sign-in and audit log and flags device code sign-ins from an unexpected location, and a new device registered soon after one | Unit tests with sample events |
+| [`lab/device-code/`](lab/device-code) | The same lure against four settings: open is a takeover; blocked stops it before any user; trusted-locations refuses an outside entry; short tokens only shrink the window | Run, results in the folder |
+
+The lab models the flow, the sign-in and the token with no real Entra. The policy scanner is the control; the sign-in hunt catches a lure being completed.
+
+</details>
+
+<details>
 <summary><b>Pack 27: The Entry Point That Ran the Config</b></summary>
 
 The ingress-nginx controller builds an nginx config from an Ingress object and validates it by running the nginx binary, so a crafted annotation can inject a directive that executes, unauthenticated code in the controller pod (IngressNightmare, CVE-2025-1974, March 2025). By default the controller's service account can read Secrets cluster-wide, so that foothold becomes a cluster takeover. The fix is to scope the controller's RBAC, restrict its admission endpoint to the API server, patch, and disable the injecting annotations. [Read the story](https://nowaitsec.com/paths/entry-point-that-ran-the-config/).

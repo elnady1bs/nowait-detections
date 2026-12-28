@@ -1,0 +1,27 @@
+The code from the meeting room screen
+========================================
+
+The user always authenticates and passes MFA. Only the tenant setting changes.
+
+Device code flow open to all:
+    flow started: yes, attacker got a token: yes  <-- attacker received tokens; valid until expiry
+    -> TAKEOVER
+
+Blocked by Conditional Access:
+    flow started: no, attacker got a token: no  <-- attacker could not start the flow: nothing to phish
+    -> blocked
+
+Allowed only from trusted locations, code entered from outside:
+    flow started: yes, attacker got a token: no  <-- code entered from outside the trusted set: refused
+    -> blocked
+
+Open, but short tokens with continuous access evaluation:
+    flow started: yes, attacker got a token: yes  <-- attacker received tokens; revoked quickly (CAE)
+    -> window limited
+
+Reading it
+----------------------------------------
+The user passed MFA every time; it never helped, because the token
+is issued after they sign in. Blocking the flow stopped the attack
+before any user was involved. Trusted-locations refused an outside
+entry. Short tokens only shrank the window. Block the flow first.
