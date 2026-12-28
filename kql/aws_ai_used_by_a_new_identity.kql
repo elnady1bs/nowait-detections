@@ -1,0 +1,13 @@
+// Microsoft Sentinel, table AWSCloudTrail. Somebody uses AI models in your AWS account who did not do it in the 30 days before, or fills in the form that opens new models. Not tested on live data yet.
+// Keys for an AI service outside of AWS are not here. For them you need the usage page of that service.
+let Use = dynamic(["InvokeModel", "InvokeModelWithResponseStream", "Converse", "ConverseStream"]);
+let Open = dynamic(["PutUseCaseForModelAccess", "CreateFoundationModelAgreement", "PutFoundationModelEntitlement"]);
+let Base = AWSCloudTrail
+    | where TimeGenerated > ago(31d) and EventSource == "bedrock.amazonaws.com" and EventName in (array_concat(Use, Open))
+    | extend Who = coalesce(UserIdentityArn, UserIdentityPrincipalid) | extend Who = iff(Who has ":assumed-role/", strcat_array(array_slice(split(Who, "/"), 0, 1), "/"), Who);
+let Old = Base | where TimeGenerated < ago(1d) and EventName in (Use) | distinct Who;
+Base
+| where TimeGenerated > ago(1d)
+| where EventName in (Open) or Who !in (Old)
+| summarize First = min(TimeGenerated), Calls = count(), Refused = countif(isnotempty(ErrorCode)), Actions = make_set(EventName), Regions = make_set(AWSRegion), Addresses = make_set(SourceIpAddress, 10) by Who, RecipientAccountId
+| order by First desc

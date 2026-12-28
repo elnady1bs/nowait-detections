@@ -1,0 +1,29 @@
+# A systemd unit for a web program that will be attacked one day. Example: change the names and the addresses.
+# It does not stop the hole. It takes away what a stranger finds and what he can leave behind.
+[Unit]
+Description=Shop, the part that the internet can reach
+After=network-online.target
+
+[Service]
+# A user of its own, made at the start and gone at the end. Nobody signs in with it.
+DynamicUser=yes
+ExecStart=/usr/bin/node /srv/shop/server.js
+# Settings that are not secret stay in the environment. A key comes as a file that only this program can read.
+Environment=NODE_ENV=production
+LoadCredential=db-password:/etc/shop/db-password
+# He cannot write into the program, into home folders or into the system.
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+ProtectProc=invisible
+NoNewPrivileges=yes
+CapabilityBoundingSet=
+RestrictSUIDSGID=yes
+# No shell and no tools. Remove a line if your program really starts one of them.
+InaccessiblePaths=-/bin/sh -/bin/bash -/bin/dash -/usr/bin/curl -/usr/bin/wget
+# The metadata address with the cloud keys is closed. Take this line out if the program uses its cloud role, and make the role small.
+IPAddressDeny=169.254.169.254 fd00:ec2::254
+Restart=on-failure
+
+[Install]
+WantedBy=multi-user.target

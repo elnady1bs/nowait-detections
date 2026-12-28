@@ -14,6 +14,9 @@ Every attack story on [No, Wait.](https://nowaitsec.com) ends with something you
 | What can a new branch reach in our build? | [`build_reach.py`](hunting/build_reach.py) | Python, Git, PyYAML |
 | Who can borrow this AWS role from GitHub? | [`aws_trust_check.py`](hunting/aws_trust_check.py) | Python, the policy as a file |
 | Did one of our bots suddenly write with another address? | [`bot_new_email.py`](hunting/bot_new_email.py) | Python, Git |
+| Which of our applications still carry the weak version? | [`weak_app.py`](hunting/weak_app.py) | Python, your code folder |
+| Did somebody work inside our web server? | [`web_process_story.py`](hunting/web_process_story.py) | Python, exported events |
+| A stranger was in this server. Which key do we change first? | [`rotate_list.py`](hunting/rotate_list.py) | Python, only the names of the settings |
 | If a thief sits in this pod, what does he have? | [`pod_reach.py`](hunting/pod_reach.py) | Python, one export with kubectl |
 | What did the token of this pod do in our cluster? | [`cluster_audit_story.py`](hunting/cluster_audit_story.py) | Python, the Kubernetes audit log |
 | Which AWS users and roles belong to nobody, and what could a thief do with them? | [`identity_owners.py`](hunting/identity_owners.py) | Python, two exports of AWS IAM |
@@ -55,6 +58,26 @@ Both pictures show real output from a small test repository and a policy that we
 ## Everything in here
 
 <details open>
+<summary><b>Pack 8: One Unpatched App, 50,000 Keys</b></summary>
+
+The hole was closed in minutes. The keys still worked. [Read the story](https://nowaitsec.com/paths/one-unpatched-app/).
+
+| File | What it does | State |
+|---|---|---|
+| [`hunting/weak_app.py`](hunting/weak_app.py) | Reads lock files and names each application with the weak version. React2Shell is built in, other packages with `--range` | Unit tests with sample files |
+| [`hunting/web_process_story.py`](hunting/web_process_story.py) | Reads process, file and network events and tells if somebody worked inside the web program | Unit tests with sample events |
+| [`hunting/rotate_list.py`](hunting/rotate_list.py) | Puts the keys of a hacked server in order, by their names. Never prints a value | Unit tests |
+| [`kql/web_server_starts_shell_then_calls_out.kql`](kql/web_server_starts_shell_then_calls_out.kql) | A web program starts a tool, then the server calls a new address | Not tested on live data |
+| [`kql/web_server_writes_a_way_back.kql`](kql/web_server_writes_a_way_back.kql) | A web program writes an SSH key, a timer or a start file | Not tested on live data |
+| [`kql/aws_ai_used_by_a_new_identity.kql`](kql/aws_ai_used_by_a_new_identity.kql) | Somebody new uses AI models in your AWS account, or opens new ones | Not tested on live data |
+| [`sigma/web_server_writes_a_way_back.yml`](sigma/web_server_writes_a_way_back.yml) | The second query as a rule. T1098.004, high | Sample events |
+| [`sigma/aws_ai_model_access_requested.yml`](sigma/aws_ai_model_access_requested.yml) | The form for new AI models is filled in. T1496.004, medium | Sample events |
+| [`policy/web_app.service`](policy/web_app.service) | A systemd unit for a web program: own user, no home, no shell, no road to the cloud keys | Checked with systemd-analyze, not run as a service |
+| [`lab/keys-in-app/`](lab/keys-in-app) | Harmless lab in two parts: can a stranger take the key home, and does he come back after the patch? | Run, results in the folder |
+
+</details>
+
+<details>
 <summary><b>Pack 7: The Pod That Opened the Cloud</b></summary>
 
 One web application, one token that it never used. [Read the story](https://nowaitsec.com/paths/pod-that-opened-the-cloud/).

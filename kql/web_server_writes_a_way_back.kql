@@ -1,0 +1,9 @@
+// Microsoft Defender XDR. The user or the process of a web program writes an SSH key, a timer or a start file. Not tested on live data yet.
+// There is almost no good reason for this. Deployment tools do it with their own process, not from inside the web program.
+let Web = dynamic(["node", "next-server", "bun", "php-fpm", "java", "gunicorn", "uwsgi", "nginx", "apache2", "httpd"]);
+DeviceFileEvents
+| where Timestamp > ago(7d) and ActionType in ("FileCreated", "FileModified", "FileRenamed")
+| where FileName in ("authorized_keys", "authorized_keys2", ".bashrc", ".profile", "ld.so.preload") or FolderPath has_any ("/etc/cron", "/var/spool/cron", "/etc/systemd/system", "/systemd/user")
+| where InitiatingProcessFileName in~ (Web) or InitiatingProcessParentFileName in~ (Web)
+| project Timestamp, DeviceName, FolderPath, ActionType, InitiatingProcessFileName, InitiatingProcessParentFileName, InitiatingProcessAccountName, SHA256
+| order by Timestamp desc

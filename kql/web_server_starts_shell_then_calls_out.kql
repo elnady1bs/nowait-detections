@@ -1,0 +1,18 @@
+// Microsoft Defender XDR. A web program starts a shell or a tool, and within ten minutes the same server calls an address that it did not call in the 14 days before. Not tested on live data yet.
+// A web program that starts a shell each day (pictures, PDF, backups) belongs in the list Known, with the exact command.
+let Web = dynamic(["node", "next-server", "bun", "php-fpm", "java", "gunicorn", "uwsgi", "w3wp.exe", "node.exe"]);
+let Tools = dynamic(["sh", "bash", "dash", "busybox", "curl", "wget", "nc", "whoami", "id", "base64", "python3", "perl", "powershell.exe", "cmd.exe"]);
+let Known = dynamic(["the exact command of your picture tool"]);
+let Shells = DeviceProcessEvents
+    | where Timestamp > ago(1d) and InitiatingProcessFileName in~ (Web) and FileName in~ (Tools) and ProcessCommandLine !in (Known)
+    | project DeviceId, DeviceName, ShellTime = Timestamp, Parent = InitiatingProcessFileName, Tool = FileName;
+let Old = DeviceNetworkEvents
+    | where Timestamp between (ago(15d) .. ago(1d)) and DeviceId in ((Shells | project DeviceId))
+    | distinct DeviceId, RemoteIP;
+DeviceNetworkEvents
+| where Timestamp > ago(1d) and ActionType == "ConnectionSuccess" and RemoteIPType == "Public"
+| join kind=inner Shells on DeviceId
+| where Timestamp between (ShellTime .. (ShellTime + 10m))
+| join kind=leftanti Old on DeviceId, RemoteIP
+| summarize Shell = min(ShellTime), Started = make_set(Tool, 10), Calls = make_set(strcat(RemoteIP, " ", RemoteUrl), 20) by DeviceName, Parent
+| order by Shell desc

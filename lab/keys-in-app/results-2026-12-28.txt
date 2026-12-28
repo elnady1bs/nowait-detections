@@ -1,0 +1,22 @@
+Run on 28 December 2026, Linux, Node 22.24.0, OpenSSH OpenSSH_9.6p1.
+node lab/keys-in-app/run.js
+
+Node v22.24.0, linux
+
+Where the key is                                                    Shell   Takes the key home                  100 questions inside    Key works the next day    After the key is changed
+1 Key in the environment                                            yes     yes, from the environment           100 answered            YES                       no
+2 The same, deleted after the start                                 yes     yes, from the memory of the start   100 answered            YES                       no
+3 Key in a file for this program only                               yes     yes, from the file                  100 answered            YES                       no
+4 Number 2, and Node may start no program and read no other file    no      yes, he listens                     100 answered            YES                       no
+5 A helper holds the key                                            yes     no                                  100 answered            no                        no
+6 A helper with a limit, and number 4                               no      no                                  18 answered             no                        no
+
+sudo python3 lab/keys-in-app/after_patch.py
+
+Server                                                  Could write his key   He comes in after the patch
+1 The program runs under the account that people use    yes                   YES
+2 The program has its own user                          no                    no
+3 Number 1, but keys lie in a folder of root            yes                   no
+4 Number 1, and the server is built new                 yes                   no
+
+In line 6 the helper stops after 20 questions. Two of them went to honest customers before.
