@@ -21,6 +21,8 @@ python3 catch/catch.py                  # what is in here
 python3 catch/catch.py 22 audit.log     # one rule over a file on your computer
 ```
 
+New here? [One hour with the first three packs](catch/start-here.md). Somebody has to approve that hour? [One page for your manager](catch/for-your-manager.md).
+
 Can you beat one of these rules? Open an issue with one harmless line that should match and does not. We repair the rule and write your name next to it.
 
 ## Start with your question

@@ -54,3 +54,8 @@ def test_the_command_line(tmp_path):
     f = tmp_path / "x.jsonl"; f.write_text(json.dumps({"Records": [ev(P["001"], "cloudtrail.jsonl")[-10]["event"]]}) + "\nnot json\n")
     r = run("1", str(f)); assert r.returncode == 1 and "1 of 1" in r.stdout and "skipped" in r.stderr
     f.write_text("nothing\n"); assert run("1", str(f)).returncode == 2 and run("7", str(f)).returncode == 2
+
+
+def test_the_two_pages_know_every_pack():
+    m, h = (CATCH / "for-your-manager.md").read_text(), (CATCH / "start-here.md").read_text()
+    for d in PACKS: assert f"]({d.name})" in m and f"case {int(d.name[:3])}" in h, d.name
