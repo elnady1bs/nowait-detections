@@ -16,6 +16,6 @@ Which pods talk to the metadata service of the cloud, and which of them have to?
 | [card.md](card.md) | An exercise for one hour |
 | [history/](history) | The versions that failed |
 
-Evidence: recorded in our lab. Packets that we counted in an empty network of our own, with a small program in the place of the metadata service. No real metadata service was asked, and no packet left the computer. In the flow without an answer our own script stayed silent. We did not test a hop limit. The names of the workloads are invented. The line over IPv6 in own.jsonl is written by us, because our kernel has no IPv6. Licence: MIT.
+Evidence: recorded in our lab. Packets that we counted in an empty network of our own, with a small program in the place of the metadata service. No real metadata service was asked, and no packet left the computer. In the flow without an answer a firewall rule of ours dropped the question, as a network policy does. We did not test a hop limit. The names of the workloads are invented. The line over IPv6 in own.jsonl is written by us, because our kernel has no IPv6. Licence: MIT.
 
 The story is on [No, Wait.](https://nowaitsec.com/catch/identity-of-the-node/)

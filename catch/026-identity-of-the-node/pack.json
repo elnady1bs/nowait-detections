@@ -113,7 +113,7 @@
   "url": "https://github.com/elnady1bs/nowait-detections/blob/main/catch/record_runtime.py",
   "licence": "MIT",
   "commit": "",
-  "changes": "No real metadata service was asked, and no packet left the computer. In the flow without an answer our own script stayed silent. We did not test a hop limit. The names of the workloads are invented. The line over IPv6 in own.jsonl is written by us, because our kernel has no IPv6.",
+  "changes": "No real metadata service was asked, and no packet left the computer. In the flow without an answer a firewall rule of ours dropped the question, as a network policy does. We did not test a hop limit. The names of the workloads are invented. The line over IPv6 in own.jsonl is written by us, because our kernel has no IPv6.",
   "files": [
    {
     "name": "flows.jsonl",
