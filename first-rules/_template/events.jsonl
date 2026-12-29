@@ -1,0 +1,4 @@
+{"what": "YOUR WORDS: what happens here", "made": "Synthetic", "fires": true, "event": {"field": "value that you look for"}}
+{"what": "YOUR WORDS: the same thing, done in another way", "made": "Synthetic", "fires": true, "event": {"field": "value that you look for"}}
+{"what": "YOUR WORDS: an honest event that looks nearly the same", "made": "Synthetic", "fires": false, "event": {"field": "another value"}}
+{"what": "YOUR WORDS: an ordinary event", "made": "Synthetic", "fires": false, "event": {"field": "one more value"}}

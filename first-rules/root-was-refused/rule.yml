@@ -1,0 +1,24 @@
+title: The Root Account Was Refused at the Console
+id: 3f0c2f0e-6c0b-4c55-9d3b-52c1c0a5b7d1
+status: experimental
+description: Detects a sign-in to the AWS console as root that did not work. Root is used rarely, so a wrong try deserves a question.
+references:
+    - https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-event-reference-aws-console-sign-in-events.html
+author: No, Wait.
+date: 2026-12-29
+logsource:
+    product: aws
+    service: cloudtrail
+detection:
+    refused:
+        eventName: ConsoleLogin
+        responseElements.ConsoleLogin: Failure
+    root:
+        userIdentity.type: Root
+    condition: refused and root
+falsepositives:
+    - The owner of the account who mistypes the password or the code.
+level: medium
+tags:
+    - attack.initial-access
+    - attack.t1078.004
