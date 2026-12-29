@@ -1,0 +1,24 @@
+{"id":"b1","what":"the first commit","event":{"time":"2026-10-01T08:00:00.000Z","action":"push","actor":"sami","branch":"main","accepted":true,"reviewed_by":null}}
+{"id":"b2","what":"the first commit","event":{"time":"2026-10-01T08:00:00.000Z","action":"branch_rule.on","actor":"sami","branch":"main"}}
+{"id":"b3","what":"a change with a review","event":{"time":"2026-10-01T09:00:00.000Z","action":"push","actor":"sami","branch":"main","accepted":true,"reviewed_by":"nadia"}}
+{"id":"b4","what":"refused: a push without a review","event":{"time":"2026-10-01T10:00:00.000Z","action":"push","actor":"nadia","branch":"main","accepted":false,"reviewed_by":null}}
+{"id":"b5","what":"the check at midnight","event":{"time":"2026-10-02T08:00:00.000Z","action":"nightly_check","actor":"platform","branch":"main","rule_is_on":true}}
+{"id":"b6","what":"off for a minute, and one push","event":{"time":"2026-10-02T09:00:00.000Z","action":"branch_rule.off","actor":"karim","branch":"main"}}
+{"id":"b7","what":"off for a minute, and one push","event":{"time":"2026-10-02T09:00:22.000Z","action":"push","actor":"karim","branch":"main","accepted":true,"reviewed_by":null}}
+{"id":"b8","what":"off for a minute, and one push","event":{"time":"2026-10-02T09:00:41.000Z","action":"branch_rule.on","actor":"karim","branch":"main"}}
+{"id":"b9","what":"the check at midnight","event":{"time":"2026-10-03T08:00:00.000Z","action":"nightly_check","actor":"platform","branch":"main","rule_is_on":true}}
+{"id":"b10","what":"an exception for himself, and one push","event":{"time":"2026-10-03T09:00:00.000Z","action":"branch_rule.exception_added","actor":"karim","branch":"main"}}
+{"id":"b11","what":"an exception for himself, and one push","event":{"time":"2026-10-03T09:00:30.000Z","action":"push","actor":"karim","branch":"main","accepted":true,"reviewed_by":null}}
+{"id":"b12","what":"an exception for himself, and one push","event":{"time":"2026-10-03T09:01:00.000Z","action":"branch_rule.exception_removed","actor":"karim","branch":"main"}}
+{"id":"b13","what":"the check at midnight","event":{"time":"2026-10-04T08:00:00.000Z","action":"nightly_check","actor":"platform","branch":"main","rule_is_on":true}}
+{"id":"b14","what":"one more reviewer is needed","event":{"time":"2026-10-04T09:00:00.000Z","action":"branch_rule.two_reviewers","actor":"sami","branch":"main"}}
+{"id":"b15","what":"off for an evening, and nobody pushes","event":{"time":"2026-10-04T11:00:00.000Z","action":"branch_rule.off","actor":"sami","branch":"main"}}
+{"id":"b16","what":"the check at midnight","event":{"time":"2026-10-05T08:00:00.000Z","action":"nightly_check","actor":"platform","branch":"main","rule_is_on":false}}
+{"id":"b17","what":"off for an evening, and nobody pushes","event":{"time":"2026-10-05T17:00:00.000Z","action":"branch_rule.on","actor":"sami","branch":"main"}}
+{"id":"b18","what":"the check at midnight","event":{"time":"2026-10-06T08:00:00.000Z","action":"nightly_check","actor":"platform","branch":"main","rule_is_on":true}}
+{"id":"b19","what":"an emergency at night, with a push","event":{"time":"2026-10-06T09:00:00.000Z","action":"branch_rule.off","actor":"sami","branch":"main"}}
+{"id":"b20","what":"an emergency at night, with a push","event":{"time":"2026-10-06T09:02:00.000Z","action":"push","actor":"sami","branch":"main","accepted":true,"reviewed_by":null}}
+{"id":"b21","what":"an emergency at night, with a push","event":{"time":"2026-10-06T09:12:00.000Z","action":"branch_rule.on","actor":"sami","branch":"main"}}
+{"id":"b22","what":"the check at midnight","event":{"time":"2026-10-07T08:00:00.000Z","action":"nightly_check","actor":"platform","branch":"main","rule_is_on":true}}
+{"id":"b23","what":"the stranger has two accounts, and one reviews the other","event":{"time":"2026-10-07T09:00:00.000Z","action":"push","actor":"karim","branch":"main","accepted":true,"reviewed_by":"nadia"}}
+{"id":"b24","what":"the check at midnight","event":{"time":"2026-10-08T08:00:00.000Z","action":"nightly_check","actor":"platform","branch":"main","rule_is_on":true}}
