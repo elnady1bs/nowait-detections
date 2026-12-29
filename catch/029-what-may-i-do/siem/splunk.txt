@@ -1,0 +1,5 @@
+`comment("Written by hand. The rule reads rows that catch/windows.py makes. Not run in Splunk.")`
+sourcetype="kube:apiserver:audit" user.username="system:serviceaccount:*"
+| bin _time span=10m
+| stats count(eval('objectRef.resource' IN ("selfsubjectrulesreviews", "selfsubjectaccessreviews"))) AS questions dc(eval(if(verb="list", 'objectRef.resource', null()))) AS lists count(eval('responseStatus.code'=403)) AS refused BY _time user.username
+| where questions>=1 AND lists>=4

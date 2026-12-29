@@ -1,4 +1,4 @@
-import hashlib, json, pathlib, subprocess, sys
+import hashlib, json, pathlib, re, subprocess, sys
 import pytest, yaml
 ROOT = pathlib.Path(__file__).resolve().parents[1]; CATCH = ROOT / "catch"; sys.path.insert(0, str(CATCH))
 import reader
@@ -59,11 +59,21 @@ KINDS = {  # what each version says about each kind of event. 1: it speaks
     "018": {"first question": "000", "a list": "000", "a file is read": "000", "a file is removed": "000", "the bucket is removed": "100", "from the first question to the empty bucket": "001", "the same, without the first question": "001", "our job that moves files": "000", "he only copies, and leaves everything": "000", "one file was read": "000", "many lists, and nothing was read": "000", "something was removed, and nothing was read": "000", "a key copied a hundred files, an exfiltration test": "010", "a key asked who it is": "000"},
     "019": {"the role was used": "000", "the trust of the directory was changed": "100", "the trust of an older directory was changed": "100", "the directory gave another app": "000", "the directory gave a role of AWS": "000", "the directory team gives roles as its work": "010", "she got a role and works with it": "010", "he gives the role to a second name": "010", "the second name changes the trust": "000", "one person, all three steps": "011", "another app, no cloud role": "000", "the trust was changed by another door": "000"},
     "020": {"one of the 400 copies": "000", "one of the 60 removals": "000", "a key will be deleted in seven days": "100", "everybody may open files with this key": "000", "everybody may lock with this key": "000", "refused: the key was switched off": "000", "one file was copied with a key": "000", "locked on the same place, with a key of a stranger": "011", "locked under a new name, and the old files removed": "001", "locked with a key that AWS never had": "001", "our move to a company key": "010", "a partner gets three files with his key": "000", "locked with a new key of our own account": "000"},
-    "021": {"a shell in the shop, the old way": "111", "a shell in the shop, the new way": "011", "one pod opened a shell in another pod": "011", "attached to the running program": "001", "a second container was put into the pod": "001", "refused: this account may only read": "010", "refused, and kubectl tried the older way": "110", "the test pipeline checks its database": "010", "somebody read the output of a pod": "000"}}
+    "021": {"a shell in the shop, the old way": "111", "a shell in the shop, the new way": "011", "one pod opened a shell in another pod": "011", "attached to the running program": "001", "a second container was put into the pod": "001", "refused: this account may only read": "010", "refused, and kubectl tried the older way": "110", "the test pipeline checks its database": "010", "somebody read the output of a pod": "000"},
+    "023": {"an app reads its own secret": "100", "a controller lists one namespace": "000", "the ingress controller starts": "010", "the ingress controller keeps watching": "000", "the chart account listed every secret": "011", "the chart account watched every secret": "001", "one namespace after the other": "000", "refused: this person may not": "000", "somebody read one secret, public": "100"},
+    "024": {"a new binding to cluster-admin": "111", "one more name in an old binding": "001", "every right, in one namespace": "001", "a new role with every right": "001", "a binding to the role with the harmless name": "100", "a binding to a small role": "100", "a small new role": "000", "refused: she does not have these rights herself": "110"},
+    "025": {"a health check": "100", "a new node reads the public card of the cluster": "110", "refused: a stranger looks around": "100", "a stranger reads the cluster": "111", "a stranger reads the numbers of the server": "101", "a health check, with the closed list": "100", "the same stranger, with the closed list": "000", "refused: a scanner from the internet, public": "100"},
+    "026": {"the web pod asked for the identity of the node": "111", "a pod asked, and nobody answered": "111", "an agent that uses the network of the node": "100", "the storage driver asks which node it is on": "110", "a pod looks for a name": "000", "a pod calls its neighbor": "000", "a node asks for the time": "000", "the web pod asked, over IPv6": "001"},
+    "027": {"a normal release": "000", "the platform team plans its backup": "110", "a new version of the backup": "010", "the shop plans a report": "000", "a new job in the system namespace": "110", "an old job got another image": "010", "an old job got a second container": "010", "a changed image under a name that we know": "010", "a test job in another namespace, public": "000", "the plan of the platform team": "000", "a new version, the same image": "000", "the report of the shop": "000", "a new job with an image that nobody knows": "001", "an old job, and an image that nobody knows": "001", "an old job, and an unknown second container": "001", "a known name with something else inside": "000"},
+    "028": {"the pod web-1 at work": "000", "the pod web-2 at work": "000", "an agent that uses the network of the node": "100", "the pipeline comes from outside, as always": "100", "the token of web-1, from a home": "100", "the token of web-3 is used only outside": "100", "the token of web-2, from another pod": "000", "the pod is gone, and the token is dead": "000", "the token of web-1, at home and away": "011", "the token of web-2, in two pods": "000", "the token of the node agent": "000", "the token of the pipeline": "000", "the token of web-3, only away": "001"},
+    "029": {"a web pod asks, and most doors are closed: all my rights": "100", "a web pod asks, and most doors are closed: a list": "000", "a strong account asks one question at a time: may I do this": "000", "a strong account asks one question at a time: a list": "000", "a person asks if she may deploy: all my rights": "100", "a person asks if she may deploy: may I do this": "000", "a person asks if she may deploy: a list": "000", "a deploy tool asks before it works: may I do this": "000", "a controller starts and lists everything: a list": "000", "the web pod: questions, then seven lists": "011", "the strong account: questions, then seven lists": "001", "a person: questions, then one list": "000", "the deploy tool: questions, and no list": "000", "the controller: seven lists, and no question": "000"},
+    "030": {"the guard refuses a privileged pod": "000", "an ordinary pod": "000", "the certificate of the guard is renewed": "010", "the guard was removed": "111", "a privileged pod, and nobody asks": "000", "the guard skips one namespace": "011", "an error of the guard is ignored from now on": "011", "the guard does not answer, and the pod comes in": "001"},
+    "031": {"the first day of the log agent": "001", "the log agent reads its folder": "000", "the log agent read the key of the node": "001", "a web container read the passwords of the host": "011", "a web container read the key of the node": "001", "a container read its own password file": "110", "the log agent, in other hands, reads its folder": "000"},
+    "032": {"the first day of the health check": "100", "the health check uses a shell": "100", "the first night of the report": "100", "a program that is a shell script": "100", "a quiet day of the shop": "000", "the shop started a shell": "101", "the shop started a shell again": "100", "a quiet day of the mailer": "000", "somebody opened a terminal in the mailer": "111", "he uses the Python that is there": "000", "a copy of the shell with another name": "000", "a shell in a workload that always has one": "100"}}
 
 
 @pytest.mark.parametrize("n", KINDS)
-def test_cases_of_release_33_and_34(n):
+def test_cases_from_release_33_on(n):
     d = P[n]; r = [rule(d, x[1]) for x in json.loads((d / "pack.json").read_text())["rules"]]; seen = {}
     for f in sorted((d / "events").iterdir()):
         for e in ev(d, f.name): seen.setdefault(e["what"], set()).add("".join(str(int(reader.fires(x, e["event"]))) for x in r))
@@ -133,3 +143,28 @@ def test_sentinel_reads_both_numbers_of_a_bucket_rule():
     text = (CATCH / "014-rule-that-deleted" / "siem" / "sentinel.txt").read_text()
     assert "coalesce(toint" not in text
     assert "Days <= 7 or OldDays <= 7" in text
+
+
+def test_the_rows_of_release_35_say_what_the_events_say():
+    import windows
+    raw = lambda n: [e["event"] for e in ev(P[n], "audit.jsonl")]; kept = lambda n: [{k: v for k, v in e["event"].items() if k not in ("who", "token")} for e in ev(P[n], "rows.jsonl")]
+    for n, make in (("027", windows.jobs), ("028", windows.tokens), ("029", windows.rights)): assert kept(n) == [r for _, _, r in make(raw(n))], n
+
+
+def test_the_name_of_an_image_without_its_version():
+    import windows
+    for a, b in (("reg.example.com:5000/app", "reg.example.com:5000/app"), ("reg.example.com:5000/app:1.2", "reg.example.com:5000/app"), ("app@sha256:00ff", "app"), ("app", "app")): assert windows.repository(a) == b
+    assert windows.containers({"spec": {"initContainers": [{"image": "a"}], "containers": [{"image": "b"}]}}) == ["b", "a"]
+
+
+def test_a_star_alone_is_never_a_value():
+    """In Sigma a star alone means any text. A rule about the star of Kubernetes has to say it another way."""
+    def values(x): return [v for y in (x.values() if isinstance(x, dict) else x) for v in values(y)] if isinstance(x, (dict, list)) else [x]
+    for d in PACKS:
+        for f in [d / "rule.yml", *sorted((d / "history").glob("*.yml"))]: assert "*" not in values(yaml.safe_load(f.read_text())["detection"]), f
+
+
+def test_no_secret_of_the_test_cluster_is_in_the_evidence():
+    for n in range(23, 33):
+        for f in (P[f"{n:03d}"] / "events").iterdir():
+            text = f.read_text(); assert not re.search(r"eyJ[A-Za-z0-9_-]{10}|FAKE|PRIVATE KEY|Bearer ", text), f

@@ -1,0 +1,8 @@
+`comment("Written by hand. The rule reads rows that catch/windows.py makes. Not run in Splunk.")`
+sourcetype="kube:apiserver:audit" verb IN ("create", "update", "patch") responseStatus.code<400 earliest=-30d
+| rex max_match=20 field=_raw "\"image\":\"(?<image>[^\"]+)\""
+| mvexpand image
+| eval repository=replace(image, "(@sha256:.*|:[^:/]*)$", "")
+| eventstats min(_time) AS first BY repository
+| where first=_time AND 'objectRef.resource'="cronjobs" AND 'objectRef.namespace'="kube-system" AND _time>relative_time(now(), "-1h")
+| table _time user.username verb objectRef.name image

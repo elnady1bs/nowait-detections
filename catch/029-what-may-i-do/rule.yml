@@ -1,0 +1,23 @@
+title: A program asked what it may do and then looked everywhere
+id: 885538ed-c416-5254-9b7d-c03bc0d32848
+status: experimental
+description: A service account that asks for its rights and lists four or more kinds of objects in ten minutes. The rows are made by catch/windows.py.
+references:
+- https://kubernetes.io/docs/reference/access-authn-authz/authorization/
+author: No, Wait.
+date: '2026-12-29'
+logsource:
+  product: nowait
+  service: windows
+detection:
+  look:
+    is_a_program: true
+    questions_about_rights|gte: 1
+    different_lists|gte: 4
+  condition: look
+falsepositives:
+- A dashboard that asks for the rights of its users and then shows lists. Allow its account.
+level: medium
+tags:
+- attack.discovery
+- attack.t1613

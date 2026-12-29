@@ -1,0 +1,149 @@
+{
+ "no": 31,
+ "slug": "read-the-host",
+ "title": "The Container That Read the Host",
+ "technique": [
+  "T1611"
+ ],
+ "review": "2027-06-29",
+ "log": "runtime",
+ "rules": [
+  [
+   "v1",
+   "history/v1.yml",
+   "one file name"
+  ],
+  [
+   "v2",
+   "history/v2.yml",
+   "this file, anywhere"
+  ],
+  [
+   "v3",
+   "rule.yml",
+   "a folder of the host that is new for it"
+  ]
+ ],
+ "hunt": {
+  "question": "Which containers open files of the host, and in which folders?",
+  "how": [
+   "List the workloads with a mount of the host. The object of the pod says it.",
+   "For each one, write down the folders that it really opened in two weeks.",
+   "A folder outside this list is the alert. A mount that is larger than the list is a task."
+  ],
+  "normal": "A log agent in the folder of the logs. A driver in its own folder.",
+  "strange": "The folder of the kubelet, the folder etc, the socket of the container runtime."
+ },
+ "triage": [
+  "Which workload was it, and which mount made it possible?",
+  "Which file, and what can somebody do with it?",
+  "If it was a key of the node: replace the node, not only the pod.",
+  "Who can change this workload?",
+  "Make the mount as small as the work needs."
+ ],
+ "source": {
+  "need": "A sensor on the node that sees which files a container opens.",
+  "on": "A rule at the door that refuses mounts of the host, with a short list of exceptions.",
+  "trap": "Inside the container the path begins with the name of the mount. A search for /etc/shadow does not find /host/etc/shadow.",
+  "cost": "Opened files are the largest log of all. Keep only the mounts of the host.",
+  "check": "Open a file in the folder of the logs from the agent, and look for it."
+ },
+ "safe": [
+  "Take a test node.",
+  "Start a container with a folder of the host that has two test folders in it.",
+  "Read the first folder every day for a week, then the second one.",
+  "Wait for the alert with the name of the folder."
+ ],
+ "noise": [
+  {
+   "what": "The first day of a new agent",
+   "do": "Read its list of folders once."
+  },
+  {
+   "what": "A new version that reads one folder more",
+   "do": "One alert. Ask if it needs it."
+  }
+ ],
+ "evades": [
+  {
+   "what": "He stays in the folder that the workload always reads",
+   "why": "The folder is known.",
+   "next": "What is in these logs? Take secrets out of them.",
+   "seen": "opens.jsonl",
+   "ids": "the log agent, in other hands, reads its folder"
+  },
+  {
+   "what": "He breaks out through the kernel",
+   "why": "No mount is used.",
+   "next": "Updates of the kernel, and a second wall for strange workloads."
+  },
+  {
+   "what": "He asks the runtime through its socket",
+   "why": "One file, and then everything.",
+   "next": "Never mount the socket."
+  }
+ ],
+ "card": [
+  [
+   "List the workloads with a mount of the host",
+   "Each one has a reason"
+  ],
+  [
+   "Read a new folder from the test container",
+   "An alert with the folder"
+  ],
+  [
+   "Let the log agent work",
+   "Silence"
+  ],
+  [
+   "Make one mount smaller",
+   "The agent still works"
+  ],
+  [
+   "Replace a node",
+   "You know how long it takes"
+  ]
+ ],
+ "evidence": {
+  "label": "Recorded in our lab",
+  "source": "Real containers on one computer, followed with strace",
+  "url": "https://github.com/elnady1bs/nowait-detections/blob/main/catch/record_runtime.py",
+  "licence": "MIT",
+  "commit": "",
+  "changes": "The host in this story is a fake folder, and its files contain only the word FAKE. The container was allowed to see it: this is a mount, not a hole in the kernel. A run plays the part of a day. The names of the workloads are invented.",
+  "files": [
+   {
+    "name": "opens.jsonl",
+    "sha256": "c211aee2dc2cdaabd48118336ecbd11385449234263ee1af6de479cd89857d30",
+    "lines": 11
+   }
+  ]
+ },
+ "folder": "catch/031-read-the-host",
+ "hand": [
+  "sentinel"
+ ],
+ "results": {
+  "v1": {
+   "opens.jsonl": [
+    "h10"
+   ]
+  },
+  "v2": {
+   "opens.jsonl": [
+    "h8",
+    "h10"
+   ]
+  },
+  "v3": {
+   "opens.jsonl": [
+    "h1",
+    "h2",
+    "h7",
+    "h8",
+    "h9"
+   ]
+  }
+ }
+}

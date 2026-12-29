@@ -1,0 +1,33 @@
+title: Somebody got every right in the cluster
+id: ca4ddd8f-5c74-5ef8-8549-cf97f7e9aa1e
+status: experimental
+description: 'It reads the answer of the server: a binding that ends at cluster-admin, new or changed, or a role with a star for everything. The audit level has to be RequestResponse for these objects.'
+references:
+- https://kubernetes.io/docs/concepts/security/rbac-good-practices/
+author: No, Wait.
+date: '2026-12-29'
+logsource:
+  product: kubernetes
+  service: audit
+detection:
+  admin:
+    objectRef.apiGroup: rbac.authorization.k8s.io
+    verb: &id001
+    - create
+    - update
+    - patch
+    responseObject.roleRef.name: cluster-admin
+  star:
+    objectRef.apiGroup: rbac.authorization.k8s.io
+    verb: *id001
+    responseObject.rules.resources|re: ^\*$
+    responseObject.rules.verbs|re: ^\*$
+  refused:
+    responseStatus.code|gte: 400
+  condition: (admin or star) and not refused
+falsepositives:
+- The setup of a new cluster, or a tool that needs every right to install itself. Both have a date.
+level: high
+tags:
+- attack.persistence
+- attack.t1098.006

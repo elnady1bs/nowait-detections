@@ -1,0 +1,160 @@
+{
+ "no": 23,
+ "slug": "every-secret",
+ "title": "The Account That Listed Every Secret",
+ "technique": [
+  "T1552.007"
+ ],
+ "review": "2027-06-29",
+ "log": "audit",
+ "rules": [
+  [
+   "v1",
+   "history/v1.yml",
+   "a secret was read"
+  ],
+  [
+   "v2",
+   "history/v2.yml",
+   "a list without a namespace"
+  ],
+  [
+   "v3",
+   "rule.yml",
+   "list or watch, and not a known account"
+  ]
+ ],
+ "hunt": {
+  "question": "Which accounts read the secrets of the whole cluster in the last 30 days, and which of them have to?",
+  "how": [
+   "Take the requests on secrets with the verb list or watch where the namespace is empty.",
+   "Group by account. A cluster with a few controllers has two or three names.",
+   "For each name, find the chart that brought it. Ask if it can work with one namespace."
+  ],
+  "normal": "An ingress or certificate controller, when it starts and then all day.",
+  "strange": "A monitoring account with kubectl. A list by a person. Many namespaces, one after the other."
+ },
+ "triage": [
+  "Which account was it, and which chart brought it?",
+  "Was it a list or a watch? Both show the content.",
+  "From which address and with which program did it come?",
+  "What did the same account do after it? Look for new addresses and new names.",
+  "Take the right away, and then change the secrets. All of them were read."
+ ],
+ "source": {
+  "need": "The audit log of the API server. Level Metadata is enough, and for secrets it is also the right one.",
+  "on": "At a cloud provider, the audit log is a setting for the cluster, and it is often off.",
+  "trap": "A higher level writes the secrets into the log. Never use Request or RequestResponse for them.",
+  "cost": "Small at level Metadata.",
+  "check": "List the secrets of a test cluster and look for a line without a namespace."
+ },
+ "safe": [
+  "Take a test cluster with one invented secret.",
+  "Give a test account the right to list all secrets.",
+  "Make one list with it, and wait for the alert.",
+  "Remove the account and its right."
+ ],
+ "noise": [
+  {
+   "what": "A controller that needs every secret",
+   "do": "Put its account into the rule, with a date."
+  },
+  {
+   "what": "A backup of the cluster",
+   "do": "The same. Ask if the backup is encrypted."
+  }
+ ],
+ "evades": [
+  {
+   "what": "He asks one namespace after the other",
+   "why": "Each request has a namespace.",
+   "next": "A count of different namespaces for each account.",
+   "seen": "audit.jsonl",
+   "ids": "one namespace after the other"
+  },
+  {
+   "what": "He uses the account of the ingress controller",
+   "why": "It is on the list.",
+   "next": "The program and the address of this account, which do not change.",
+   "seen": "audit.jsonl",
+   "ids": "the ingress controller starts"
+  },
+  {
+   "what": "He reads the backup of the database behind the API server",
+   "why": "No request comes to the API server.",
+   "next": "Encryption at rest, and a log for the place of the backup."
+  }
+ ],
+ "card": [
+  [
+   "Ask who may list all secrets",
+   "A list with names of charts"
+  ],
+  [
+   "Make the list with the test account",
+   "An alert with the account"
+  ],
+  [
+   "Read one secret",
+   "Silence"
+  ],
+  [
+   "Look at the audit level for secrets",
+   "Metadata, and nothing higher"
+  ],
+  [
+   "Change one secret everywhere",
+   "You know how long it takes"
+  ]
+ ],
+ "evidence": {
+  "label": "Recorded in our lab",
+  "source": "A real Kubernetes API server, v1.38.0, on one machine, without a node and without controllers",
+  "url": "https://github.com/elnady1bs/nowait-detections/blob/main/catch/record_kubernetes.py",
+  "licence": "MIT, and Apache 2.0 for public.jsonl",
+  "commit": "",
+  "changes": "Each visitor used its own loopback address, and we wrote a fitting address in its place. People, names and images are invented. The secrets contain only the word FAKE. public.jsonl is one line from splunk/attack_data, commit 5950536c6392, Apache 2.0.",
+  "files": [
+   {
+    "name": "audit.jsonl",
+    "sha256": "a6f94a8fefad833bf703afa9337996135512fb05779b537edcf589a5c1c2571b",
+    "lines": 11
+   },
+   {
+    "name": "public.jsonl",
+    "sha256": "1f503e8af00d2955a421c563ff2abc8aff430789160a15342ca0f29485421cc5",
+    "lines": 1
+   }
+  ]
+ },
+ "folder": "catch/023-every-secret",
+ "hand": [
+  "sentinel"
+ ],
+ "results": {
+  "v1": {
+   "audit.jsonl": [
+    "s1"
+   ],
+   "public.jsonl": [
+    "p1"
+   ]
+  },
+  "v2": {
+   "audit.jsonl": [
+    "s3",
+    "s5",
+    "s6"
+   ],
+   "public.jsonl": []
+  },
+  "v3": {
+   "audit.jsonl": [
+    "s5",
+    "s6",
+    "s7"
+   ],
+   "public.jsonl": []
+  }
+ }
+}

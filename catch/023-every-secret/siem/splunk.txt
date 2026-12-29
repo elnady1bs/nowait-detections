@@ -1,0 +1,1 @@
+objectRef.resource="secrets" (verb IN ("list", "watch")) NOT objectRef.namespace=* NOT user.username="system:serviceaccount:ingress:ingress-controller" NOT responseStatus.code>=400

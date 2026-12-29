@@ -1,0 +1,22 @@
+title: A secret was read
+id: 6f1c9ef7-6c5a-54ef-8769-7ad80a97904c
+status: experimental
+description: The verb for one secret. Every program does it when it starts.
+references:
+- https://kubernetes.io/docs/concepts/security/rbac-good-practices/
+author: No, Wait.
+date: '2026-12-29'
+logsource:
+  product: kubernetes
+  service: audit
+detection:
+  read:
+    objectRef.resource: secrets
+    verb: get
+  condition: read
+falsepositives:
+- A new controller that nobody wrote into the list. Its first start looks the same.
+level: high
+tags:
+- attack.credential-access
+- attack.t1552.007

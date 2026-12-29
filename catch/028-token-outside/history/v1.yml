@@ -1,0 +1,23 @@
+title: A service account came from an address that is no pod
+id: 0bf2c842-8567-54e5-9d20-fe89191866c4
+status: experimental
+description: Agents on the network of the node and pipelines from outside do it all day.
+references:
+- https://kubernetes.io/docs/reference/access-authn-authz/service-accounts-admin/
+author: No, Wait.
+date: '2026-12-29'
+logsource:
+  product: nowait
+  service: windows
+detection:
+  account:
+    user.username|startswith: 'system:serviceaccount:'
+  pods:
+    sourceIPs|startswith: 10.244.
+  condition: account and not pods
+falsepositives:
+- A test with the token of a pod on a laptop. It is a bad habit, and worth the call.
+level: high
+tags:
+- attack.lateral-movement
+- attack.t1550.001

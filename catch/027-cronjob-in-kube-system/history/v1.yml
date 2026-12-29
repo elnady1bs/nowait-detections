@@ -1,0 +1,23 @@
+title: A CronJob was created in kube-system
+id: 61ac2380-b613-518d-930b-168a524542d9
+status: experimental
+description: New jobs only. An old job can get a new inside.
+references:
+- https://attack.mitre.org/techniques/T1053/007/
+author: No, Wait.
+date: '2026-12-29'
+logsource:
+  product: nowait
+  service: windows
+detection:
+  made:
+    objectRef.resource: cronjobs
+    objectRef.namespace: kube-system
+    verb: create
+  condition: made
+falsepositives:
+- The platform team brings a new tool. The ticket has the name of the image.
+level: high
+tags:
+- attack.persistence
+- attack.t1053.007

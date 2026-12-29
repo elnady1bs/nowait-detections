@@ -1,0 +1,151 @@
+{
+ "no": 24,
+ "slug": "new-cluster-admin",
+ "title": "The New Binding to Cluster-Admin",
+ "technique": [
+  "T1098.006"
+ ],
+ "review": "2027-06-29",
+ "log": "audit",
+ "rules": [
+  [
+   "v1",
+   "history/v1.yml",
+   "a new cluster role binding"
+  ],
+  [
+   "v2",
+   "history/v2.yml",
+   "a new one, to cluster-admin"
+  ],
+  [
+   "v3",
+   "rule.yml",
+   "new or changed, or a role with a star"
+  ]
+ ],
+ "hunt": {
+  "question": "Who has every right in our cluster today, and since when?",
+  "how": [
+   "List the bindings to cluster-admin, and all roles with a star for resources and verbs.",
+   "Take every create, update and patch of these objects from the last 90 days.",
+   "For each name in the lists, find a ticket. No ticket means a question today."
+  ],
+  "normal": "Two or three names from the first day of the cluster.",
+  "strange": "A service account of a pipeline. A new name inside an old binding. A role with a harmless name and three stars."
+ },
+ "triage": [
+  "Who got the right: a person, a group or a program?",
+  "Who gave it, from which address?",
+  "Did the new name use its power already? Search for it from that minute.",
+  "Is there a second way: another binding, or a role with a star?",
+  "Take the name out. Then look at everything that it made."
+ ],
+ "source": {
+  "need": "The audit log of the API server. For the objects of RBAC it needs the level RequestResponse.",
+  "on": "At a cloud provider, the audit log is a setting for the cluster, and it is often off.",
+  "trap": "At level Metadata the log says that a binding was made, and not to which role.",
+  "cost": "Small. Bindings change a few times a week.",
+  "check": "Make a binding to the role view and look for the name of the role in the event."
+ },
+ "safe": [
+  "Take a test cluster.",
+  "Bind a test account without a token to cluster-admin.",
+  "Wait for the alert, and write down the minutes.",
+  "Add a second name to the same binding. The alert has to come again. Then remove it."
+ ],
+ "noise": [
+  {
+   "what": "The setup of a new cluster",
+   "do": "The first day has many. Start the rule on the second day."
+  },
+  {
+   "what": "A tool that installs itself with every right",
+   "do": "Ask for a smaller role. Until then, one exception with a date."
+  }
+ ],
+ "evades": [
+  {
+   "what": "He binds to a big role that has no star",
+   "why": "The rule knows only cluster-admin and the star.",
+   "next": "A list of your own strong roles in the rule.",
+   "seen": "audit.jsonl",
+   "ids": "a binding to the role with the harmless name"
+  },
+  {
+   "what": "He makes a certificate for the group system:masters",
+   "why": "No binding is needed. This group has every right by itself.",
+   "next": "Watch who can sign certificates for the cluster."
+  },
+  {
+   "what": "He uses an account that is already an administrator",
+   "why": "Nothing changes.",
+   "next": "Case 28: the place from which it works."
+  }
+ ],
+ "card": [
+  [
+   "List everybody with every right",
+   "A list that is longer than you want"
+  ],
+  [
+   "Make the test binding",
+   "An alert with the new name"
+  ],
+  [
+   "Add a second name to it",
+   "The same alert"
+  ],
+  [
+   "Bind to the role view",
+   "Silence"
+  ],
+  [
+   "Try it without the right",
+   "A refusal, and you see it in the log"
+  ]
+ ],
+ "evidence": {
+  "label": "Recorded in our lab",
+  "source": "A real Kubernetes API server, v1.38.0, on one machine, without a node and without controllers",
+  "url": "https://github.com/elnady1bs/nowait-detections/blob/main/catch/record_kubernetes.py",
+  "licence": "MIT",
+  "commit": "",
+  "changes": "Each visitor used its own loopback address, and we wrote a fitting address in its place. People, names and images are invented.",
+  "files": [
+   {
+    "name": "audit.jsonl",
+    "sha256": "e9a3f3b30b7a16a471ab3ef863b11ca0b9c8f41a47333c40ee4b4bde49816e1c",
+    "lines": 8
+   }
+  ]
+ },
+ "folder": "catch/024-new-cluster-admin",
+ "hand": [
+  "sentinel"
+ ],
+ "results": {
+  "v1": {
+   "audit.jsonl": [
+    "b1",
+    "b5",
+    "b6",
+    "b8"
+   ]
+  },
+  "v2": {
+   "audit.jsonl": [
+    "b1",
+    "b8"
+   ]
+  },
+  "v3": {
+   "audit.jsonl": [
+    "b1",
+    "b2",
+    "b3",
+    "b4"
+   ]
+  }
+ }
+}

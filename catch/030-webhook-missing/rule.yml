@@ -1,0 +1,38 @@
+title: The guard of the cluster was removed, changed or did not answer
+id: 389a3141-ac8c-5ce0-ad81-dbff4fe754b6
+status: experimental
+description: Each change that is not the renewal of a certificate, and each request that came in because the webhook failed. The server writes that into the annotations.
+references:
+- https://kubernetes.io/docs/reference/access-authn-authz/extensible-admission-controllers/
+author: No, Wait.
+date: '2026-12-29'
+logsource:
+  product: kubernetes
+  service: audit
+detection:
+  change:
+    objectRef.apiGroup: admissionregistration.k8s.io
+    objectRef.resource:
+    - validatingwebhookconfigurations
+    - mutatingwebhookconfigurations
+    - validatingadmissionpolicies
+    - validatingadmissionpolicybindings
+    verb:
+    - delete
+    - deletecollection
+    - patch
+    - update
+  renewal:
+    user.username: system:serviceaccount:certs:ca-injector
+  refused:
+    responseStatus.code|gte: 400
+  open:
+  - annotations.failed-open.validating.webhook.admission.k8s.io/round_0_index_0|exists: true
+  - annotations.failed-open.mutation.webhook.admission.k8s.io/round_0_index_0|exists: true
+  condition: (change and not renewal and not refused) or open
+falsepositives:
+- A planned update of the guard. It has a ticket, and it lasts minutes.
+level: high
+tags:
+- attack.defense-impairment
+- attack.t1685

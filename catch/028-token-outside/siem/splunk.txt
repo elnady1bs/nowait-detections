@@ -1,0 +1,8 @@
+`comment("Written by hand. The rule reads rows that catch/windows.py makes. Not run in Splunk.")`
+sourcetype="kube:apiserver:audit" user.username="system:serviceaccount:*"
+| spath path="user.extra.authentication.kubernetes.io/pod-name{}" output=pod
+| spath path="user.extra.authentication.kubernetes.io/credential-id{}" output=token
+| spath path=sourceIPs{} output=from
+| eval from=mvindex(from, 0)
+| where isnotnull(pod) AND NOT cidrmatch("10.244.0.0/16", from) AND NOT cidrmatch("10.0.0.0/24", from)
+| stats count values(userAgent) AS programs BY token pod user.username from

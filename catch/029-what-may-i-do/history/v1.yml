@@ -1,0 +1,22 @@
+title: Somebody asked for the list of his rights
+id: 895a0121-386f-5dfc-b9f5-ddaeff5eea8e
+status: experimental
+description: One of two ways to ask. People do it when they work.
+references:
+- https://kubernetes.io/docs/reference/access-authn-authz/authorization/
+author: No, Wait.
+date: '2026-12-29'
+logsource:
+  product: nowait
+  service: windows
+detection:
+  ask:
+    objectRef.resource: selfsubjectrulesreviews
+    verb: create
+  condition: ask
+falsepositives:
+- A dashboard that asks for the rights of its users and then shows lists. Allow its account.
+level: medium
+tags:
+- attack.discovery
+- attack.t1613

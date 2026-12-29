@@ -1,0 +1,21 @@
+title: A container opened the password file
+id: 13413ecf-80e1-5947-b784-e8694894db24
+status: experimental
+description: The name that everybody knows. A container has a file with this name of its own.
+references:
+- https://kubernetes.io/docs/concepts/storage/volumes/
+author: No, Wait.
+date: '2026-12-29'
+logsource:
+  product: linux
+  service: runtime
+detection:
+  open:
+    file: /etc/shadow
+  condition: open
+falsepositives:
+- The first day of a new agent. Read its list of folders once, and the noise is over.
+level: high
+tags:
+- attack.privilege-escalation
+- attack.t1611

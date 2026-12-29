@@ -1,0 +1,1 @@
+(destination IN ("169.254.169.254", "fd00:ec2::254")) NOT host_network=true NOT (namespace="kube-system" workload="storage-driver")

@@ -1,0 +1,21 @@
+# 28. The Service Account Seen Outside
+
+Which tokens of our pods were used from an address that is neither a pod nor a node?
+
+| File | For what |
+|---|---|
+| [hunt.md](hunt.md) | One question for your own log |
+| [rule.yml](rule.yml) | The rule, in Sigma. Look at it again by 2027-06-29 |
+| [siem/](siem) | The same rule for Sentinel, Splunk and Elastic. Not run there |
+| [events/](events) | The lines that we test it with |
+| [triage.md](triage.md) | The first ten minutes after an alert |
+| [source.md](source.md) | The log that has to be on |
+| [test.md](test.md) | A safe way to make the event happen |
+| [noise.md](noise.md) | Honest events that look like it |
+| [beat-this-rule.md](beat-this-rule.md) | What gets past it today |
+| [card.md](card.md) | An exercise for one hour |
+| [history/](history) | The versions that failed |
+
+Evidence: recorded in our lab. A real Kubernetes API server, v1.38.0, on one machine, without a node and without controllers. Each visitor used its own loopback address, and we wrote a fitting address in its place. People, names and images are invented. The rows are made by catch/windows.py. The ids of the tokens are real, and the tokens died with the test cluster. Licence: MIT.
+
+The story is on [No, Wait.](https://nowaitsec.com/catch/token-outside/)

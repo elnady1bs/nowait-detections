@@ -1,0 +1,7 @@
+// Written by hand, because the rule reads rows that catch/windows.py makes. Not run in Sentinel.
+let Pods = "10.244.0.0/16"; let Nodes = "10.0.0.0/24";
+AKSAudit
+| where tostring(User.username) startswith "system:serviceaccount:"
+| extend Token = tostring(User.extra["authentication.kubernetes.io/credential-id"][0]), Pod = tostring(User.extra["authentication.kubernetes.io/pod-name"][0]), From = tostring(SourceIps[0])
+| where isnotempty(Pod) and not(ipv4_is_in_range(From, Pods)) and not(ipv4_is_in_range(From, Nodes))
+| summarize Calls = count(), Programs = make_set(UserAgent, 10), Asked = make_set(RequestUri, 20) by Token, Pod, Who = tostring(User.username), From

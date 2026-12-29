@@ -1,0 +1,160 @@
+{
+ "no": 28,
+ "slug": "token-outside",
+ "title": "The Service Account Seen Outside",
+ "technique": [
+  "T1550.001"
+ ],
+ "review": "2027-06-29",
+ "log": "windows",
+ "rules": [
+  [
+   "v1",
+   "history/v1.yml",
+   "no pod address"
+  ],
+  [
+   "v2",
+   "history/v2.yml",
+   "inside and outside"
+  ],
+  [
+   "v3",
+   "rule.yml",
+   "made for a pod, used elsewhere"
+  ]
+ ],
+ "hunt": {
+  "question": "Which tokens of our pods were used from an address that is neither a pod nor a node?",
+  "how": [
+   "Write down how the addresses of your pods and your nodes begin.",
+   "Group the audit log by the id of the token. It is in the extra fields of the user.",
+   "Take each token that has the name of a pod and an address from somewhere else."
+  ],
+  "normal": "None. Pods stay at home.",
+  "strange": "One token with two addresses. kubectl with the account of a web pod."
+ },
+ "triage": [
+  "Which pod does the token belong to? The event says it.",
+  "What may the account do, and what did it do from outside?",
+  "How did the token leave the pod: a hole in the program, or a shell?",
+  "Delete the pod. The token dies with it.",
+  "Look for the same address with other tokens."
+ ],
+ "source": {
+  "need": "The audit log of the API server. Level Metadata has the address and the id of the token.",
+  "on": "Turn off the automatic token for pods that never talk to the API server.",
+  "trap": "Behind a load balancer the address can be the one of the load balancer. Check that the real one arrives.",
+  "cost": "Requests of service accounts are most of the log. Keep the fields, not the bodies.",
+  "check": "Look at one request of a pod and find its own name in the event."
+ },
+ "safe": [
+  "Take a test cluster and a pod with a small account.",
+  "Make a token for this pod with kubectl create token, and use it on your own computer for one list.",
+  "Wait for the alert with the name of the pod.",
+  "Delete the pod, and try the token again. It has to be refused."
+ ],
+ "noise": [
+  {
+   "what": "A pipeline that works from outside",
+   "do": "Its token is not made for a pod, so it is not in the rule."
+  },
+  {
+   "what": "An agent on the network of the node",
+   "do": "It has the address of a node."
+  }
+ ],
+ "evades": [
+  {
+   "what": "He uses the token from another pod in the cluster",
+   "why": "The address is a pod.",
+   "next": "Compare the name in the token with the pod behind the address.",
+   "seen": "rows.jsonl",
+   "ids": "the token of web-2, in two pods"
+  },
+  {
+   "what": "He steals an old token that belongs to no pod",
+   "why": "The event has no name of a pod.",
+   "next": "Find these tokens and replace them. They do not die by themselves.",
+   "seen": "rows.jsonl",
+   "ids": "the token of the pipeline"
+  },
+  {
+   "what": "He works from inside the pod",
+   "why": "Everything is right.",
+   "next": "Case 21 and case 29."
+  }
+ ],
+ "card": [
+  [
+   "Find the name of a pod in the audit log",
+   "You know the field"
+  ],
+  [
+   "Use the test token on your computer",
+   "An alert with the pod"
+  ],
+  [
+   "Let the pipeline work",
+   "Silence"
+  ],
+  [
+   "Delete the pod and try again",
+   "401"
+  ],
+  [
+   "Count the pods that do not need a token",
+   "More than half"
+  ]
+ ],
+ "evidence": {
+  "label": "Recorded in our lab",
+  "source": "A real Kubernetes API server, v1.38.0, on one machine, without a node and without controllers",
+  "url": "https://github.com/elnady1bs/nowait-detections/blob/main/catch/record_kubernetes.py",
+  "licence": "MIT",
+  "commit": "",
+  "changes": "Each visitor used its own loopback address, and we wrote a fitting address in its place. People, names and images are invented. The rows are made by catch/windows.py. The ids of the tokens are real, and the tokens died with the test cluster.",
+  "files": [
+   {
+    "name": "audit.jsonl",
+    "sha256": "3dd62adbdd8d83e59965ecfa8004cb4f2e7bc2819f76a3909af7f909f82afac1",
+    "lines": 9
+   },
+   {
+    "name": "rows.jsonl",
+    "sha256": "d109a01fd6de576a15ec4cd04b6a81f2caa2291b58115638896a6edd474a2677",
+    "lines": 5
+   }
+  ]
+ },
+ "folder": "catch/028-token-outside",
+ "hand": [
+  "elastic",
+  "sentinel",
+  "splunk"
+ ],
+ "results": {
+  "v1": {
+   "audit.jsonl": [
+    "t4",
+    "t5",
+    "t6",
+    "t7"
+   ],
+   "rows.jsonl": []
+  },
+  "v2": {
+   "audit.jsonl": [],
+   "rows.jsonl": [
+    "r1"
+   ]
+  },
+  "v3": {
+   "audit.jsonl": [],
+   "rows.jsonl": [
+    "r1",
+    "r5"
+   ]
+  }
+ }
+}

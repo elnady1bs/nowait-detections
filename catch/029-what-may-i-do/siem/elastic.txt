@@ -1,0 +1,6 @@
+// Written by hand in ES|QL, because the rule reads rows that catch/windows.py makes. Not run in Elastic.
+FROM logs-kubernetes.audit_logs-*
+| WHERE kubernetes.audit.user.username LIKE "system:serviceaccount:*"
+| EVAL window = DATE_TRUNC(10 minutes, @timestamp), question = CASE(kubernetes.audit.objectRef.resource IN ("selfsubjectrulesreviews", "selfsubjectaccessreviews"), 1, 0), listed = CASE(kubernetes.audit.verb == "list", kubernetes.audit.objectRef.resource, NULL)
+| STATS questions = SUM(question), lists = COUNT_DISTINCT(listed) BY window, kubernetes.audit.user.username
+| WHERE questions >= 1 AND lists >= 4

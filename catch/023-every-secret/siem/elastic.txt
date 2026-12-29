@@ -1,0 +1,1 @@
+(objectRef.resource:secrets AND (verb:(list OR watch)) AND (NOT _exists_:objectRef.namespace)) AND (NOT user.username:system\:serviceaccount\:ingress\:ingress\-controller) AND (NOT responseStatus.code:>=400)

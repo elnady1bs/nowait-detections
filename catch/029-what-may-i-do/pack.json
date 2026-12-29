@@ -1,0 +1,158 @@
+{
+ "no": 29,
+ "slug": "what-may-i-do",
+ "title": "The Pod That Asked What It May Do",
+ "technique": [
+  "T1613"
+ ],
+ "review": "2027-06-29",
+ "log": "windows",
+ "rules": [
+  [
+   "v1",
+   "history/v1.yml",
+   "one kind of question"
+  ],
+  [
+   "v2",
+   "history/v2.yml",
+   "many refusals"
+  ],
+  [
+   "v3",
+   "rule.yml",
+   "a program: a question, and many lists"
+  ]
+ ],
+ "hunt": {
+  "question": "Which programs in our cluster ask what they may do, and what do they look at afterwards?",
+  "how": [
+   "Take the requests selfsubjectaccessreviews and selfsubjectrulesreviews.",
+   "Keep the service accounts. People ask too, and that is fine.",
+   "For each account, count the different kinds of objects that it listed in the same ten minutes."
+  ],
+  "normal": "A deploy tool that asks and then writes. A controller that lists and never asks.",
+  "strange": "A web pod that asks. curl as the program. Seven kinds of objects in one second."
+ },
+ "triage": [
+  "Which pod uses this account?",
+  "What was the answer: is the account strong or weak?",
+  "What did it list, and what was accepted?",
+  "Is somebody inside the pod? Look for a shell, case 21 and case 32.",
+  "Take the token away from the pod if it does not need one."
+ ],
+ "source": {
+  "need": "The audit log of the API server. Level Metadata is enough for the count.",
+  "on": "At a cloud provider, the audit log is a setting for the cluster, and it is often off.",
+  "trap": "Every account may ask about itself. Nobody can take this right away without breaking tools.",
+  "cost": "Small, if you keep only these requests and the lists.",
+  "check": "Run kubectl auth can-i --list once, and look for the line."
+ },
+ "safe": [
+  "Take a test pod with a small account.",
+  "Ask for its rights, and list four kinds of objects.",
+  "Wait for the alert with the account.",
+  "Do only the lists. Nothing should happen."
+ ],
+ "noise": [
+  {
+   "what": "A deploy tool",
+   "do": "It asks, and it does not list."
+  },
+  {
+   "what": "A dashboard that asks for its users",
+   "do": "Allow its account."
+  }
+ ],
+ "evades": [
+  {
+   "what": "He does not ask and just lists",
+   "why": "He looks like a controller that starts.",
+   "next": "A list of accounts that ever listed. A new one is a question.",
+   "seen": "rows.jsonl",
+   "ids": "the controller: seven lists, and no question"
+  },
+  {
+   "what": "He asks today and lists tomorrow",
+   "why": "Ten minutes are over.",
+   "next": "The same count for a day."
+  },
+  {
+   "what": "He works as a person",
+   "why": "The rule wants a program.",
+   "next": "The hour and the address of this person.",
+   "seen": "rows.jsonl",
+   "ids": "a person: questions, then one list"
+  }
+ ],
+ "card": [
+  [
+   "Ask for your own rights",
+   "You find the line in the log"
+  ],
+  [
+   "Do it as a pod, and list four things",
+   "An alert"
+  ],
+  [
+   "Let the deploy tool work",
+   "Silence"
+  ],
+  [
+   "Count the accounts that ever asked",
+   "A short list"
+  ],
+  [
+   "Take one token away",
+   "Nobody complains"
+  ]
+ ],
+ "evidence": {
+  "label": "Recorded in our lab",
+  "source": "A real Kubernetes API server, v1.38.0, on one machine, without a node and without controllers",
+  "url": "https://github.com/elnady1bs/nowait-detections/blob/main/catch/record_kubernetes.py",
+  "licence": "MIT",
+  "commit": "",
+  "changes": "Each visitor used its own loopback address, and we wrote a fitting address in its place. People, names and images are invented. The rows are made by catch/windows.py.",
+  "files": [
+   {
+    "name": "audit.jsonl",
+    "sha256": "fb0a9f1a73a6ced9bbbbd0ad7ff2e1b5e6f60cea8939427cf784f98dff43411a",
+    "lines": 31
+   },
+   {
+    "name": "rows.jsonl",
+    "sha256": "eb62a0062aead9e576938b65aa306f28aad4380d0b12910b196136b4cb360667",
+    "lines": 5
+   }
+  ]
+ },
+ "folder": "catch/029-what-may-i-do",
+ "hand": [
+  "elastic",
+  "sentinel",
+  "splunk"
+ ],
+ "results": {
+  "v1": {
+   "audit.jsonl": [
+    "q1",
+    "q18"
+   ],
+   "rows.jsonl": []
+  },
+  "v2": {
+   "audit.jsonl": [],
+   "rows.jsonl": [
+    "r1"
+   ]
+  },
+  "v3": {
+   "audit.jsonl": [],
+   "rows.jsonl": [
+    "r1",
+    "r2"
+   ]
+  }
+ }
+}

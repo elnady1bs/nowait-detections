@@ -1,0 +1,150 @@
+{
+ "no": 30,
+ "slug": "webhook-missing",
+ "title": "The Admission Webhook That Went Missing",
+ "technique": [
+  "T1685"
+ ],
+ "review": "2027-06-29",
+ "log": "audit",
+ "rules": [
+  [
+   "v1",
+   "history/v1.yml",
+   "it was removed"
+  ],
+  [
+   "v2",
+   "history/v2.yml",
+   "it was removed or changed"
+  ],
+  [
+   "v3",
+   "rule.yml",
+   "changed, or it did not answer"
+  ]
+ ],
+ "hunt": {
+  "question": "Was the guard at the door of our cluster away in the last 90 days, and who came in?",
+  "how": [
+   "Take every change of webhook configurations and admission policies. Leave out the tool that renews certificates.",
+   "Take every request with the annotation failed-open. The server writes it when a guard did not answer.",
+   "For each gap, list the pods that came in while it was open."
+  ],
+  "normal": "The renewal of a certificate. One planned update in a quarter.",
+  "strange": "A change of failurePolicy or of namespaceSelector. A privileged pod in the same minutes."
+ },
+ "triage": [
+  "Is the guard at work now? Send the test pod that it has to refuse.",
+  "What was changed: removed, one namespace, or the answer to errors?",
+  "Who did it, and what did he create in the next minutes?",
+  "List the pods that would be refused today. Remove them.",
+  "Put the configuration back from your repository."
+ ],
+ "source": {
+  "need": "The audit log of the API server. For these objects use RequestResponse. For pods, Metadata already has the annotations.",
+  "on": "The policy Fail for the guard that matters, and two copies of the guard.",
+  "trap": "The annotation failed-open is in the code of Kubernetes. We did not find it in the reference of annotations. We saw it in our own recording.",
+  "cost": "Small.",
+  "check": "Send the forbidden test pod once a day. If it comes in, the guard is away."
+ },
+ "safe": [
+  "Take a test cluster with a test webhook that refuses pods with a certain label.",
+  "Remove the webhook, and wait for the alert.",
+  "Put it back with the policy Ignore, stop its server, and create an ordinary pod.",
+  "Look for the annotation, and put everything back."
+ ],
+ "noise": [
+  {
+   "what": "The renewal of certificates",
+   "do": "Allow the one account that does it."
+  },
+  {
+   "what": "An update of the guard",
+   "do": "One alert, one ticket, some minutes."
+  }
+ ],
+ "evades": [
+  {
+   "what": "He changes the guard with the account that renews certificates",
+   "why": "This account is allowed.",
+   "next": "Compare the change: only the certificate may be different.",
+   "seen": "audit.jsonl",
+   "ids": "the certificate of the guard is renewed"
+  },
+  {
+   "what": "He starts his pod in a namespace that the guard always skipped",
+   "why": "Nothing changes.",
+   "next": "List the exceptions of the guard, and case 22."
+  },
+  {
+   "what": "He changes the rules inside the guard",
+   "why": "The configuration stays the same.",
+   "next": "The log of the guard itself, and the repository of its rules."
+  }
+ ],
+ "card": [
+  [
+   "Send the forbidden pod",
+   "It is refused"
+  ],
+  [
+   "Remove the test webhook",
+   "An alert with the name"
+  ],
+  [
+   "Stop its server",
+   "An alert with the annotation, or nothing comes in"
+  ],
+  [
+   "Renew a certificate",
+   "Silence"
+  ],
+  [
+   "Ask what happens when the guard fails",
+   "Somebody knows: Fail or Ignore"
+  ]
+ ],
+ "evidence": {
+  "label": "Recorded in our lab",
+  "source": "A real Kubernetes API server, v1.38.0, on one machine, without a node and without controllers",
+  "url": "https://github.com/elnady1bs/nowait-detections/blob/main/catch/record_kubernetes.py",
+  "licence": "MIT",
+  "commit": "",
+  "changes": "Each visitor used its own loopback address, and we wrote a fitting address in its place. People, names and images are invented. The guard is a small program of ours that refuses privileged pods. No pod ever started.",
+  "files": [
+   {
+    "name": "audit.jsonl",
+    "sha256": "b1c4fc7409f2eb2a680996160f17714a0bba7ee2729376ade6d0aaaa24568eed",
+    "lines": 9
+   }
+  ]
+ },
+ "folder": "catch/030-webhook-missing",
+ "hand": [
+  "sentinel"
+ ],
+ "results": {
+  "v1": {
+   "audit.jsonl": [
+    "w4"
+   ]
+  },
+  "v2": {
+   "audit.jsonl": [
+    "w3",
+    "w4",
+    "w6",
+    "w8"
+   ]
+  },
+  "v3": {
+   "audit.jsonl": [
+    "w4",
+    "w6",
+    "w8",
+    "w9"
+   ]
+  }
+ }
+}

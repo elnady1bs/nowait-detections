@@ -1,0 +1,1 @@
+user.username="system:anonymous" NOT responseStatus.code>=400 NOT (requestURI IN ("/livez*", "/readyz*", "/healthz*", "/version*")) NOT (objectRef.namespace="kube-public" objectRef.name="cluster-info")

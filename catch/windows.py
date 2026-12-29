@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Makes one row out of many events. One event cannot answer "how many different things did this key ask?", so the rules of cases 9, 11, 12, 13, 15, 16, 18, 19 and 20 read these rows.
+"""Makes one row out of many events. One event cannot answer "how many different things did this key ask?", so the rules of cases 9, 11, 12, 13, 15, 16, 18, 19, 20, 27, 28 and 29 read these rows.
 
   python3 catch/windows.py calls cloudtrail.jsonl     one row for each access key and window
   python3 catch/windows.py pushes okta.jsonl          one row for each user and window
@@ -10,6 +10,9 @@
   python3 catch/windows.py chain cloudtrail.jsonl     one row for each access key and day
   python3 catch/windows.py people both.jsonl          one row for each person, Microsoft 365 audit and CloudTrail in one file
   python3 catch/windows.py locks cloudtrail.jsonl     one row for each identity, bucket and hour
+  python3 catch/windows.py jobs audit.jsonl           one row for each change of a CronJob, from the audit log of Kubernetes
+  python3 catch/windows.py tokens audit.jsonl 10.244. 10.0.0.     one row for each token of a service account, then how the addresses of pods and of nodes begin
+  python3 catch/windows.py rights audit.jsonl         one row for each account and window
 
 A line is one event, as the log writes it. A window starts at the first event, not at a round minute."""
 import json, math, re, statistics, sys
@@ -133,8 +136,45 @@ def locks(events):
         yield w[0], l, {"start": l[0]["eventTime"], "bucket": w[1], "written_with_a_named_key": len(key), "key_of_another_account": sum(bool(acct(e)) and acct(e)[0] != e["recipientAccountId"] for e in key), "key_that_aws_does_not_have": sum(own(e) for e in key), "copied_onto_itself": sum(e["requestParameters"].get("x-amz-copy-source", "").lstrip("/") == f"{w[1]}/{e['requestParameters'].get('key')}" for e in written), "removals": len(gone)}
 
 
-KINDS = {"calls": calls, "pushes": pushes, "sessions": sessions, "runs": runs, "travel": travel, "downloads": downloads, "chain": chain, "people": people, "locks": locks}
+def containers(x):
+    """Every image in an object of Kubernetes, wherever the pod is inside it."""
+    if isinstance(x, list): return [i for y in x for i in containers(y)]
+    if not isinstance(x, dict): return []
+    return [c["image"] for k in ("containers", "initContainers", "ephemeralContainers") for c in x.get(k) or [] if isinstance(c, dict) and c.get("image")] + [i for k, y in x.items() if k not in ("containers", "initContainers", "ephemeralContainers") for i in containers(y)]
+
+
+def repository(image): return re.sub(r"(@sha256:.*|:[^:/]*)$", "", image)
+
+
+def jobs(events, system=("kube-system",)):
+    """Each change of a CronJob, and the images that no earlier object used. The version behind the name does not count. It needs the level RequestResponse for these objects."""
+    seen = set()
+    for e in sorted(events, key=lambda e: e["requestReceivedTimestamp"]):
+        if (e.get("responseStatus") or {}).get("code", 0) >= 400: continue
+        images = containers(e.get("responseObject")); o = e.get("objectRef") or {}
+        if o.get("resource") == "cronjobs" and e["verb"] in ("create", "patch", "update"): yield e["user"]["username"], [e], {"start": e["requestReceivedTimestamp"], "verb": e["verb"], "namespace": o["namespace"], "job": o.get("name") or e["responseObject"]["metadata"]["name"], "images": images, "system_namespace": o["namespace"] in system, "repositories_never_seen": len({repository(i) for i in images} - seen)}
+        seen |= {repository(i) for i in images}
+
+
+def tokens(events, pods=("10.244.",), nodes=("10.0.0.",)):
+    """Each token has an id in the audit log. A token that was made for a pod also has the name of the pod."""
+    by = defaultdict(list); X = "authentication.kubernetes.io/"
+    for e in events:
+        for i in ((e.get("user") or {}).get("extra") or {}).get(X + "credential-id", []): by[i].append(e)
+    for i, l in by.items():
+        l.sort(key=lambda e: e["requestReceivedTimestamp"]); a = [e["sourceIPs"][0] for e in l]; p, n = sum(x.startswith(tuple(pods)) for x in a), sum(x.startswith(tuple(nodes)) for x in a); pod = l[0]["user"]["extra"].get(X + "pod-name", [None])[0]
+        yield i, l, {"start": l[0]["requestReceivedTimestamp"], "account": l[0]["user"]["username"], "made_for_a_pod": pod is not None, "pod": pod, "calls": len(l), "from_pods": p, "from_nodes": n, "from_elsewhere": len(l) - p - n, "addresses": len(set(a))}
+
+
+def rights(events):
+    """Who asked what he may do, and what he listed in the same ten minutes."""
+    ok = [e for e in events if e.get("objectRef") and (e.get("user") or {}).get("username")]
+    for w, l in groups(ok, lambda e: e["user"]["username"], lambda e: e["requestReceivedTimestamp"]):
+        yield w, l, {"account": w, "start": l[0]["requestReceivedTimestamp"], "is_a_program": w.startswith("system:serviceaccount:"), "questions_about_rights": sum(e["objectRef"]["resource"] in ("selfsubjectrulesreviews", "selfsubjectaccessreviews") for e in l), "different_lists": len({e["objectRef"]["resource"] for e in l if e["verb"] == "list"}), "refused": sum(e["responseStatus"]["code"] == 403 for e in l)}
+
+
+KINDS = {"jobs": jobs, "tokens": tokens, "rights": rights, "calls": calls, "pushes": pushes, "sessions": sessions, "runs": runs, "travel": travel, "downloads": downloads, "chain": chain, "people": people, "locks": locks}
 if __name__ == "__main__":
     if len(sys.argv) < 3 or sys.argv[1] not in KINDS: sys.exit(__doc__)
-    more = [sys.argv[3].split(",")] if sys.argv[1] == "travel" and len(sys.argv) > 3 else []
+    more = [x.split(",") for x in sys.argv[3:]] if sys.argv[1] in ("travel", "tokens") else []
     for w, _, row in KINDS[sys.argv[1]]((json.loads(x) for x in open(sys.argv[2]) if x.strip()), *more): print(json.dumps({"who": w, **row}))

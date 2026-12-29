@@ -1,0 +1,7 @@
+// Written by hand. The converter reads a field with dots as a text. Not run in Sentinel.
+AKSAudit
+| extend Open = tostring(Annotations) has "failed-open."
+| extend Change = tostring(ObjectRef.apiGroup) == "admissionregistration.k8s.io" and tostring(ObjectRef.resource) in ("validatingwebhookconfigurations", "mutatingwebhookconfigurations", "validatingadmissionpolicies", "validatingadmissionpolicybindings") and Verb in ("delete", "deletecollection", "patch", "update") and toint(ResponseStatus.code) < 400 and tostring(User.username) != "system:serviceaccount:certs:ca-injector"
+| where Open or Change
+// This one finds the annotation at every position, so a second guard counts too.
+| project TimeGenerated, Who = tostring(User.username), Verb, RequestUri, Open, Annotations

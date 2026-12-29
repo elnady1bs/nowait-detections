@@ -1,0 +1,1 @@
+is_a_shell:true AND earlier_runs:>=1 AND earlier_runs_with_a_shell:0

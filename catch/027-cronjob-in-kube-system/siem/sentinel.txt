@@ -1,0 +1,12 @@
+// Written by hand, because the rule reads rows that catch/windows.py makes. Not run in Sentinel.
+let Images = AKSAudit
+| where TimeGenerated > ago(30d) and Verb in ("create", "update", "patch") and toint(ResponseStatus.code) < 400
+| extend Image = extract_all(@"\"image\":\"([^\"]+)\"", tostring(ResponseObject))
+| mv-expand Image to typeof(string)
+| extend Repository = replace_regex(Image, @"(@sha256:.*|:[^:/]*)$", "");
+let First = Images | summarize First = min(TimeGenerated) by Repository;
+Images
+| where TimeGenerated > ago(1h) and tostring(ObjectRef.resource) == "cronjobs" and tostring(ObjectRef.namespace) == "kube-system"
+| join kind=inner First on Repository
+| where First >= TimeGenerated
+| project TimeGenerated, Who = tostring(User.username), Verb, Job = tostring(ObjectRef.name), Image

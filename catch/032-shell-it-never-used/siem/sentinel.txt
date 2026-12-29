@@ -1,0 +1,11 @@
+// Written by hand. The names of the fields depend on your sensor. Not run in Sentinel.
+// Your sensor writes the starts of programs to a table of your own. Here it is called ContainerStarts_CL.
+let Shells = dynamic(["sh", "bash", "dash", "ash", "zsh"]);
+let Past = ContainerStarts_CL | where TimeGenerated between (ago(14d) .. ago(1h));
+let Known = Past | distinct Workload;
+let WithShell = Past | where Program in (Shells) | distinct Workload;
+ContainerStarts_CL
+| where TimeGenerated > ago(1h) and Program in (Shells)
+| join kind=inner Known on Workload
+| join kind=leftanti WithShell on Workload
+| project TimeGenerated, Workload, Program, Command, Parent

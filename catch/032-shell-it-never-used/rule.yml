@@ -1,0 +1,23 @@
+title: The first shell of a workload that never had one
+id: 5779a9e8-8903-5317-859c-0c5b0ebb0367
+status: experimental
+description: The workload is known, and none of its earlier runs had a shell.
+references:
+- https://github.com/falcosecurity/rules/blob/main/rules/falco_rules.yaml
+author: No, Wait.
+date: '2026-12-29'
+logsource:
+  product: linux
+  service: runtime
+detection:
+  shell:
+    is_a_shell: true
+    earlier_runs|gte: 1
+    earlier_runs_with_a_shell: 0
+  condition: shell
+falsepositives:
+- A developer in an emergency, or a new version with a start script.
+level: high
+tags:
+- attack.execution
+- attack.t1059.004

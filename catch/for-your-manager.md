@@ -28,6 +28,16 @@
 | [20](020-cloud-did-the-work) | Our files are locked with a key that belongs to somebody else | How many minutes we have, and whether old versions exist |
 | [21](021-shell-in-the-pod) | Somebody opens a command window inside a running program | Who may do that in production, and whether we notice |
 | [22](022-host-pod) | A program asks for the whole computer that it runs on, and gets it | Which rooms of the cluster have no lock |
+| [23](023-every-secret) | A program reads every password of the platform, because its box came with that right | Which programs may read all passwords, and which of them have to |
+| [24](024-new-cluster-admin) | Somebody becomes the owner of the whole platform | How many owners the platform has, and who made each one |
+| [25](025-nobody) | The platform answers somebody who does not say his name | What a stranger can read today |
+| [26](026-identity-of-the-node) | A program borrows the badge of the machine that it runs on | Which programs can borrow it, and what the badge opens |
+| [27](027-cronjob-in-kube-system) | A new nightly job appears in a room that nobody visits | Who looks after the rooms of the system |
+| [28](028-token-outside) | The key of a program is used from outside the building | Whether we would notice a key that left the house |
+| [29](029-what-may-i-do) | A program asks what it is allowed to do, and then opens every drawer | Which programs are curious without a reason |
+| [30](030-webhook-missing) | The guard at the door was away for some minutes | Who came in when the door had no guard |
+| [31](031-read-the-host) | A program reads files of the machine below it | Which programs can see more than their own room |
+| [32](032-shell-it-never-used) | A command window opens in a program that never had one | Whether somebody is working inside our programs |
 | [93](093-encoded-powershell) | Somebody hides a command from the person who reads the log | How many attempts our present search does not see |
 
 **What you get back.** For each case one of four words: prevented, alerted, logged only, or no telemetry. “Logged only” means that the proof was there and nobody was told. “No telemetry” means that we could not even prove it.

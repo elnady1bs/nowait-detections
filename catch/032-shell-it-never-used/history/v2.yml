@@ -1,0 +1,22 @@
+title: A shell with a terminal was started in a container
+id: bb85e52b-4f38-5e99-b505-faf80f25d75d
+status: experimental
+description: The idea of a well-known public rule. A program that starts a shell has no terminal.
+references:
+- https://github.com/falcosecurity/rules/blob/main/rules/falco_rules.yaml
+author: No, Wait.
+date: '2026-12-29'
+logsource:
+  product: linux
+  service: runtime
+detection:
+  shell:
+    is_a_shell: true
+    terminal: true
+  condition: shell
+falsepositives:
+- A developer in an emergency, or a new version with a start script.
+level: high
+tags:
+- attack.execution
+- attack.t1059.004

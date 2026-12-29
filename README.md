@@ -34,6 +34,16 @@ Each case of the series on the site has a folder in [`catch/`](catch): one quest
 | [20. The Files Were Locked, and the Cloud Did the Work](catch/020-cloud-did-the-work) | Did anybody lock our files with a key that is not ours? | Counted for each hour |
 | [21. The Shell Inside the Pod](catch/021-shell-in-the-pod) | Who went into a running pod in the last 30 days, and through which door? | Kubernetes audit log |
 | [22. The Pod That Asked for the Host](catch/022-host-pod) | Which workloads broke the baseline, and who let them in? | Kubernetes audit |
+| [23. The Account That Listed Every Secret](catch/023-every-secret) | Which accounts read the secrets of the whole cluster in the last 30 days, and which of them have to? | Kubernetes audit log |
+| [24. The New Binding to Cluster-Admin](catch/024-new-cluster-admin) | Who has every right in our cluster today, and since when? | Kubernetes audit log |
+| [25. The Request From Nobody](catch/025-nobody) | Which answers does our cluster give to somebody who does not say who he is? | Kubernetes audit log |
+| [26. The Pod That Asked for the Node's Identity](catch/026-identity-of-the-node) | Which pods talk to the metadata service of the cloud, and which of them have to? | Flows with the name of the pod |
+| [27. The CronJob in kube-system](catch/027-cronjob-in-kube-system) | Which jobs in our system namespaces run an image that no other workload uses? | Kubernetes audit log |
+| [28. The Service Account Seen Outside](catch/028-token-outside) | Which tokens of our pods were used from an address that is neither a pod nor a node? | Kubernetes audit log |
+| [29. The Pod That Asked What It May Do](catch/029-what-may-i-do) | Which programs in our cluster ask what they may do, and what do they look at afterwards? | Kubernetes audit log |
+| [30. The Admission Webhook That Went Missing](catch/030-webhook-missing) | Was the guard at the door of our cluster away in the last 90 days, and who came in? | Kubernetes audit log |
+| [31. The Container That Read the Host](catch/031-read-the-host) | Which containers open files of the host, and in which folders? | Files that containers open, from a sensor |
+| [32. The Image With a Shell It Never Used](catch/032-shell-it-never-used) | Which of our workloads never started a shell in the last two weeks? | Process starts in containers, from a sensor |
 | [93. The Flag Had Thirty Spellings](catch/093-encoded-powershell) | Which accounts start PowerShell with a coded command? | Process starts |
 
 ```sh

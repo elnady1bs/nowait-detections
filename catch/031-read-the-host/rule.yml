@@ -1,0 +1,22 @@
+title: A container opened a folder of the host that is new for it
+id: e7262bae-0554-5cb3-b3ed-8207fd4f2858
+status: experimental
+description: A file on a mount of the host, in a folder that this workload did not open in its earlier runs.
+references:
+- https://kubernetes.io/docs/concepts/storage/volumes/
+author: No, Wait.
+date: '2026-12-29'
+logsource:
+  product: linux
+  service: runtime
+detection:
+  open:
+    on_a_mount_of_the_host: true
+    earlier_runs_with_this_folder: 0
+  condition: open
+falsepositives:
+- The first day of a new agent. Read its list of folders once, and the noise is over.
+level: high
+tags:
+- attack.privilege-escalation
+- attack.t1611

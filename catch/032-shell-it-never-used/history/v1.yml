@@ -1,0 +1,21 @@
+title: A shell was started in a container
+id: 3d827c7d-3400-52b3-8aa1-5207db43af0b
+status: experimental
+description: Health checks and start scripts are shells.
+references:
+- https://github.com/falcosecurity/rules/blob/main/rules/falco_rules.yaml
+author: No, Wait.
+date: '2026-12-29'
+logsource:
+  product: linux
+  service: runtime
+detection:
+  shell:
+    is_a_shell: true
+  condition: shell
+falsepositives:
+- A developer in an emergency, or a new version with a start script.
+level: high
+tags:
+- attack.execution
+- attack.t1059.004
