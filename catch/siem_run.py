@@ -13,12 +13,12 @@ The result is catch/siem-results.json. Exit code: 0 every query that can run gav
 The words in the result:
   same           it ran, and it found the same events as the rule
   different      it ran, and it found others. The file has both lists
-  accepted       the SIEM understood the query. It reads fields of your own parser, so it has nothing to find here
+  accepted       the words are in the right order. The only complaint was that an index or a field is missing, because they belong to your own parser. Nobody knows yet if it finds the attack
   wrong          the SIEM refused the query. The file has its message
   not available  there is no query in the file, only a hint"""
 import argparse, base64, datetime, json, pathlib, re, secrets, ssl, subprocess, sys, time, urllib.error, urllib.parse, urllib.request
 HERE = pathlib.Path(__file__).resolve().parent; NAME = "catch-siem"
-IMAGE = {"elastic": "docker.elastic.co/elasticsearch/elasticsearch:9.2.0", "splunk": "splunk/splunk:latest"}
+IMAGE = {"elastic": "docker.elastic.co/elasticsearch/elasticsearch:9.2.0", "splunk": "splunk/splunk:9.4.1"}
 
 
 def packs(here=HERE):
@@ -75,10 +75,13 @@ class Elastic:
         return ("ok", [h["_id"] for h in json.loads(t)["hits"]["hits"]]) if s == 200 else ("wrong", self.why(t))
 
     def check(self, text):
-        s, t = self.web("POST", "/_query", {"query": text}); return ("wrong", self.why(t)) if "parsing_exception" in t or s >= 500 else ("accepted", "" if s == 200 else self.why(t))
+        # Our fields and indexes are not here, so exactly that complaint is fine. Every other one is a mistake in the query.
+        s, t = self.web("POST", "/_query", {"query": text}); why = "" if s == 200 else self.why(t)
+        parts = [l for l in why.splitlines() if l.strip() and not re.match(r"Found \d+ problems?", l)]
+        return ("accepted", why) if s == 200 or (s == 400 and parts and all(re.search(r"Unknown (index|column) \[", l) for l in parts)) else ("wrong", why)
 
     def why(self, t):
-        try: e = json.loads(t)["error"]; return (e.get("root_cause") or [e])[0].get("reason", "")[:300]
+        try: e = json.loads(t)["error"]; return (e.get("root_cause") or [e])[0].get("reason", "")[:1500]
         except (ValueError, KeyError, TypeError, IndexError): return t[:300]
 
 
