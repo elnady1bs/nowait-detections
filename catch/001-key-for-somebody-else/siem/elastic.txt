@@ -1,0 +1,1 @@
+Not available. A Lucene query cannot compare two fields with each other. Use a scripted rule or ES|QL with the field names of your own integration.

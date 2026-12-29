@@ -1,0 +1,29 @@
+title: PowerShell with the full name of the flag
+id: 5b0f7a52-6a0e-4a43-9d0a-3b1f6d2a9301
+status: experimental
+description: >
+    Quiet and wrong. PowerShell accepts short forms of the flag.
+references:
+    - https://learn.microsoft.com/powershell/module/microsoft.powershell.core/about/about_powershell_exe
+author: No, Wait.
+date: 2026-12-29
+logsource:
+    category: process_creation
+    product: windows
+detection:
+    powershell:
+        - Image|endswith:
+              - '\powershell.exe'
+              - '\pwsh.exe'
+        - OriginalFileName:
+              - 'PowerShell.EXE'
+              - 'pwsh.dll'
+    flag:
+        CommandLine|contains: '-EncodedCommand'
+    condition: powershell and flag
+falsepositives:
+    - Automation tools that start PowerShell with a coded command, such as Ansible. Know them by account and host.
+level: medium
+tags:
+    - attack.execution
+    - attack.t1059.001

@@ -1,0 +1,4 @@
+`comment("Written by hand. The converted search loses each key that a role made, because a role has no user name and Splunk drops the comparison. Not run in Splunk.")`
+eventSource="iam.amazonaws.com" eventName="CreateAccessKey" requestParameters.userName=* NOT errorCode=*
+| eval caller=coalesce('userIdentity.userName', "a role"), for_whom='requestParameters.userName'
+| where caller!=for_whom

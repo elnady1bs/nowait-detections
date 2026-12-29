@@ -1,0 +1,6 @@
+// Written by hand. The converter cannot compare two fields. Not run in Sentinel.
+AWSCloudTrail
+| where EventSource == "iam.amazonaws.com" and EventName == "CreateAccessKey" and isempty(ErrorCode)
+| extend ForWhom = tostring(parse_json(RequestParameters).userName)
+| where isnotempty(ForWhom) and ForWhom != UserIdentityUserName
+| project TimeGenerated, UserIdentityType, UserIdentityUserName, SessionIssuerUserName, UserIdentityArn, ForWhom, SourceIpAddress, UserAgent

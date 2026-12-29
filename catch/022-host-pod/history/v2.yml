@@ -1,0 +1,34 @@
+title: A pod asked for the node
+id: c2a94d10-7b1e-4f6c-9a35-6e0d8f3b2202
+status: experimental
+description: >
+    Five ways to ask for the node, in a pod. It does not look inside a Deployment or a CronJob.
+references:
+    - https://kubernetes.io/docs/concepts/security/pod-security-admission/
+    - https://kubernetes.io/docs/reference/labels-annotations-taints/audit-annotations/
+author: No, Wait.
+date: 2026-12-29
+logsource:
+    product: kubernetes
+    service: audit
+detection:
+    accepted:
+        verb: 'create'
+        responseStatus.code: 201
+    pod:
+        objectRef.resource: 'pods'
+    asks:
+        - requestObject.spec.containers.securityContext.privileged: true
+        - requestObject.spec.initContainers.securityContext.privileged: true
+        - requestObject.spec.volumes.hostPath.path|exists: true
+        - requestObject.spec.hostPID: true
+        - requestObject.spec.hostNetwork: true
+    condition: accepted and pod and asks
+falsepositives:
+    - Agents for logs, storage and network that need the node. Give each one an exception with a name, an owner and an end date.
+level: medium
+tags:
+    - attack.execution
+    - attack.privilege-escalation
+    - attack.t1610
+    - attack.t1611

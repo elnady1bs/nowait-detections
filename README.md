@@ -6,6 +6,23 @@
 
 Every attack story on [No, Wait.](https://nowaitsec.com) ends with something you can run. It lives here. The scripts in `hunting/` only read: they change nothing, they never run the code they look at, and they send nothing anywhere.
 
+## Catch It Anyway: one hunt to take home
+
+Each case of the series on the site has a folder in [`catch/`](catch): one question for your own log, the rule with its failed versions, the events that we test it with, the first ten minutes after an alert, honest events that look like it, and what still gets past it.
+
+| Case | The question | Log |
+|---|---|---|
+| [1. The Key Had Another Name on It](catch/001-key-for-somebody-else) | Who made an access key for somebody else, and did that person ask for it? | CloudTrail |
+| [22. The Pod That Asked for the Host](catch/022-host-pod) | Which workloads broke the baseline, and who let them in? | Kubernetes audit |
+| [93. The Flag Had Thirty Spellings](catch/093-encoded-powershell) | Which accounts start PowerShell with a coded command? | Process starts |
+
+```sh
+python3 catch/catch.py                  # what is in here
+python3 catch/catch.py 22 audit.log     # one rule over a file on your computer
+```
+
+Can you beat one of these rules? Open an issue with one harmless line that should match and does not. We repair the rule and write your name next to it.
+
 ## Start with your question
 
 | You ask | Run this | Needs |
