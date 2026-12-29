@@ -1,0 +1,24 @@
+It saves everything
+  an honest change of the name              200, saved
+  role: admin                               200, saved
+  tenant: b, the data of another company    200, saved
+  settings.beta, one level deeper           200, saved
+
+A list of forbidden fields
+  an honest change of the name              200, saved
+  role: admin                               200, not saved
+  tenant: b, the data of another company    200, saved
+  settings.beta, one level deeper           200, saved
+
+A list of allowed fields
+  an honest change of the name              200, saved
+  role: admin                               200, not saved
+  tenant: b, the data of another company    200, not saved
+  settings.beta, one level deeper           200, not saved
+
+A list, and an error for the rest
+  an honest change of the name              200, saved
+  role: admin                               400, not saved
+  tenant: b, the data of another company    400, not saved
+  settings.beta, one level deeper           400, not saved
+

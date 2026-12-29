@@ -1,0 +1,24 @@
+The link from the mail, good for ten years
+  read the file from the mail               200 yes
+  read another file, salaries.csv           200 yes
+  write over a file                         201 yes
+
+A link that ends
+  before the end                            200 yes
+  after the end                             403 refused
+
+A link that belongs to a policy
+  before the policy is deleted              200 yes
+  after                                     403 refused
+  and the link from the mail                200 yes
+
+A new key for the account
+  the link from the mail                    403 refused
+  the link of an honest partner, same key   403 refused
+
+storage_links.py says about the link from the mail
+  works for 3650 more days
+  can write
+  opens the whole container
+  signed with the key of the account: only a new key stops it
+  also without encryption

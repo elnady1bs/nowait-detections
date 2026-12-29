@@ -1,0 +1,9 @@
+The model
+  before any reset        forged ticket: works    ticket from before: works
+  after one reset         forged ticket: works    ticket from before: works
+  after the second reset  forged ticket: refused  ticket from before: refused
+  a ticket that was made between the two resets: works
+
+The recording, 37 events
+  a ticket for “fakeuser@ATTACKRANGE.LOCAL”, and this account does not exist, 5 times
+  the name is “fakeuser”, the SID belongs to “ATTACKRANGE\Administrator”, 10 times

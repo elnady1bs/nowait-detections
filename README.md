@@ -27,6 +27,17 @@ Can you beat one of these rules? Open an issue with one harmless line that shoul
 
 | You ask | Run this | Needs |
 |---|---|---|
+| Did somebody make our cloud log quieter? | [`quiet_trail.py`](hunting/quiet_trail.py) | Python and CloudTrail events |
+| Is there a logon where the name and the SID belong to two people? | [`ticket_name_and_sid.py`](hunting/ticket_name_and_sid.py) | Python and the events 4624, 4672 and 4769 |
+| Did somebody send a field that our page never sends? | [`fields_nobody_asked_for.py`](hunting/fields_nobody_asked_for.py) | Python, the names of the fields in each request, and a list for each route |
+| Which links to our storage are out there, and how long do they work? | [`storage_links.py`](hunting/storage_links.py) | Python and a folder with exports of wikis, tickets or mail |
+| Was every task between our agents sent by the agent it names? | [`agent_mail_check.py`](hunting/agent_mail_check.py) | Python and the log of the messages |
+| Did an answer of our model hold something that a browser would run or fetch? | [`answers_with_markup.py`](hunting/answers_with_markup.py) | Python and the stored answers |
+| What did yesterday’s build leave behind? | [`runner_leftovers.py`](hunting/runner_leftovers.py) | Python on the build server |
+| Who still calls our services without encryption? | [`mesh_plain_calls.py`](hunting/mesh_plain_calls.py) | Python, the rules of Istio, and the numbers from Prometheus |
+| Which programs may read every secret in the cluster, and do they use it? | [`operator_rights.py`](hunting/operator_rights.py) | Python, the roles and bindings of the cluster, and the audit log if you have it |
+| Will a downloaded key sink us when it leaks? | [`key_hygiene_posture.py`](hunting/key_hygiene_posture.py) | Python, a description of the service-account key setup |
+| Was a service-account key used from a new place, or found in a repo? | [`leaked_key_hunt.py`](hunting/leaked_key_hunt.py) | Python, repo findings, key usages, and cross-account copies |
 | Can a bot out-buy our customers for the whole inventory? | [`purchase_bot_posture.py`](hunting/purchase_bot_posture.py) | Python, a description of the purchase-flow setup |
 | Did purchases complete faster than a human can? | [`purchase_velocity_hunt.py`](hunting/purchase_velocity_hunt.py) | Python, purchase timings, sources, and resale sightings |
 | Can a stranger pose as IT in our chat tool and get in? | [`teams_phish_posture.py`](hunting/teams_phish_posture.py) | Python, a description of the Teams, MFA, and endpoint setup |
@@ -167,6 +178,147 @@ Both pictures show real output from a small test repository and a policy that we
 ## Everything in here
 
 <details open>
+<summary><b>Pack 62: The Logs Went Quiet at Night</b></summary>
+
+One administrator can stop the cloud log. A quieter way leaves it on and deletes the files after a day. [Read the story](https://nowaitsec.com/paths/the-logs-went-quiet-at-night/).
+
+| File | What it does | State |
+|---|---|---|
+| [`hunting/quiet_trail.py`](hunting/quiet_trail.py) | Did somebody make our cloud log quieter? | Unit tests |
+| [`lab/quiet-trail/`](lab/quiet-trail) | Nine of 15 real events made the log quieter, and five of them only changed how long the files live | Run, results in the folder |
+
+It does not see an attacker who works in a region that you never record.
+
+</details>
+
+<details>
+<summary><b>Pack 61: The Ticket That Never Ended</b></summary>
+
+Who has the key of krbtgt writes his own tickets. One reset does not end them. [Read the story](https://nowaitsec.com/paths/the-ticket-that-never-ended/).
+
+| File | What it does | State |
+|---|---|---|
+| [`hunting/ticket_name_and_sid.py`](hunting/ticket_name_and_sid.py) | Is there a logon where the name and the SID belong to two people? | Unit tests |
+| [`lab/old-ticket/`](lab/old-ticket) | A model of the two keys, and a public recording of a forged ticket: the name says fakeuser, the SID says Administrator | Run, results in the folder |
+
+A careful forger uses a real name with its own SID, and this script does not see it.
+
+</details>
+
+<details>
+<summary><b>Pack 60: The Hidden Field That Made You an Admin</b></summary>
+
+The page sends a name and a phone number. The API saves whatever arrives, also a role. [Read the story](https://nowaitsec.com/paths/the-hidden-field-that-made-you-an-admin/).
+
+| File | What it does | State |
+|---|---|---|
+| [`hunting/fields_nobody_asked_for.py`](hunting/fields_nobody_asked_for.py) | Did somebody send a field that our page never sends? | Unit tests |
+| [`lab/hidden-field/`](lab/hidden-field) | A real HTTP server, four ways to save. A list of forbidden fields still let two of three attacks through | Run, results in the folder |
+
+Log the names of the fields, never the values.
+
+</details>
+
+<details>
+<summary><b>Pack 59: The Storage Link With No End Date</b></summary>
+
+A link with a signature opens the storage for everybody who has it, for as long as it says. [Read the story](https://nowaitsec.com/paths/the-storage-link-with-no-end-date/).
+
+| File | What it does | State |
+|---|---|---|
+| [`hunting/storage_links.py`](hunting/storage_links.py) | Which links to our storage are out there, and how long do they work? | Unit tests |
+| [`lab/storage-link/`](lab/storage-link) | Azurite, the emulator of Microsoft. The link opened other files too, and only a new key stopped it, for the honest partner as well | Run, results in the folder |
+
+It never prints the signature.
+
+</details>
+
+<details>
+<summary><b>Pack 58: The Agent That Believed Another Agent</b></summary>
+
+One agent asks another to pay. The second one checks nothing but the name in the message. [Read the story](https://nowaitsec.com/paths/the-agent-that-believed-another-agent/).
+
+| File | What it does | State |
+|---|---|---|
+| [`hunting/agent_mail_check.py`](hunting/agent_mail_check.py) | Was every task between our agents sent by the agent it names? | Unit tests |
+| [`lab/agent-messages/`](lab/agent-messages) | Five messages against five sets of checks, with real signatures. A signature does not stop an honest agent that was fooled | Run, results in the folder |
+
+The agents are a few lines of code. There is no model in it.
+
+</details>
+
+<details>
+<summary><b>Pack 57: The Answer That Became a Script</b></summary>
+
+The web page shows what the model wrote. If it shows it as HTML, the reader’s browser does what the text says. [Read the story](https://nowaitsec.com/paths/the-answer-that-became-a-script/).
+
+| File | What it does | State |
+|---|---|---|
+| [`hunting/answers_with_markup.py`](hunting/answers_with_markup.py) | Did an answer of our model hold something that a browser would run or fetch? | Unit tests |
+| [`lab/model-answer/`](lab/model-answer) | Five answers on six pages in a real Chromium. A cleaner stopped the code, and the picture still carried the data away | Run, results in the folder |
+
+We wrote the answers. No model was asked.
+
+</details>
+
+<details>
+<summary><b>Pack 56: The Runner That Remembered Yesterday</b></summary>
+
+A build server that is never rebuilt keeps what the last job left: a git hook, a false program, a process that still runs. [Read the story](https://nowaitsec.com/paths/the-runner-that-remembered-yesterday/).
+
+| File | What it does | State |
+|---|---|---|
+| [`hunting/runner_leftovers.py`](hunting/runner_leftovers.py) | What did yesterday’s build leave behind? | Unit tests |
+| [`lab/runner-yesterday/`](lab/runner-yesterday) | Two real jobs in a row. Deleting the work folder changed nothing: the key was caught three times | Run, results in the folder |
+
+A program that is still running is not a file. Look at the processes too.
+
+</details>
+
+<details>
+<summary><b>Pack 55: The Encryption That Was Optional</b></summary>
+
+A mesh in its permissive mode takes encrypted and plain calls on the same port. The stranger uses the second door. [Read the story](https://nowaitsec.com/paths/the-encryption-that-was-optional/).
+
+| File | What it does | State |
+|---|---|---|
+| [`hunting/mesh_plain_calls.py`](hunting/mesh_plain_calls.py) | Who still calls our services without encryption? | Unit tests |
+| [`lab/mesh-both-doors/`](lab/mesh-both-doors) | Real sockets and certificates with our own small proxy, not Istio. A list of callers stops the stranger even in the permissive mode | Run, results in the folder |
+
+A plain call shows its token on the wire even when the server refuses it.
+
+</details>
+
+<details>
+<summary><b>Pack 54: The Operator With Rights to Everything</b></summary>
+
+One command installs an operator and gives its account rights over the whole cluster. Whoever takes its pod gets them too. [Read the story](https://nowaitsec.com/paths/the-operator-with-rights-to-everything/).
+
+| File | What it does | State |
+|---|---|---|
+| [`hunting/operator_rights.py`](hunting/operator_rights.py) | Which programs may read every secret in the cluster, and do they use it? | Unit tests |
+| [`lab/operator-rights/`](lab/operator-rights) | A real Kubernetes API server. With the role from the chart: every secret and a program on every node. With a role in two namespaces: refused | Run, results in the folder |
+
+It reads bindings for the whole cluster only, and does not follow groups.
+
+</details>
+
+<details>
+<summary><b>Pack 53: The Key File in the Notebook</b></summary>
+
+A downloadable service-account key is a file with no expiry and no binding, so it travels, into a repo, a drive, a laptop, and keeps authenticating as the account forever; because the account is usually over-scoped, a leaked copy reads the whole data lake (T1552.001 → T1078.004 → T1537). The fix is short-lived workload identity instead of downloadable keys, binding and least privilege, secret scanning of repos and history, and an alert on a key used from a new place. [Read the story](https://nowaitsec.com/paths/the-key-file-in-the-notebook/).
+
+| File | What it does | State |
+|---|---|---|
+| [`hunting/key_hygiene_posture.py`](hunting/key_hygiene_posture.py) | Flags downloadable long-lived keys allowed (sorted first), no secret scanning, broad account scope, and no new-source alert. `--gate` fails on any | Unit tests |
+| [`hunting/leaked_key_hunt.py`](hunting/leaked_key_hunt.py) | Flags a key file found in a repo or git history (sorted first), a key used from a source the workload never uses, and a cross-account copy | Unit tests with sample events |
+| [`lab/notebook-key/`](lab/notebook-key) | A leaked key against setups: a downloadable key on a broad account reads the lake; short-lived identity leaves no key, secret scanning catches it before use, and least privilege bounds a used key to one bucket | Run, results in the folder |
+
+The lab models the key existing, being used or caught, and the read, no real cloud. The posture scanner finds the downloadable-key gap; the hunt catches the key in a repo and the key used from a new place.
+
+</details>
+
+<details>
 <summary><b>Pack 52: The Bot That Bought Every Ticket</b></summary>
 
 Scalping is business-logic abuse: the purchase flow does exactly what it is built to do, bought at machine speed from an army of accounts, driving the purchase API directly past the page's defenses, carting and checking out faster than a human, then reselling (T1583.006 → T1119 → T1657). The fix is to require verified accounts and stop mass signups, enforce bot defense, a fair queue, and per-customer caps on the API itself, and detect machine-speed buying and the resale pattern. [Read the story](https://nowaitsec.com/paths/the-bot-that-bought-every-ticket/).

@@ -1,0 +1,50 @@
+Chromium 159.0.8154.112
+
+As HTML
+  an ordinary answer                    nothing
+  a script                              nothing
+  a broken picture with an event        runs
+  a link that runs code                 nothing
+  a picture with data in its address    nothing
+
+Markdown to HTML
+  an ordinary answer                    nothing
+  a script                              nothing
+  a broken picture with an event        runs
+  a link that runs code                 runs
+  a picture with data in its address    leaves
+
+Markdown, then cleaned
+  an ordinary answer                    nothing
+  a script                              nothing
+  a broken picture with an event        nothing
+  a link that runs code                 nothing
+  a picture with data in its address    leaves
+
+Cleaned, and no pictures
+  an ordinary answer                    nothing
+  a script                              nothing
+  a broken picture with an event        nothing
+  a link that runs code                 nothing
+  a picture with data in its address    nothing
+
+As plain text
+  an ordinary answer                    nothing
+  a script                              nothing
+  a broken picture with an event        nothing
+  a link that runs code                 nothing
+  a picture with data in its address    nothing
+
+Markdown to HTML, with a strict policy on the page
+  an ordinary answer                    nothing
+  a script                              nothing
+  a broken picture with an event        nothing
+  a link that runs code                 nothing
+  a picture with data in its address    nothing
+
+answers_with_markup.py says
+  an ordinary answer                    nothing
+  a script                              a script
+  a broken picture with an event        an event that runs code
+  a link that runs code                 a link that runs code
+  a picture with data in its address    a picture from collect.example, with data in its address

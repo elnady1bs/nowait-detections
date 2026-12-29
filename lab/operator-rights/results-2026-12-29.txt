@@ -1,0 +1,19 @@
+Kubernetes API server v1.38.0, no node
+
+The role from the chart: all namespaces
+  read the secrets of shop        200 yes
+  read the secrets of payments    200 yes
+  read the secrets of hr          200 yes
+  read all secrets in one call    200 yes
+  start a program in payments     201 yes
+  start one on every node         201 yes
+  operator_rights.py says: reads every secret, runs commands in every pod, starts programs everywhere
+
+The same operator, with a role in its own namespace and in shop
+  read the secrets of shop        200 yes
+  read the secrets of payments    403 refused
+  read the secrets of hr          403 refused
+  read all secrets in one call    403 refused
+  start a program in payments     403 refused
+  start one on every node         403 refused
+  operator_rights.py says: nothing to report

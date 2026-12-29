@@ -1,0 +1,31 @@
+The key file in the notebook
+============================
+
+A workload needs a bucket; a downloadable key may leak.
+
+Downloadable key, no scanning, broad account:
+    key exists: yes, used: yes, read: the whole lake
+    <-- the leaked key read the whole data lake the broad account could see
+    -> DATA LAKE STOLEN
+
+Short-lived workload identity:
+    key exists: no, used: no, read: none
+    <-- no downloadable key existed: the workload used short-lived identity
+    -> bounded or blocked
+
+Downloadable key, but secret scanning on:
+    key exists: yes, used: no, read: none
+    <-- the scanner found the committed key and it was disabled before use
+    -> bounded or blocked
+
+Leaked key used, but the account is scoped small:
+    key exists: yes, used: yes, read: one bucket
+    <-- the leaked key worked, but the account reached only its one bucket
+    -> bounded or blocked
+
+Reading it
+----------------------------
+Short-lived identity means there is no key to leak. Secret scanning
+catches a committed key before it is used. Least privilege bounds a
+used key to one bucket. Only a downloadable key on a broad account,
+unscanned, reads the whole lake.
