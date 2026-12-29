@@ -14,7 +14,7 @@
   python3 catch/windows.py tokens audit.jsonl 10.244. 10.0.0.     one row for each token of a service account, then how the addresses of pods and of nodes begin
   python3 catch/windows.py rights audit.jsonl         one row for each account and window
 
-A line is one event, as the log writes it. A window starts at the first event, not at a round minute."""
+A line is one event, as the log writes it. The files in the folders events/ of the packs have two more fields around each event, so take the field event out of them first. A window starts at the first event, not at a round minute."""
 import json, math, re, statistics, sys
 from collections import defaultdict
 from datetime import datetime

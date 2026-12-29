@@ -106,7 +106,8 @@ def case_32(tmp, py):
     R += [("shop", P(APP), lambda n: time.sleep(2), "the shop started a shell", False), ("shop", P(APP), lambda n: time.sleep(2), "the shop started a shell again", False), ("mailer", P(WAIT), ex("id"), "a quiet day of the mailer", False), ("mailer", P(WAIT), ex("sh", "-c", "id", tty=True), "somebody opened a terminal in the mailer", True), ("payments", P(WAIT), ex(*P("print(1)")), "he uses the Python that is there", False),
           ("payments", P("import shutil,subprocess,time; shutil.copy('/usr/bin/dash','/tmp/worker'); time.sleep(2); subprocess.run(['/tmp/worker','-c','id']); time.sleep(60)"), lambda n: time.sleep(2), "a copy of the shell with another name", False), ("database", P(WAIT), ex("sh", "-c", "id"), "a shell in a workload that always has one", False)]
     for run, (w, start, then, what, tty) in enumerate(R, 1):
-        first, lines = follow(f"nowait-{w}", start, then); ran = [json.loads("[" + a + "]") for a in re.findall(r'execve\("[^"]+", \[(.*?)\], ', "\n".join(lines)) if "..." not in a]; path = re.findall(r'execve\("([^"]+)", \[', "\n".join(lines)); mine = [(p, a) for p, a in zip(path, ran) if "runc" not in p and "containerd" not in p and "/proc/" not in p]
+        first, lines = follow(f"nowait-{w}", start, then); ran = re.findall(r'execve\("([^"]+)", \[(.*?)\], ', "\n".join(lines))  # strace shortens long lines with "...", and we leave those out
+        mine = [(p, json.loads("[" + a + "]")) for p, a in ran if "..." not in a and "runc" not in p and "containerd" not in p and "/proc/" not in p]
         shell = [(p, a) for p, a in mine if p.rsplit("/", 1)[-1] in ("sh", "bash", "dash", "ash", "zsh")]
         if first[0].rsplit("/", 1)[-1] == "sh": shell = [(first[0], first)]  # it was a shell from the beginning
         p, a = (shell or mine)[0]; before = count.get(w, [])
