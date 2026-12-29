@@ -1,0 +1,14 @@
+{"time": "2026-12-29T06:11:05.396Z", "service": "gateway", "trace_id": "634e9ff2ac77ff54c4479aa05b4be8a5", "span_id": "9066875a8ca7f6dc", "parent_id": null, "path": "/order", "status": 200}
+{"time": "2026-12-29T06:11:05.396Z", "service": "gateway", "trace_id": "c8cd56b3ee4934d20fd56eeadfc8155d", "span_id": "99c86381309bd6e4", "parent_id": null, "path": "/order", "status": 200}
+{"time": "2026-12-29T06:11:05.397Z", "service": "stock", "trace_id": "634e9ff2ac77ff54c4479aa05b4be8a5", "span_id": "65fc7e78e6cdf8cf", "parent_id": "cfc0da0c40cdb389", "path": "/order", "status": 200}
+{"time": "2026-12-29T06:11:05.397Z", "service": "shop", "trace_id": "634e9ff2ac77ff54c4479aa05b4be8a5", "span_id": "cfc0da0c40cdb389", "parent_id": "9066875a8ca7f6dc", "path": "/order", "status": 200}
+{"time": "2026-12-29T06:11:05.397Z", "service": "shop", "trace_id": "c8cd56b3ee4934d20fd56eeadfc8155d", "span_id": "588e9edd88681596", "parent_id": "99c86381309bd6e4", "path": "/order", "status": 200}
+{"time": "2026-12-29T06:11:05.398Z", "service": "stock", "trace_id": "c8cd56b3ee4934d20fd56eeadfc8155d", "span_id": "85bf12c965bf42e0", "parent_id": "588e9edd88681596", "path": "/order", "status": 200}
+{"time": "2026-12-29T06:11:05.399Z", "service": "orders", "trace_id": "634e9ff2ac77ff54c4479aa05b4be8a5", "span_id": "f2dfe2b7e53f5d63", "parent_id": "cfc0da0c40cdb389", "path": "/order", "status": 200}
+{"time": "2026-12-29T06:11:05.400Z", "service": "ledger", "trace_id": "634e9ff2ac77ff54c4479aa05b4be8a5", "span_id": "4f702f3fb3f50aa7", "parent_id": "aaf974ef1ccd8e1f", "path": "/order", "status": 200}
+{"time": "2026-12-29T06:11:05.400Z", "service": "payments", "trace_id": "634e9ff2ac77ff54c4479aa05b4be8a5", "span_id": "aaf974ef1ccd8e1f", "parent_id": "f2dfe2b7e53f5d63", "path": "/order", "status": 200}
+{"time": "2026-12-29T06:11:05.400Z", "service": "orders", "trace_id": "c8cd56b3ee4934d20fd56eeadfc8155d", "span_id": "c50423ac9eaf4ca6", "parent_id": "588e9edd88681596", "path": "/order", "status": 200}
+{"time": "2026-12-29T06:11:05.401Z", "service": "payments", "trace_id": "c8cd56b3ee4934d20fd56eeadfc8155d", "span_id": "dbb821226114e9cc", "parent_id": "c50423ac9eaf4ca6", "path": "/order", "status": 200}
+{"time": "2026-12-29T06:11:05.402Z", "service": "ledger", "trace_id": "c8cd56b3ee4934d20fd56eeadfc8155d", "span_id": "2b083ec4d95c4770", "parent_id": "dbb821226114e9cc", "path": "/order", "status": 200}
+{"time": "2026-12-29T06:11:05.403Z", "service": "mail", "trace_id": "00d8122c3443020e3f61ee6045e95811", "span_id": "d97e34a312699440", "parent_id": null, "path": "/order", "status": 200}
+{"time": "2026-12-29T06:11:05.404Z", "service": "mail", "trace_id": "8c5613ba2178f226005b763b4aaeaf4a", "span_id": "1d0541fdb756389b", "parent_id": null, "path": "/order", "status": 200}

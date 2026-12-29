@@ -21,6 +21,8 @@ python3 catch/catch.py                  # what is in here
 python3 catch/catch.py 22 audit.log     # one rule over a file on your computer
 ```
 
+New here? [One hour with the first three packs](catch/start-here.md). Somebody has to approve that hour? [One page for your manager](catch/for-your-manager.md).
+
 Can you beat one of these rules? Open an issue with one harmless line that should match and does not. We repair the rule and write your name next to it.
 
 ## Start with your question
@@ -180,7 +182,7 @@ Both pictures show real output from a small test repository and a policy that we
 <details open>
 <summary><b>Pack 62: The Logs Went Quiet at Night</b></summary>
 
-One administrator can stop the cloud log. A quieter way leaves it on and deletes the files after a day. [Read the story](https://nowaitsec.com/paths/the-logs-went-quiet-at-night/).
+One administrator can stop the cloud log. A quieter way leaves it on and deletes the files after a day. The story is not on the site yet.
 
 | File | What it does | State |
 |---|---|---|
@@ -194,7 +196,7 @@ It does not see an attacker who works in a region that you never record.
 <details>
 <summary><b>Pack 61: The Ticket That Never Ended</b></summary>
 
-Who has the key of krbtgt writes his own tickets. One reset does not end them. [Read the story](https://nowaitsec.com/paths/the-ticket-that-never-ended/).
+Who has the key of krbtgt writes his own tickets. One reset does not end them. The story is not on the site yet.
 
 | File | What it does | State |
 |---|---|---|
@@ -208,7 +210,7 @@ A careful forger uses a real name with its own SID, and this script does not see
 <details>
 <summary><b>Pack 60: The Hidden Field That Made You an Admin</b></summary>
 
-The page sends a name and a phone number. The API saves whatever arrives, also a role. [Read the story](https://nowaitsec.com/paths/the-hidden-field-that-made-you-an-admin/).
+The page sends a name and a phone number. The API saves whatever arrives, also a role. The story is not on the site yet.
 
 | File | What it does | State |
 |---|---|---|
@@ -222,7 +224,7 @@ Log the names of the fields, never the values.
 <details>
 <summary><b>Pack 59: The Storage Link With No End Date</b></summary>
 
-A link with a signature opens the storage for everybody who has it, for as long as it says. [Read the story](https://nowaitsec.com/paths/the-storage-link-with-no-end-date/).
+A link with a signature opens the storage for everybody who has it, for as long as it says. The story is not on the site yet.
 
 | File | What it does | State |
 |---|---|---|
@@ -236,7 +238,7 @@ It never prints the signature.
 <details>
 <summary><b>Pack 58: The Agent That Believed Another Agent</b></summary>
 
-One agent asks another to pay. The second one checks nothing but the name in the message. [Read the story](https://nowaitsec.com/paths/the-agent-that-believed-another-agent/).
+One agent asks another to pay. The second one checks nothing but the name in the message. The story is not on the site yet.
 
 | File | What it does | State |
 |---|---|---|
@@ -250,7 +252,7 @@ The agents are a few lines of code. There is no model in it.
 <details>
 <summary><b>Pack 57: The Answer That Became a Script</b></summary>
 
-The web page shows what the model wrote. If it shows it as HTML, the reader’s browser does what the text says. [Read the story](https://nowaitsec.com/paths/the-answer-that-became-a-script/).
+The web page shows what the model wrote. If it shows it as HTML, the reader’s browser does what the text says. The story is not on the site yet.
 
 | File | What it does | State |
 |---|---|---|
@@ -264,7 +266,7 @@ We wrote the answers. No model was asked.
 <details>
 <summary><b>Pack 56: The Runner That Remembered Yesterday</b></summary>
 
-A build server that is never rebuilt keeps what the last job left: a git hook, a false program, a process that still runs. [Read the story](https://nowaitsec.com/paths/the-runner-that-remembered-yesterday/).
+A build server that is never rebuilt keeps what the last job left: a git hook, a false program, a process that still runs. The story is not on the site yet.
 
 | File | What it does | State |
 |---|---|---|
