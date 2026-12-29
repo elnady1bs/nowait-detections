@@ -1,0 +1,20 @@
+title: Somebody changed the rule
+id: 9e54a9a7-cafe-5cb1-93be-f35480ba85fb
+status: experimental
+description: It also rings when the rule gets stronger. The rows are made by catch/windows.py.
+references:
+- https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches
+author: No, Wait.
+date: '2026-12-30'
+logsource:
+  product: nowait
+  service: windows
+detection:
+  any:
+    changes_of_the_rule|gte: 1
+  condition: any
+falsepositives:
+- A real emergency. It has a ticket, and somebody reads the change on the next morning.
+level: high
+tags:
+- attack.defense-impairment

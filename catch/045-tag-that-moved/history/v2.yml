@@ -1,0 +1,21 @@
+title: The same name brought another commit
+id: 2fcf9f51-c9c0-5466-a77b-646f4ca4f490
+status: experimental
+description: Owners move their tags with each release. The rows are made by catch/windows.py.
+references:
+- https://docs.github.com/en/actions/reference/security/secure-use
+author: No, Wait.
+date: '2026-12-30'
+logsource:
+  product: nowait
+  service: windows
+detection:
+  moved:
+    same_name_other_commit: true
+  condition: moved
+falsepositives:
+- None. Every hit is a workflow that somebody has to change once.
+level: low
+tags:
+- attack.initial-access
+- attack.t1195.001

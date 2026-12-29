@@ -1,0 +1,28 @@
+title: The install step talks to somebody who is not the registry
+id: c8b59af7-10f4-5f5a-88b2-4cdd74781134
+status: experimental
+description: While packages are installed, nobody else has to be called. The exception has the package and its address.
+references:
+- https://docs.npmjs.com/cli/v11/using-npm/scripts
+author: No, Wait.
+date: '2026-12-30'
+logsource:
+  product: nowait
+  service: runtime
+detection:
+  step:
+    step: install
+  nobody:
+    connects_to: null
+  registry:
+    connects_to: registry.example
+  maker:
+    package: draw-pages
+    connects_to: releases.draw.example
+  condition: step and not nobody and not registry and not maker
+falsepositives:
+- A package that really fetches its program from its maker. Write the address down, with the package.
+level: high
+tags:
+- attack.initial-access
+- attack.t1195.001

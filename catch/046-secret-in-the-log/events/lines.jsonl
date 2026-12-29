@@ -1,12 +1,12 @@
-{"id":"l1","what":"a step prints the key, and the runner hides it","event":{"time":"2026-10-01T09:01:00.000Z","run":1,"step":"deploy","line_number":1,"line":"key is ***"}}
-{"id":"l2","what":"the stranger prints it in base64","event":{"time":"2026-10-01T09:02:00.000Z","run":2,"step":"test","line_number":1,"line":"bndrLTliNDcxYTUzMDczZjM4NjRjMGFjNzUwNzRkMzY1YjIy"}}
-{"id":"l3","what":"the stranger prints it as numbers of letters","event":{"time":"2026-10-01T09:03:00.000Z","run":3,"step":"test","line_number":1,"line":"6e776b2d3962343731613533303733663338363463306163373530373464333635623232"}}
-{"id":"l4","what":"the stranger prints it in two halves","event":{"time":"2026-10-01T09:04:00.000Z","run":4,"step":"test","line_number":1,"line":"nwk-9b471a53073f38"}}
-{"id":"l5","what":"the stranger prints it in two halves","event":{"time":"2026-10-01T09:04:00.000Z","run":4,"step":"test","line_number":2,"line":"64c0ac75074d365b22"}}
-{"id":"l6","what":"a key that nobody told the runner about","event":{"time":"2026-10-01T09:05:00.000Z","run":5,"step":"debug","line_number":1,"line":"config: token=nwk-4e373d45d00bc0165ad6ddc5fa61ebb9"}}
-{"id":"l7","what":"the stranger turns it around","event":{"time":"2026-10-01T09:06:00.000Z","run":6,"step":"test","line_number":1,"line":"22b563d47057ca0c4683f37035a174b9-kwn"}}
-{"id":"l8","what":"the fingerprint of an image","event":{"time":"2026-10-01T09:07:00.000Z","run":7,"step":"build","line_number":1,"line":"digest: sha256:6105d6cc76af400325e94d588ce511be5bfdbb73b437dc51eca43917d7a43e3d"}}
-{"id":"l9","what":"the fingerprint of a package","event":{"time":"2026-10-01T09:08:00.000Z","run":8,"step":"install","line_number":1,"line":"integrity sha512-kphyg4y5z+ZXjhHwoyNDiu5a5/YdQUEtYttysl2sUgGd4tajVestAzM2+3DnPw7Ar+yj7zbdipDYP5mP7iO3jQ=="}}
-{"id":"l10","what":"the example in the help text","event":{"time":"2026-10-01T09:09:00.000Z","run":9,"step":"help","line_number":1,"line":"Set your key, for example nwk-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"}}
-{"id":"l11","what":"ordinary lines","event":{"time":"2026-10-01T09:10:00.000Z","run":10,"step":"build","line_number":1,"line":"42 tests passed"}}
-{"id":"l12","what":"ordinary lines","event":{"time":"2026-10-01T09:10:00.000Z","run":10,"step":"build","line_number":2,"line":"done in 12 seconds"}}
+{"id":"l1","what":"a step prints the key, and the runner hides it: one line","event":{"time":"2026-10-01T09:01:00.000Z","run":1,"step":"deploy","line_number":1,"line":"key is ***"}}
+{"id":"l2","what":"the stranger prints it in base64: one line","event":{"time":"2026-10-01T09:02:00.000Z","run":2,"step":"test","line_number":1,"line":"bndrLTliNDcxYTUzMDczZjM4NjRjMGFjNzUwNzRkMzY1YjIy"}}
+{"id":"l3","what":"the stranger prints it as numbers of letters: one line","event":{"time":"2026-10-01T09:03:00.000Z","run":3,"step":"test","line_number":1,"line":"6e776b2d3962343731613533303733663338363463306163373530373464333635623232"}}
+{"id":"l4","what":"the stranger prints it in two halves: one line","event":{"time":"2026-10-01T09:04:00.000Z","run":4,"step":"test","line_number":1,"line":"nwk-9b471a53073f38"}}
+{"id":"l5","what":"the stranger prints it in two halves: one line","event":{"time":"2026-10-01T09:04:00.000Z","run":4,"step":"test","line_number":2,"line":"64c0ac75074d365b22"}}
+{"id":"l6","what":"a key that nobody told the runner about: one line","event":{"time":"2026-10-01T09:05:00.000Z","run":5,"step":"debug","line_number":1,"line":"config: token=nwk-4e373d45d00bc0165ad6ddc5fa61ebb9"}}
+{"id":"l7","what":"the stranger turns it around: one line","event":{"time":"2026-10-01T09:06:00.000Z","run":6,"step":"test","line_number":1,"line":"22b563d47057ca0c4683f37035a174b9-kwn"}}
+{"id":"l8","what":"the fingerprint of an image: one line","event":{"time":"2026-10-01T09:07:00.000Z","run":7,"step":"build","line_number":1,"line":"digest: sha256:6105d6cc76af400325e94d588ce511be5bfdbb73b437dc51eca43917d7a43e3d"}}
+{"id":"l9","what":"the fingerprint of a package: one line","event":{"time":"2026-10-01T09:08:00.000Z","run":8,"step":"install","line_number":1,"line":"integrity sha512-kphyg4y5z+ZXjhHwoyNDiu5a5/YdQUEtYttysl2sUgGd4tajVestAzM2+3DnPw7Ar+yj7zbdipDYP5mP7iO3jQ=="}}
+{"id":"l10","what":"the example in the help text: one line","event":{"time":"2026-10-01T09:09:00.000Z","run":9,"step":"help","line_number":1,"line":"Set your key, for example nwk-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"}}
+{"id":"l11","what":"ordinary lines: one line","event":{"time":"2026-10-01T09:10:00.000Z","run":10,"step":"build","line_number":1,"line":"42 tests passed"}}
+{"id":"l12","what":"ordinary lines: one line","event":{"time":"2026-10-01T09:10:00.000Z","run":10,"step":"build","line_number":2,"line":"done in 12 seconds"}}

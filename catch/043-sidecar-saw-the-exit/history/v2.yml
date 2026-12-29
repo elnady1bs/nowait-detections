@@ -1,0 +1,21 @@
+title: Ten times more bytes than on a usual day
+id: 2706425a-ffb0-5cac-966d-116ba62730dc
+status: experimental
+description: A large report looks the same, and a patient stranger stays small. The rows are made by catch/windows.py.
+references:
+- https://attack.mitre.org/techniques/T1567/002/
+author: No, Wait.
+date: '2026-12-30'
+logsource:
+  product: nowait
+  service: windows
+detection:
+  much:
+    times_its_usual_bytes|gte: 10
+  condition: much
+falsepositives:
+- A release that begins to store something at a new place. Write the exact address into the list of the proxy.
+level: medium
+tags:
+- attack.exfiltration
+- attack.t1567.002

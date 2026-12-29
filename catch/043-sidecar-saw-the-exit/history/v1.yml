@@ -1,0 +1,21 @@
+title: The proxy refused an address
+id: 6a5207a7-809d-5c0d-92db-2af8ef0ed766
+status: experimental
+description: It hears the attempt that failed. The rows are made by catch/windows.py.
+references:
+- https://attack.mitre.org/techniques/T1567/002/
+author: No, Wait.
+date: '2026-12-30'
+logsource:
+  product: nowait
+  service: windows
+detection:
+  'no':
+    refused|gte: 1
+  condition: 'no'
+falsepositives:
+- A release that begins to store something at a new place. Write the exact address into the list of the proxy.
+level: medium
+tags:
+- attack.exfiltration
+- attack.t1567.002

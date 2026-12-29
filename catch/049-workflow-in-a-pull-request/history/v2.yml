@@ -1,0 +1,22 @@
+title: A first helper changes the pipeline
+id: ea7c2a5c-697b-597a-bb10-e6f629ebd597
+status: experimental
+description: One small repair, and he is no first helper any more.
+references:
+- https://attack.mitre.org/techniques/T1677/
+author: No, Wait.
+date: '2026-12-30'
+logsource:
+  product: nowait
+  service: audit
+detection:
+  file:
+    changes_the_pipeline: true
+    merged_before: 0
+  condition: file
+falsepositives:
+- An honest helper from outside who repairs the pipeline. Read the change before anything runs.
+level: medium
+tags:
+- attack.execution
+- attack.t1677

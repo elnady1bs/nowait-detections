@@ -1,0 +1,4 @@
+// Written by hand in ES|QL, because the rule reads rows that catch/windows.py makes. The names of the fields depend on your logs. Not run in Elastic.
+FROM logs-pipeline.runs-*
+| WHERE @timestamp > NOW() - 7 days AND NOT ref RLIKE "[0-9a-f]{40}"
+| STATS runs = COUNT(*), last = MAX(@timestamp) BY repository, workflow, action, ref

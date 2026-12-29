@@ -1,0 +1,24 @@
+title: A first delivery through a wide entry of the list
+id: 06ae8b15-eb14-56a2-b19a-91b797d6fe2b
+status: experimental
+description: A workload that we know for three days sends more than it gets, to an address that it never used, and a star in the list let it out. The rows are made by catch/windows.py.
+references:
+- https://attack.mitre.org/techniques/T1567/002/
+author: No, Wait.
+date: '2026-12-30'
+logsource:
+  product: nowait
+  service: windows
+detection:
+  star:
+    entry_has_a_star: true
+    days_with_this_host: 0
+    days_we_know_the_workload|gte: 3
+    sends_more_than_it_gets: true
+  condition: star
+falsepositives:
+- A release that begins to store something at a new place. Write the exact address into the list of the proxy.
+level: medium
+tags:
+- attack.exfiltration
+- attack.t1567.002

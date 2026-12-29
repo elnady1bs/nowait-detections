@@ -1,0 +1,23 @@
+title: A repository or a branch that is not on the list
+id: adf969df-b6fe-580d-8afc-b7167c4cc9f6
+status: experimental
+description: The claim that the cloud accepted, next to a list of one line.
+references:
+- https://docs.github.com/en/actions/reference/security/oidc
+author: No, Wait.
+date: '2026-12-30'
+logsource:
+  product: nowait
+  service: audit
+detection:
+  'yes':
+    accepted: true
+  list:
+    repository: shop/web
+    from: branch main
+  condition: yes and not list
+falsepositives:
+- A new repository that may deploy. Put it on the list on the day when it gets the right.
+level: high
+tags:
+- attack.initial-access

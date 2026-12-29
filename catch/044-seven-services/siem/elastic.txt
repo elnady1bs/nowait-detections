@@ -1,0 +1,1 @@
+Not available. The lines of the database have no trace, and ES|QL would have to join them by the name of the service and a time that lies between two others. Give the trace to the database in a comment of the query, and then count for each trace.

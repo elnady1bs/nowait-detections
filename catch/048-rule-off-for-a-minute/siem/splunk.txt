@@ -1,0 +1,5 @@
+`comment("Written by hand. The rule reads rows that catch/windows.py makes. Not run in Splunk.")`
+sourcetype="github:audit" action IN ("protected_branch.destroy", "protected_branch.create", "git.push")
+| transaction repo startswith=eval(action="protected_branch.destroy") endswith=eval(action="protected_branch.create") maxspan=7d
+| search action="git.push"
+| table _time duration repo actor

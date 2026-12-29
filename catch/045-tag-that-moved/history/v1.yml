@@ -1,0 +1,21 @@
+title: An action that is not on the list
+id: a99e8aa6-7e39-53d3-a27e-47a533ddfd78
+status: experimental
+description: The list has names. The name was right. The rows are made by catch/windows.py.
+references:
+- https://docs.github.com/en/actions/reference/security/secure-use
+author: No, Wait.
+date: '2026-12-30'
+logsource:
+  product: nowait
+  service: windows
+detection:
+  new:
+    action_is_approved: false
+  condition: new
+falsepositives:
+- None. Every hit is a workflow that somebody has to change once.
+level: low
+tags:
+- attack.initial-access
+- attack.t1195.001

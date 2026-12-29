@@ -1,0 +1,22 @@
+title: A repository that is not in our organization
+id: f1fe49a5-336b-50c3-bfa1-f5c227eeecce
+status: experimental
+description: A star at the end of our name also fits a longer name. And inside our organization there are others.
+references:
+- https://docs.github.com/en/actions/reference/security/oidc
+author: No, Wait.
+date: '2026-12-30'
+logsource:
+  product: nowait
+  service: audit
+detection:
+  'yes':
+    accepted: true
+  ours:
+    repository|startswith: shop/
+  condition: yes and not ours
+falsepositives:
+- A new repository that may deploy. Put it on the list on the day when it gets the right.
+level: high
+tags:
+- attack.initial-access

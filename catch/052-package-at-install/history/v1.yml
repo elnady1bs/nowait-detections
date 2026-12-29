@@ -1,0 +1,23 @@
+title: A package with a bad name
+id: db465a29-957f-53b2-b005-2e830bda00e2
+status: experimental
+description: A list of names that somebody else found. This one is new.
+references:
+- https://docs.npmjs.com/cli/v11/using-npm/scripts
+author: No, Wait.
+date: '2026-12-30'
+logsource:
+  product: nowait
+  service: runtime
+detection:
+  name:
+    package:
+    - evil-pads
+    - free-coins
+  condition: name
+falsepositives:
+- A package that really fetches its program from its maker. Write the address down, with the package.
+level: high
+tags:
+- attack.initial-access
+- attack.t1195.001

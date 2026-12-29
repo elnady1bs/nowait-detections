@@ -1,0 +1,156 @@
+{
+ "no": 43,
+ "slug": "sidecar-saw-the-exit",
+ "title": "The Sidecar That Saw the Exit",
+ "technique": [
+  "T1567.002"
+ ],
+ "review": "2027-06-30",
+ "log": "windows",
+ "rules": [
+  [
+   "v1",
+   "history/v1.yml",
+   "a refused address"
+  ],
+  [
+   "v2",
+   "history/v2.yml",
+   "ten times more bytes"
+  ],
+  [
+   "v3",
+   "rule.yml",
+   "a first delivery through the star"
+  ]
+ ],
+ "hunt": {
+  "question": "Which of our services sent data to a new address in the last week, and which entry of the list let them out?",
+  "how": [
+   "Make the rows with catch/windows.py, or run the query. One row for each service, outside address and day.",
+   "Take the rows where the entry of the list has a star.",
+   "Leave out the addresses that this service used before. For each line that is left, ask what was sent."
+  ],
+  "normal": "The same three or four addresses for each service, for months.",
+  "strange": "A shop that sends to storage with a number in its name. A first delivery at night."
+ },
+ "triage": [
+  "Which service sent it, and did it have a release this week?",
+  "Who owns the address? Ask the storage provider, not the name.",
+  "How many bytes went out in total, and for how many days?",
+  "Close this one address in the proxy. The other entries can stay.",
+  "What did the service read before it sent something?"
+ ],
+ "source": {
+  "need": "The log of the proxy at the exit, or of the sidecar: who, to which address, how many bytes in both directions.",
+  "on": "A list of exits with whole addresses. A star lets out more than you remember.",
+  "trap": "For TLS the proxy sees the name of the address and not the path. Two customers of one storage provider can have the same name.",
+  "cost": "One line for each service, address and day is enough. That is a small table.",
+  "check": "Send ten bytes from a test service to a test address, and find the line."
+ },
+ "safe": [
+  "Take a test service and an address of your own under the wide entry.",
+  "Send a harmless file of a normal size.",
+  "Wait for the alert with the service and the address.",
+  "Do it again on the next day. The rule is quiet, because it learned."
+ ],
+ "noise": [
+  {
+   "what": "A release that stores something at a new place",
+   "do": "One alert. Write the whole address into the list, and it does not come back."
+  },
+  {
+   "what": "A new service",
+   "do": "It has no history, so the rule is quiet. Its first list of exits belongs to the review of the service."
+  }
+ ],
+ "evades": [
+  {
+   "what": "He uses the same storage that the service uses, with a folder of his own",
+   "why": "The address is known, and the size is normal.",
+   "next": "Let the service write only into your own account of the provider.",
+   "seen": "rows.jsonl",
+   "ids": "a stranger inside orders uses the storage that orders uses"
+  },
+  {
+   "what": "He sends it in the name of a question to the name server",
+   "why": "No connection passes the proxy.",
+   "next": "The log of the name server: long names, many of them."
+  },
+  {
+   "what": "He waits three days in a new service",
+   "why": "A new service has no history yet.",
+   "next": "The list of new services, from case 39."
+  }
+ ],
+ "card": [
+  [
+   "Read the list of exits aloud",
+   "Somebody says: why is there a star?"
+  ],
+  [
+   "Send a small file to a new test address under the star",
+   "An alert"
+  ],
+  [
+   "Send the same to an address that is not on the list",
+   "Refused, and a line in the log"
+  ],
+  [
+   "Let the report send ten times more",
+   "Silence"
+  ],
+  [
+   "Replace the star with whole addresses",
+   "Something breaks, and you learn what it was"
+  ]
+ ],
+ "evidence": {
+  "label": "Recorded in our lab",
+  "source": "A small proxy of our own, with real connections and real bytes",
+  "url": "https://github.com/elnady1bs/nowait-detections/blob/main/catch/record_delivery.py",
+  "licence": "MIT",
+  "commit": "",
+  "changes": "The services and the addresses outside are programs on one computer. The bytes are random and mean nothing. The clock of the story is ours: one step of the script is an hour or a day. The rows are made by catch/windows.py. The names of services, people, repositories and addresses are invented.",
+  "files": [
+   {
+    "name": "exits.jsonl",
+    "sha256": "580dbd5eeb53e76d990448af883d8115a509cc7952981b62d63cef17805c7ddc",
+    "lines": 53
+   },
+   {
+    "name": "rows.jsonl",
+    "sha256": "54c120e680efb47f36076bcf1b16e8507851827ad657a9720fb6f0351f812486",
+    "lines": 53
+   }
+  ]
+ },
+ "folder": "catch/043-sidecar-saw-the-exit",
+ "hand": [
+  "elastic",
+  "sentinel",
+  "splunk"
+ ],
+ "results": {
+  "v1": {
+   "exits.jsonl": [],
+   "rows.jsonl": [
+    "r10"
+   ]
+  },
+  "v2": {
+   "exits.jsonl": [],
+   "rows.jsonl": [
+    "r19",
+    "r52"
+   ]
+  },
+  "v3": {
+   "exits.jsonl": [],
+   "rows.jsonl": [
+    "r9",
+    "r19"
+   ]
+  }
+ }
+}

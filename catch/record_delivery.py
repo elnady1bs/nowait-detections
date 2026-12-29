@@ -154,7 +154,7 @@ def case_48():
         note(what, action="branch_rule." + change.replace(" ", "_"), actor=who, branch="main")
     def tick(s): clock[0] += s
     def midnight(): clock[0] = (int(clock[0] // DAY) + 1) * DAY; note("the check at midnight", action="nightly_check", actor="platform", branch="main", rule_is_on=not (d / "rule-off").exists())
-    push("the first commit", "sami"); rule("the first commit", "sami", "on"); tick(3600); push("a change with a review", "sami", "nadia"); tick(3600); push("refused: a push without a review", "nadia"); midnight(); tick(3600)
+    push("the first commit, before there is a rule", "sami"); rule("the rule begins", "sami", "on"); tick(3600); push("a change with a review", "sami", "nadia"); tick(3600); push("refused: a push without a review", "nadia"); midnight(); tick(3600)
     x = "off for a minute, and one push"; rule(x, "karim", "off"); tick(22); push(x, "karim"); tick(19); rule(x, "karim", "on"); midnight(); tick(3600)
     x = "an exception for himself, and one push"; rule(x, "karim", "exception added"); tick(30); push(x, "karim"); tick(30); rule(x, "karim", "exception removed"); midnight(); tick(3600)
     rule("one more reviewer is needed", "sami", "two reviewers"); tick(7200); x = "off for an evening, and nobody pushes"; rule(x, "sami", "off"); midnight(); tick(3600 * 9); rule(x, "sami", "on"); midnight(); tick(3600)

@@ -1,0 +1,4 @@
+`comment("Written by hand. The rule reads rows that catch/windows.py makes. Not run in Splunk.")`
+sourcetype="pipeline:runs" earliest=-7d
+| regex ref!="^[0-9a-f]{40}$"
+| stats count AS runs max(_time) AS last BY repository workflow action ref

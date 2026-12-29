@@ -1,0 +1,1 @@
+accepted:true AND (NOT (repository:shop\/web AND from:"branch main"))

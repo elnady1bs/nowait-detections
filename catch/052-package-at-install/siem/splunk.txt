@@ -1,0 +1,1 @@
+step="install" NOT NOT connects_to=* NOT connects_to="registry.example" NOT (package="draw-pages" connects_to="releases.draw.example")

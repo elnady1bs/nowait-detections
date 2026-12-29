@@ -1,0 +1,5 @@
+`comment("Written by hand. The rule reads rows that catch/windows.py makes. Not run in Splunk.")`
+(sourcetype="service:log" trace=*) OR sourcetype="db:log"
+| stats values(eval(if(service="gateway", trace, null()))) AS outside sum(rows) AS rows values(service) AS services BY trace
+| where isnotnull(outside) AND rows>=1000
+`comment("It needs the trace in the log of the database. Without it, join by service and time, as windows.py does.")`

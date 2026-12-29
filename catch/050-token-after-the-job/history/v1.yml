@@ -1,0 +1,21 @@
+title: The token came from an address that is not the runner
+id: a98e397c-d0af-5e04-8d54-7f8997b3799c
+status: experimental
+description: He sits on the runner. The rows are made by catch/windows.py.
+references:
+- https://docs.github.com/en/actions/concepts/security/github_token
+author: No, Wait.
+date: '2026-12-30'
+logsource:
+  product: nowait
+  service: windows
+detection:
+  away:
+    uses_from_another_address|gte: 1
+  condition: away
+falsepositives:
+- A job that cleans up for more than a minute. Let the job do it before it ends.
+level: high
+tags:
+- attack.lateral-movement
+- attack.t1550.001

@@ -1,0 +1,9 @@
+// Written by hand, because the rule reads rows that catch/windows.py makes. The names of the tables and fields depend on you. Not run in Sentinel.
+let Outside = ServiceLog_CL | where Service == "gateway" | distinct Trace;
+ServiceLog_CL
+| where Trace in (Outside)
+| join kind=inner (DatabaseLog_CL | project Service, QueryTime = TimeGenerated, Rows) on Service
+| where QueryTime between (Began .. TimeGenerated)
+| summarize Rows = sum(Rows), Services = make_set(Service) by Trace
+| where Rows >= 1000
+// The same join with the starts of programs finds the other half.

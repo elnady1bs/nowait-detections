@@ -1,0 +1,23 @@
+title: A new deploy key that may write, from somebody who never made one
+id: deab6b3a-c852-5b16-9f0a-2f639bd6bbae
+status: experimental
+description: We wanted fewer alerts again. It trusts the account that a thief wants most.
+references:
+- https://docs.github.com/en/authentication/connecting-to-github-with-ssh/managing-deploy-keys
+author: No, Wait.
+date: '2026-12-30'
+logsource:
+  product: nowait
+  service: audit
+detection:
+  key:
+    action: deploy_key.create
+    read_only: false
+  known:
+    actor_added_a_key_before: true
+  condition: key and not known
+falsepositives:
+- A robot that has to write. It happens a few times in a year, and somebody knows about it.
+level: high
+tags:
+- attack.persistence

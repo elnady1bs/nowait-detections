@@ -1,0 +1,172 @@
+{
+ "no": 46,
+ "slug": "secret-in-the-log",
+ "title": "The Secret Printed in the Build Log",
+ "technique": [
+  "T1552.001"
+ ],
+ "review": "2027-06-30",
+ "log": "windows",
+ "rules": [
+  [
+   "v1",
+   "history/v1.yml",
+   "the look of a key"
+  ],
+  [
+   "v2",
+   "history/v2.yml",
+   "a long random text"
+  ],
+  [
+   "v3",
+   "rule.yml",
+   "a known key, in another spelling"
+  ]
+ ],
+ "hunt": {
+  "question": "Do our stored build logs have a key in them, in any spelling?",
+  "how": [
+   "Take the build logs of the last 90 days, and a list with the fingerprints of your secrets.",
+   "Make the rows with catch/windows.py, or run the query. It reads each word as it is, in base64 and in hex, and also over two lines.",
+   "For each hit, change the key first and look for the reason after it."
+  ],
+  "normal": "Stars where the runner hid something. Long fingerprints of images and packages.",
+  "strange": "A long word in a step that only runs tests."
+ },
+ "triage": [
+  "Change the key now. The log may be public.",
+  "Who could read this log, and since when?",
+  "Which change made the step print it? Look at the author.",
+  "Was the key used by somebody else? Case 50 and case 28 show how to look.",
+  "Delete the log after you have a copy."
+ ],
+ "source": {
+  "need": "The text of the build logs, and the fingerprints of all secrets that a runner gets.",
+  "on": "A runner that gives a secret only to the step that needs it.",
+  "trap": "The runner hides the exact text and nothing else. GitHub says the same, and asks you to register each changed form of a secret.",
+  "cost": "Reading 90 days once takes some minutes. After that, read each log when the job ends.",
+  "check": "Put a test key into a test job, print it in base64, and wait for the hit."
+ },
+ "safe": [
+  "Make a test key that opens nothing, and give it to a test job.",
+  "Print it in the job as it is. You see stars.",
+  "Print it in base64, and then in two halves.",
+  "Wait for two alerts, and delete the key."
+ ],
+ "noise": [
+  {
+   "what": "A key that is only an example",
+   "do": "Give all examples the same text, and put it on a list."
+  },
+  {
+   "what": "A fingerprint",
+   "do": "Version two rings for it. Version three compares, so it is quiet."
+  }
+ ],
+ "evades": [
+  {
+   "what": "He turns the key around before he prints it",
+   "why": "We read three spellings, and this is a fourth one.",
+   "next": "A step for tests should not have the key at all.",
+   "seen": "rows.jsonl",
+   "ids": "the stranger turns it around"
+  },
+  {
+   "what": "He sends the key away and prints nothing",
+   "why": "The log is clean.",
+   "next": "The exit of the runner, case 43 and case 52."
+  },
+  {
+   "what": "The key is shorter than eight letters",
+   "why": "Too many honest words would fit.",
+   "next": "Do not make such keys."
+  }
+ ],
+ "card": [
+  [
+   "Print a test key in a test job",
+   "Stars"
+  ],
+  [
+   "Print it in base64",
+   "An alert, and the key is readable for everybody"
+  ],
+  [
+   "Print the fingerprint of an image",
+   "Silence"
+  ],
+  [
+   "Count the steps that get a key and do not need it",
+   "A list for this week"
+  ],
+  [
+   "Change one real key",
+   "You know how long it takes"
+  ]
+ ],
+ "evidence": {
+  "label": "Recorded in our lab",
+  "source": "A small runner of our own that hides the exact text of a secret, as large platforms do",
+  "url": "https://github.com/elnady1bs/nowait-detections/blob/main/catch/record_delivery.py",
+  "licence": "MIT",
+  "commit": "",
+  "changes": "The two keys are random texts that open nothing. The clock of the story is ours: one step of the script is an hour or a day. The rows are made by catch/windows.py. The names of services, people, repositories and addresses are invented.",
+  "files": [
+   {
+    "name": "lines.jsonl",
+    "sha256": "57a7784a10743ab778da7df54c6f2637b48c205702bc7ff66cbf7649b98a5acc",
+    "lines": 12
+   },
+   {
+    "name": "known.jsonl",
+    "sha256": "2beff8cc427f14f4a2b0a8e78cec60b901a19e927c3630854dfdfee8eb038c2c",
+    "lines": 1
+   },
+   {
+    "name": "rows.jsonl",
+    "sha256": "d994f91a20ec75fab28be0fe88bae69b3ecfef03121cdbfccd717ff38db4839e",
+    "lines": 12
+   }
+  ]
+ },
+ "folder": "catch/046-secret-in-the-log",
+ "hand": [
+  "elastic",
+  "sentinel",
+  "splunk"
+ ],
+ "results": {
+  "v1": {
+   "lines.jsonl": [],
+   "known.jsonl": [],
+   "rows.jsonl": [
+    "r6"
+   ]
+  },
+  "v2": {
+   "lines.jsonl": [],
+   "known.jsonl": [],
+   "rows.jsonl": [
+    "r2",
+    "r3",
+    "r6",
+    "r7",
+    "r8",
+    "r9",
+    "r10"
+   ]
+  },
+  "v3": {
+   "lines.jsonl": [],
+   "known.jsonl": [],
+   "rows.jsonl": [
+    "r2",
+    "r3",
+    "r4",
+    "r5",
+    "r6"
+   ]
+  }
+ }
+}

@@ -1,0 +1,147 @@
+{
+ "no": 47,
+ "slug": "deploy-key-on-friday",
+ "title": "The Deploy Key Added on Friday",
+ "technique": [],
+ "no_exact_technique": "MITRE ATT&CK has no exact technique for this case. T1098 is about accounts, and a deploy key belongs to a repository and to no account.",
+ "review": "2027-06-30",
+ "log": "audit",
+ "rules": [
+  [
+   "v1",
+   "rule.yml",
+   "a new key that may write"
+  ],
+  [
+   "v2",
+   "history/v2.yml",
+   "and only on Friday or later"
+  ],
+  [
+   "v3",
+   "history/v3.yml",
+   "and only from somebody new"
+  ]
+ ],
+ "hunt": {
+  "question": "Which keys can write into our repositories without a person, and who made them?",
+  "how": [
+   "Make a list of all deploy keys with the right to write.",
+   "For each one, ask what it is for. No answer means: remove it.",
+   "Then search the log for each new one of the last 90 days."
+  ],
+  "normal": "One or two for release robots, some years old.",
+  "strange": "A title like ci or test. A key in a repository that has no robot."
+ },
+ "triage": [
+  "Ask the person whose name is in the event. Use the phone.",
+  "Was the key used? Look for pushes that no person made.",
+  "Remove the key. A robot that breaks will tell you.",
+  "What else did this account do on the same day?",
+  "Look at the last commits of this repository, line by line."
+ ],
+ "source": {
+  "need": "The audit log of your platform with the event for a new deploy key, and the field that says if it may write.",
+  "on": "A rule of the organization that no repository may have deploy keys. GitHub has this setting.",
+  "trap": "At GitHub the event is called public_key.create, and it is the same for the key of a person and for a deploy key. Look at the fields.",
+  "cost": "A handful of lines in a year.",
+  "check": "Add a key to a test repository, and find it in the log."
+ },
+ "safe": [
+  "Take a test repository.",
+  "Add a deploy key that may only read. Nothing should happen.",
+  "Add one that may write, and wait for the alert.",
+  "Remove both keys."
+ ],
+ "noise": [
+  {
+   "what": "A robot for releases gets its key",
+   "do": "It rings, and that is fine. Somebody knows about it."
+  },
+  {
+   "what": "Keys that may only read",
+   "do": "The rule leaves them out. Look at them once in a quarter."
+  }
+ ],
+ "evades": [
+  {
+   "what": "He adds a key to the account of a robot",
+   "why": "It is the key of a user and not of a repository.",
+   "next": "The same rule for accounts that are not people.",
+   "seen": "audit.jsonl",
+   "ids": "the stranger adds a key to an account of a robot"
+  },
+  {
+   "what": "He uses a key that is already there",
+   "why": "Nothing new is made.",
+   "next": "Pushes from an address that this key never used."
+  },
+  {
+   "what": "He makes a token and no key",
+   "why": "Another event.",
+   "next": "A rule for new tokens without an end date."
+  }
+ ],
+ "card": [
+  [
+   "List the deploy keys that may write",
+   "Nobody knows all of them"
+  ],
+  [
+   "Add a test key that may write",
+   "An alert within minutes"
+  ],
+  [
+   "Add one that may only read",
+   "Silence"
+  ],
+  [
+   "Do the first one on a Tuesday",
+   "The same alert"
+  ],
+  [
+   "Ask who removes old keys",
+   "A name"
+  ]
+ ],
+ "evidence": {
+  "label": "Recorded in our lab",
+  "source": "A small platform of our own with real key pairs",
+  "url": "https://github.com/elnady1bs/nowait-detections/blob/main/catch/record_delivery.py",
+  "licence": "MIT",
+  "commit": "",
+  "changes": "Each key signed a text and the platform checked it. There is no GitHub here: a small platform of our own keeps the rules and writes the log, so the names of the fields are ours. The clock of the story is ours: one step of the script is an hour or a day. The names of services, people, repositories and addresses are invented.",
+  "files": [
+   {
+    "name": "audit.jsonl",
+    "sha256": "4017c260304de65334a7f722991fea8712bc8f44524e739dda9856fac66ac8ee",
+    "lines": 13
+   }
+  ]
+ },
+ "folder": "catch/047-deploy-key-on-friday",
+ "hand": [
+  "sentinel"
+ ],
+ "results": {
+  "v1": {
+   "audit.jsonl": [
+    "k8",
+    "k10",
+    "k11",
+    "k12"
+   ]
+  },
+  "v2": {
+   "audit.jsonl": [
+    "k10"
+   ]
+  },
+  "v3": {
+   "audit.jsonl": [
+    "k10",
+    "k11"
+   ]
+  }
+ }
+}

@@ -1,0 +1,4 @@
+// Written by hand in ES|QL, because the rule reads rows that catch/windows.py makes. The names of the fields depend on your logs. Not run in Elastic.
+FROM logs-build.lines-*
+| WHERE line RLIKE ".*nwk-[0-9a-f]{32}.*"
+// Only the half that looks at the shape. The other half needs the fingerprints of your secrets: catch/windows.py prints.
