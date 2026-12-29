@@ -1,0 +1,165 @@
+{
+ "no": 18,
+ "slug": "empty-bucket",
+ "title": "From One Leaked Key to an Empty Bucket",
+ "technique": [
+  "T1530"
+ ],
+ "review": "2027-06-29",
+ "log": "windows",
+ "rules": [
+  [
+   "v1",
+   "history/v1.yml",
+   "a bucket was deleted"
+  ],
+  [
+   "v2",
+   "history/v2.yml",
+   "a hundred files"
+  ],
+  [
+   "v3",
+   "rule.yml",
+   "list, read and remove"
+  ]
+ ],
+ "hunt": {
+  "question": "Which key made a list, read files and removed files on the same day?",
+  "how": [
+   "Take the rows of catch/windows.py, or the query in siem/. One row for each key and day.",
+   "Take away the jobs that move files. You know them by name.",
+   "Read the rest from the first call to the last. The story is in the order."
+  ],
+  "normal": "Jobs that move files. They do the same steps every night, from the same address.",
+  "strange": "A key of a person. A first call that asks who it is. A new address."
+ },
+ "triage": [
+  "Switch the key off now. Do not delete it, because its id is your thread.",
+  "Which was the first call of this key from this address?",
+  "Which files were read before they were removed?",
+  "Is there an older version or a copy in another account?",
+  "Where did the key leak: a web page, a repository or a laptop?"
+ ],
+ "source": {
+  "need": "CloudTrail management events for the lists of buckets, and data events for reading and removing files.",
+  "on": "Data events for the buckets that would hurt. Without them the middle of the story is missing.",
+  "trap": "ListBuckets and DeleteBucket are management events. GetObject and DeleteObject are not, and they are off by default.",
+  "cost": "You pay for each data event.",
+  "check": "Read and remove one test file, and look for both events."
+ },
+ "safe": [
+  "Make a test key that may use one test bucket.",
+  "Make a list, read a file, and remove it.",
+  "Wait for the alert, and write down the minutes.",
+  "Switch the key off."
+ ],
+ "noise": [
+  {
+   "what": "A job that moves files",
+   "do": "Allow its key together with its address."
+  },
+  {
+   "what": "A person who tidies up",
+   "do": "Ask. The alert is right to come."
+  }
+ ],
+ "evades": [
+  {
+   "what": "He only copies",
+   "why": "Nothing was removed.",
+   "next": "Case 16, and case 9 for the first questions.",
+   "seen": "own.jsonl",
+   "ids": "he only copies, and leaves everything"
+  },
+  {
+   "what": "He uses a second key for the last step",
+   "why": "One row for each key, and each row is harmless.",
+   "next": "The same count for each address."
+  },
+  {
+   "what": "He uses the name of our job",
+   "why": "The job is allowed.",
+   "next": "Allow the name only from its own address.",
+   "seen": "own.jsonl",
+   "ids": "our job that moves files"
+  }
+ ],
+ "card": [
+  [
+   "Follow one key for one day",
+   "You can tell what it did"
+  ],
+  [
+   "Do the three steps with the test key",
+   "An alert with the key"
+  ],
+  [
+   "Let the job run",
+   "Silence"
+  ],
+  [
+   "Switch a key off",
+   "The person on call can do it alone"
+  ],
+  [
+   "Restore the test file",
+   "You know if you can"
+  ]
+ ],
+ "evidence": {
+  "label": "Synthetic",
+  "source": "One chain of sixteen events that we wrote ourselves, and 20 rows of recorded keys from splunk/attack_data",
+  "url": "https://github.com/elnady1bs/nowait-detections/blob/main/catch/018-empty-bucket/events",
+  "licence": "MIT, and Apache 2.0 for recorded.jsonl",
+  "commit": "",
+  "changes": "recorded.jsonl has one row for each key and day from the AWS sets in splunk/attack_data, commit 5950536c6392, Apache 2.0. No recorded key did all three steps, so the attack is ours. The order of the steps follows the public Unit 42 report of 2024. The rows are made by catch/windows.py.",
+  "files": [
+   {
+    "name": "recorded.jsonl",
+    "sha256": "66b06b9b3e36eb52cf6268cb8d5fe85d944bf0470f306edd7b0971a51d62cab9",
+    "lines": 20
+   },
+   {
+    "name": "chain.jsonl",
+    "sha256": "8787f03c33fd06435451e07e531d7d2d03adcf41e0f4fd0787a02c428d60c191",
+    "lines": 16
+   },
+   {
+    "name": "own.jsonl",
+    "sha256": "63ea4aeb9132b9f91c1fc4518f1c6cd22127a830006b6f962f3d0b9b0bdf9f89",
+    "lines": 4
+   }
+  ]
+ },
+ "folder": "catch/018-empty-bucket",
+ "hand": [
+  "elastic",
+  "sentinel",
+  "splunk"
+ ],
+ "results": {
+  "v1": {
+   "recorded.jsonl": [],
+   "chain.jsonl": [
+    "c16"
+   ],
+   "own.jsonl": []
+  },
+  "v2": {
+   "recorded.jsonl": [
+    "k18"
+   ],
+   "chain.jsonl": [],
+   "own.jsonl": []
+  },
+  "v3": {
+   "recorded.jsonl": [],
+   "chain.jsonl": [],
+   "own.jsonl": [
+    "o1",
+    "o2"
+   ]
+  }
+ }
+}

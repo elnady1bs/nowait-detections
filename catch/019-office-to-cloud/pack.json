@@ -1,0 +1,185 @@
+{
+ "no": 19,
+ "slug": "office-to-cloud",
+ "title": "From Office Admin to Cloud Owner",
+ "technique": [
+  "T1484.002"
+ ],
+ "review": "2027-06-29",
+ "log": "windows",
+ "rules": [
+  [
+   "v1",
+   "history/v1.yml",
+   "the trust was changed"
+  ],
+  [
+   "v2",
+   "history/v2.yml",
+   "the directory gave a role"
+  ],
+  [
+   "v3",
+   "rule.yml",
+   "one person, three steps"
+  ]
+ ],
+ "hunt": {
+  "question": "Who can give himself a role in the other cloud, and did anybody do it?",
+  "how": [
+   "In the directory, take every app role whose value names a role of AWS. Write down who gave it.",
+   "In AWS, take the sessions that came through the directory, and every change of a trust.",
+   "Join the lists by the name of the person. One name in all of them is a talk today."
+  ],
+  "normal": "The directory team gives roles, and other people use them.",
+  "strange": "The giver and the user are the same person. A change of trust some minutes after the first use."
+ },
+ "triage": [
+  "Who approved the role? A person cannot approve himself.",
+  "What does the AWS role allow?",
+  "Which trust was changed, and what is in it now? Compare it with the last good copy.",
+  "Which other sessions came through the same trust since then?",
+  "Take the role away in the directory, end the AWS sessions, and put the trust back."
+ ],
+ "source": {
+  "need": "The audit log of Entra or Microsoft 365, and CloudTrail. Both are needed in one place.",
+  "on": "The user name as the name of the AWS session. Without it, nothing joins the two logs.",
+  "trap": "The two logs belong to two teams, and often to two SIEMs. Then this rule has no home.",
+  "cost": "Both logs are small.",
+  "check": "Give yourself a test role, use it, and find your name in both logs."
+ },
+ "safe": [
+  "Make a test role in AWS that may do nothing.",
+  "Give it to a test user in the directory, from another account.",
+  "Use it once. Nothing should happen, because the trust did not change.",
+  "Remove the role in both places."
+ ],
+ "noise": [
+  {
+   "what": "A small company with one administrator for everything",
+   "do": "The alert is right. Let a second person read it."
+  },
+  {
+   "what": "The directory team at work",
+   "do": "They give roles and do not use them, so the rule is silent."
+  }
+ ],
+ "evades": [
+  {
+   "what": "He gives the role to a second name",
+   "why": "Two names, and each row is harmless.",
+   "next": "Join by the address as well, and ask for every grant that nobody requested.",
+   "seen": "own.jsonl",
+   "ids": "he gives the role to a second name"
+  },
+  {
+   "what": "He uses the role and leaves the trust alone",
+   "why": "Two steps are daily work for many people.",
+   "next": "What the session does: cases 1, 3 and 5.",
+   "seen": "own.jsonl",
+   "ids": "she got a role and works with it"
+  },
+  {
+   "what": "He changes the certificate of the directory itself",
+   "why": "That is a change in Entra and not in AWS.",
+   "next": "An alert on new domains and new certificates in the directory."
+  }
+ ],
+ "card": [
+  [
+   "Ask who can give the AWS role",
+   "Two teams, two answers"
+  ],
+  [
+   "Find your name in both logs",
+   "The same name, written in the same way"
+  ],
+  [
+   "Give a test role",
+   "A line in the directory log"
+  ],
+  [
+   "Ask who reads both logs",
+   "A name"
+  ],
+  [
+   "Compare the trust with the last copy",
+   "You have a copy"
+  ]
+ ],
+ "evidence": {
+  "label": "Public dataset",
+  "source": "splunk/attack_data, T1136.003: o365_new_federation, and T1078: aws_saml_access_by_provider_user_and_principal and aws_saml_update_identity_provider",
+  "url": "https://github.com/splunk/attack_data/tree/5950536c6392deaf5332da997ce41c48f4ac4e05/datasets/attack_techniques/T1078/aws_saml_access_by_provider_user_and_principal",
+  "licence": "Apache 2.0",
+  "commit": "5950536c6392deaf5332da997ce41c48f4ac4e05",
+  "changes": "We removed copies in the directory log. Names, account numbers and addresses are replaced. The AWS part is an export without times and without ids, so we do not know the order of the steps, and some of its lines may be copies. The rows are made by catch/windows.py. Four rows in own.jsonl are written by us.",
+  "files": [
+   {
+    "name": "directory.jsonl",
+    "sha256": "28ac415d180cd1644e9545b95041d6e87607a9217debfc2803b712a8cd1ae8dc",
+    "lines": 7
+   },
+   {
+    "name": "aws.jsonl",
+    "sha256": "ae0debb2dfab1d6a3e8c18688abcb2e9290fb749230ba3817545deda1758d57f",
+    "lines": 38
+   },
+   {
+    "name": "people.jsonl",
+    "sha256": "368950c7d4dc584f998dbb2c72d49de95c161c9e1c7b06eab231db80ed55966a",
+    "lines": 3
+   },
+   {
+    "name": "own.jsonl",
+    "sha256": "9221f77255f9432adcb35be93f5b941ded22013ed6b647064b3c9f9d809932b0",
+    "lines": 4
+   }
+  ]
+ },
+ "folder": "catch/019-office-to-cloud",
+ "hand": [
+  "elastic",
+  "sentinel",
+  "splunk"
+ ],
+ "results": {
+  "v1": {
+   "directory.jsonl": [],
+   "aws.jsonl": [
+    "a29",
+    "a30",
+    "a31",
+    "a32",
+    "a33",
+    "a34",
+    "a35",
+    "a36",
+    "a37",
+    "a38"
+   ],
+   "people.jsonl": [],
+   "own.jsonl": []
+  },
+  "v2": {
+   "directory.jsonl": [],
+   "aws.jsonl": [],
+   "people.jsonl": [
+    "p1"
+   ],
+   "own.jsonl": [
+    "o1",
+    "o2",
+    "o3"
+   ]
+  },
+  "v3": {
+   "directory.jsonl": [],
+   "aws.jsonl": [],
+   "people.jsonl": [
+    "p1"
+   ],
+   "own.jsonl": []
+  }
+ }
+}

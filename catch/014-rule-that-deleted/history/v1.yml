@@ -1,0 +1,25 @@
+title: Files were deleted
+id: 26e503f5-15a2-5293-a3f4-c118b3b391e4
+status: experimental
+description: It waits for a call that deletes. A rule of the bucket deletes without a call.
+references:
+- https://docs.aws.amazon.com/AmazonS3/latest/userguide/lifecycle-and-other-bucket-config.html
+author: No, Wait.
+date: '2026-12-29'
+logsource:
+  product: aws
+  service: cloudtrail
+detection:
+  gone:
+    eventSource: s3.amazonaws.com
+    eventName:
+    - DeleteObject
+    - DeleteObjects
+    - DeleteBucket
+  condition: gone
+falsepositives:
+- A bucket for temporary files. Allow it by name, not every folder with tmp in it.
+level: high
+tags:
+- attack.impact
+- attack.t1485

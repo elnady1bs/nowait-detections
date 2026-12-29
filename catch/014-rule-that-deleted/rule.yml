@@ -1,0 +1,49 @@
+title: A bucket deletes files soon, or lost most of them
+id: 5c37f8e2-5cf3-54a6-b16d-3c0ad89a5b80
+status: experimental
+description: A rule that is on and deletes within seven days, also old versions, or a bucket that lost half of its files in one day.
+references:
+- https://docs.aws.amazon.com/AmazonS3/latest/userguide/lifecycle-and-other-bucket-config.html
+author: No, Wait.
+date: '2026-12-29'
+logsource:
+  product: aws
+  service: cloudtrail
+detection:
+  rule:
+    eventSource: s3.amazonaws.com
+    eventName:
+    - PutBucketLifecycle
+    - PutBucketLifecycleConfiguration
+  'on':
+    requestParameters.LifecycleConfiguration.Rule.Status: Enabled
+  soon:
+  - requestParameters.LifecycleConfiguration.Rule.Expiration.Days:
+    - 1
+    - 2
+    - 3
+    - 4
+    - 5
+    - 6
+    - 7
+  - requestParameters.LifecycleConfiguration.Rule.NoncurrentVersionExpiration.NoncurrentDays:
+    - 1
+    - 2
+    - 3
+    - 4
+    - 5
+    - 6
+    - 7
+  temporary:
+    requestParameters.LifecycleConfiguration.Rule.Filter.Prefix: tmp/
+  refused:
+    errorCode|exists: true
+  drop:
+    lost_percent|gte: 50
+  condition: (rule and on and soon and not temporary and not refused) or drop
+falsepositives:
+- A bucket for temporary files. Allow it by name, not every folder with tmp in it.
+level: high
+tags:
+- attack.impact
+- attack.t1485

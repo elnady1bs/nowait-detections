@@ -1,0 +1,6 @@
+// Written by hand in ES|QL, because the rule reads rows that catch/windows.py makes. Not run in Elastic.
+FROM logs-aws.cloudtrail-*
+| WHERE event.provider == "s3.amazonaws.com" AND aws.cloudtrail.user_identity.access_key_id IS NOT NULL
+| EVAL day = DATE_TRUNC(1 day, @timestamp), l = CASE(event.action IN ("ListBuckets", "ListObjects", "ListObjectsV2", "ListObjectVersions"), 1, 0), r = CASE(event.action IN ("GetObject", "CopyObject") AND event.outcome == "success", 1, 0), d = CASE(event.action IN ("DeleteObject", "DeleteObjects", "DeleteBucket", "PutBucketLifecycle") AND event.outcome == "success", 1, 0)
+| STATS lists = SUM(l), reads = SUM(r), removals = SUM(d) BY day, aws.cloudtrail.user_identity.access_key_id, user.name
+| WHERE lists >= 1 AND reads >= 1 AND removals >= 1 AND user.name != "file-mover"

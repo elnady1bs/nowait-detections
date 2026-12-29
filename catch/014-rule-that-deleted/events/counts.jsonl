@@ -1,0 +1,3 @@
+{"id":"b1","what":"a normal day","event":{"bucket":"customer-files","day":"2026-12-27","files_yesterday":48210,"files_today":48260,"lost_percent":0,"rule_changed_days_before":null}}
+{"id":"b2","what":"the bucket is almost empty","event":{"bucket":"customer-files","day":"2026-12-28","files_yesterday":48260,"files_today":310,"lost_percent":99,"rule_changed_days_before":2}}
+{"id":"b3","what":"the monthly clean-up","event":{"bucket":"company-logs","day":"2026-12-28","files_yesterday":90000,"files_today":82800,"lost_percent":8,"rule_changed_days_before":null}}

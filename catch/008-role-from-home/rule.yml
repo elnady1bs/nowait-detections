@@ -1,0 +1,47 @@
+title: The role of a server was used from an address that is not ours
+id: 9acee541-a9be-5311-bcdf-d0e5bc00f040
+status: experimental
+description: Only our own exits are left out. Put your addresses into the rule. A refused call counts too, because the key is already in the wrong place.
+references:
+- https://docs.aws.amazon.com/guardduty/latest/ug/guardduty_finding-types-iam.html
+author: No, Wait.
+date: '2026-12-29'
+logsource:
+  product: aws
+  service: cloudtrail
+detection:
+  server:
+    userIdentity.principalId|contains: :i-
+  inside:
+    sourceIPAddress|startswith:
+    - '10.'
+    - 192.168.
+    - 172.16.
+    - 172.17.
+    - 172.18.
+    - 172.19.
+    - 172.20.
+    - 172.21.
+    - 172.22.
+    - 172.23.
+    - 172.24.
+    - 172.25.
+    - 172.26.
+    - 172.27.
+    - 172.28.
+    - 172.29.
+    - 172.30.
+    - 172.31.
+  our_exits:
+    sourceIPAddress:
+    - 203.0.113.10
+    - 203.0.113.11
+  aws:
+    userIdentity.invokedBy|exists: true
+  condition: server and not inside and not our_exits and not aws
+falsepositives:
+- A new exit that nobody wrote into the list, or a server that leaves through the data center.
+level: high
+tags:
+- attack.credential-access
+- attack.t1552.005

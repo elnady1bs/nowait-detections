@@ -1,0 +1,6 @@
+`comment("Written by hand. The rule reads rows that catch/windows.py makes. Not run in Splunk.")`
+sourcetype="aws:cloudtrail" eventSource="s3.amazonaws.com" eventName IN ("CopyObject", "PutObject", "DeleteObject", "DeleteObjects") NOT errorCode=*
+| eval who=coalesce('userIdentity.userName', 'userIdentity.sessionContext.sessionIssuer.userName'), key_account=mvindex(split('requestParameters.x-amz-server-side-encryption-aws-kms-key-id', ":"), 4), itself=if(ltrim('requestParameters.x-amz-copy-source', "/")='requestParameters.bucketName'."/".'requestParameters.key', 1, 0)
+| bin _time span=1h
+| stats count(eval(isnotnull(key_account) AND key_account!=recipientAccountId)) AS strange count(requestParameters.x-amz-server-side-encryption-customer-algorithm) AS brought sum(itself) AS itself count(eval(like(eventName, "Delete%"))) AS removals BY _time who requestParameters.bucketName
+| where (strange>=20 OR brought>=20) AND (itself>=20 OR removals>=20)

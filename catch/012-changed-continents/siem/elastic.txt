@@ -1,0 +1,6 @@
+// Written by hand in ES|QL, because the rule reads rows that catch/windows.py makes. Not run in Elastic.
+FROM logs-okta.system-*
+| WHERE okta.authentication_context.external_session_id IS NOT NULL
+| WHERE NOT (okta.client.device == "Mobile" AND okta.debug_context.debug_data.factor == "OKTA_VERIFY_PUSH")
+| STATS addresses = COUNT_DISTINCT(okta.client.ip), systems = COUNT_DISTINCT(okta.client.user_agent.os), browsers = COUNT_DISTINCT(okta.client.user_agent.browser) BY okta.authentication_context.external_session_id, okta.actor.alternate_id
+| WHERE addresses >= 2 AND (systems >= 2 OR browsers >= 2)

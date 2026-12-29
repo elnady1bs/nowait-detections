@@ -1,0 +1,25 @@
+title: Faster than an airplane, and not our VPN and not the same computer
+id: 22c41996-486d-5ea9-b937-8cfaee613fee
+status: experimental
+description: Distance and time, without the exits that we know and without a computer that we know. The rows are made by catch/windows.py.
+references:
+- https://learn.microsoft.com/en-us/entra/id-protection/concept-identity-protection-risks
+author: No, Wait.
+date: '2026-12-29'
+logsource:
+  product: nowait
+  service: windows
+detection:
+  fast:
+    km_per_hour|gte: 1000
+  exit:
+    through_known_exit: true
+  same:
+    same_known_device: true
+  condition: fast and not exit and not same
+falsepositives:
+- A private phone on the network of another country. Ask the person once, and register the phone.
+level: medium
+tags:
+- attack.initial-access
+- attack.t1078.004

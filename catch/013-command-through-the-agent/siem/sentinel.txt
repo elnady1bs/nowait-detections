@@ -1,0 +1,11 @@
+// Written by hand, because the rule reads rows that catch/windows.py makes. Not run in Sentinel.
+let Sent = AWSCloudTrail
+| where EventSource == "ssm.amazonaws.com" and EventName == "SendCommand" and isempty(ErrorCode)
+| extend CommandId = tostring(parse_json(ResponseElements).command.commandId), Document = tostring(parse_json(RequestParameters).documentName)
+| project Sent = TimeGenerated, CommandId, Document, SentBy = coalesce(UserIdentityUserName, SessionIssuerUserName), SourceIpAddress;
+DeviceProcessEvents
+| extend CommandId = extract(@"orchestration[\\/]([0-9a-f-]{36})[\\/]", 1, InitiatingProcessCommandLine)
+| where isnotempty(CommandId)
+| summarize WhatRan = make_set(ProcessCommandLine, 20), Servers = dcount(DeviceName) by CommandId
+| join kind=leftouter Sent on CommandId
+| where SentBy != "patch-pipeline"

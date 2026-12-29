@@ -1,0 +1,23 @@
+title: A command ran on a server, and the pipeline did not send it
+id: 9bed1fae-2ade-5871-a520-85ae59427997
+status: experimental
+description: The cloud event and the process on the server, joined by the id of the command. The rows are made by catch/windows.py.
+references:
+- https://www.elastic.co/docs/reference/security/prebuilt-rules/rules/cross-platform/execution_aws_ec2_lolbin_via_ssm
+author: No, Wait.
+date: '2026-12-29'
+logsource:
+  product: nowait
+  service: windows
+detection:
+  ran:
+    servers_that_ran_it|gte: 1
+  pipeline:
+    sent_by: patch-pipeline
+  condition: ran and not pipeline
+falsepositives:
+- A person on call who uses Run Command in an emergency. It has a ticket.
+level: high
+tags:
+- attack.execution
+- attack.t1651

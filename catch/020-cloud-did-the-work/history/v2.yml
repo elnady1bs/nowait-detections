@@ -1,0 +1,21 @@
+title: Many files were written again with a key
+id: 22e3cd0b-22e7-5ba5-8dc2-713fc6ba300d
+status: experimental
+description: It counts, and it speaks about our own migration.
+references:
+- https://aws.amazon.com/blogs/security/preventing-unintended-encryption-of-amazon-s3-objects/
+author: No, Wait.
+date: '2026-12-29'
+logsource:
+  product: nowait
+  service: windows
+detection:
+  many:
+    written_with_a_named_key|gte: 100
+  condition: many
+falsepositives:
+- A migration to a key in another account of your own company. Allow the number of that account.
+level: critical
+tags:
+- attack.impact
+- attack.t1486

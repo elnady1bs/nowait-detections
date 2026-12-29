@@ -1,0 +1,21 @@
+title: The trust of a directory was changed
+id: 8590c2f6-c809-5c72-b19e-37fb0109872d
+status: experimental
+description: One event in one cloud. It does not know where the person came from.
+references:
+- https://docs.aws.amazon.com/IAM/latest/UserGuide/cloudtrail-integration.html
+author: No, Wait.
+date: '2026-12-29'
+logsource:
+  product: nowait
+  service: windows
+detection:
+  trust:
+    eventName: UpdateSAMLProvider
+  condition: trust
+falsepositives:
+- A small company where one person runs both clouds. Then the ticket is the only difference.
+level: high
+tags:
+- attack.privilege-escalation
+- attack.t1484.002

@@ -1,0 +1,21 @@
+title: One session came from two countries
+id: c5b3daf5-1a0b-58bc-a5d1-b27096723f7e
+status: experimental
+description: Quiet, and blind when both networks are in one country or when the log has no country.
+references:
+- https://learn.microsoft.com/en-us/entra/identity/authentication/how-to-authentication-track-linkable-identifiers
+author: No, Wait.
+date: '2026-12-29'
+logsource:
+  product: nowait
+  service: windows
+detection:
+  two:
+    countries|gte: 2
+  condition: two
+falsepositives:
+- A person who works in two browsers behind two networks at the same time. Rare, and worth one call.
+level: high
+tags:
+- attack.lateral-movement
+- attack.t1550.001

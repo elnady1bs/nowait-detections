@@ -1,0 +1,22 @@
+title: A bucket was deleted
+id: 4570c6a3-c649-53e3-b034-03997cea8bc3
+status: experimental
+description: The last step. It is true and it is too late.
+references:
+- https://unit42.paloaltonetworks.com/large-scale-cloud-extortion-operation/
+author: No, Wait.
+date: '2026-12-29'
+logsource:
+  product: nowait
+  service: windows
+detection:
+  gone:
+    eventSource: s3.amazonaws.com
+    eventName: DeleteBucket
+  condition: gone
+falsepositives:
+- A job that moves files does the same three steps. Allow it by its key and its address.
+level: high
+tags:
+- attack.collection
+- attack.t1530

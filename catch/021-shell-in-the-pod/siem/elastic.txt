@@ -1,0 +1,1 @@
+(objectRef.resource:pods AND (objectRef.subresource:(exec OR attach OR ephemeralcontainers))) AND (NOT (objectRef.namespace:test AND user.username:system\:serviceaccount\:test\:test\-bot)) AND (NOT responseStatus.code:>=400)

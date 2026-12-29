@@ -1,0 +1,166 @@
+{
+ "no": 21,
+ "slug": "shell-in-the-pod",
+ "title": "The Shell Inside the Pod",
+ "technique": [
+  "T1609"
+ ],
+ "review": "2027-06-29",
+ "log": "audit",
+ "rules": [
+  [
+   "v1",
+   "history/v1.yml",
+   "the verb create"
+  ],
+  [
+   "v2",
+   "history/v2.yml",
+   "any verb"
+  ],
+  [
+   "v3",
+   "rule.yml",
+   "three doors, by anybody"
+  ]
+ ],
+ "hunt": {
+  "question": "Who went into a running pod in the last 30 days, and through which door?",
+  "how": [
+   "Take the audit events where the subresource is exec, attach or ephemeralcontainers.",
+   "Group by account. A name that starts with system:serviceaccount is a program.",
+   "For each person, look for a ticket. For each program, ask why it needs a shell."
+  ],
+  "normal": "A few people in an emergency. The test pipeline in the test namespace.",
+  "strange": "A program that opens a shell in another pod. A shell at night. A second container that somebody put into a pod."
+ },
+ "triage": [
+  "Was it a person or a program?",
+  "Was it accepted? 101 is an open door, 403 is a try.",
+  "Which command was asked for? It is in the address of the request.",
+  "Which secrets can the pod read? The shell can read them too.",
+  "Keep the pod for the investigation, and take it out of the service."
+ ],
+ "source": {
+  "need": "The audit log of the API server. Level Metadata is enough.",
+  "on": "At a cloud provider, the audit log is a setting for the cluster, and it is often off.",
+  "trap": "The log has the first command and nothing that was typed after it. A rule of the audit policy for pods does not cover pods/exec.",
+  "cost": "Small. People do not open many shells.",
+  "check": "Open a shell in a test pod and look for its name in the audit log."
+ },
+ "safe": [
+  "Make a test pod in a test namespace.",
+  "Open a shell with kubectl exec, from your own account.",
+  "Wait for the alert, and close the shell.",
+  "Do the same with kubectl attach and with kubectl debug."
+ ],
+ "noise": [
+  {
+   "what": "A pipeline that checks its database in the test namespace",
+   "do": "Allow this account in this namespace."
+  },
+  {
+   "what": "A developer in an emergency",
+   "do": "Keep the alert. The ticket closes it."
+  }
+ ],
+ "evades": [
+  {
+   "what": "He talks to the node and not to the API server",
+   "why": "The node opens the shell itself. The API server never hears about it.",
+   "next": "Close the port of the node, and watch the processes on it."
+  },
+  {
+   "what": "He starts a new pod with his own program",
+   "why": "No running pod was touched.",
+   "next": "Case 22."
+  },
+  {
+   "what": "He tries and is refused",
+   "why": "The rule wants open doors.",
+   "next": "A quiet report of 403 answers, by account.",
+   "seen": "audit.jsonl",
+   "ids": "refused: this account may only read"
+  }
+ ],
+ "card": [
+  [
+   "Open a shell in the test pod",
+   "An alert with your name"
+  ],
+  [
+   "Search for the verb create",
+   "You do not find your shell"
+  ],
+  [
+   "Use attach and debug",
+   "The same alert, twice"
+  ],
+  [
+   "Read the output of the pod",
+   "Silence"
+  ],
+  [
+   "Ask who may open a shell in production",
+   "A short list"
+  ]
+ ],
+ "evidence": {
+  "label": "Recorded in our lab",
+  "source": "A real Kubernetes API server and a real kubectl, both v1.38.0, on one machine and without a node",
+  "url": "https://github.com/elnady1bs/nowait-detections/blob/main/catch/021-shell-in-the-pod/record.py",
+  "licence": "MIT",
+  "commit": "",
+  "changes": "A small program plays the node: it accepts the connection and closes it. So the audit log is real, and nobody typed in a shell. The older way is a POST request that our script sent, because this kubectl never sends it first. We removed the addresses.",
+  "files": [
+   {
+    "name": "audit.jsonl",
+    "sha256": "25589eb26ac1340b21f06c7472f408c5a40112ea740d3df761d67d7cfa76ec93",
+    "lines": 17
+   }
+  ]
+ },
+ "folder": "catch/021-shell-in-the-pod",
+ "hand": [
+  "sentinel"
+ ],
+ "results": {
+  "v1": {
+   "audit.jsonl": [
+    "post-1",
+    "post-2",
+    "viewer-3",
+    "viewer-4"
+   ]
+  },
+  "v2": {
+   "audit.jsonl": [
+    "post-1",
+    "post-2",
+    "websocket-1",
+    "websocket-2",
+    "robot-1",
+    "robot-2",
+    "viewer-1",
+    "viewer-2",
+    "viewer-3",
+    "viewer-4",
+    "test-robot-1",
+    "test-robot-2"
+   ]
+  },
+  "v3": {
+   "audit.jsonl": [
+    "post-1",
+    "post-2",
+    "websocket-1",
+    "websocket-2",
+    "robot-1",
+    "robot-2",
+    "attach-1",
+    "attach-2",
+    "debug-1"
+   ]
+  }
+ }
+}

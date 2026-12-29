@@ -1,0 +1,5 @@
+`comment("Written by hand. The rule reads rows that catch/windows.py makes. Not run in Splunk.")`
+sourcetype="OktaIM2:log" authenticationContext.externalSessionId=*
+| where NOT ('client.device'="Mobile" AND 'debugContext.debugData.factor'="OKTA_VERIFY_PUSH")
+| stats dc(client.ipAddress) AS addresses dc(client.userAgent.os) AS systems dc(client.userAgent.browser) AS browsers BY authenticationContext.externalSessionId actor.alternateId
+| where addresses>=2 AND (systems>=2 OR browsers>=2)

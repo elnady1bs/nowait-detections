@@ -1,0 +1,11 @@
+// Written by hand, because the rule reads rows that catch/windows.py makes. Not run in Sentinel.
+let Exits = dynamic(["198.51.100.20"]);
+SigninLogs
+| where ResultType == "0"
+| extend Lat = toreal(LocationDetails.geoCoordinates.latitude), Lon = toreal(LocationDetails.geoCoordinates.longitude), Device = tostring(DeviceDetail.deviceId)
+| sort by UserPrincipalName asc, TimeGenerated asc
+| extend Same = prev(UserPrincipalName) == UserPrincipalName, Before = prev(TimeGenerated), BeforeIP = prev(IPAddress), BeforeDevice = prev(Device), Km = geo_distance_2points(prev(Lon), prev(Lat), Lon, Lat) / 1000.0
+| where Same and BeforeIP != IPAddress and IPAddress !in (Exits) and BeforeIP !in (Exits)
+| extend Speed = Km / max_of(datetime_diff("second", TimeGenerated, Before), 1) * 3600
+| where Speed >= 1000 and (isempty(Device) or Device != BeforeDevice)
+| project TimeGenerated, UserPrincipalName, BeforeIP, IPAddress, Km, Speed

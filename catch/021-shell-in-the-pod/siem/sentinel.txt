@@ -1,0 +1,6 @@
+// Written by hand. The converter reads a field with dots as a text. Not run in Sentinel.
+AKSAudit
+| where tostring(ObjectRef.resource) == "pods" and tostring(ObjectRef.subresource) in ("exec", "attach", "ephemeralcontainers")
+| where toint(ResponseStatus.code) < 400
+| where not(tostring(ObjectRef.namespace) == "test" and tostring(User.username) == "system:serviceaccount:test:test-bot")
+| summarize First = min(TimeGenerated), Last = max(TimeGenerated) by AuditId, Who = tostring(User.username), Namespace = tostring(ObjectRef.namespace), Pod = tostring(ObjectRef.name), Door = tostring(ObjectRef.subresource), RequestUri

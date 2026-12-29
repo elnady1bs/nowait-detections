@@ -1,0 +1,14 @@
+// Written by hand, because the rule reads rows that catch/windows.py makes. Not run in Sentinel.
+let Grants = AuditLogs
+| where OperationName startswith "Add app role assignment"
+| mv-expand T = TargetResources | mv-expand M = T.modifiedProperties
+| where tostring(M.displayName) == "AppRole.Value" and tostring(M.newValue) has "arn:aws:iam"
+| summarize Grants = count() by Person = tolower(tostring(InitiatedBy.user.userPrincipalName));
+let Used = AWSCloudTrail
+| where EventName == "AssumeRoleWithSAML" and isempty(ErrorCode)
+| summarize Used = count() by Person = tolower(tostring(parse_json(RequestParameters).roleSessionName));
+AWSCloudTrail
+| where EventName in ("UpdateSAMLProvider", "CreateSAMLProvider", "CreateOpenIDConnectProvider", "UpdateAssumeRolePolicy") and isempty(ErrorCode)
+| summarize TrustChanges = count() by Person = tolower(tostring(split(UserIdentityPrincipalid, ":")[1]))
+| join kind=inner Used on Person
+| join kind=inner Grants on Person

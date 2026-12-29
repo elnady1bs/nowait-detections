@@ -1,0 +1,45 @@
+title: The role of a server was used from outside the cloud
+id: 65975446-35ea-51e7-b1b4-e879b3f2f369
+status: experimental
+description: It leaves out all addresses of the cloud provider. The thief can rent one. Here 203.0.113.0/24 stands for these addresses.
+references:
+- https://docs.aws.amazon.com/guardduty/latest/ug/guardduty_finding-types-iam.html
+author: No, Wait.
+date: '2026-12-29'
+logsource:
+  product: aws
+  service: cloudtrail
+detection:
+  server:
+    userIdentity.principalId|contains: :i-
+  inside:
+    sourceIPAddress|startswith:
+    - '10.'
+    - 192.168.
+    - 172.16.
+    - 172.17.
+    - 172.18.
+    - 172.19.
+    - 172.20.
+    - 172.21.
+    - 172.22.
+    - 172.23.
+    - 172.24.
+    - 172.25.
+    - 172.26.
+    - 172.27.
+    - 172.28.
+    - 172.29.
+    - 172.30.
+    - 172.31.
+  cloud:
+    sourceIPAddress|startswith: 203.0.113.
+  aws:
+    userIdentity.invokedBy|exists: true
+  condition: server and not inside and not cloud and not aws
+falsepositives:
+- A new exit that nobody wrote into the list, or a server that leaves through the data center.
+level: high
+tags:
+- attack.credential-access
+- attack.t1552.005

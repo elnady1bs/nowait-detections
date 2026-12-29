@@ -1,0 +1,30 @@
+title: Somebody went into a running pod
+id: e711a77e-38df-5e70-9ccb-a8ca68f1108a
+status: experimental
+description: A shell, an attached terminal or a second container, by anybody except the test pipeline in the test namespace. Refused tries are left out.
+references:
+- https://kubernetes.io/docs/reference/command-line-tools-reference/feature-gates/
+author: No, Wait.
+date: '2026-12-29'
+logsource:
+  product: kubernetes
+  service: audit
+detection:
+  door:
+    objectRef.resource: pods
+    objectRef.subresource:
+    - exec
+    - attach
+    - ephemeralcontainers
+  test:
+    objectRef.namespace: test
+    user.username: system:serviceaccount:test:test-bot
+  refused:
+    responseStatus.code|gte: 400
+  condition: door and not test and not refused
+falsepositives:
+- A developer in an emergency. It has a ticket, and the shell is closed again.
+level: medium
+tags:
+- attack.execution
+- attack.t1609

@@ -1,0 +1,21 @@
+title: The directory gave a role of the other cloud
+id: 17b354db-9b53-51e5-8d80-d5a1dc407f13
+status: experimental
+description: One event in the other cloud. For the directory team it is daily work.
+references:
+- https://docs.aws.amazon.com/IAM/latest/UserGuide/cloudtrail-integration.html
+author: No, Wait.
+date: '2026-12-29'
+logsource:
+  product: nowait
+  service: windows
+detection:
+  grant:
+    grants_that_name_an_aws_role|gte: 1
+  condition: grant
+falsepositives:
+- A small company where one person runs both clouds. Then the ticket is the only difference.
+level: high
+tags:
+- attack.privilege-escalation
+- attack.t1484.002

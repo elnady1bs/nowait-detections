@@ -1,0 +1,4 @@
+{"id":"o1","what":"the directory team gives roles as its work","event":{"person":"user-90@example.com","role_grants_in_directory":40,"grants_that_name_an_aws_role":40,"times_the_role_was_used":0,"trust_changes_in_aws":0}}
+{"id":"o2","what":"she got a role and works with it","event":{"person":"user-91@example.com","role_grants_in_directory":1,"grants_that_name_an_aws_role":1,"times_the_role_was_used":12,"trust_changes_in_aws":0}}
+{"id":"o3","what":"he gives the role to a second name","event":{"person":"user-92@example.com","role_grants_in_directory":1,"grants_that_name_an_aws_role":1,"times_the_role_was_used":0,"trust_changes_in_aws":0}}
+{"id":"o4","what":"the second name changes the trust","event":{"person":"user-93@example.com","role_grants_in_directory":0,"grants_that_name_an_aws_role":0,"times_the_role_was_used":1,"trust_changes_in_aws":1}}

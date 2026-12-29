@@ -1,0 +1,21 @@
+title: Faster than an airplane
+id: 9236cc49-2a6a-5a49-9eef-7bd95b31a29b
+status: experimental
+description: Distance and time. The VPN is faster than every airplane.
+references:
+- https://learn.microsoft.com/en-us/entra/id-protection/concept-identity-protection-risks
+author: No, Wait.
+date: '2026-12-29'
+logsource:
+  product: nowait
+  service: windows
+detection:
+  fast:
+    km_per_hour|gte: 1000
+  condition: fast
+falsepositives:
+- A private phone on the network of another country. Ask the person once, and register the phone.
+level: medium
+tags:
+- attack.initial-access
+- attack.t1078.004

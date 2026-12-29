@@ -1,0 +1,22 @@
+title: Five times the usual number of new files
+id: ce7c4aa2-013b-5401-b24c-025960691a24
+status: experimental
+description: Files that this identity did not read in its last month, against its own usual number. The rows are made by catch/windows.py.
+references:
+- https://docs.aws.amazon.com/AmazonS3/latest/userguide/cloudtrail-logging-s3-info.html
+author: No, Wait.
+date: '2026-12-29'
+logsource:
+  product: nowait
+  service: windows
+detection:
+  new:
+    times_its_usual_new_files|gte: 5
+    days_of_history|gte: 14
+  condition: new
+falsepositives:
+- A new report that reads old files for the first time. It lasts one or two days, and somebody knows about it.
+level: medium
+tags:
+- attack.collection
+- attack.t1530

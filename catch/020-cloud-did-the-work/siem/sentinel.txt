@@ -1,0 +1,7 @@
+// Written by hand, because the rule reads rows that catch/windows.py makes. Not run in Sentinel.
+AWSCloudTrail
+| where EventSource == "s3.amazonaws.com" and EventName in ("CopyObject", "PutObject", "DeleteObject", "DeleteObjects") and isempty(ErrorCode)
+| extend R = parse_json(RequestParameters), Who = coalesce(UserIdentityUserName, SessionIssuerUserName)
+| extend KeyAccount = tostring(split(tostring(R["x-amz-server-side-encryption-aws-kms-key-id"]), ":")[4]), Brought = isnotempty(R["x-amz-server-side-encryption-customer-algorithm"]), Bucket = tostring(R.bucketName)
+| summarize Strange = countif(isnotempty(KeyAccount) and KeyAccount != RecipientAccountId), Brought = countif(Brought), OnItself = countif(trim_start("/", tostring(R["x-amz-copy-source"])) == strcat(Bucket, "/", tostring(R.key))), Removals = countif(EventName startswith "Delete") by Who, Bucket, bin(TimeGenerated, 1h)
+| where (Strange >= 20 or Brought >= 20) and (OnItself >= 20 or Removals >= 20)

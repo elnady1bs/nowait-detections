@@ -19,10 +19,20 @@ Each case of the series on the site has a folder in [`catch/`](catch): one quest
 | [5. The Policy Version That Opened Everything](catch/005-policy-version) | Which policies got a new version in the last 90 days, and what does the new version allow? | CloudTrail |
 | [6. The Snapshot Shared With a Stranger](catch/006-snapshot-for-a-stranger) | Which copies of our disks can another account read today? | CloudTrail |
 | [7. The Security Group Opened for Five Minutes](catch/007-five-minutes) | Which ports did somebody open for the whole internet in the last 90 days, and for how long? | CloudTrail |
+| [8. The Server Role Used From Home](catch/008-role-from-home) | From which addresses were the roles of our servers used in the last 30 days, and are all of them ours? | CloudTrail |
 | [9. The Key That Asked Everything First](catch/009-asked-everything) | Which keys asked the most different questions in ten minutes, and are they scanners that we know? | Counted in windows of ten minutes |
 | [10. The App That Got a Second Password](catch/010-second-password) | Which apps got a new secret, certificate or trust in the last 90 days, and who added it? | Entra or Microsoft 365 audit log |
 | [11. The Phone That Kept Asking](catch/011-phone-kept-asking) | Who refused five or more pushes in ten minutes, and did one of them end with yes? | Counted in windows of ten minutes |
+| [12. The Token That Changed Continents](catch/012-changed-continents) | Which sessions were used by two computers in the last 30 days? | Counted for each session |
+| [13. The Command Sent Through the Cloud Agent](catch/013-command-through-the-agent) | Which commands did somebody send to our servers through the cloud, and what did they do there? | CloudTrail and process starts, joined |
+| [14. The Bucket Rule That Deleted Everything Quietly](catch/014-rule-that-deleted) | Which of our buckets delete files by themselves, and after how many days? | CloudTrail |
+| [15. Two Countries, and Why It Is Normal](catch/015-two-countries) | Who moved faster than an airplane last week, and was it only our VPN? | Counted for each change of address |
+| [16. The Slow Download From Storage](catch/016-slow-download) | Which identity reads files that it never read before, day after day? | Counted for each identity and day |
 | [17. The Function Nobody Deployed From the Pipeline](catch/017-not-from-the-pipeline) | Who changed the code of a function in the last 90 days without the pipeline? | CloudTrail |
+| [18. From One Leaked Key to an Empty Bucket](catch/018-empty-bucket) | Which key made a list, read files and removed files on the same day? | Counted for each key and day |
+| [19. From Office Admin to Cloud Owner](catch/019-office-to-cloud) | Who can give himself a role in the other cloud, and did anybody do it? | Entra or Microsoft 365 audit log and CloudTrail, joined |
+| [20. The Files Were Locked, and the Cloud Did the Work](catch/020-cloud-did-the-work) | Did anybody lock our files with a key that is not ours? | Counted for each hour |
+| [21. The Shell Inside the Pod](catch/021-shell-in-the-pod) | Who went into a running pod in the last 30 days, and through which door? | Kubernetes audit log |
 | [22. The Pod That Asked for the Host](catch/022-host-pod) | Which workloads broke the baseline, and who let them in? | Kubernetes audit |
 | [93. The Flag Had Thirty Spellings](catch/093-encoded-powershell) | Which accounts start PowerShell with a coded command? | Process starts |
 

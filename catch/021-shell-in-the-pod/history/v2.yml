@@ -1,0 +1,22 @@
+title: A shell in a pod
+id: 959e4d97-5887-5e13-b50e-becd00e434cf
+status: experimental
+description: Any verb, but only one of three doors.
+references:
+- https://kubernetes.io/docs/reference/command-line-tools-reference/feature-gates/
+author: No, Wait.
+date: '2026-12-29'
+logsource:
+  product: kubernetes
+  service: audit
+detection:
+  shell:
+    objectRef.resource: pods
+    objectRef.subresource: exec
+  condition: shell
+falsepositives:
+- A developer in an emergency. It has a ticket, and the shell is closed again.
+level: medium
+tags:
+- attack.execution
+- attack.t1609

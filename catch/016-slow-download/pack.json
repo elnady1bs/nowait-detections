@@ -1,0 +1,197 @@
+{
+ "no": 16,
+ "slug": "slow-download",
+ "title": "The Slow Download From Storage",
+ "technique": [
+  "T1530"
+ ],
+ "review": "2027-06-29",
+ "log": "windows",
+ "rules": [
+  [
+   "v1",
+   "history/v1.yml",
+   "a gigabyte a day"
+  ],
+  [
+   "v2",
+   "history/v2.yml",
+   "five times its usual bytes"
+  ],
+  [
+   "v3",
+   "rule.yml",
+   "five times its usual new files"
+  ]
+ ],
+ "hunt": {
+  "question": "Which identity reads files that it never read before, day after day?",
+  "how": [
+   "Take the rows of catch/windows.py, or the query in siem/. It needs data events of S3.",
+   "Compare each identity with its own last month, not with the others.",
+   "Look at the names of the new files. A shop that reads invoices is a question for its owner."
+  ],
+  "normal": "A few new files a day for the shop. Hundreds for the backup, and that is also its usual number.",
+  "strange": "The same number every day. Old files. A folder that this program has nothing to do with."
+ },
+ "triage": [
+  "Which files are new, and who else reads them?",
+  "Does the program need this folder at all?",
+  "From which address do the reads come?",
+  "Take the right to this folder away. The shop should not notice it.",
+  "Count what is gone, from the first strange day. The privacy team needs that number."
+ ],
+ "source": {
+  "need": "Data events of S3 for the buckets with personal data. They are off by default.",
+  "on": "Rights by folder. Then the shop cannot read invoices, and you do not need this rule.",
+  "trap": "Event history has no data events. If you did not switch them on, there is nothing to search.",
+  "cost": "You pay for each data event. Choose three buckets, not all.",
+  "check": "Read one file from a test bucket, and search for GetObject."
+ },
+ "safe": [
+  "Take a test identity that reads ten files a day for two weeks.",
+  "Then read one hundred other files in one day.",
+  "Wait for the alert, and write down the hours.",
+  "Remove the test files."
+ ],
+ "noise": [
+  {
+   "what": "A new report that reads old files",
+   "do": "It is loud for one or two days, and somebody knows about it."
+  },
+  {
+   "what": "A program that moved to a new name",
+   "do": "It has no history. Give it two weeks."
+  }
+ ],
+ "evades": [
+  {
+   "what": "He goes on for more than two weeks",
+   "why": "His files become the usual number, and the rule learns him.",
+   "next": "Keep one month without alerts as the measure, and change it by hand.",
+   "seen": "made.jsonl",
+   "ids": "the thief, after his files became normal"
+  },
+  {
+   "what": "He makes a new name and takes everything at once",
+   "why": "No history, so no answer.",
+   "next": "A second rule: a new identity with more than 50 files.",
+   "seen": "recorded.jsonl",
+   "ids": "a hundred files in one second, by a new name"
+  },
+  {
+   "what": "He takes twenty files a day",
+   "why": "Below the line.",
+   "next": "The names of the folders: a program and a folder that never met before."
+  }
+ ],
+ "card": [
+  [
+   "Ask which buckets have data events",
+   "A short list, and a decision"
+  ],
+  [
+   "Read one test file",
+   "You find it in the log"
+  ],
+  [
+   "Read one hundred other files",
+   "An alert with the identity"
+  ],
+  [
+   "Ask what the shop may read",
+   "More than it needs"
+  ],
+  [
+   "Take one folder away",
+   "Nobody complains"
+  ]
+ ],
+ "evidence": {
+  "label": "Synthetic",
+  "source": "An invented company with 51 days of reads, made by make.py, and one recorded day from splunk/attack_data",
+  "url": "https://github.com/elnady1bs/nowait-detections/blob/main/catch/016-slow-download/make.py",
+  "licence": "MIT, and Apache 2.0 for recorded.jsonl",
+  "commit": "",
+  "changes": "Nobody recorded a slow download for us. The script has a fixed seed, so each run gives the same file. recorded.jsonl is one row from T1530, aws_exfil_high_no_getobject, in splunk/attack_data, commit 5950536c6392, Apache 2.0.",
+  "files": [
+   {
+    "name": "made.jsonl",
+    "sha256": "8a348fffaf0f86c75e5efb7a60f282e06f12695ecd3c2e663fcd4f87f5be914b",
+    "lines": 81
+   },
+   {
+    "name": "recorded.jsonl",
+    "sha256": "8ef9490cc6f314274869d941b7eb7dd6ec2561460a50ea3dcac2282ce98a793f",
+    "lines": 1
+   }
+  ]
+ },
+ "folder": "catch/016-slow-download",
+ "hand": [
+  "elastic",
+  "sentinel",
+  "splunk"
+ ],
+ "results": {
+  "v1": {
+   "made.jsonl": [
+    "d1",
+    "d4",
+    "d7",
+    "d10",
+    "d13",
+    "d16",
+    "d19",
+    "d22",
+    "d25",
+    "d28",
+    "d31",
+    "d34",
+    "d37",
+    "d40",
+    "d43",
+    "d46",
+    "d49",
+    "d52",
+    "d55",
+    "d58",
+    "d61",
+    "d64",
+    "d67",
+    "d70",
+    "d73",
+    "d76",
+    "d79"
+   ],
+   "recorded.jsonl": []
+  },
+  "v2": {
+   "made.jsonl": [
+    "d17",
+    "d62"
+   ],
+   "recorded.jsonl": []
+  },
+  "v3": {
+   "made.jsonl": [
+    "d24",
+    "d27",
+    "d30",
+    "d33",
+    "d36",
+    "d39",
+    "d42",
+    "d45",
+    "d48",
+    "d51",
+    "d54",
+    "d57",
+    "d60",
+    "d63",
+    "d66"
+   ],
+   "recorded.jsonl": []
+  }
+ }
+}

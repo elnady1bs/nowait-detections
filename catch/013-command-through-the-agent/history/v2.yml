@@ -1,0 +1,23 @@
+title: Somebody sent a shell command
+id: 811206e3-356f-570c-9393-39ad68e2ca68
+status: experimental
+description: It knows the two documents from the documentation. An own document has another name.
+references:
+- https://www.elastic.co/docs/reference/security/prebuilt-rules/rules/cross-platform/execution_aws_ec2_lolbin_via_ssm
+author: No, Wait.
+date: '2026-12-29'
+logsource:
+  product: nowait
+  service: windows
+detection:
+  sent:
+    document:
+    - AWS-RunShellScript
+    - AWS-RunPowerShellScript
+  condition: sent
+falsepositives:
+- A person on call who uses Run Command in an emergency. It has a ticket.
+level: high
+tags:
+- attack.execution
+- attack.t1651

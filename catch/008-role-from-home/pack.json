@@ -1,0 +1,158 @@
+{
+ "no": 8,
+ "slug": "role-from-home",
+ "title": "The Server Role Used From Home",
+ "technique": [
+  "T1552.005"
+ ],
+ "review": "2027-06-29",
+ "log": "cloudtrail",
+ "rules": [
+  [
+   "v1",
+   "history/v1.yml",
+   "any public address"
+  ],
+  [
+   "v2",
+   "history/v2.yml",
+   "outside the cloud"
+  ],
+  [
+   "v3",
+   "rule.yml",
+   "not our own exits"
+  ]
+ ],
+ "hunt": {
+  "question": "From which addresses were the roles of our servers used in the last 30 days, and are all of them ours?",
+  "how": [
+   "Take the events where the session name is the id of a server. It starts with i-.",
+   "Group them by address. Leave out your private networks and the calls that AWS made for you.",
+   "Compare the rest with the list of your own exits. Each address that is not on the list needs an explanation today."
+  ],
+  "normal": "Two or three addresses, the same ones all year.",
+  "strange": "One address that appears once. A first call that asks who it is. Many refusals after it."
+ },
+ "triage": [
+  "Which server does the role belong to? The session name says it.",
+  "What did the strange address do? Look at the refused calls as well.",
+  "Is the address a new exit of ours? The network team knows it in a minute.",
+  "End the sessions of the role, and then look for the hole in the server. A new key goes the same way as the old one.",
+  "What may the role read? Look for reads of files and secrets after the first strange call."
+ ],
+ "source": {
+  "need": "CloudTrail management events. They are recorded without any setup, and you can search 90 days in Event history. Reads of files are data events, and they are off.",
+  "on": "The second version of the metadata service on every server. It makes the easy theft hard.",
+  "trap": "Without a list of your own exits this rule is noise. The list is the work.",
+  "cost": "The first copy of management events in a trail costs nothing at AWS. Storage and your SIEM cost money.",
+  "check": "Make a call from a test server and look for its session name and its address."
+ },
+ "safe": [
+  "Take a test server whose role may do nothing.",
+  "Take its address out of the list for one hour.",
+  "Make one harmless call from the server, and wait for the alert.",
+  "Put the address back."
+ ],
+ "noise": [
+  {
+   "what": "A new exit, after a change of the network",
+   "do": "Add it to the list in the same change ticket."
+  },
+  {
+   "what": "Servers that leave through the data center",
+   "do": "Add the address of the data center, and know that this makes the rule weaker there."
+  }
+ ],
+ "evades": [
+  {
+   "what": "He stays on the server and works from there",
+   "why": "The address is ours.",
+   "next": "The process on the server, and the questions that this role never asked before.",
+   "seen": "own.jsonl",
+   "ids": "the thief stays on our server"
+  },
+  {
+   "what": "He uses the role through another server of ours",
+   "why": "The exit is the same.",
+   "next": "The id of the server next to its own private address, if you use endpoints in your network."
+  },
+  {
+   "what": "He steals the key of a person",
+   "why": "The session name is not a server.",
+   "next": "Case 12, and case 9.",
+   "seen": "own.jsonl",
+   "ids": "a person with her own role, from home"
+  }
+ ],
+ "card": [
+  [
+   "List your exits",
+   "A list that the network team signs"
+  ],
+  [
+   "Search for sessions that start with i-",
+   "You know how many servers use a role"
+  ],
+  [
+   "Take a test exit out of the list",
+   "An alert with the server and the address"
+  ],
+  [
+   "Put it back",
+   "Silence"
+  ],
+  [
+   "Ask who can end the sessions of a role",
+   "The person on call can do it alone"
+  ]
+ ],
+ "evidence": {
+  "label": "Synthetic",
+  "source": "Ten lines that we wrote ourselves, in the form of CloudTrail",
+  "url": "https://github.com/elnady1bs/nowait-detections/blob/main/catch/008-role-from-home/events/own.jsonl",
+  "licence": "MIT",
+  "commit": "",
+  "changes": "We found no public recording of this theft with the fields that we need. Addresses are from the ranges for documentation. In the rules, 203.0.113.0/24 plays the part of the cloud provider.",
+  "files": [
+   {
+    "name": "own.jsonl",
+    "sha256": "9a913e514567ec9335fc7227a4e64297c571987224fadb13de1ec430ad7ffd92",
+    "lines": 10
+   }
+  ]
+ },
+ "folder": "catch/008-role-from-home",
+ "hand": [
+  "sentinel"
+ ],
+ "results": {
+  "v1": {
+   "own.jsonl": [
+    "o1",
+    "o2",
+    "o4",
+    "o5",
+    "o6",
+    "o7",
+    "o8",
+    "o9"
+   ]
+  },
+  "v2": {
+   "own.jsonl": [
+    "o5",
+    "o6",
+    "o7"
+   ]
+  },
+  "v3": {
+   "own.jsonl": [
+    "o5",
+    "o6",
+    "o7",
+    "o8"
+   ]
+  }
+ }
+}

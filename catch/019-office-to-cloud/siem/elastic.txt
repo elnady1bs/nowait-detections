@@ -1,0 +1,1 @@
+Not available. The name of the person is in three different fields of two logs. Map them to user.name in your pipeline first, and then count the three kinds of events for each name.

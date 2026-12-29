@@ -1,0 +1,1 @@
+objectRef.resource="pods" (objectRef.subresource IN ("exec", "attach", "ephemeralcontainers")) NOT (objectRef.namespace="test" user.username="system:serviceaccount:test:test-bot") NOT responseStatus.code>=400

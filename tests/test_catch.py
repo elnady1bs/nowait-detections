@@ -49,11 +49,21 @@ KINDS = {  # what each version says about each kind of event. 1: it speaks
     "009": {"a scanner, and many doors were closed": "111", "a scanner, and most doors were open": "101", "a scanner that just started": "001", "one service, asked in every region": "100", "work with encryption keys": "000", "one question, many times": "000", "one call of a scanner": "000"},
     "010": {"a new secret": "011", "a new trust for another platform": "001", "a second secret, next to the first": "001", "a new name": "000", "an echo of the same change": "000"},
     "011": {"he said no, and then yes": "011", "he said no every time": "010", "one push, one yes": "000", "one answer in the storm": "000", "Entra: he said no": "000"},
-    "017": {"the code was changed by hand": "011", "another role changed the code": "011", "the pipeline changed the code": "010", "a layer was added, and the code stayed": "000", "refused": "010"}}
+    "017": {"the code was changed by hand": "011", "another role changed the code": "011", "the pipeline changed the code": "010", "a layer was added, and the code stayed": "000", "refused": "010"},
+    "008": {"our server, through our own exit": "100", "our server, inside our network": "000", "AWS worked for our server": "100", "the role of the server, from a home": "111", "the role of the server, from a home, and refused": "111", "the role of the server, from a rented server in the same cloud": "101", "the thief stays on our server": "100", "a person with her own role, from home": "000"},
+    "012": {"one sign-in event of the session": "000", "the same laptop, on another network": "100", "a thief with a copy of the same system and browser": "110", "one session, two networks, two programs": "111", "the phone answered a push": "100", "one session, two networks, two systems": "101"},
+    "013": {"the agent looks at its own computer": "100", "the patch pipeline sent a command": "000", "the cloud event of the person": "000", "the cloud event of his own document": "000", "the role of the pipeline sent another command": "000", "the cloud event that no server ran": "000", "the pipeline looks for updates": "000", "the command of the person": "000", "the document of his own": "000", "a command without a cloud event": "000", "the pipeline role, another command": "000", "the patch pipeline": "010", "a person sent a shell command": "011", "a person used a document of his own": "001", "the role of the pipeline, in other hands": "010", "sent, and no server ran it": "010", "it ran, and our log does not know who sent it": "001"},
+    "014": {"files are deleted after one day": "011", "files are deleted after two days": "001", "a normal day": "000", "the bucket is almost empty": "001", "the monthly clean-up": "000", "files are deleted after seven days": "001", "old versions are deleted after one day": "001", "two rules, and the second one deletes": "011", "a folder for temporary files": "010", "logs are deleted after a year": "000", "files move to cheap storage": "000", "a rule that is switched off": "010", "refused": "010"},
+    "015": {"home, then the company VPN": "110", "a real flight": "100", "the same laptop, and a map that is wrong": "110", "the private phone, on a network of another country": "111", "two countries, and a computer that we do not know": "111", "the thief rents a server in the same town": "000", "one sign-in event": "000", "two addresses, one town": "000", "the same person, twelve days later": "000", "two towns in 33 seconds": "011"},
+    "016": {"the backup reads every new file": "100", "a normal day of a colleague": "000", "a normal day of the shop": "000", "the big report of a colleague": "010", "the thief behind the shop": "001", "the thief, after his files became normal": "000", "a hundred files in one second, by a new name": "000"},
+    "018": {"first question": "000", "a list": "000", "a file is read": "000", "a file is removed": "000", "the bucket is removed": "100", "from the first question to the empty bucket": "001", "the same, without the first question": "001", "our job that moves files": "000", "he only copies, and leaves everything": "000", "one file was read": "000", "many lists, and nothing was read": "000", "something was removed, and nothing was read": "000", "a tool copied a hundred files": "010", "a key asked who it is": "000"},
+    "019": {"the role was used": "000", "the trust of the directory was changed": "100", "the trust of an older directory was changed": "100", "the directory gave another app": "000", "the directory gave a role of AWS": "000", "the directory team gives roles as its work": "010", "she got a role and works with it": "010", "he gives the role to a second name": "010", "the second name changes the trust": "000", "one person, all three steps": "011", "another app, no cloud role": "000", "the trust was changed by another door": "000"},
+    "020": {"one of the 400 copies": "000", "one of the 60 removals": "000", "a key will be deleted in seven days": "100", "everybody may open files with this key": "000", "everybody may lock with this key": "000", "refused: the key was switched off": "000", "one file was copied with a key": "000", "locked on the same place, with a key of a stranger": "011", "locked under a new name, and the old files removed": "001", "locked with a key that AWS never had": "001", "our move to a company key": "010", "a partner gets three files with his key": "000", "locked with a new key of our own account": "000"},
+    "021": {"a shell in the shop, the old way": "111", "a shell in the shop, the new way": "011", "one pod opened a shell in another pod": "011", "attached to the running program": "001", "a second container was put into the pod": "001", "refused: this account may only read": "010", "refused, and kubectl tried the older way": "110", "the test pipeline checks its database": "010", "somebody read the output of a pod": "000"}}
 
 
 @pytest.mark.parametrize("n", KINDS)
-def test_cases_of_release_33(n):
+def test_cases_of_release_33_and_34(n):
     d = P[n]; r = [rule(d, x[1]) for x in json.loads((d / "pack.json").read_text())["rules"]]; seen = {}
     for f in sorted((d / "events").iterdir()):
         for e in ev(d, f.name): seen.setdefault(e["what"], set()).add("".join(str(int(reader.fires(x, e["event"]))) for x in r))
@@ -68,6 +78,31 @@ def test_windows_count_from_the_first_event():
     p = lambda s, ok, f="OKTA_VERIFY_PUSH": {"published": f"2026-12-29T09:00:{s:02d}Z", "eventType": "user.authentication.auth_via_mfa", "actor": {"alternateId": "a"}, "outcome": {"result": "SUCCESS" if ok else "FAILURE"}, "debugContext": {"debugData": {"factor": f}}}
     storm = [p(i, False) for i in range(5)]; last = lambda x: next(windows.pushes(storm + [x]))[2]
     assert last(p(9, True))["push_approved_after_last_failure"] == 1 and last(p(9, True, "PASSWORD_AS_FACTOR"))["push_approved_after_last_failure"] == 0
+
+
+def test_the_rows_say_what_the_events_say():
+    """The rows in the packs of release 34 are made again from the raw events, where the raw events are in the pack."""
+    import windows
+    raw = lambda n, *f: [e["event"] for x in f for e in ev(P[n], x)]; same = lambda n, f, rows: [{k: v for k, v in e["event"].items() if k in rows[0]} for e in ev(P[n], f)] == rows
+    assert same("013", "runs.jsonl", [r for _, _, r in windows.runs(raw("013", "cloud.jsonl", "host.jsonl"))])
+    assert same("019", "people.jsonl", [r for _, _, r in windows.people(raw("019", "directory.jsonl", "aws.jsonl"))])
+    r = next(windows.chain(raw("018", "chain.jsonl")))[2]; assert ev(P["018"], "own.jsonl")[0]["event"].items() >= r.items() and r["steps"] == 4
+    s, _, r = next(windows.sessions(raw("012", "m365.jsonl"))); assert (r["addresses"], r["systems"], r["browsers"], r["events"]) == (2, 2, 1, 4)
+    assert next(windows.locks(raw("020", "own.jsonl")))[2]["key_of_another_account"] == 1
+
+
+def test_the_slow_download_is_the_same_each_time(tmp_path):
+    import importlib.util
+    s = importlib.util.spec_from_file_location("make16", P["016"] / "make.py"); m = importlib.util.module_from_spec(s); s.loader.exec_module(m)
+    old = (P["016"] / "events/made.jsonl").read_bytes(); m.HERE = tmp_path; m.main(); assert (tmp_path / "events/made.jsonl").read_bytes() == old
+
+
+def test_travel_and_the_thief_who_becomes_normal():
+    import windows
+    e = lambda t, a, lat, lon: {"time": t, "resultType": "0", "callerIpAddress": a, "properties": {"userPrincipalName": "m", "location": {"city": "x", "countryOrRegion": "y", "geoCoordinates": {"latitude": lat, "longitude": lon}}, "deviceDetail": {"operatingSystem": "Windows10"}}}
+    r = next(windows.travel([e("2026-12-29T09:00:00Z", "a", 0, 0), e("2026-12-29T10:00:00Z", "b", 0, 90)], ("b",)))[2]
+    assert r["km"] == 10008 and r["km_per_hour"] == 10008 and r["through_known_exit"] and not r["same_known_device"]
+    late = [x["event"] for x in ev(P["016"], "made.jsonl") if x["what"].endswith("became normal")]; assert len(late) == 5 and all(x["usual_new_files"] > 200 for x in late)
 
 
 def test_the_reader_is_never_silent_about_what_it_does_not_know():
@@ -85,7 +120,7 @@ def test_the_command_line(tmp_path):
     assert run().returncode == 0 and "Thirty Spellings" in run().stdout
     f = tmp_path / "x.jsonl"; f.write_text(json.dumps({"Records": [ev(P["001"], "cloudtrail.jsonl")[-10]["event"]]}) + "\nnot json\n")
     r = run("1", str(f)); assert r.returncode == 1 and "1 of 1" in r.stdout and "skipped" in r.stderr
-    f.write_text("nothing\n"); assert run("1", str(f)).returncode == 2 and run("8", str(f)).returncode == 2
+    f.write_text("nothing\n"); assert run("1", str(f)).returncode == 2 and run("999", str(f)).returncode == 2
 
 
 def test_the_two_pages_know_every_pack():

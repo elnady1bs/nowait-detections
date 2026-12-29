@@ -13,10 +13,20 @@
 | [5](005-policy-version) | A list of rights quietly becomes “everything” | Whether we read what changed or only that it changed |
 | [6](006-snapshot-for-a-stranger) | A copy of a disk is given to another company | Which outsiders can read our disks today |
 | [7](007-five-minutes) | A door to the internet is open for five minutes | Whether a door that is closed again is still found |
+| [8](008-role-from-home) | A thief uses the badge of one of our servers from his home | Whether we know our own doors to the internet |
 | [9](009-asked-everything) | A key asks everything that it can ask | Which keys are our own scanners, and which are not |
 | [10](010-second-password) | A program gets a second password that nobody asked for | Which programs can read all mail, and who can open them |
 | [11](011-phone-kept-asking) | A phone asks again and again until the person says yes | Whose password is already known to somebody |
+| [12](012-changed-continents) | Somebody copies the open session of a colleague, and no password is needed | Whether two computers in one session are noticed |
+| [13](013-command-through-the-agent) | Somebody gives an order to a server through the cloud, without a login | Who may give such orders, and whether we can read them |
+| [14](014-rule-that-deleted) | A setting tells the storage to delete everything tomorrow | Which storage deletes by itself, and who decided that |
+| [15](015-two-countries) | A person is in two countries at the same time, and mostly it is our own network | How many of these alerts are real work |
+| [16](016-slow-download) | Somebody takes a few old files each day, for weeks | Whether anybody would see it before the end of the month |
 | [17](017-not-from-the-pipeline) | Code is changed by hand, past the review | How many people can do that |
+| [18](018-empty-bucket) | One lost key reads our files and then removes them | Whether we can follow one key from the first step to the last |
+| [19](019-office-to-cloud) | An administrator of the office gives himself the cloud | Whether two teams would see two halves of one story |
+| [20](020-cloud-did-the-work) | Our files are locked with a key that belongs to somebody else | How many minutes we have, and whether old versions exist |
+| [21](021-shell-in-the-pod) | Somebody opens a command window inside a running program | Who may do that in production, and whether we notice |
 | [22](022-host-pod) | A program asks for the whole computer that it runs on, and gets it | Which rooms of the cluster have no lock |
 | [93](093-encoded-powershell) | Somebody hides a command from the person who reads the log | How many attempts our present search does not see |
 
