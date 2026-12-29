@@ -1,0 +1,8 @@
+// Written by hand in ES|QL, because the rule reads rows that catch/windows.py makes. Not run in Elastic.
+FROM logs-aws.cloudtrail-*
+| WHERE @timestamp > NOW() - 31 days AND event.action == "GetObject" AND event.outcome == "success"
+| STATS first = MIN(@timestamp) BY aws.cloudtrail.user_identity.arn, aws.s3.object.key
+| EVAL day = DATE_TRUNC(1 day, first)
+| STATS new_files = COUNT(*) BY aws.cloudtrail.user_identity.arn, day
+| INLINE STATS usual = MEDIAN(new_files), days = COUNT(*) BY aws.cloudtrail.user_identity.arn
+| WHERE days >= 14 AND new_files >= 5 * usual

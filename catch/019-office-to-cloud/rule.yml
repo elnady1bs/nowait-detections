@@ -1,0 +1,23 @@
+title: One person gave the role, used it and changed the trust
+id: 47062d56-a688-5544-8008-2961474095e1
+status: experimental
+description: Three steps in two logs, joined by the name of the person. The rows are made by catch/windows.py.
+references:
+- https://docs.aws.amazon.com/IAM/latest/UserGuide/cloudtrail-integration.html
+author: No, Wait.
+date: '2026-12-29'
+logsource:
+  product: nowait
+  service: windows
+detection:
+  all:
+    grants_that_name_an_aws_role|gte: 1
+    times_the_role_was_used|gte: 1
+    trust_changes_in_aws|gte: 1
+  condition: all
+falsepositives:
+- A small company where one person runs both clouds. Then the ticket is the only difference.
+level: high
+tags:
+- attack.privilege-escalation
+- attack.t1484.002

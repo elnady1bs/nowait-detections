@@ -1,0 +1,22 @@
+title: A key will be deleted
+id: 2f9153f6-ca36-5962-bb45-c15d0b9361f9
+status: experimental
+description: It waits for the key. The thief brings his own.
+references:
+- https://aws.amazon.com/blogs/security/preventing-unintended-encryption-of-amazon-s3-objects/
+author: No, Wait.
+date: '2026-12-29'
+logsource:
+  product: nowait
+  service: windows
+detection:
+  key:
+    eventSource: kms.amazonaws.com
+    eventName: ScheduleKeyDeletion
+  condition: key
+falsepositives:
+- A migration to a key in another account of your own company. Allow the number of that account.
+level: critical
+tags:
+- attack.impact
+- attack.t1486

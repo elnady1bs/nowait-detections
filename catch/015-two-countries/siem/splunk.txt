@@ -1,0 +1,8 @@
+`comment("Written by hand. The rule reads rows that catch/windows.py makes. Not run in Splunk.")`
+sourcetype="azure:monitor:aad" category="SignInLogs" resultType="0"
+| iplocation callerIpAddress
+| sort 0 properties.userPrincipalName _time
+| streamstats current=f last(lat) AS lat1 last(lon) AS lon1 last(_time) AS t1 last(callerIpAddress) AS ip1 last(properties.deviceDetail.deviceId) AS dev1 BY properties.userPrincipalName
+| where callerIpAddress!=ip1 AND NOT (callerIpAddress IN ("198.51.100.20") OR ip1 IN ("198.51.100.20"))
+| eval km=2*6371*asin(sqrt(pow(sin(pi()*(lat-lat1)/360),2)+cos(pi()*lat/180)*cos(pi()*lat1/180)*pow(sin(pi()*(lon-lon1)/360),2))), speed=km/max(_time-t1,1)*3600
+| where speed>=1000 AND (isnull('properties.deviceDetail.deviceId') OR 'properties.deviceDetail.deviceId'="" OR 'properties.deviceDetail.deviceId'!=dev1)

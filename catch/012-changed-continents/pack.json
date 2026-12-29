@@ -1,0 +1,178 @@
+{
+ "no": 12,
+ "slug": "changed-continents",
+ "title": "The Token That Changed Continents",
+ "technique": [
+  "T1550.001"
+ ],
+ "review": "2027-06-29",
+ "log": "windows",
+ "rules": [
+  [
+   "v1",
+   "history/v1.yml",
+   "two addresses"
+  ],
+  [
+   "v2",
+   "history/v2.yml",
+   "two countries"
+  ],
+  [
+   "v3",
+   "rule.yml",
+   "two computers, and no phone"
+  ]
+ ],
+ "hunt": {
+  "question": "Which sessions were used by two computers in the last 30 days?",
+  "how": [
+   "Take the rows of catch/windows.py, or the query in siem/. It needs the session id, the address, the system and the browser.",
+   "Take away the events of the phone that answers a push. They belong to the same person.",
+   "For each session that is left, call the person. Ask which computer is on the desk."
+  ],
+  "normal": "One computer in each session. Two addresses, when somebody walks from the office to the train.",
+  "strange": "Two systems in one session. A program that is not a browser. Four minutes between two networks."
+ },
+ "triage": [
+  "Is it one session id, or only one person? Two sessions are normal.",
+  "Which of the two computers is ours?",
+  "What did the session do after the second address appeared? Look for mail rules, new apps and downloads.",
+  "End all sessions of this person. A new password alone is not enough.",
+  "How did the session leave the computer: a false login page, or a program that reads the browser?"
+ ],
+ "source": {
+  "need": "The sign-in log and the audit log, with the session id. Entra, Microsoft 365 and Okta have it.",
+  "on": "The sign-in log for sign-ins without a person. In Entra it is a separate category.",
+  "trap": "The log writes one system in several ways: Windows 10, Windows10 and Windows. Compare after you clean the names.",
+  "cost": "Sign-in logs without a person are large. The rows are small.",
+  "check": "Take your own session id and find it in the sign-in log and in the audit log."
+ },
+ "safe": [
+  "Use a test account in one browser, on one network.",
+  "Go to another network with the same computer. Nothing should happen.",
+  "Change the name of the browser in the developer tools and open one more page.",
+  "Look for the alert, and sign out."
+ ],
+ "noise": [
+  {
+   "what": "A phone that answers a push",
+   "do": "It is inside one session and comes from another network. Count it alone."
+  },
+  {
+   "what": "A browser update in the middle of a session",
+   "do": "Compare the family of the browser, not the number."
+  }
+ ],
+ "evades": [
+  {
+   "what": "He copies the system and the browser as well",
+   "why": "Both look the same, so the rule sees one computer.",
+   "next": "A session that is bound to the computer. The rule cannot help here.",
+   "seen": "own.jsonl",
+   "ids": "a thief with a copy of the same system and browser"
+  },
+  {
+   "what": "He sits in the same network",
+   "why": "One address.",
+   "next": "The device id, when the computer is managed."
+  },
+  {
+   "what": "He asks for a new session with the password",
+   "why": "A new session id.",
+   "next": "Case 15."
+  }
+ ],
+ "card": [
+  [
+   "Find your own session in two logs",
+   "The same id in both"
+  ],
+  [
+   "Change the network",
+   "Silence"
+  ],
+  [
+   "Change the browser name",
+   "An alert"
+  ],
+  [
+   "Answer a push on the phone",
+   "Silence"
+  ],
+  [
+   "End all sessions of the test account",
+   "It takes less than five minutes"
+  ]
+ ],
+ "evidence": {
+  "label": "Public dataset",
+  "source": "splunk/attack_data, T1539: okta_web_session_multiple_ip, T1185: o365_concurrent_sessions_from_different_ips, and T1621: okta_multiple_failed_mfa_pushes",
+  "url": "https://github.com/splunk/attack_data/tree/5950536c6392deaf5332da997ce41c48f4ac4e05/datasets/attack_techniques/T1185/o365_concurrent_sessions_from_different_ips",
+  "licence": "Apache 2.0",
+  "commit": "5950536c6392deaf5332da997ce41c48f4ac4e05",
+  "changes": "We made one row from each session, with catch/windows.py. Names, addresses and session ids are replaced. The second Okta event seems to be edited by the people who made the set: it comes exactly one minute later, and the owner of the network did not change with the address. Two lines in own.jsonl are written by us.",
+  "files": [
+   {
+    "name": "sessions.jsonl",
+    "sha256": "4f289bcace2fdf7b24faad4026a723ea223b0e3081fb937004763bb5c2b03a90",
+    "lines": 11
+   },
+   {
+    "name": "m365.jsonl",
+    "sha256": "ac1e59fa19301d866e87cb6fc691f4ac216276a8b228f95c30a8ad13c2457e79",
+    "lines": 4
+   },
+   {
+    "name": "own.jsonl",
+    "sha256": "495c8ad306ce5b8294e62a338aabdbfdc24192dd60794b566dbd4fba4a365e31",
+    "lines": 2
+   }
+  ]
+ },
+ "folder": "catch/012-changed-continents",
+ "hand": [
+  "elastic",
+  "sentinel",
+  "splunk"
+ ],
+ "results": {
+  "v1": {
+   "sessions.jsonl": [
+    "s1",
+    "s2",
+    "s3",
+    "s4",
+    "s5",
+    "s6",
+    "s7",
+    "s8",
+    "s9",
+    "s10",
+    "s11"
+   ],
+   "m365.jsonl": [],
+   "own.jsonl": [
+    "o1",
+    "o2"
+   ]
+  },
+  "v2": {
+   "sessions.jsonl": [
+    "s1"
+   ],
+   "m365.jsonl": [],
+   "own.jsonl": [
+    "o2"
+   ]
+  },
+  "v3": {
+   "sessions.jsonl": [
+    "s1",
+    "s11"
+   ],
+   "m365.jsonl": [],
+   "own.jsonl": []
+  }
+ }
+}

@@ -1,0 +1,5 @@
+`comment("Written by hand. The rule reads rows that catch/windows.py makes. Not run in Splunk.")`
+(sourcetype="o365:management:activity" Operation="Add app role assignment*" "arn:aws:iam") OR (sourcetype="aws:cloudtrail" eventName IN ("AssumeRoleWithSAML", "UpdateSAMLProvider", "CreateSAMLProvider", "CreateOpenIDConnectProvider", "UpdateAssumeRolePolicy") NOT errorCode=*)
+| eval person=lower(case(isnotnull(Operation), UserId, eventName="AssumeRoleWithSAML", 'requestParameters.roleSessionName', true(), mvindex(split('userIdentity.principalId', ":"), 1)))
+| stats count(Operation) AS grants count(eval(eventName="AssumeRoleWithSAML")) AS used count(eval(isnotnull(eventName) AND eventName!="AssumeRoleWithSAML")) AS trust BY person
+| where grants>=1 AND used>=1 AND trust>=1

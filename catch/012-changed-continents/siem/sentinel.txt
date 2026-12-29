@@ -1,0 +1,7 @@
+// Written by hand, because the rule reads rows that catch/windows.py makes. Not run in Sentinel.
+union SigninLogs, AADNonInteractiveUserSignInLogs
+| where ResultType == "0" and isnotempty(SessionId)
+| extend D = coalesce(todynamic(DeviceDetail_dynamic), parse_json(DeviceDetail_string))
+| extend System = extract("^([A-Za-z]+)", 1, tostring(D.operatingSystem)), Browser = extract("^([A-Za-z ]+)", 1, tostring(D.browser))
+| summarize Addresses = dcount(IPAddress), Systems = dcount(System), Browsers = dcount(Browser), First = min(TimeGenerated) by SessionId, UserPrincipalName
+| where Addresses >= 2 and (Systems >= 2 or Browsers >= 2)

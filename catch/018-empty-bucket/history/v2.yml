@@ -1,0 +1,21 @@
+title: One key read a hundred files
+id: cc07df87-8a38-55f1-8a4f-50a1e26edf6c
+status: experimental
+description: A number from somebody else. Six large files are enough.
+references:
+- https://unit42.paloaltonetworks.com/large-scale-cloud-extortion-operation/
+author: No, Wait.
+date: '2026-12-29'
+logsource:
+  product: nowait
+  service: windows
+detection:
+  much:
+    reads|gte: 100
+  condition: much
+falsepositives:
+- A job that moves files does the same three steps. Allow it by its key and its address.
+level: high
+tags:
+- attack.collection
+- attack.t1530

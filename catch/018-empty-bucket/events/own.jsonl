@@ -1,0 +1,4 @@
+{"id":"o1","what":"from the first question to the empty bucket","event":{"key":"AKIAEXAMPLELEAKEDKEY","identity":"user-91","start":"2026-12-29T09:02:11Z","calls":16,"asked_who_it_is":1,"lists":2,"reads":6,"removals":7,"steps":4,"addresses":1}}
+{"id":"o2","what":"the same, without the first question","event":{"key":"AKIAEXAMPLEQUIETKEY1","identity":"user-91","start":"2026-12-29T09:02:40Z","calls":15,"asked_who_it_is":0,"lists":2,"reads":6,"removals":7,"steps":3,"addresses":1}}
+{"id":"o3","what":"our job that moves files","event":{"key":"AKIAEXAMPLEFILEMOVER","identity":"file-mover","start":"2026-12-29T03:00:00Z","calls":41,"asked_who_it_is":0,"lists":1,"reads":20,"removals":20,"steps":3,"addresses":1}}
+{"id":"o4","what":"he only copies, and leaves everything","event":{"key":"AKIAEXAMPLEHALFKEY01","identity":"user-91","start":"2026-12-29T09:03:05Z","calls":7,"asked_who_it_is":0,"lists":1,"reads":6,"removals":0,"steps":2,"addresses":1}}

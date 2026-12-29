@@ -1,0 +1,165 @@
+{
+ "no": 20,
+ "slug": "cloud-did-the-work",
+ "title": "The Files Were Locked, and the Cloud Did the Work",
+ "technique": [
+  "T1486"
+ ],
+ "review": "2027-06-29",
+ "log": "windows",
+ "rules": [
+  [
+   "v1",
+   "history/v1.yml",
+   "a key will be deleted"
+  ],
+  [
+   "v2",
+   "history/v2.yml",
+   "a hundred files with a key"
+  ],
+  [
+   "v3",
+   "rule.yml",
+   "a strange key, and the old files are gone"
+  ]
+ ],
+ "hunt": {
+  "question": "Did anybody lock our files with a key that is not ours?",
+  "how": [
+   "Take the rows of catch/windows.py, or the query in siem/. It needs data events of S3.",
+   "Look at the account number inside the name of the key. Is it one of yours?",
+   "Look for the header that says that the customer brought the key. Most companies never use it."
+  ],
+  "normal": "One company key. A migration once in a few years, with a plan.",
+  "strange": "A key from an account that you do not know. A key that AWS does not have. Files that are written again on their own place."
+ },
+ "triage": [
+  "Stop the identity now. Each minute is more files.",
+  "Is versioning on? Then the old files may still be there. Do not clean up.",
+  "Whose key is it? The account number is in its name.",
+  "Is there a rule that will delete the bucket soon? See case 14.",
+  "Call the people who decide about a crisis. This is not a ticket."
+ ],
+ "source": {
+  "need": "Data events of S3 for the buckets that would hurt.",
+  "on": "Versions of files, and a rule for the whole organization that refuses keys of customers and keys of strangers.",
+  "trap": "AWS keeps only a check value of a key that the customer brought. Nobody can open the files with it.",
+  "cost": "You pay for each data event.",
+  "check": "Copy one test file with a company key, and look for the name of the key in the event."
+ },
+ "safe": [
+  "Make a test bucket with thirty small files, and a second test account of your own.",
+  "Copy the files onto themselves with a key of the second account.",
+  "Wait for the alert, and write down the minutes and the number of files.",
+  "Remove the bucket."
+ ],
+ "noise": [
+  {
+   "what": "A move to a company key",
+   "do": "The account number is ours, so the rule is silent."
+  },
+  {
+   "what": "A partner who gets a few files with his key",
+   "do": "Below twenty. If it grows, allow his account number."
+  }
+ ],
+ "evades": [
+  {
+   "what": "He makes a new key in our own account",
+   "why": "The number is ours, and it looks like a migration.",
+   "next": "An alert on a new key, a new key policy and a key that will be deleted.",
+   "seen": "rows.jsonl",
+   "ids": "locked with a new key of our own account"
+  },
+  {
+   "what": "He locks ten files an hour",
+   "why": "Below the line.",
+   "next": "A lower line at night, and one for the buckets that matter most."
+  },
+  {
+   "what": "He takes the files away and locks nothing",
+   "why": "No key is used.",
+   "next": "Cases 16 and 18."
+  }
+ ],
+ "card": [
+  [
+   "Ask if anybody brings his own keys",
+   "Nobody. Then refuse it"
+  ],
+  [
+   "Copy thirty test files with a strange key",
+   "An alert in minutes"
+  ],
+  [
+   "Do it with the company key",
+   "Silence"
+  ],
+  [
+   "Restore one old version",
+   "You know how long it takes"
+  ],
+  [
+   "Call the crisis number",
+   "Somebody answers"
+  ]
+ ],
+ "evidence": {
+  "label": "Synthetic",
+  "source": "Rows from events that we wrote ourselves, and five recorded events from splunk/attack_data",
+  "url": "https://github.com/elnady1bs/nowait-detections/blob/main/catch/020-cloud-did-the-work/events",
+  "licence": "MIT, and Apache 2.0 for recorded.jsonl",
+  "commit": "",
+  "changes": "recorded.jsonl is from T1486: s3_file_encryption and aws_kms_key, in splunk/attack_data, commit 5950536c6392, Apache 2.0. It has one locked copy, so the many copies are ours. The rows are made by catch/windows.py.",
+  "files": [
+   {
+    "name": "recorded.jsonl",
+    "sha256": "7090da6cb05c9d6939a0f5fa1eb08e466db5728f00e3a154c25742877923321b",
+    "lines": 5
+   },
+   {
+    "name": "rows.jsonl",
+    "sha256": "c1fc5e235a3c9706a2d6ae6d0a6a63f9a25fc9264033d89705c040e7c8ce1962",
+    "lines": 7
+   },
+   {
+    "name": "own.jsonl",
+    "sha256": "a0ab3eadf8017b2a035cdb83e7e4b5c9364fed2a8a7ebfb6a6868895bb626725",
+    "lines": 3
+   }
+  ]
+ },
+ "folder": "catch/020-cloud-did-the-work",
+ "hand": [
+  "elastic",
+  "sentinel",
+  "splunk"
+ ],
+ "results": {
+  "v1": {
+   "recorded.jsonl": [],
+   "rows.jsonl": [],
+   "own.jsonl": [
+    "o3"
+   ]
+  },
+  "v2": {
+   "recorded.jsonl": [],
+   "rows.jsonl": [
+    "r2",
+    "r5"
+   ],
+   "own.jsonl": []
+  },
+  "v3": {
+   "recorded.jsonl": [],
+   "rows.jsonl": [
+    "r2",
+    "r3",
+    "r4"
+   ],
+   "own.jsonl": []
+  }
+ }
+}

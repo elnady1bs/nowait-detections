@@ -1,0 +1,176 @@
+{
+ "no": 15,
+ "slug": "two-countries",
+ "title": "Two Countries, and Why It Is Normal",
+ "technique": [
+  "T1078.004"
+ ],
+ "review": "2027-06-29",
+ "log": "windows",
+ "rules": [
+  [
+   "v1",
+   "history/v1.yml",
+   "two countries"
+  ],
+  [
+   "v2",
+   "history/v2.yml",
+   "faster than an airplane"
+  ],
+  [
+   "v3",
+   "rule.yml",
+   "and not our VPN, and not the same computer"
+  ]
+ ],
+ "hunt": {
+  "question": "Who moved faster than an airplane last week, and was it only our VPN?",
+  "how": [
+   "Take the rows of catch/windows.py, or the query in siem/. Give it the addresses of your VPN.",
+   "Leave out the exits that you know and the computers that you know.",
+   "What is left is short. Ask each person two questions: where were you, and which computer was it?"
+  ],
+  "normal": "The VPN, many times a day. Private phones.",
+  "strange": "An unknown computer, a second town, and a few seconds between them."
+ },
+ "triage": [
+  "Which of the two sign-ins is the person? Ask by phone, not by mail.",
+  "Is the second address a cloud provider? People do not live there.",
+  "Was a second factor used, or was it already in the token?",
+  "What did the second sign-in open?",
+  "End the sessions, then change the password."
+ ],
+ "source": {
+  "need": "The sign-in log with the town, the address, the system and the device id.",
+  "on": "Managed computers. Without a device id you compare names of systems, and everybody can choose those.",
+  "trap": "The town comes from a list of addresses. It can be wrong by a country, and mobile networks are the worst.",
+  "cost": "Sign-in logs are in every SIEM. The work is the list of exits.",
+  "check": "Connect to your VPN and look at the town of your own sign-in."
+ },
+ "safe": [
+  "Use a test account on your own computer.",
+  "Sign in, connect to the VPN, and sign in again. Nothing should happen.",
+  "Take the exit out of the list for one hour and do it again.",
+  "Look for the alert, and put the exit back."
+ ],
+ "noise": [
+  {
+   "what": "The VPN of the company",
+   "do": "Give its exits to the counter."
+  },
+  {
+   "what": "A private phone on the network of another country",
+   "do": "One question to the person. Then register the phone."
+  }
+ ],
+ "evades": [
+  {
+   "what": "He rents a server in the same town",
+   "why": "The distance is small.",
+   "next": "The owner of the network, next to the town.",
+   "seen": "own.jsonl",
+   "ids": "the thief rents a server in the same town"
+  },
+  {
+   "what": "He comes through our VPN",
+   "why": "This exit is allowed.",
+   "next": "The log of the VPN itself: who was connected?",
+   "seen": "own.jsonl",
+   "ids": "home, then the company VPN"
+  },
+  {
+   "what": "He waits for some hours",
+   "why": "Then an airplane could do it.",
+   "next": "A new computer together with a new town, at any speed."
+  }
+ ],
+ "card": [
+  [
+   "Write down all exits",
+   "The list has a date and an owner"
+  ],
+  [
+   "Connect to the VPN",
+   "Silence"
+  ],
+  [
+   "Take one exit out",
+   "An alert"
+  ],
+  [
+   "Use the private phone",
+   "You know how it looks"
+  ],
+  [
+   "Ask how old the list of towns is",
+   "Somebody finds out"
+  ]
+ ],
+ "evidence": {
+  "label": "Public dataset",
+  "source": "splunk/attack_data, T1110.001: azure_ad_successful_authentication_from_different_ips, and T1185: azure_ad_concurrent_sessions_from_different_ips",
+  "url": "https://github.com/splunk/attack_data/tree/5950536c6392deaf5332da997ce41c48f4ac4e05/datasets/attack_techniques/T1110.001/azure_ad_successful_authentication_from_different_ips",
+  "licence": "Apache 2.0",
+  "commit": "5950536c6392deaf5332da997ce41c48f4ac4e05",
+  "changes": "We made one row for each change of address, with catch/windows.py. Names and addresses are replaced. Somebody changed the coordinates in the set: one town has two places. So the kilometers show how the rule works, and they are not a measurement. Six lines in own.jsonl are written by us.",
+  "files": [
+   {
+    "name": "travel.jsonl",
+    "sha256": "0a019920a00f40bf791c7669e7626db0a6869a10357b0cbc274e61a43d0a9825",
+    "lines": 6
+   },
+   {
+    "name": "sign-ins.jsonl",
+    "sha256": "d8401112cbd8e50cb3690b8990538dd860eab55e6cdb6524b0ef89468e8cfe69",
+    "lines": 2
+   },
+   {
+    "name": "own.jsonl",
+    "sha256": "a7157d9bb613ce8ec9d636eac704ee700cb4e1f8e06c83a989f1c56a7f49429a",
+    "lines": 6
+   }
+  ]
+ },
+ "folder": "catch/015-two-countries",
+ "hand": [
+  "elastic",
+  "sentinel",
+  "splunk"
+ ],
+ "results": {
+  "v1": {
+   "travel.jsonl": [],
+   "sign-ins.jsonl": [],
+   "own.jsonl": [
+    "o1",
+    "o2",
+    "o3",
+    "o4",
+    "o5"
+   ]
+  },
+  "v2": {
+   "travel.jsonl": [
+    "t6"
+   ],
+   "sign-ins.jsonl": [],
+   "own.jsonl": [
+    "o1",
+    "o3",
+    "o4",
+    "o5"
+   ]
+  },
+  "v3": {
+   "travel.jsonl": [
+    "t6"
+   ],
+   "sign-ins.jsonl": [],
+   "own.jsonl": [
+    "o4",
+    "o5"
+   ]
+  }
+ }
+}

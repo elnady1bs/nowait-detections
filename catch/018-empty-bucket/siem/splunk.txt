@@ -1,0 +1,5 @@
+`comment("Written by hand. The rule reads rows that catch/windows.py makes. Not run in Splunk.")`
+sourcetype="aws:cloudtrail" eventSource="s3.amazonaws.com" userIdentity.accessKeyId=*
+| bin _time span=1d
+| stats count(eval(match(eventName, "^List(Buckets|Objects|ObjectsV2|ObjectVersions)$"))) AS lists count(eval(isnull(errorCode) AND match(eventName, "^(Get|Copy)Object$"))) AS reads count(eval(isnull(errorCode) AND match(eventName, "^(DeleteObjects?|DeleteBucket|PutBucketLifecycle)$"))) AS removals BY _time userIdentity.accessKeyId userIdentity.userName
+| where lists>=1 AND reads>=1 AND removals>=1 AND 'userIdentity.userName'!="file-mover"

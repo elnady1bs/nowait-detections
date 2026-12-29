@@ -1,0 +1,5 @@
+// Written by hand, because the rule reads rows that catch/windows.py makes. Not run in Sentinel.
+AWSCloudTrail
+| where isnotempty(UserIdentityAccessKeyId) and EventSource == "s3.amazonaws.com"
+| summarize Lists = countif(EventName in ("ListBuckets", "ListObjects", "ListObjectsV2", "ListObjectVersions")), Reads = countif(EventName in ("GetObject", "CopyObject") and isempty(ErrorCode)), Removals = countif(EventName in ("DeleteObject", "DeleteObjects", "DeleteBucket", "PutBucketLifecycle") and isempty(ErrorCode)), Addresses = make_set(SourceIpAddress, 10) by UserIdentityAccessKeyId, UserIdentityUserName, bin(TimeGenerated, 1d)
+| where Lists >= 1 and Reads >= 1 and Removals >= 1 and UserIdentityUserName != "file-mover"

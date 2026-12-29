@@ -1,0 +1,25 @@
+title: One key made a list, read and removed
+id: bc58d50e-d8b0-5036-862f-9f959f90f547
+status: experimental
+description: Three steps by one key in one day. The rows are made by catch/windows.py.
+references:
+- https://unit42.paloaltonetworks.com/large-scale-cloud-extortion-operation/
+author: No, Wait.
+date: '2026-12-29'
+logsource:
+  product: nowait
+  service: windows
+detection:
+  all:
+    lists|gte: 1
+    reads|gte: 1
+    removals|gte: 1
+  mover:
+    identity: file-mover
+  condition: all and not mover
+falsepositives:
+- A job that moves files does the same three steps. Allow it by its key and its address.
+level: high
+tags:
+- attack.collection
+- attack.t1530

@@ -1,0 +1,1 @@
+Elastic has a public rule that joins the same two logs by the id of the command: “AWS EC2 LOLBin Execution via SSM SendCommand”. It is in the sources of the story. We did not write a second one.

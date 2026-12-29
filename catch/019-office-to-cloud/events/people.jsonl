@@ -1,0 +1,3 @@
+{"id":"p1","what":"one person, all three steps","event":{"person":"user-19@example.com","role_grants_in_directory":6,"grants_that_name_an_aws_role":4,"times_the_role_was_used":28,"trust_changes_in_aws":1}}
+{"id":"p2","what":"another app, no cloud role","event":{"person":"user-20@example.com","role_grants_in_directory":1,"grants_that_name_an_aws_role":0,"times_the_role_was_used":0,"trust_changes_in_aws":0}}
+{"id":"p3","what":"the trust was changed by another door","event":{"person":"user-21@example.com","role_grants_in_directory":0,"grants_that_name_an_aws_role":0,"times_the_role_was_used":0,"trust_changes_in_aws":9}}

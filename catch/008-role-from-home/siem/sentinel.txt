@@ -1,0 +1,6 @@
+// Written by hand. The converter reads a field with dots as a text. Not run in Sentinel.
+let OurExits = dynamic(["203.0.113.10", "203.0.113.11"]);
+AWSCloudTrail
+| where UserIdentityPrincipalid contains ":i-" and isempty(UserIdentityInvokedBy)
+| where not(ipv4_is_private(SourceIpAddress)) and SourceIpAddress !in (OurExits)
+| summarize Calls = count(), Refused = countif(isnotempty(ErrorCode)), Names = make_set(EventName, 20) by UserIdentityPrincipalid, SourceIpAddress, bin(TimeGenerated, 1h)

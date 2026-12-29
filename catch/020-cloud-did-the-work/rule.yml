@@ -1,0 +1,25 @@
+title: Many files were locked with a key that is not ours, and the originals are gone
+id: 2d0fe8e9-0abd-551c-8f36-7eb9b38aeee6
+status: experimental
+description: A key of another account or a key that AWS does not have, and the old file was overwritten or removed. The rows are made by catch/windows.py.
+references:
+- https://aws.amazon.com/blogs/security/preventing-unintended-encryption-of-amazon-s3-objects/
+author: No, Wait.
+date: '2026-12-29'
+logsource:
+  product: nowait
+  service: windows
+detection:
+  strange:
+  - key_of_another_account|gte: 20
+  - key_that_aws_does_not_have|gte: 20
+  gone:
+  - copied_onto_itself|gte: 20
+  - removals|gte: 20
+  condition: strange and gone
+falsepositives:
+- A migration to a key in another account of your own company. Allow the number of that account.
+level: critical
+tags:
+- attack.impact
+- attack.t1486

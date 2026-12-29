@@ -1,0 +1,9 @@
+`comment("Written by hand. The rule reads rows that catch/windows.py makes. Not run in Splunk.")`
+sourcetype="aws:cloudtrail" eventName="GetObject" NOT errorCode=* earliest=-31d
+| eval who=coalesce('userIdentity.userName', 'userIdentity.sessionContext.sessionIssuer.userName')
+| stats min(_time) AS first BY who requestParameters.key
+| bin first span=1d
+| stats count AS new_files BY who first
+| where first>relative_time(now(), "-30d@d")
+| eventstats median(new_files) AS usual dc(first) AS days BY who
+| where days>=14 AND new_files>=5*max(usual,1)

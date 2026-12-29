@@ -1,0 +1,21 @@
+# 16. The Slow Download From Storage
+
+Which identity reads files that it never read before, day after day?
+
+| File | For what |
+|---|---|
+| [hunt.md](hunt.md) | One question for your own log |
+| [rule.yml](rule.yml) | The rule, in Sigma. Look at it again by 2027-06-29 |
+| [siem/](siem) | The same rule for Sentinel, Splunk and Elastic. Not run there |
+| [events/](events) | The lines that we test it with |
+| [triage.md](triage.md) | The first ten minutes after an alert |
+| [source.md](source.md) | The log that has to be on |
+| [test.md](test.md) | A safe way to make the event happen |
+| [noise.md](noise.md) | Honest events that look like it |
+| [beat-this-rule.md](beat-this-rule.md) | What gets past it today |
+| [card.md](card.md) | An exercise for one hour |
+| [history/](history) | The versions that failed |
+
+Evidence: synthetic. An invented company with 51 days of reads, made by make.py, and one recorded day from splunk/attack_data. Nobody recorded a slow download for us. The script has a fixed seed, so each run gives the same file. recorded.jsonl is one row from T1530, aws_exfil_high_no_getobject, in splunk/attack_data, commit 5950536c6392, Apache 2.0. Licence: MIT, and Apache 2.0 for recorded.jsonl.
+
+The story is on [No, Wait.](https://nowaitsec.com/catch/slow-download/)

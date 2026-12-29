@@ -1,0 +1,176 @@
+{
+ "no": 14,
+ "slug": "rule-that-deleted",
+ "title": "The Bucket Rule That Deleted Everything Quietly",
+ "technique": [
+  "T1485"
+ ],
+ "review": "2027-06-29",
+ "log": "cloudtrail",
+ "rules": [
+  [
+   "v1",
+   "history/v1.yml",
+   "a call that deletes"
+  ],
+  [
+   "v2",
+   "history/v2.yml",
+   "one day"
+  ],
+  [
+   "v3",
+   "rule.yml",
+   "within a week, or half is gone"
+  ]
+ ],
+ "hunt": {
+  "question": "Which of our buckets delete files by themselves, and after how many days?",
+  "how": [
+   "Take every PutBucketLifecycle event of the last 90 days.",
+   "Read the number of days, the folder and the word Enabled. Sort by the number.",
+   "For each bucket with less than eight days, ask the owner. Then compare the number of files today and last week."
+  ],
+  "normal": "Logs that end after a year. A folder for temporary files that ends after a day.",
+  "strange": "A rule for the whole bucket. A rule that a person made and not the pipeline. Fewer files, and no call that deleted them."
+ },
+ "triage": [
+  "Is the rule still there? Remove it at once. The days count from the birth of each file, so old files can go at the next run.",
+  "How many files are gone, and are there older versions?",
+  "Who made the rule, and what else did this identity change?",
+  "Is there a copy in another account, and does the same rule exist there?",
+  "Look for a letter with a demand. In 2025 a group used seven days to make people hurry."
+ ],
+ "source": {
+  "need": "CloudTrail management events for the rule. The number of files comes from the metrics of the bucket.",
+  "on": "Versions of files, and a lock on the buckets that you cannot lose.",
+  "trap": "The rule works inside S3. AWS writes that CloudTrail does not record these deletions, and that new events for them start on 18 January 2027 for trails with data events of S3.",
+  "cost": "Management events are cheap. Data events cost money for each event.",
+  "check": "Make a rule in an empty test bucket and look for the event."
+ },
+ "safe": [
+  "Make an empty test bucket.",
+  "Give it a rule that deletes after one day.",
+  "Wait for the alert, and write down the minutes.",
+  "Remove the rule and the bucket."
+ ],
+ "noise": [
+  {
+   "what": "A bucket for temporary files",
+   "do": "Allow the folder tmp/ in the bucket that has it."
+  },
+  {
+   "what": "A clean-up that somebody planned",
+   "do": "The count goes down once. The ticket says why."
+  }
+ ],
+ "evades": [
+  {
+   "what": "He sets eight days",
+   "why": "Our line is at seven.",
+   "next": "Read every new rule once a week, with any number."
+  },
+  {
+   "what": "He changes the folder tmp/ and one more in the same call",
+   "why": "One of the two is allowed, and our reader sees both together.",
+   "next": "Look at each rule of the bucket alone."
+  },
+  {
+   "what": "He waits until the count goes down slowly",
+   "why": "Less than half in one day.",
+   "next": "The count against last month, not only against yesterday.",
+   "seen": "counts.jsonl",
+   "ids": "the monthly clean-up"
+  }
+ ],
+ "card": [
+  [
+   "List all rules that delete",
+   "Each one has an owner"
+  ],
+  [
+   "Make the test rule",
+   "An alert with the bucket and the number"
+  ],
+  [
+   "Switch the rule off",
+   "Silence"
+  ],
+  [
+   "Ask for the number of files last week",
+   "Somebody can answer in five minutes"
+  ],
+  [
+   "Restore one deleted file",
+   "You know if versions are on"
+  ]
+ ],
+ "evidence": {
+  "label": "Public dataset",
+  "source": "splunk/attack_data, T1562.008: put_bucketlifecycle",
+  "url": "https://github.com/splunk/attack_data/tree/5950536c6392deaf5332da997ce41c48f4ac4e05/datasets/attack_techniques/T1562.008/put_bucketlifecycle",
+  "licence": "Apache 2.0",
+  "commit": "5950536c6392deaf5332da997ce41c48f4ac4e05",
+  "changes": "We removed copies of the same event and kept the fields that the rules read. Names of people, addresses and account numbers are replaced. Eight lines in own.jsonl and the three counts are written by us, because the recording has no counts.",
+  "files": [
+   {
+    "name": "cloudtrail.jsonl",
+    "sha256": "44040b61ef1525a00f12dcc2c3f5d0e3ded88175e4ada0bbf5cc619759e7ee96",
+    "lines": 5
+   },
+   {
+    "name": "own.jsonl",
+    "sha256": "6595c468bb59730bb33d94173389a5e6f842ab1e6ed9218f94848d98953c92f5",
+    "lines": 8
+   },
+   {
+    "name": "counts.jsonl",
+    "sha256": "a79de40192a89294351f7bf27f400b74c1cbdd5296430963162e052a449a56e2",
+    "lines": 3
+   }
+  ]
+ },
+ "folder": "catch/014-rule-that-deleted",
+ "hand": [
+  "sentinel"
+ ],
+ "results": {
+  "v1": {
+   "cloudtrail.jsonl": [],
+   "own.jsonl": [],
+   "counts.jsonl": []
+  },
+  "v2": {
+   "cloudtrail.jsonl": [
+    "l1",
+    "l2",
+    "l4",
+    "l5"
+   ],
+   "own.jsonl": [
+    "o3",
+    "o4",
+    "o7",
+    "o8"
+   ],
+   "counts.jsonl": []
+  },
+  "v3": {
+   "cloudtrail.jsonl": [
+    "l1",
+    "l2",
+    "l3",
+    "l4",
+    "l5"
+   ],
+   "own.jsonl": [
+    "o1",
+    "o2",
+    "o3"
+   ],
+   "counts.jsonl": [
+    "b2"
+   ]
+  }
+ }
+}

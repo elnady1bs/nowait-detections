@@ -1,0 +1,21 @@
+title: One person, two countries
+id: 4af9cc6f-c922-51c8-9483-8fae70d00196
+status: experimental
+description: It speaks about every flight and every VPN, and not about two towns in one country.
+references:
+- https://learn.microsoft.com/en-us/entra/id-protection/concept-identity-protection-risks
+author: No, Wait.
+date: '2026-12-29'
+logsource:
+  product: nowait
+  service: windows
+detection:
+  two:
+    countries|gte: 2
+  condition: two
+falsepositives:
+- A private phone on the network of another country. Ask the person once, and register the phone.
+level: medium
+tags:
+- attack.initial-access
+- attack.t1078.004

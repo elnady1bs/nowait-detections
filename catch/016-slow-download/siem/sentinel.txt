@@ -1,0 +1,11 @@
+// Written by hand, because the rule reads rows that catch/windows.py makes. Not run in Sentinel.
+let Day = 1d; let Reads = AWSCloudTrail
+| where TimeGenerated > ago(31d) and EventSource == "s3.amazonaws.com" and EventName == "GetObject" and isempty(ErrorCode)
+| extend Who = coalesce(UserIdentityUserName, SessionIssuerUserName), File = tostring(parse_json(RequestParameters).key);
+Reads
+| summarize FirstSeen = min(TimeGenerated) by Who, File
+| summarize NewFiles = count() by Who, D = bin(FirstSeen, Day)
+// The first day is always new, so leave it out.
+| where D > ago(30d)
+| summarize Usual = percentile(iff(D < ago(2d), NewFiles, int(null)), 50), Today = sumif(NewFiles, D >= ago(1d)), Days = dcount(D) by Who
+| where Days >= 14 and Today >= 5 * max_of(Usual, 1)
