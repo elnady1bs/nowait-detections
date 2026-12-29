@@ -75,7 +75,7 @@
   {
    "what": "He copies a hundred files at once and removes nothing",
    "why": "Many reads, and no third step.",
-   "next": "Case 16, next to this rule.",
+   "next": "Keep v2 beside this rule.",
    "seen": "recorded.jsonl",
    "ids": "a key copied a hundred files, an exfiltration test"
   },
