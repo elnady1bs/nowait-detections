@@ -1,0 +1,18 @@
+title: YOUR TITLE, what happened and not what you fear
+id: YOUR ID, make it with python3 -c 'import uuid; print(uuid.uuid4())'
+status: experimental
+description: Detects YOUR one sentence.
+references:
+    - YOUR SOURCE, the page that explains the fields
+author: YOUR NAME, as you want to read it here
+date: 2026-12-29
+logsource:
+    product: YOUR PRODUCT, for example aws
+    service: YOUR SERVICE, for example cloudtrail
+detection:
+    what:
+        field: value that you look for
+    condition: what
+falsepositives:
+    - YOUR honest case, the person who does this for a good reason
+level: medium
