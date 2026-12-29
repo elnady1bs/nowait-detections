@@ -41,6 +41,8 @@ python3 catch/catch.py                  # what is in here
 python3 catch/catch.py 22 audit.log     # one rule over a file on your computer
 ```
 
+Never wrote a rule before? [Your first rule](first-rules) has a template, a check that tells you what is missing, and a place for your name.
+
 New here? [One hour with the packs](catch/start-here.md). Somebody has to approve that hour? [One page for your manager](catch/for-your-manager.md).
 
 Can you beat one of these rules? Open an issue with one harmless line that should match and does not. We repair the rule and write your name next to it.
