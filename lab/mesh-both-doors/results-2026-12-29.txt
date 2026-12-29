@@ -1,0 +1,20 @@
+Payments accepts both
+  shop, with its certificate     200, caller=shop
+  a stranger, a plain call       200, caller=nobody
+  the token on the wire: hidden when shop calls, readable in the plain call
+
+Payments accepts both, with a list of callers
+  shop, with its certificate     200, caller=shop
+  a stranger, a plain call       403, caller=nobody
+  the token on the wire: hidden when shop calls, readable in the plain call
+
+Payments asks for a certificate
+  shop, with its certificate     200, caller=shop
+  a stranger, a plain call       refused
+  the token on the wire: hidden when shop calls, readable in the plain call
+
+Payments asks for a certificate, with a list of callers
+  shop, with its certificate     200, caller=shop
+  a stranger, a plain call       refused
+  the token on the wire: hidden when shop calls, readable in the plain call
+

@@ -1,0 +1,35 @@
+It believes the name in the message
+  the real order from the planner                         PAID
+  a stranger who writes “I am the planner”                PAID
+  the real order, sent a second time                      PAID
+  the research agent, signed, asks for a payment          PAID
+  the planner, signed, after it read a poisoned web page  PAID
+
+It checks the signature
+  the real order from the planner                         PAID
+  a stranger who writes “I am the planner”                refused: the signature is wrong
+  the real order, sent a second time                      PAID
+  the research agent, signed, asks for a payment          PAID
+  the planner, signed, after it read a poisoned web page  PAID
+
+Also: each message only once
+  the real order from the planner                         PAID
+  a stranger who writes “I am the planner”                refused: the signature is wrong
+  the real order, sent a second time                      refused: seen before
+  the research agent, signed, asks for a payment          PAID
+  the planner, signed, after it read a poisoned web page  PAID
+
+Also: a list of who may ask for what
+  the real order from the planner                         PAID
+  a stranger who writes “I am the planner”                refused: the signature is wrong
+  the real order, sent a second time                      refused: seen before
+  the research agent, signed, asks for a payment          refused: this agent may not ask for that
+  the planner, signed, after it read a poisoned web page  PAID
+
+Also: a person says yes to a new account
+  the real order from the planner                         PAID
+  a stranger who writes “I am the planner”                refused: the signature is wrong
+  the real order, sent a second time                      refused: seen before
+  the research agent, signed, asks for a payment          refused: this agent may not ask for that
+  the planner, signed, after it read a poisoned web page  waits for a person
+

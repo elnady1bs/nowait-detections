@@ -1,0 +1,16 @@
+The server as it is
+  the key was caught by: false deploy, hook, still running
+  runner_leftovers.py says:
+    new: .gitconfig (git reads it in each job)
+    new: bin/deploy (a program in the search path)
+    new: hooks/post-checkout (git reads it in each job)
+
+The work folder is deleted after each job
+  the key was caught by: false deploy, hook, still running
+
+A new home folder for each job
+  the key was caught by: still running
+
+A new home folder, and every old program is stopped
+  the key was caught by: nobody
+
