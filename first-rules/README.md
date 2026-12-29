@@ -6,7 +6,7 @@ The article that goes with it: [Your First Rule](https://nowaitsec.com/students/
 
 ## Six steps
 
-You need Python, `pip install pyyaml`, git, and an account on GitHub.
+You need Python, `pip install pyyaml pysigma`, git, and an account on GitHub.
 
 1. Press **Fork** at the top of this repository, and clone your copy. Then `cd nowait-detections`.
 2. Make a branch and your folder: `git checkout -b my-rule`, then `cp -r first-rules/_template first-rules/my-rule`. Give both a better name than `my-rule`.
@@ -15,7 +15,7 @@ You need Python, `pip install pyyaml`, git, and an account on GitHub.
 5. Run it over events that you did not make: `python3 first-rules/check.py my-rule catch/002-no-second-lock/events/sign-ins.jsonl`. Choose the file that fits your log. Read each hit.
 6. `git add first-rules/my-rule`, `git commit -m "First rule: what it finds"`, `git push -u origin my-rule`. Then press **Compare & pull request** on your copy.
 
-Is this your first pull request here? Then the tests on GitHub wait until somebody from this repository lets them run. The check on your own computer looks at the same things.
+Is this your first pull request here? Then the tests on GitHub wait until somebody from this repository lets them run. For your folder they call the same `check.py` that you ran, so you know the answer already.
 
 ## What we look at
 
@@ -26,4 +26,6 @@ Is this your first pull request here? Then the tests on GitHub wait until somebo
 
 A small rule is fine. A rule that we already have is fine for practice, and please do not send it. `python3 catch/catch.py` lists what is here.
 
-Your rule is published under the [Detection Rule License 1.1](https://github.com/SigmaHQ/Detection-Rule-License), like all Sigma rules in this repository. Use a name that you are happy to see here in five years. It does not have to be your full name.
+What the [LICENSE](../LICENSE) of this repository says today: the files in `sigma/` are under the Detection Rule License 1.1, and everything else is under the MIT License. So a rule in this folder is under MIT, and so are your other two files.
+
+Use a name that you are happy to see here in five years. It does not have to be your full name.
