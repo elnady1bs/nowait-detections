@@ -21,4 +21,3 @@ falsepositives:
 level: medium
 tags:
 - attack.lateral-movement
-- attack.t1021

@@ -2,9 +2,8 @@
  "no": 36,
  "slug": "call-without-a-certificate",
  "title": "The Call Without a Certificate",
- "technique": [
-  "T1557"
- ],
+ "technique": [],
+ "no_exact_technique": "MITRE ATT&CK has no exact technique for this case. T1557 is near in its name, but there somebody stands between two others. Here nobody does: he asks without a certificate, and he gets an answer.",
  "review": "2027-06-29",
  "log": "mesh",
  "rules": [

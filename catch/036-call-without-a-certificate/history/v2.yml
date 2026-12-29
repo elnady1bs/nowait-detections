@@ -18,5 +18,4 @@ falsepositives:
 - A service that moves into the mesh this month. It has a line on the list, with a date.
 level: medium
 tags:
-- attack.credential-access
-- attack.t1557
+- attack.collection

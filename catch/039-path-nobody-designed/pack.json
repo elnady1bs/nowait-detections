@@ -2,9 +2,8 @@
  "no": 39,
  "slug": "path-nobody-designed",
  "title": "The Call Path Nobody Designed",
- "technique": [
-  "T1021"
- ],
+ "technique": [],
+ "no_exact_technique": "MITRE ATT&CK has no exact technique for this case. T1021 is about a login on another computer, with a real account. Here one service calls another one, and nobody logs in.",
  "review": "2027-06-29",
  "log": "windows",
  "rules": [

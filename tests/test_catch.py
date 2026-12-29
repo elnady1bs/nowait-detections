@@ -19,6 +19,14 @@ def test_every_pack_is_complete(d):
         if x.get("seen"): same = [e for e in ev(d, x["seen"]) if e["what"] == x["ids"]]; assert same and not any(reader.fires(rule(d), e["event"]) for e in same), x["what"]
 
 
+
+@pytest.mark.parametrize("d", PACKS, ids=lambda d: d.name)
+def test_the_technique_is_the_same_everywhere_or_we_say_that_there_is_none(d):
+    p = json.loads((d / "pack.json").read_text()); assert bool(p["technique"]) != bool(p.get("no_exact_technique"))
+    tags = lambda f: {t[7:].upper() for t in rule(d, f).get("tags", []) if re.match(r"attack\.t\d", t)}
+    assert tags("rule.yml") == set(p["technique"]) and all(tags(r[1]) <= set(p["technique"]) for r in p["rules"])
+
+
 def test_case_1():
     d = P["001"]; assert [len(hits(d, "cloudtrail.jsonl", r)) for r in ("history/v1.yml", "history/v2.yml", "rule.yml")] == [54, 33, 44]
     kinds = {e["what"] for e in ev(d, "cloudtrail.jsonl") if e["id"] in hits(d, "cloudtrail.jsonl")}

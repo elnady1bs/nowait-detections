@@ -23,5 +23,4 @@ falsepositives:
 - A new service that really needs the admin route. It has a name and an owner.
 level: high
 tags:
-- attack.initial-access
-- attack.t1078
+- attack.collection
