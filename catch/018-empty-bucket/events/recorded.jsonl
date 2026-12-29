@@ -15,6 +15,6 @@
 {"id":"k15","what":"something was removed, and nothing was read","event":{"key":"key-015","identity":"user","start":"2022-07-19T08:41:29Z","calls":7,"asked_who_it_is":0,"lists":0,"reads":0,"removals":1,"steps":1,"addresses":1}}
 {"id":"k16","what":"something was removed, and nothing was read","event":{"key":"key-016","identity":"user","start":"2022-07-19T13:34:51Z","calls":1,"asked_who_it_is":0,"lists":0,"reads":0,"removals":1,"steps":1,"addresses":1}}
 {"id":"k17","what":"something was removed, and nothing was read","event":{"key":"key-017","identity":"user","start":"2022-07-20T10:52:35Z","calls":1,"asked_who_it_is":0,"lists":0,"reads":0,"removals":1,"steps":1,"addresses":1}}
-{"id":"k18","what":"a tool copied a hundred files","event":{"key":"key-018","identity":"user","start":"2023-04-11T01:18:47Z","calls":100,"asked_who_it_is":0,"lists":0,"reads":100,"removals":0,"steps":1,"addresses":1}}
+{"id":"k18","what":"a key copied a hundred files, an exfiltration test","event":{"key":"key-018","identity":"user","start":"2023-04-11T01:18:47Z","calls":100,"asked_who_it_is":0,"lists":0,"reads":100,"removals":0,"steps":1,"addresses":1}}
 {"id":"k19","what":"something was removed, and nothing was read","event":{"key":"key-019","identity":"user","start":"2025-02-11T19:13:47Z","calls":4,"asked_who_it_is":0,"lists":0,"reads":0,"removals":1,"steps":1,"addresses":1}}
 {"id":"k20","what":"a key asked who it is","event":{"key":"key-020","identity":"user","start":"2026-11-25T17:22:43Z","calls":8,"asked_who_it_is":2,"lists":0,"reads":0,"removals":0,"steps":1,"addresses":1}}

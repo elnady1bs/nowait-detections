@@ -4,7 +4,7 @@ AWSCloudTrail
 | extend R = parse_json(RequestParameters)
 | extend Rules = iff(gettype(R.LifecycleConfiguration.Rule) == "array", R.LifecycleConfiguration.Rule, pack_array(R.LifecycleConfiguration.Rule))
 | mv-expand Rule = Rules
-| extend Days = coalesce(toint(Rule.Expiration.Days), toint(Rule.NoncurrentVersionExpiration.NoncurrentDays))
-| where tostring(Rule.Status) == "Enabled" and Days <= 7 and tostring(Rule.Filter.Prefix) != "tmp/"
+| extend Days = toint(Rule.Expiration.Days), OldDays = toint(Rule.NoncurrentVersionExpiration.NoncurrentDays)
+| where tostring(Rule.Status) == "Enabled" and (Days <= 7 or OldDays <= 7) and tostring(Rule.Filter.Prefix) != "tmp/"
 // This one looks at each rule alone, so tmp/ does not hide a second rule. The number of files is not in this table.
-| project TimeGenerated, UserIdentityUserName, SessionIssuerUserName, SourceIpAddress, Bucket = tostring(R.bucketName), Days, Rule
+| project TimeGenerated, UserIdentityUserName, SessionIssuerUserName, SourceIpAddress, Bucket = tostring(R.bucketName), Days, OldDays, Rule

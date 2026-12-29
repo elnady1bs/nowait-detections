@@ -73,6 +73,13 @@
    "ids": "he only copies, and leaves everything"
   },
   {
+   "what": "He copies a hundred files at once and removes nothing",
+   "why": "Many reads, and no third step.",
+   "next": "Case 16, next to this rule.",
+   "seen": "recorded.jsonl",
+   "ids": "a key copied a hundred files, an exfiltration test"
+  },
+  {
    "what": "He uses a second key for the last step",
    "why": "One row for each key, and each row is harmless.",
    "next": "The same count for each address."
@@ -113,11 +120,11 @@
   "url": "https://github.com/elnady1bs/nowait-detections/blob/main/catch/018-empty-bucket/events",
   "licence": "MIT, and Apache 2.0 for recorded.jsonl",
   "commit": "",
-  "changes": "recorded.jsonl has one row for each key and day from the AWS sets in splunk/attack_data, commit 5950536c6392, Apache 2.0. No recorded key did all three steps, so the attack is ours. The order of the steps follows the public Unit 42 report of 2024. The rows are made by catch/windows.py.",
+  "changes": "recorded.jsonl has one row for each key and day from the AWS sets in splunk/attack_data, commit 5950536c6392, Apache 2.0. Some of the recorded keys come from attack tests. One of them copied a hundred files, and this rule does not see it. No recorded key did all three steps, so the chain is ours. The order of the steps follows the public Unit 42 report of 2024. The rows are made by catch/windows.py.",
   "files": [
    {
     "name": "recorded.jsonl",
-    "sha256": "66b06b9b3e36eb52cf6268cb8d5fe85d944bf0470f306edd7b0971a51d62cab9",
+    "sha256": "1eec437f08b48fccf04be5e11c6e45ba1ee95281949f94cd46bf21c19c1fadf3",
     "lines": 20
    },
    {

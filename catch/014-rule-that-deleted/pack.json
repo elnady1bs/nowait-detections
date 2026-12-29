@@ -35,7 +35,7 @@
   "strange": "A rule for the whole bucket. A rule that a person made and not the pipeline. Fewer files, and no call that deleted them."
  },
  "triage": [
-  "Is the rule still there? Remove it before you ask who made it.",
+  "Is the rule still there? Remove it at once. The days count from the birth of each file, so old files can go at the next run.",
   "How many files are gone, and are there older versions?",
   "Who made the rule, and what else did this identity change?",
   "Is there a copy in another account, and does the same rule exist there?",
