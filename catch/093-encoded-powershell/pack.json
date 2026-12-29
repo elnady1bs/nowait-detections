@@ -1,0 +1,515 @@
+{
+ "no": 93,
+ "slug": "encoded-powershell",
+ "title": "The Flag Had Thirty Spellings",
+ "technique": [
+  "T1059.001",
+  "T1027.010"
+ ],
+ "review": "2027-06-29",
+ "log": "process",
+ "rules": [
+  [
+   "v1",
+   "history/v1.yml",
+   "contains -EncodedCommand"
+  ],
+  [
+   "v2",
+   "history/v2.yml",
+   "contains -enc"
+  ],
+  [
+   "v3",
+   "history/v3.yml",
+   "one dash or slash, any short form"
+  ],
+  [
+   "v4",
+   "rule.yml",
+   "one or two dashes or a slash, any short form"
+  ]
+ ],
+ "hunt": {
+  "question": "Which accounts start PowerShell with a coded command, and what do the commands say?",
+  "how": [
+   "Take the process starts of the last 30 days that match the rule.",
+   "Group by account, computer and parent program. Automation tools make a large and boring group.",
+   "Decode the text of the small groups. It is base64 of UTF-16 text.",
+   "Look for downloads, for names of other computers, and for a second coded text inside."
+  ],
+  "normal": "One automation account on many computers, always with the same parent program.",
+  "strange": "A person’s account. Word, Excel or a browser as the parent. A server that never did it."
+ },
+ "triage": [
+  "What does the decoded text say?",
+  "Which program started PowerShell, and who started that one?",
+  "Is it one computer or many?",
+  "Did PowerShell open a connection in the next minutes?",
+  "Is there an event 4104 with the text that really ran?"
+ ],
+ "source": {
+  "need": "Process starts with the whole command line: Sysmon event 1, or Security event 4688.",
+  "on": "For 4688, the command line is a separate setting. It is off by default.",
+  "trap": "Command lines can hold passwords. Decide who may read them before you collect them.",
+  "cost": "Process events are among the largest logs of Windows. Start with servers and with the computers of administrators.",
+  "check": "Run the harmless command below on one computer, and search for it by the word in the decoded text."
+ },
+ "safe": [
+  "On a test computer, code the text Write-Output test as UTF-16 and base64.",
+  "Start PowerShell with --enc and that text. It prints one word.",
+  "Wait for the alert, and write down the minutes.",
+  "Do the same with /e, and with the full name of the flag."
+ ],
+ "noise": [
+  {
+   "what": "Ansible and similar tools: 31 of 49 starts in one public recording",
+   "do": "Allow the account together with the computer that sends the commands."
+  },
+  {
+   "what": "An installer that uses a coded command",
+   "do": "Allow the parent program with its signature, for the week of the roll-out."
+  }
+ ],
+ "evades": [
+  {
+   "what": "He types the command in a window that is already open",
+   "why": "No new process starts.",
+   "next": "Script block logging, event 4104."
+  },
+  {
+   "what": "He sends the text through the input and not as an argument",
+   "why": "The command line is only “powershell -”.",
+   "next": "Event 4104 again, and an alert on PowerShell without a window."
+  },
+  {
+   "what": "He loads the engine from another program",
+   "why": "The name PowerShell appears nowhere.",
+   "next": "Look for programs that load System.Management.Automation.dll."
+  },
+  {
+   "what": "He uses the full name of another flag, EncodedArguments",
+   "why": "This one codes only the arguments. Without a command it does nothing.",
+   "next": "No rule needed. It is our test for silence.",
+   "seen": "own-spellings.jsonl",
+   "ids": "a different flag, EncodedArguments"
+  }
+ ],
+ "card": [
+  [
+   "Search the last 30 days for -EncodedCommand",
+   "A number. Write it down"
+  ],
+  [
+   "Search with the new rule",
+   "A larger number. The difference was invisible until today"
+  ],
+  [
+   "Run the harmless command with --enc",
+   "An alert with the whole command line"
+  ],
+  [
+   "Run an ordinary PowerShell script",
+   "Silence"
+  ],
+  [
+   "Decode one hit from the automation tool",
+   "You know the owner"
+  ]
+ ],
+ "evidence": {
+  "label": "Public dataset",
+  "source": "splunk/attack_data, T1059.001 and T1027",
+  "url": "https://github.com/splunk/attack_data/tree/5950536c6392deaf5332da997ce41c48f4ac4e05/datasets/attack_techniques/T1059.001",
+  "licence": "Apache 2.0",
+  "commit": "5950536c6392deaf5332da997ce41c48f4ac4e05",
+  "changes": "We kept process starts only, and the fields that the rules read. Very long command lines are cut after 400 characters. Eight more lines are written by us. A real PowerShell 7.4.6 on Linux said which of them it accepts.",
+  "files": [
+   {
+    "name": "first-recording.jsonl",
+    "sha256": "276a9bbaf9dde449e7c112f88814c9044a8c8838d31e27dc52a826cae84f5b6d",
+    "lines": 64
+   },
+   {
+    "name": "thirty-spellings.jsonl",
+    "sha256": "9920fb020ec938cc5cac43cebd1f74788abb9ea18d823a37f27e27e6ddb84b0d",
+    "lines": 31
+   },
+   {
+    "name": "automation.jsonl",
+    "sha256": "6fdb3d5f86d6a59a3c6e7cc6aede5996d77b95dfe411bec9214855b5e63ac055",
+    "lines": 49
+   },
+   {
+    "name": "own-spellings.jsonl",
+    "sha256": "02727d88585f91c2a374b358115b8b887082aee718c8c7101424c05da41f588d",
+    "lines": 8
+   }
+  ]
+ },
+ "folder": "catch/093-encoded-powershell",
+ "hand": [],
+ "results": {
+  "v0": {
+   "first-recording.jsonl": [
+    "a2",
+    "a4",
+    "a9",
+    "a10",
+    "a16",
+    "a17",
+    "a22",
+    "a25",
+    "a29",
+    "a31",
+    "a36",
+    "a38",
+    "a45",
+    "a47",
+    "a51",
+    "a53",
+    "a55",
+    "a60",
+    "a62"
+   ],
+   "thirty-spellings.jsonl": [
+    "-En",
+    "-E",
+    "-EC",
+    "-Encod",
+    "-Enco",
+    "-Enc",
+    "-EncodedC",
+    "-Encoded",
+    "-Encode",
+    "-EncodedComma",
+    "-EncodedComm",
+    "-EncodedCom",
+    "-EncodedCo",
+    "-EncodedCommand",
+    "-EncodedComman",
+    "/EC",
+    "/EncodedCom",
+    "/EncodedCo",
+    "/EncodedC",
+    "/Encoded",
+    "/Encode",
+    "/Encod",
+    "/Enco",
+    "/Enc",
+    "/En",
+    "/E",
+    "/EncodedCommand",
+    "/EncodedComman",
+    "/EncodedComma",
+    "/EncodedComm",
+    "-EA"
+   ],
+   "automation.jsonl": [
+    "n1",
+    "n2",
+    "n3",
+    "n4",
+    "n5",
+    "n6",
+    "n7",
+    "n8",
+    "n9",
+    "n10",
+    "n11",
+    "n12",
+    "n13",
+    "n14",
+    "n15",
+    "n16",
+    "n17",
+    "n18",
+    "n19",
+    "n20",
+    "n21",
+    "n22",
+    "n23",
+    "n24",
+    "n25",
+    "n26",
+    "n27",
+    "n28",
+    "n29",
+    "n30",
+    "n31",
+    "n32",
+    "n33",
+    "n34",
+    "n35",
+    "n36",
+    "n37",
+    "n38",
+    "n39",
+    "n40",
+    "n41",
+    "n42",
+    "n43",
+    "n44",
+    "n45",
+    "n46",
+    "n47",
+    "n48",
+    "n49"
+   ],
+   "own-spellings.jsonl": []
+  },
+  "v1": {
+   "first-recording.jsonl": [],
+   "thirty-spellings.jsonl": [
+    "-EncodedCommand"
+   ],
+   "automation.jsonl": [
+    "n1",
+    "n2",
+    "n4",
+    "n5",
+    "n7",
+    "n8",
+    "n10",
+    "n12",
+    "n13",
+    "n15",
+    "n17",
+    "n19",
+    "n21",
+    "n23",
+    "n24",
+    "n26",
+    "n27",
+    "n29",
+    "n30",
+    "n32",
+    "n33",
+    "n35",
+    "n36",
+    "n38",
+    "n39",
+    "n41",
+    "n42",
+    "n44",
+    "n45",
+    "n47",
+    "n48"
+   ],
+   "own-spellings.jsonl": [
+    "-encodedcommandx"
+   ]
+  },
+  "v2": {
+   "first-recording.jsonl": [
+    "a51"
+   ],
+   "thirty-spellings.jsonl": [
+    "-Encod",
+    "-Enco",
+    "-Enc",
+    "-EncodedC",
+    "-Encoded",
+    "-Encode",
+    "-EncodedComma",
+    "-EncodedComm",
+    "-EncodedCom",
+    "-EncodedCo",
+    "-EncodedCommand",
+    "-EncodedComman"
+   ],
+   "automation.jsonl": [
+    "n1",
+    "n2",
+    "n4",
+    "n5",
+    "n7",
+    "n8",
+    "n10",
+    "n12",
+    "n13",
+    "n15",
+    "n17",
+    "n19",
+    "n21",
+    "n23",
+    "n24",
+    "n26",
+    "n27",
+    "n29",
+    "n30",
+    "n32",
+    "n33",
+    "n35",
+    "n36",
+    "n38",
+    "n39",
+    "n41",
+    "n42",
+    "n44",
+    "n45",
+    "n47",
+    "n48"
+   ],
+   "own-spellings.jsonl": [
+    "-eNCoDEd",
+    "-encodedcommandx"
+   ]
+  },
+  "v3": {
+   "first-recording.jsonl": [
+    "a51"
+   ],
+   "thirty-spellings.jsonl": [
+    "-En",
+    "-E",
+    "-EC",
+    "-Encod",
+    "-Enco",
+    "-Enc",
+    "-EncodedC",
+    "-Encoded",
+    "-Encode",
+    "-EncodedComma",
+    "-EncodedComm",
+    "-EncodedCom",
+    "-EncodedCo",
+    "-EncodedCommand",
+    "-EncodedComman",
+    "/EC",
+    "/EncodedCom",
+    "/EncodedCo",
+    "/EncodedC",
+    "/Encoded",
+    "/Encode",
+    "/Encod",
+    "/Enco",
+    "/Enc",
+    "/En",
+    "/E",
+    "/EncodedCommand",
+    "/EncodedComman",
+    "/EncodedComma",
+    "/EncodedComm"
+   ],
+   "automation.jsonl": [
+    "n1",
+    "n2",
+    "n4",
+    "n5",
+    "n7",
+    "n8",
+    "n10",
+    "n12",
+    "n13",
+    "n15",
+    "n17",
+    "n19",
+    "n21",
+    "n23",
+    "n24",
+    "n26",
+    "n27",
+    "n29",
+    "n30",
+    "n32",
+    "n33",
+    "n35",
+    "n36",
+    "n38",
+    "n39",
+    "n41",
+    "n42",
+    "n44",
+    "n45",
+    "n47",
+    "n48"
+   ],
+   "own-spellings.jsonl": [
+    "—enc",
+    "–e",
+    "/ec",
+    "-e",
+    "-eNCoDEd"
+   ]
+  },
+  "v4": {
+   "first-recording.jsonl": [
+    "a51"
+   ],
+   "thirty-spellings.jsonl": [
+    "-En",
+    "-E",
+    "-EC",
+    "-Encod",
+    "-Enco",
+    "-Enc",
+    "-EncodedC",
+    "-Encoded",
+    "-Encode",
+    "-EncodedComma",
+    "-EncodedComm",
+    "-EncodedCom",
+    "-EncodedCo",
+    "-EncodedCommand",
+    "-EncodedComman",
+    "/EC",
+    "/EncodedCom",
+    "/EncodedCo",
+    "/EncodedC",
+    "/Encoded",
+    "/Encode",
+    "/Encod",
+    "/Enco",
+    "/Enc",
+    "/En",
+    "/E",
+    "/EncodedCommand",
+    "/EncodedComman",
+    "/EncodedComma",
+    "/EncodedComm"
+   ],
+   "automation.jsonl": [
+    "n1",
+    "n2",
+    "n4",
+    "n5",
+    "n7",
+    "n8",
+    "n10",
+    "n12",
+    "n13",
+    "n15",
+    "n17",
+    "n19",
+    "n21",
+    "n23",
+    "n24",
+    "n26",
+    "n27",
+    "n29",
+    "n30",
+    "n32",
+    "n33",
+    "n35",
+    "n36",
+    "n38",
+    "n39",
+    "n41",
+    "n42",
+    "n44",
+    "n45",
+    "n47",
+    "n48"
+   ],
+   "own-spellings.jsonl": [
+    "--enc",
+    "—enc",
+    "–e",
+    "/ec",
+    "-e",
+    "-eNCoDEd"
+   ]
+  }
+ }
+}

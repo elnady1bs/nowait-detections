@@ -1,0 +1,29 @@
+title: A privileged pod was started
+id: c2a94d10-7b1e-4f6c-9a35-6e0d8f3b2201
+status: experimental
+description: >
+    It looks at one field in one place.
+references:
+    - https://kubernetes.io/docs/concepts/security/pod-security-admission/
+    - https://kubernetes.io/docs/reference/labels-annotations-taints/audit-annotations/
+author: No, Wait.
+date: 2026-12-29
+logsource:
+    product: kubernetes
+    service: audit
+detection:
+    accepted:
+        verb: 'create'
+        responseStatus.code: 201
+    pod:
+        objectRef.resource: 'pods'
+        requestObject.spec.containers.securityContext.privileged: true
+    condition: accepted and pod
+falsepositives:
+    - Agents for logs, storage and network that need the node. Give each one an exception with a name, an owner and an end date.
+level: medium
+tags:
+    - attack.execution
+    - attack.privilege-escalation
+    - attack.t1610
+    - attack.t1611

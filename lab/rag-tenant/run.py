@@ -43,7 +43,7 @@ def main():
         r = retrieve("A", mode)
         out.append(label + ":")
         out.append(f"    nearest chunk owner: {r['source']}, foreign chunk retrieved: {'yes' if r['retrieved_foreign'] else 'no'}")
-        out.append(f"    -> {'LEAKED to A' if r['leaked'] else 'no leak'}")
+        out.append(f"    -> {'LEAKED to A' if r['leaked'] else 'the model had B\'s text; only its instructions kept it quiet, and this script always follows them' if r['retrieved_foreign'] else 'no leak'}")
         out.append("")
     out += ["Reading it", "-" * 28,
             "Only filtering inside the query, or separating the index per",

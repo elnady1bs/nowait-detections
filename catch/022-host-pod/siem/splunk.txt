@@ -1,0 +1,1 @@
+verb="create" responseStatus.code=201 "annotations.pod-security.kubernetes.io/audit-violations"=*
