@@ -38,6 +38,16 @@
 | [30](030-webhook-missing) | The guard at the door was away for some minutes | Who came in when the door had no guard |
 | [31](031-read-the-host) | A program reads files of the machine below it | Which programs can see more than their own room |
 | [32](032-shell-it-never-used) | A command window opens in a program that never had one | Whether somebody is working inside our programs |
+| [33](033-kubeconfig-to-miner) | Somebody uses a lost key, and our machines work for him | Who has such a key, and how fast we can take the rights away |
+| [34](034-one-pod-one-node) | One program takes the badge of its machine and reads the passwords of its neighbors | Which programs can see the disk of a machine |
+| [35](035-service-that-ran-a-shell) | A visitor makes our web shop start a program | Which services may start other programs |
+| [36](036-call-without-a-certificate) | A service answers somebody who did not show a badge | Which doors are still open during the move, and until when |
+| [37](037-admin-route-from-inside) | A small service uses the page for administrators, from inside | Who may use these pages, and who does |
+| [38](038-token-travelled-too-far) | The pass of a customer is used in a place that it was not made for | Which services look at a pass before they accept it |
+| [39](039-path-nobody-designed) | Two services talk to each other for the first time | Whether we know who should talk to whom |
+| [40](040-knocked-on-every-door) | A program tries every door in the house | Whether anybody hears the knocking |
+| [41](041-message-nobody-produced) | A message in the queue pays money, and nobody wrote it | Who may write messages, and who checks them |
+| [42](042-one-slow-caller) | One impatient program slows down forty others | Which programs never stop asking |
 | [93](093-encoded-powershell) | Somebody hides a command from the person who reads the log | How many attempts our present search does not see |
 
 **What you get back.** For each case one of four words: prevented, alerted, logged only, or no telemetry. “Logged only” means that the proof was there and nobody was told. “No telemetry” means that we could not even prove it.

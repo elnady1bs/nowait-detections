@@ -1,0 +1,6 @@
+// Written by hand in ES|QL, because the rule reads rows that catch/windows.py makes. The names of the fields depend on your logs. Not run in Elastic.
+FROM logs-network.pods-*
+| WHERE answered == false
+| EVAL day = DATE_TRUNC(1 day, @timestamp), door = CONCAT(TO_STRING(destination.ip), ":", TO_STRING(destination.port))
+| STATS doors = COUNT_DISTINCT(door), tries = COUNT(*) BY day, source_workload
+| WHERE doors >= 8

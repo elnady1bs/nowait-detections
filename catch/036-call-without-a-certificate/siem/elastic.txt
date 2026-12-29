@@ -1,0 +1,1 @@
+(tls:none AND status:200) AND (NOT (source_workload:node AND path:\/healthz)) AND (NOT (source_workload:invoice\-old AND destination_workload:payments))

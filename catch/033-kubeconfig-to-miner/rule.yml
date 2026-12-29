@@ -1,0 +1,26 @@
+title: A new image, from a new address or with a processor that never rests
+id: 06d0e4e9-56e7-5229-99ae-113e6b076ed5
+status: experimental
+description: The credential, the image and the processor in one row. The rows are made by catch/windows.py.
+references:
+- https://kubernetes.io/docs/concepts/security/hardening-guide/authentication-mechanisms/
+author: No, Wait.
+date: '2026-12-29'
+logsource:
+  product: nowait
+  service: windows
+detection:
+  image:
+    image_never_seen: true
+  place:
+    address_never_seen_for_this_key: true
+  curve:
+    cpu_readings|gte: 10
+    cpu_lowest|gte: 15
+  condition: image and (place or curve)
+falsepositives:
+- A colleague who works from a new place and starts something new there. One call.
+level: high
+tags:
+- attack.impact
+- attack.t1496.001

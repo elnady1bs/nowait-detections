@@ -1,0 +1,8 @@
+`comment("Written by hand. The rule reads rows that catch/windows.py makes. Not run in Splunk.")`
+sourcetype="service:counts" earliest=-14d@d
+| bin _time span=1d
+| stats sum(retries) AS retries BY _time caller callee
+| eval today=if(_time=relative_time(now(), "@d"), retries, null()), before=if(_time<relative_time(now(), "@d"), retries, null())
+| stats max(today) AS today median(before) AS usual BY caller callee
+| eval times=today/max(coalesce(usual, 0), 1)
+| where today>=50 AND times>=10

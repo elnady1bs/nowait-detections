@@ -1,0 +1,7 @@
+// Written by hand. The names of the fields depend on your mesh or sensor. Not run in Sentinel.
+// The access log of the mesh in a table of your own. Here it is called MeshAccess_CL.
+MeshAccess_CL
+| where Tls == "none" and Status == 200
+| where not(SourceWorkload == "node" and Path == "/healthz")
+| where not(SourceWorkload == "invoice-old" and DestinationWorkload == "payments")
+| project TimeGenerated, SourceAddress, SourceWorkload, DestinationWorkload, Method, Path

@@ -1,0 +1,23 @@
+title: A program with the name of a miner
+id: 3a5b8397-0829-5497-97cf-da1dcdcd49fa
+status: experimental
+description: It knows some famous names. Nobody has to use them.
+references:
+- https://kubernetes.io/docs/concepts/security/hardening-guide/authentication-mechanisms/
+author: No, Wait.
+date: '2026-12-29'
+logsource:
+  product: nowait
+  service: windows
+detection:
+  name:
+    requestObject.spec.template.spec.containers.image|contains:
+    - xmrig
+    - miner
+  condition: name
+falsepositives:
+- A colleague who works from a new place and starts something new there. One call.
+level: high
+tags:
+- attack.impact
+- attack.t1496.001

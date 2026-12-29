@@ -1,0 +1,8 @@
+// Written by hand in ES|QL, because the rule reads rows that catch/windows.py makes. The names of the fields depend on your logs. Not run in Elastic.
+FROM metrics-service.counts-*
+| WHERE @timestamp > NOW() - 14 days
+| EVAL day = DATE_TRUNC(1 day, @timestamp)
+| STATS retries = SUM(retries) BY day, caller, callee
+| EVAL today = CASE(day == DATE_TRUNC(1 day, NOW()), retries, NULL), before = CASE(day < DATE_TRUNC(1 day, NOW()), retries, NULL)
+| STATS today = MAX(today), usual = MEDIAN(before) BY caller, callee
+| WHERE today >= 50 AND today >= 10 * GREATEST(COALESCE(usual, 0), 1)

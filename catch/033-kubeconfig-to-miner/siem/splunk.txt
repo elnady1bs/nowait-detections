@@ -1,0 +1,13 @@
+`comment("Written by hand. The rule reads rows that catch/windows.py makes. Not run in Splunk.")`
+sourcetype="kube:apiserver:audit" responseStatus.code<400 earliest=-30d
+| spath path="user.extra.authentication.kubernetes.io/credential-id{}" output=key
+| spath path=sourceIPs{} output=from
+| eval key=coalesce(mvindex(key, 0), 'user.username'), from=mvindex(from, 0)
+| eventstats min(_time) AS first_from BY key from
+| eventstats min(_time) AS first_key BY key
+| rex max_match=20 field=_raw "\"image\":\"(?<image>[^\"]+)\""
+| mvexpand image
+| eval repository=replace(image, "(@sha256:.*|:[^:/]*)$", "")
+| eventstats min(_time) AS first_image BY repository
+| where verb="create" AND _time>relative_time(now(), "-1h") AND first_image=_time AND first_from>first_key AND first_from>relative_time(now(), "-1h")
+| table _time user.username from objectRef.name image

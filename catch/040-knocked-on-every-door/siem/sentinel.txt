@@ -1,0 +1,6 @@
+// Written by hand, because the rule reads rows that catch/windows.py makes. Not run in Sentinel.
+// Connections of pods in a table of your own, from the network plugin. Here it is called PodFlows_CL.
+PodFlows_CL
+| where Answered == false
+| summarize Doors = dcount(strcat(Destination, ":", Port)), Tries = count() by Workload, bin(TimeGenerated, 1d)
+| where Doors >= 8

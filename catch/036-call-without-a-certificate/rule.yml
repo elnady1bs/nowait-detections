@@ -1,0 +1,27 @@
+title: Plain text from somebody who is not on the list
+id: c101def6-0e22-5076-a518-2eef9a1eb4d5
+status: experimental
+description: An accepted call without a certificate, which is no health check of the node and no service on the list of the migration.
+references:
+- https://istio.io/latest/docs/tasks/security/authentication/mtls-migration/
+author: No, Wait.
+date: '2026-12-29'
+logsource:
+  product: nowait
+  service: service
+detection:
+  plain:
+    tls: none
+    status: 200
+  health:
+    source_workload: node
+    path: /healthz
+  moving:
+    source_workload: invoice-old
+    destination_workload: payments
+  condition: plain and not health and not moving
+falsepositives:
+- A service that moves into the mesh this month. It has a line on the list, with a date.
+level: medium
+tags:
+- attack.collection

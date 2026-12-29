@@ -1,0 +1,65 @@
+{"id":"c1","what":"the first day","event":{"time":"2026-12-29T18:58:22.056Z","day":1,"caller":"gateway","callee":"shop","answered":true}}
+{"id":"c2","what":"the first day","event":{"time":"2026-12-29T18:58:22.056Z","day":1,"caller":"shop","callee":"orders","answered":true}}
+{"id":"c3","what":"the first day","event":{"time":"2026-12-29T18:58:22.056Z","day":1,"caller":"orders","callee":"payments","answered":true}}
+{"id":"c4","what":"the first day","event":{"time":"2026-12-29T18:58:22.057Z","day":1,"caller":"orders","callee":"mail","answered":true}}
+{"id":"c5","what":"the first day","event":{"time":"2026-12-29T18:58:22.057Z","day":1,"caller":"newsletter","callee":"mail","answered":true}}
+{"id":"c6","what":"the first day","event":{"time":"2026-12-29T18:58:22.057Z","day":1,"caller":"monitor","callee":"shop","answered":true}}
+{"id":"c7","what":"the first day","event":{"time":"2026-12-29T18:58:22.058Z","day":1,"caller":"monitor","callee":"orders","answered":true}}
+{"id":"c8","what":"the first day","event":{"time":"2026-12-29T18:58:22.058Z","day":1,"caller":"monitor","callee":"payments","answered":true}}
+{"id":"c9","what":"the first day","event":{"time":"2026-12-29T18:58:22.058Z","day":1,"caller":"report","callee":"orders","answered":true}}
+{"id":"c10","what":"an ordinary day","event":{"time":"2026-12-29T18:58:22.058Z","day":2,"caller":"gateway","callee":"shop","answered":true}}
+{"id":"c11","what":"an ordinary day","event":{"time":"2026-12-29T18:58:22.058Z","day":2,"caller":"shop","callee":"orders","answered":true}}
+{"id":"c12","what":"an ordinary day","event":{"time":"2026-12-29T18:58:22.059Z","day":2,"caller":"orders","callee":"payments","answered":true}}
+{"id":"c13","what":"an ordinary day","event":{"time":"2026-12-29T18:58:22.061Z","day":2,"caller":"orders","callee":"mail","answered":true}}
+{"id":"c14","what":"an ordinary day","event":{"time":"2026-12-29T18:58:22.062Z","day":2,"caller":"newsletter","callee":"mail","answered":true}}
+{"id":"c15","what":"an ordinary day","event":{"time":"2026-12-29T18:58:22.062Z","day":2,"caller":"monitor","callee":"shop","answered":true}}
+{"id":"c16","what":"an ordinary day","event":{"time":"2026-12-29T18:58:22.065Z","day":2,"caller":"monitor","callee":"orders","answered":true}}
+{"id":"c17","what":"an ordinary day","event":{"time":"2026-12-29T18:58:22.078Z","day":2,"caller":"monitor","callee":"payments","answered":true}}
+{"id":"c18","what":"an ordinary day","event":{"time":"2026-12-29T18:58:22.081Z","day":3,"caller":"gateway","callee":"shop","answered":true}}
+{"id":"c19","what":"an ordinary day","event":{"time":"2026-12-29T18:58:22.082Z","day":3,"caller":"shop","callee":"orders","answered":true}}
+{"id":"c20","what":"an ordinary day","event":{"time":"2026-12-29T18:58:22.084Z","day":3,"caller":"orders","callee":"payments","answered":true}}
+{"id":"c21","what":"an ordinary day","event":{"time":"2026-12-29T18:58:22.098Z","day":3,"caller":"orders","callee":"mail","answered":true}}
+{"id":"c22","what":"an ordinary day","event":{"time":"2026-12-29T18:58:22.106Z","day":3,"caller":"newsletter","callee":"mail","answered":true}}
+{"id":"c23","what":"an ordinary day","event":{"time":"2026-12-29T18:58:22.107Z","day":3,"caller":"monitor","callee":"shop","answered":true}}
+{"id":"c24","what":"an ordinary day","event":{"time":"2026-12-29T18:58:22.107Z","day":3,"caller":"monitor","callee":"orders","answered":true}}
+{"id":"c25","what":"an ordinary day","event":{"time":"2026-12-29T18:58:22.108Z","day":3,"caller":"monitor","callee":"payments","answered":true}}
+{"id":"c26","what":"an ordinary day","event":{"time":"2026-12-29T18:58:22.113Z","day":4,"caller":"gateway","callee":"shop","answered":true}}
+{"id":"c27","what":"an ordinary day","event":{"time":"2026-12-29T18:58:22.116Z","day":4,"caller":"shop","callee":"orders","answered":true}}
+{"id":"c28","what":"an ordinary day","event":{"time":"2026-12-29T18:58:22.116Z","day":4,"caller":"orders","callee":"payments","answered":true}}
+{"id":"c29","what":"an ordinary day","event":{"time":"2026-12-29T18:58:22.119Z","day":4,"caller":"orders","callee":"mail","answered":true}}
+{"id":"c30","what":"an ordinary day","event":{"time":"2026-12-29T18:58:22.120Z","day":4,"caller":"newsletter","callee":"mail","answered":true}}
+{"id":"c31","what":"an ordinary day","event":{"time":"2026-12-29T18:58:22.121Z","day":4,"caller":"monitor","callee":"shop","answered":true}}
+{"id":"c32","what":"an ordinary day","event":{"time":"2026-12-29T18:58:22.129Z","day":4,"caller":"monitor","callee":"orders","answered":true}}
+{"id":"c33","what":"an ordinary day","event":{"time":"2026-12-29T18:58:22.130Z","day":4,"caller":"monitor","callee":"payments","answered":true}}
+{"id":"c34","what":"an ordinary day","event":{"time":"2026-12-29T18:58:22.138Z","day":5,"caller":"gateway","callee":"shop","answered":true}}
+{"id":"c35","what":"an ordinary day","event":{"time":"2026-12-29T18:58:22.138Z","day":5,"caller":"shop","callee":"orders","answered":true}}
+{"id":"c36","what":"an ordinary day","event":{"time":"2026-12-29T18:58:22.139Z","day":5,"caller":"orders","callee":"payments","answered":true}}
+{"id":"c37","what":"an ordinary day","event":{"time":"2026-12-29T18:58:22.139Z","day":5,"caller":"orders","callee":"mail","answered":true}}
+{"id":"c38","what":"an ordinary day","event":{"time":"2026-12-29T18:58:22.139Z","day":5,"caller":"newsletter","callee":"mail","answered":true}}
+{"id":"c39","what":"an ordinary day","event":{"time":"2026-12-29T18:58:22.141Z","day":5,"caller":"monitor","callee":"shop","answered":true}}
+{"id":"c40","what":"an ordinary day","event":{"time":"2026-12-29T18:58:22.141Z","day":5,"caller":"monitor","callee":"orders","answered":true}}
+{"id":"c41","what":"an ordinary day","event":{"time":"2026-12-29T18:58:22.142Z","day":5,"caller":"monitor","callee":"payments","answered":true}}
+{"id":"c42","what":"an ordinary day","event":{"time":"2026-12-29T18:58:22.142Z","day":6,"caller":"gateway","callee":"shop","answered":true}}
+{"id":"c43","what":"an ordinary day","event":{"time":"2026-12-29T18:58:22.142Z","day":6,"caller":"shop","callee":"orders","answered":true}}
+{"id":"c44","what":"an ordinary day","event":{"time":"2026-12-29T18:58:22.145Z","day":6,"caller":"orders","callee":"payments","answered":true}}
+{"id":"c45","what":"an ordinary day","event":{"time":"2026-12-29T18:58:22.145Z","day":6,"caller":"orders","callee":"mail","answered":true}}
+{"id":"c46","what":"an ordinary day","event":{"time":"2026-12-29T18:58:22.146Z","day":6,"caller":"newsletter","callee":"mail","answered":true}}
+{"id":"c47","what":"an ordinary day","event":{"time":"2026-12-29T18:58:22.146Z","day":6,"caller":"monitor","callee":"shop","answered":true}}
+{"id":"c48","what":"an ordinary day","event":{"time":"2026-12-29T18:58:22.149Z","day":6,"caller":"monitor","callee":"orders","answered":true}}
+{"id":"c49","what":"an ordinary day","event":{"time":"2026-12-29T18:58:22.151Z","day":6,"caller":"monitor","callee":"payments","answered":true}}
+{"id":"c50","what":"a new service starts its work","event":{"time":"2026-12-29T18:58:22.152Z","day":6,"caller":"gift","callee":"orders","answered":true}}
+{"id":"c51","what":"a new service starts its work","event":{"time":"2026-12-29T18:58:22.153Z","day":6,"caller":"gift","callee":"mail","answered":true}}
+{"id":"c52","what":"an ordinary day","event":{"time":"2026-12-29T18:58:22.153Z","day":7,"caller":"gateway","callee":"shop","answered":true}}
+{"id":"c53","what":"an ordinary day","event":{"time":"2026-12-29T18:58:22.157Z","day":7,"caller":"shop","callee":"orders","answered":true}}
+{"id":"c54","what":"an ordinary day","event":{"time":"2026-12-29T18:58:22.158Z","day":7,"caller":"orders","callee":"payments","answered":true}}
+{"id":"c55","what":"an ordinary day","event":{"time":"2026-12-29T18:58:22.158Z","day":7,"caller":"orders","callee":"mail","answered":true}}
+{"id":"c56","what":"an ordinary day","event":{"time":"2026-12-29T18:58:22.159Z","day":7,"caller":"newsletter","callee":"mail","answered":true}}
+{"id":"c57","what":"an ordinary day","event":{"time":"2026-12-29T18:58:22.159Z","day":7,"caller":"monitor","callee":"shop","answered":true}}
+{"id":"c58","what":"an ordinary day","event":{"time":"2026-12-29T18:58:22.159Z","day":7,"caller":"monitor","callee":"orders","answered":true}}
+{"id":"c59","what":"an ordinary day","event":{"time":"2026-12-29T18:58:22.160Z","day":7,"caller":"monitor","callee":"payments","answered":true}}
+{"id":"c60","what":"the weekly report","event":{"time":"2026-12-29T18:58:22.162Z","day":7,"caller":"report","callee":"orders","answered":true}}
+{"id":"c61","what":"the newsletter calls payments","event":{"time":"2026-12-29T18:58:22.165Z","day":7,"caller":"newsletter","callee":"payments","answered":true}}
+{"id":"c62","what":"the mail service calls orders","event":{"time":"2026-12-29T18:58:22.168Z","day":7,"caller":"mail","callee":"orders","answered":true}}
+{"id":"c63","what":"refused: the newsletter tries the ledger","event":{"time":"2026-12-29T18:58:22.168Z","day":7,"caller":"newsletter","callee":"ledger","answered":false}}
+{"id":"c64","what":"a new service of the thief calls payments","event":{"time":"2026-12-29T18:58:22.169Z","day":7,"caller":"cache-helper","callee":"payments","answered":true}}
+{"id":"c65","what":"somebody inside orders calls payments","event":{"time":"2026-12-29T18:58:22.173Z","day":7,"caller":"orders","callee":"payments","answered":true}}

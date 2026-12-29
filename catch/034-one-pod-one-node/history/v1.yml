@@ -1,0 +1,23 @@
+title: A node was refused
+id: c0dafe7c-92c5-5442-92c9-71826ec6f1c3
+status: experimental
+description: The server says no to a node also when a pod has just moved away.
+references:
+- https://kubernetes.io/docs/reference/access-authn-authz/node/
+author: No, Wait.
+date: '2026-12-29'
+logsource:
+  product: nowait
+  service: windows
+detection:
+  node:
+    user.username|startswith: 'system:node:'
+  'no':
+    responseStatus.code: 403
+  condition: node and no
+falsepositives:
+- A backup of the disk of the node while the node starts again. Take the key out of the backup.
+level: critical
+tags:
+- attack.privilege-escalation
+- attack.t1611

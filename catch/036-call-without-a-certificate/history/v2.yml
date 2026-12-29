@@ -1,0 +1,21 @@
+title: Plain text between two services
+id: 5a592ef6-ed1d-581d-8d28-b5fa2ae11b82
+status: experimental
+description: Health checks and old services are in it, every minute.
+references:
+- https://istio.io/latest/docs/tasks/security/authentication/mtls-migration/
+author: No, Wait.
+date: '2026-12-29'
+logsource:
+  product: nowait
+  service: service
+detection:
+  plain:
+    tls: none
+    status: 200
+  condition: plain
+falsepositives:
+- A service that moves into the mesh this month. It has a line on the list, with a date.
+level: medium
+tags:
+- attack.collection

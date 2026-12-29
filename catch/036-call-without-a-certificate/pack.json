@@ -1,0 +1,150 @@
+{
+ "no": 36,
+ "slug": "call-without-a-certificate",
+ "title": "The Call Without a Certificate",
+ "technique": [],
+ "no_exact_technique": "MITRE ATT&CK has no exact technique for this case. T1557 is near in its name, but there somebody stands between two others. Here nobody does: he asks without a certificate, and he gets an answer.",
+ "review": "2027-06-29",
+ "log": "mesh",
+ "rules": [
+  [
+   "v1",
+   "history/v1.yml",
+   "a refused certificate"
+  ],
+  [
+   "v2",
+   "history/v2.yml",
+   "plain text"
+  ],
+  [
+   "v3",
+   "rule.yml",
+   "plain text, and not on the list"
+  ]
+ ],
+ "hunt": {
+  "question": "Which services still accept calls without a certificate, and from whom?",
+  "how": [
+   "Take the accepted calls where the field for TLS is empty.",
+   "Leave out the health checks of the nodes.",
+   "Each line that is left is a service that has to move, or a stranger. Put a name and a date next to it."
+  ],
+  "normal": "Health checks. One or two old services on the list of the migration.",
+  "strange": "A web pod that talks to payments in plain text. An address that no workload has."
+ },
+ "triage": [
+  "Who has this address now? Ask the cluster, not the log.",
+  "What did he read or change without a certificate?",
+  "Does the same workload also call with a certificate? Then why not this time?",
+  "Can the called service be closed today? Look at the list.",
+  "Close it for one service first, and watch the errors."
+ ],
+ "source": {
+  "need": "The access log of the mesh, with the kind of TLS and the identity of the other side.",
+  "on": "The strict mode, one service after the other. Istio takes both kinds of calls by default.",
+  "trap": "In the open mode a call without a certificate is a normal line with code 200. It has no name in it.",
+  "cost": "Large. Keep the calls without a certificate, and count the rest.",
+  "check": "Call a test service without a certificate, and look at the empty field."
+ },
+ "safe": [
+  "Take two test services in the open mode.",
+  "Call one from a test pod without a sidecar.",
+  "Wait for the alert with the address.",
+  "Switch the service to strict and call again. It has to fail."
+ ],
+ "noise": [
+  {
+   "what": "An old service that moves this month",
+   "do": "One line in the rule, with the pair and an end date."
+  },
+  {
+   "what": "Health checks of the node",
+   "do": "Only this path, and only from nodes."
+  }
+ ],
+ "evades": [
+  {
+   "what": "He works inside the old invoice service",
+   "why": "It is on the list.",
+   "next": "A short list with dates, and fewer rights for services on it.",
+   "seen": "access.jsonl",
+   "ids": "somebody works inside the old invoice service"
+  },
+  {
+   "what": "He takes the certificate of a real service",
+   "why": "Then he has a name, and it is the wrong one.",
+   "next": "Case 39: does this service ever call that one?"
+  },
+  {
+   "what": "He only listens on the line",
+   "why": "Nobody calls anybody.",
+   "next": "The strict mode. A log cannot see a listener."
+  }
+ ],
+ "card": [
+  [
+   "List the services in the open mode",
+   "Longer than you thought"
+  ],
+  [
+   "Call one without a certificate",
+   "An alert"
+  ],
+  [
+   "Let the health checks run",
+   "Silence"
+  ],
+  [
+   "Close one service",
+   "You know who complains"
+  ],
+  [
+   "Read the dates on the list",
+   "None is in the past"
+  ]
+ ],
+ "evidence": {
+  "label": "Recorded in our lab",
+  "source": "Small services of our own on one computer, with real connections and certificates",
+  "url": "https://github.com/elnady1bs/nowait-detections/blob/main/catch/record_services.py",
+  "licence": "MIT",
+  "commit": "",
+  "changes": "The log is written by the service that is called, as a proxy next to it would do it. In your mesh the fields have other names. Our service takes both kinds of calls on one port, as a mesh does in its open mode. It is not Istio. Nobody listened in between: we recorded only the open door. The names of services, people and images are invented.",
+  "files": [
+   {
+    "name": "access.jsonl",
+    "sha256": "55f1575f3bd828099f1f3bfde234c1195e4b38e260c8ef6a445becb43d9c5ce8",
+    "lines": 12
+   }
+  ]
+ },
+ "folder": "catch/036-call-without-a-certificate",
+ "hand": [
+  "sentinel"
+ ],
+ "results": {
+  "v1": {
+   "access.jsonl": [
+    "a11"
+   ]
+  },
+  "v2": {
+   "access.jsonl": [
+    "a4",
+    "a5",
+    "a6",
+    "a7",
+    "a8",
+    "a9",
+    "a10"
+   ]
+  },
+  "v3": {
+   "access.jsonl": [
+    "a8",
+    "a9"
+   ]
+  }
+ }
+}

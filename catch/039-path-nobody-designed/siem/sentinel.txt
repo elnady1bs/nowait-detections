@@ -1,0 +1,9 @@
+// Written by hand, because the rule reads rows that catch/windows.py makes. Not run in Sentinel.
+// Calls that were answered, in a table of your own. Here it is called ServiceCalls_CL.
+let Past = ServiceCalls_CL | where TimeGenerated between (ago(30d) .. ago(1d)) and Answered == true | extend Day = startofday(TimeGenerated);
+let Pairs = Past | distinct Caller, Callee;
+let Old = union (Past | project Name = Caller, Day), (Past | project Name = Callee, Day) | summarize Days = dcount(Day) by Name | where Days >= 3 | project Name;
+ServiceCalls_CL
+| where TimeGenerated > ago(1d) and Answered == true and Caller in (Old) and Callee in (Old)
+| join kind=leftanti Pairs on Caller, Callee
+| summarize First = min(TimeGenerated), Calls = count() by Caller, Callee

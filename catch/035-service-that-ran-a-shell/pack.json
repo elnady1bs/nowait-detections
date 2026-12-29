@@ -1,0 +1,162 @@
+{
+ "no": 35,
+ "slug": "service-that-ran-a-shell",
+ "title": "The Service That Ran a Shell",
+ "technique": [
+  "T1190"
+ ],
+ "review": "2027-06-29",
+ "log": "runtime",
+ "rules": [
+  [
+   "v1",
+   "history/v1.yml",
+   "a word in the address"
+  ],
+  [
+   "v2",
+   "history/v2.yml",
+   "a known name started a shell"
+  ],
+  [
+   "v3",
+   "rule.yml",
+   "whoever listens starts something"
+  ]
+ ],
+ "hunt": {
+  "question": "Which of our services start other programs, and which ones have to?",
+  "how": [
+   "Take the starts of programs whose parent has an open port.",
+   "Group by service and program. The list is short in most companies.",
+   "For each line, ask the team: is this your code? Write the honest ones down with their words."
+  ],
+  "normal": "A service that makes a PDF. A service that calls a converter for pictures.",
+  "strange": "A shell under a web program. Small programs that only say who you are."
+ },
+ "triage": [
+  "Which request came in the same second? Look in the log of the gateway.",
+  "What did the program start after that?",
+  "Is the hole known? Search the version of the service and its libraries.",
+  "Did the service open a new connection to the outside?",
+  "Replace the container, and block the route until there is a repair."
+ ],
+ "source": {
+  "need": "A sensor on the node that sees which program starts which, and which one has an open port.",
+  "on": "A service that cannot start other programs: no shell in the image, and a seccomp profile where it fits.",
+  "trap": "The gateway writes the address of the request, and not the content. The attack was in the content.",
+  "cost": "Starts of programs are many. Keep only children of programs with an open port.",
+  "check": "Make a PDF, and look for the child of the service."
+ },
+ "safe": [
+  "Take a test service in a test environment.",
+  "Give it a route that starts the program id and nothing else.",
+  "Call the route once, and wait for the alert.",
+  "Remove the route."
+ ],
+ "noise": [
+  {
+   "what": "A service that starts a converter",
+   "do": "Allow this service with these words at the end of the command."
+  },
+  {
+   "what": "A server that starts its own workers",
+   "do": "The child has the same program as its parent. Write it down for this service."
+  }
+ ],
+ "evades": [
+  {
+   "what": "He writes the words of the PDF tool behind his command",
+   "why": "The exception looks at the end of the line.",
+   "next": "Allow a program by its path and its fingerprint, and never by its words.",
+   "seen": "own.jsonl",
+   "ids": "he writes the words of the PDF tool behind his command"
+  },
+  {
+   "what": "He stays inside the service and starts nothing",
+   "why": "No child, no line.",
+   "next": "New connections and new files of the service."
+  },
+  {
+   "what": "He attacks a program that reads from a queue and has no open port",
+   "why": "Nobody visits it.",
+   "next": "Case 32, the first shell of a workload."
+  }
+ ],
+ "card": [
+  [
+   "List the services that start programs",
+   "Shorter than you feared"
+  ],
+  [
+   "Call the test route",
+   "An alert with the parent"
+  ],
+  [
+   "Make a PDF",
+   "Silence"
+  ],
+  [
+   "Search the gateway for the attack",
+   "You find a request, and nothing strange in it"
+  ],
+  [
+   "Remove a shell from one image",
+   "The service still works"
+  ]
+ ],
+ "evidence": {
+  "label": "Recorded in our lab",
+  "source": "A small web service of our own, followed with strace",
+  "url": "https://github.com/elnady1bs/nowait-detections/blob/main/catch/record_services.py",
+  "licence": "MIT",
+  "commit": "",
+  "changes": "There is no real hole and no attack text: a route of our service starts the harmless program id. The kernel told us which program has an open port. The Java service is the same program, started under the name java. There is no real gateway: our script wrote its log from the answers of the service. The line in own.jsonl is written by us. The names of services, people and images are invented.",
+  "files": [
+   {
+    "name": "starts.jsonl",
+    "sha256": "104fd3407c83d32dbabd83500b82bc3375444afbfcf7ea8c2e7a24e87f69308b",
+    "lines": 8
+   },
+   {
+    "name": "gateway.jsonl",
+    "sha256": "0d8872d11e299510bd4c3de0bac40b2462d6e006162436e724fcde5ad675aad7",
+    "lines": 6
+   },
+   {
+    "name": "own.jsonl",
+    "sha256": "4512447b0c13a547e6a76be761370d59b30ab7e3232cf740ad6d6157d637953e",
+    "lines": 1
+   }
+  ]
+ },
+ "folder": "catch/035-service-that-ran-a-shell",
+ "hand": [
+  "sentinel"
+ ],
+ "results": {
+  "v1": {
+   "starts.jsonl": [],
+   "gateway.jsonl": [
+    "g5"
+   ],
+   "own.jsonl": []
+  },
+  "v2": {
+   "starts.jsonl": [
+    "x7"
+   ],
+   "gateway.jsonl": [],
+   "own.jsonl": []
+  },
+  "v3": {
+   "starts.jsonl": [
+    "x1",
+    "x3",
+    "x7"
+   ],
+   "gateway.jsonl": [],
+   "own.jsonl": []
+  }
+ }
+}

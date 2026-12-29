@@ -1,0 +1,240 @@
+{
+ "no": 42,
+ "slug": "one-slow-caller",
+ "title": "One Slow Caller, Forty Slow Services",
+ "technique": [
+  "T1499"
+ ],
+ "review": "2027-06-29",
+ "log": "windows",
+ "rules": [
+  [
+   "v1",
+   "history/v1.yml",
+   "many calls at the edge"
+  ],
+  [
+   "v2",
+   "history/v2.yml",
+   "many errors"
+  ],
+  [
+   "v3",
+   "rule.yml",
+   "many second attempts, by one"
+  ]
+ ],
+ "hunt": {
+  "question": "Which caller made the most second attempts yesterday, and how many does it usually make?",
+  "how": [
+   "Make the rows with catch/windows.py, or run the query. One row for each caller and run.",
+   "Count second and later attempts, not calls.",
+   "Compare each caller with its own earlier days. The first name on the list is where you start."
+  ],
+  "normal": "A few second attempts everywhere. Many calls at the edge on the day of a sale.",
+  "strange": "One caller with a hundred second attempts, while everybody else has three."
+ },
+ "triage": [
+  "Which caller has the most second attempts? Slow this one down first.",
+  "Is it broken, or does somebody use it? Look at its last release and its callers.",
+  "Which route does it ask for? An expensive one makes it worse.",
+  "Do the others recover when it stops?",
+  "Give it a limit, a pause that grows, and an end."
+ ],
+ "source": {
+  "need": "A count of attempts for each caller, from the mesh or from the client itself.",
+  "on": "A budget for second attempts in every client, and a limit for each caller inside.",
+  "trap": "Most logs do not say if a call is the second attempt. The client has to tell it, or the mesh.",
+  "cost": "A few numbers for each caller and minute.",
+  "check": "Stop a test service for ten seconds, and look at the count."
+ },
+ "safe": [
+  "Take a test service with a small limit of its own.",
+  "Let one test client ask it without a pause, for ten seconds.",
+  "Wait for the alert with the name of the client.",
+  "Give the client a budget, and do it again. The service stays alive."
+ ],
+ "noise": [
+  {
+   "what": "A test of the load",
+   "do": "Allow the client on its day."
+  },
+  {
+   "what": "A service just after its release",
+   "do": "Some second attempts are normal. Fifty are not."
+  }
+ ],
+ "evades": [
+  {
+   "what": "He makes few calls, and each one is heavy",
+   "why": "No second attempts.",
+   "next": "The time that the service works for each caller.",
+   "seen": "rows.jsonl",
+   "ids": "few calls, and each one is heavy"
+  },
+  {
+   "what": "He uses forty callers with ten attempts each",
+   "why": "Each one is below the line.",
+   "next": "The sum for the called service."
+  },
+  {
+   "what": "He raises the number slowly",
+   "why": "His own history grows with him.",
+   "next": "A limit that a person sets, and not the history."
+  }
+ ],
+ "card": [
+  [
+   "Ask each team how often its client tries again",
+   "Somebody says: forever"
+  ],
+  [
+   "Stop a test service for ten seconds",
+   "You see the wave"
+  ],
+  [
+   "Let one client ask without a pause",
+   "An alert with its name"
+  ],
+  [
+   "Give it a budget",
+   "The wave is gone"
+  ],
+  [
+   "Find the limit inside, not at the edge",
+   "There is none yet"
+  ]
+ ],
+ "evidence": {
+  "label": "Recorded in our lab",
+  "source": "Small services of our own on one computer, with real connections",
+  "url": "https://github.com/elnady1bs/nowait-detections/blob/main/catch/record_services.py",
+  "licence": "MIT",
+  "commit": "",
+  "changes": "One service that answers four calls at a time, and more than forty callers. Seven runs play the part of seven days. The counts come from the callers. In your mesh the fields have other names. The rows are made by catch/windows.py. The names of services, people and images are invented.",
+  "files": [
+   {
+    "name": "counts.jsonl",
+    "sha256": "f8119854f4922c972b3b4fa53b5e789a853fcd949357ab5d8b91bc839357fa33",
+    "lines": 296
+   },
+   {
+    "name": "rows.jsonl",
+    "sha256": "f88463371858aa7793b2ded3821b26117ab8d961e357f7db594fb11ff03e7e9f",
+    "lines": 296
+   }
+  ]
+ },
+ "folder": "catch/042-one-slow-caller",
+ "hand": [
+  "elastic",
+  "sentinel",
+  "splunk"
+ ],
+ "results": {
+  "v1": {
+   "counts.jsonl": [
+    "n128"
+   ],
+   "rows.jsonl": [
+    "r128"
+   ]
+  },
+  "v2": {
+   "counts.jsonl": [],
+   "rows.jsonl": [
+    "r170",
+    "r212",
+    "r213",
+    "r214",
+    "r215",
+    "r216",
+    "r217",
+    "r218",
+    "r219",
+    "r220",
+    "r221",
+    "r222",
+    "r223",
+    "r224",
+    "r225",
+    "r226",
+    "r227",
+    "r228",
+    "r229",
+    "r230",
+    "r231",
+    "r232",
+    "r233",
+    "r234",
+    "r235",
+    "r236",
+    "r237",
+    "r238",
+    "r239",
+    "r240",
+    "r241",
+    "r242",
+    "r243",
+    "r244",
+    "r245",
+    "r246",
+    "r247",
+    "r248",
+    "r249",
+    "r250",
+    "r251",
+    "r252",
+    "r253",
+    "r254",
+    "r256",
+    "r257",
+    "r258",
+    "r259",
+    "r260",
+    "r261",
+    "r262",
+    "r263",
+    "r264",
+    "r265",
+    "r266",
+    "r267",
+    "r268",
+    "r269",
+    "r270",
+    "r271",
+    "r272",
+    "r273",
+    "r274",
+    "r275",
+    "r276",
+    "r277",
+    "r278",
+    "r279",
+    "r280",
+    "r281",
+    "r282",
+    "r283",
+    "r284",
+    "r285",
+    "r286",
+    "r287",
+    "r288",
+    "r289",
+    "r290",
+    "r291",
+    "r292",
+    "r293",
+    "r294",
+    "r295",
+    "r296"
+   ]
+  },
+  "v3": {
+   "counts.jsonl": [],
+   "rows.jsonl": [
+    "r212"
+   ]
+  }
+ }
+}

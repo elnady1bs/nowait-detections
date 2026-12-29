@@ -1,0 +1,6 @@
+// Written by hand in ES|QL, because the rule reads rows that catch/windows.py makes. The names of the fields depend on your logs. Not run in Elastic.
+FROM logs-kubernetes.audit_logs-*, logs-container.files-*
+| EVAL window = DATE_TRUNC(10 minutes, @timestamp), node = COALESCE(host.name, REPLACE(kubernetes.audit.user.username, "^system:node:", ""))
+| EVAL away = CASE(kubernetes.audit.user.username LIKE "system:node:*" AND NOT CIDR_MATCH(source.ip, "10.0.0.0/24"), 1, 0), key = CASE(file.path LIKE "*/kubelet/pki/*", 1, 0), space = CASE(kubernetes.audit.user.username LIKE "system:node:*" AND kubernetes.audit.objectRef.resource == "secrets", kubernetes.audit.objectRef.namespace, NULL)
+| STATS away = SUM(away), key = SUM(key), namespaces = COUNT_DISTINCT(space) BY window, node
+| WHERE away >= 1 OR (key >= 1 AND namespaces >= 2)

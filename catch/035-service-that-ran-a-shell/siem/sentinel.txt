@@ -1,0 +1,6 @@
+// Written by hand. The names of the fields depend on your mesh or sensor. Not run in Sentinel.
+// Your sensor writes the starts of programs to a table of your own. Here it is called ContainerStarts_CL. If it does not know who listens, make a list of your services.
+ContainerStarts_CL
+| where ParentListens == true
+| where not(Workload == "shop" and Command endswith "make-pdf")
+| project TimeGenerated, Workload, Parent, Program, Command

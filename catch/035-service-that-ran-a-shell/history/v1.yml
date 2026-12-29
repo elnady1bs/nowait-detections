@@ -1,0 +1,24 @@
+title: The name of a shell in an address
+id: a75a621a-066a-54d7-9aa9-f57613c21ea1
+status: experimental
+description: The log of the gateway. It has the address and not the content of the message.
+references:
+- https://attack.mitre.org/techniques/T1190/
+author: No, Wait.
+date: '2026-12-29'
+logsource:
+  product: nowait
+  service: service
+detection:
+  word:
+    path|contains:
+    - /bin/sh
+    - /bin/bash
+    - cmd.exe
+  condition: word
+falsepositives:
+- A service that really starts other programs. Write down which one, and with which words.
+level: high
+tags:
+- attack.initial-access
+- attack.t1190

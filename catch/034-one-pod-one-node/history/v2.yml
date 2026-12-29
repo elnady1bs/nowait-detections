@@ -1,0 +1,23 @@
+title: The identity of a node came from an address that is no node
+id: 6a58db83-556b-56f7-8187-df38ca2c6a70
+status: experimental
+description: A pod on the network of the node has the address of the node.
+references:
+- https://kubernetes.io/docs/reference/access-authn-authz/node/
+author: No, Wait.
+date: '2026-12-29'
+logsource:
+  product: nowait
+  service: windows
+detection:
+  node:
+    user.username|startswith: 'system:node:'
+  home:
+    sourceIPs|startswith: 10.0.0.
+  condition: node and not home
+falsepositives:
+- A backup of the disk of the node while the node starts again. Take the key out of the backup.
+level: critical
+tags:
+- attack.privilege-escalation
+- attack.t1611

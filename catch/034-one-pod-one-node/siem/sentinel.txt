@@ -1,0 +1,8 @@
+// Written by hand, because the rule reads rows that catch/windows.py makes. Not run in Sentinel.
+// The first part finds the identity of a node at a wrong address. The second part joins the opened key with the secrets. PodFiles_CL is a table of your own, from your sensor.
+let Nodes = "10.0.0.0/24";
+let Calls = AKSAudit | where tostring(User.username) startswith "system:node:" | extend Node = substring(tostring(User.username), 12), From = tostring(SourceIps[0]);
+let Away = Calls | where not(ipv4_is_in_range(From, Nodes)) | summarize Calls = count() by Node, bin(TimeGenerated, 10m) | extend Why = "a wrong address";
+let Many = Calls | where tostring(ObjectRef.resource) == "secrets" and toint(ResponseStatus.code) < 400 | summarize Namespaces = dcount(tostring(ObjectRef.namespace)) by Node, bin(TimeGenerated, 10m) | where Namespaces >= 2;
+let Key = PodFiles_CL | where File has "/kubelet/pki/" | summarize Pods = make_set(Workload, 10) by Node, bin(TimeGenerated, 10m);
+union Away, (Many | join kind=inner Key on Node, TimeGenerated | extend Why = "a pod opened the key, and then many secrets")

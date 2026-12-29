@@ -1,0 +1,1 @@
+Elastic has a rule type for this, called New Terms. Use the caller and the callee together as the terms, a history of 30 days, and a query for answered calls. It also speaks about services that are new themselves, so leave those out with a second look. We did not run it.

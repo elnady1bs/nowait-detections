@@ -1,0 +1,20 @@
+title: A pair that we never saw
+id: 9d5cd8c5-cd89-54c6-8bcd-71616fe08023
+status: experimental
+description: Every new service has only new pairs. The first day of the list has nothing else.
+references:
+- https://kubernetes.io/docs/concepts/services-networking/network-policies/
+author: No, Wait.
+date: '2026-12-29'
+logsource:
+  product: nowait
+  service: windows
+detection:
+  pair:
+    days_with_this_pair: 0
+  condition: pair
+falsepositives:
+- A release that gives an old service a new neighbor. The release has a ticket.
+level: medium
+tags:
+- attack.lateral-movement

@@ -1,0 +1,21 @@
+title: Many different doors that said no, in one day
+id: a8213667-e382-5c39-82ed-64847b5684fd
+status: experimental
+description: Different doors, not connections, and only the closed ones. The rows are made by catch/windows.py.
+references:
+- https://kubernetes.io/docs/concepts/services-networking/network-policies/
+author: No, Wait.
+date: '2026-12-29'
+logsource:
+  product: nowait
+  service: windows
+detection:
+  many:
+    different_doors_that_refused|gte: 8
+  condition: many
+falsepositives:
+- A scanner of your own team. Allow its workload, and only on its day.
+level: medium
+tags:
+- attack.discovery
+- attack.t1046

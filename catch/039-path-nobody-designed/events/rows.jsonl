@@ -1,0 +1,63 @@
+{"id":"r1","what":"the first day of the list","event":{"day":1,"caller":"gateway","callee":"shop","days_with_this_pair":0,"days_we_know_the_caller":0,"days_we_know_the_callee":0}}
+{"id":"r2","what":"the first day of the list","event":{"day":1,"caller":"monitor","callee":"orders","days_with_this_pair":0,"days_we_know_the_caller":0,"days_we_know_the_callee":0}}
+{"id":"r3","what":"the first day of the list","event":{"day":1,"caller":"monitor","callee":"payments","days_with_this_pair":0,"days_we_know_the_caller":0,"days_we_know_the_callee":0}}
+{"id":"r4","what":"the first day of the list","event":{"day":1,"caller":"monitor","callee":"shop","days_with_this_pair":0,"days_we_know_the_caller":0,"days_we_know_the_callee":0}}
+{"id":"r5","what":"the first day of the list","event":{"day":1,"caller":"newsletter","callee":"mail","days_with_this_pair":0,"days_we_know_the_caller":0,"days_we_know_the_callee":0}}
+{"id":"r6","what":"the first day of the list","event":{"day":1,"caller":"orders","callee":"mail","days_with_this_pair":0,"days_we_know_the_caller":0,"days_we_know_the_callee":0}}
+{"id":"r7","what":"the first day of the list","event":{"day":1,"caller":"orders","callee":"payments","days_with_this_pair":0,"days_we_know_the_caller":0,"days_we_know_the_callee":0}}
+{"id":"r8","what":"the first day of the list","event":{"day":1,"caller":"report","callee":"orders","days_with_this_pair":0,"days_we_know_the_caller":0,"days_we_know_the_callee":0}}
+{"id":"r9","what":"the first day of the list","event":{"day":1,"caller":"shop","callee":"orders","days_with_this_pair":0,"days_we_know_the_caller":0,"days_we_know_the_callee":0}}
+{"id":"r10","what":"a call that we know","event":{"day":2,"caller":"gateway","callee":"shop","days_with_this_pair":1,"days_we_know_the_caller":1,"days_we_know_the_callee":1}}
+{"id":"r11","what":"a call that we know","event":{"day":2,"caller":"monitor","callee":"orders","days_with_this_pair":1,"days_we_know_the_caller":1,"days_we_know_the_callee":1}}
+{"id":"r12","what":"a call that we know","event":{"day":2,"caller":"monitor","callee":"payments","days_with_this_pair":1,"days_we_know_the_caller":1,"days_we_know_the_callee":1}}
+{"id":"r13","what":"a call that we know","event":{"day":2,"caller":"monitor","callee":"shop","days_with_this_pair":1,"days_we_know_the_caller":1,"days_we_know_the_callee":1}}
+{"id":"r14","what":"a call that we know","event":{"day":2,"caller":"newsletter","callee":"mail","days_with_this_pair":1,"days_we_know_the_caller":1,"days_we_know_the_callee":1}}
+{"id":"r15","what":"a call that we know","event":{"day":2,"caller":"orders","callee":"mail","days_with_this_pair":1,"days_we_know_the_caller":1,"days_we_know_the_callee":1}}
+{"id":"r16","what":"a call that we know","event":{"day":2,"caller":"orders","callee":"payments","days_with_this_pair":1,"days_we_know_the_caller":1,"days_we_know_the_callee":1}}
+{"id":"r17","what":"a call that we know","event":{"day":2,"caller":"shop","callee":"orders","days_with_this_pair":1,"days_we_know_the_caller":1,"days_we_know_the_callee":1}}
+{"id":"r18","what":"a call that we know","event":{"day":3,"caller":"gateway","callee":"shop","days_with_this_pair":2,"days_we_know_the_caller":2,"days_we_know_the_callee":2}}
+{"id":"r19","what":"a call that we know","event":{"day":3,"caller":"monitor","callee":"orders","days_with_this_pair":2,"days_we_know_the_caller":2,"days_we_know_the_callee":2}}
+{"id":"r20","what":"a call that we know","event":{"day":3,"caller":"monitor","callee":"payments","days_with_this_pair":2,"days_we_know_the_caller":2,"days_we_know_the_callee":2}}
+{"id":"r21","what":"a call that we know","event":{"day":3,"caller":"monitor","callee":"shop","days_with_this_pair":2,"days_we_know_the_caller":2,"days_we_know_the_callee":2}}
+{"id":"r22","what":"a call that we know","event":{"day":3,"caller":"newsletter","callee":"mail","days_with_this_pair":2,"days_we_know_the_caller":2,"days_we_know_the_callee":2}}
+{"id":"r23","what":"a call that we know","event":{"day":3,"caller":"orders","callee":"mail","days_with_this_pair":2,"days_we_know_the_caller":2,"days_we_know_the_callee":2}}
+{"id":"r24","what":"a call that we know","event":{"day":3,"caller":"orders","callee":"payments","days_with_this_pair":2,"days_we_know_the_caller":2,"days_we_know_the_callee":2}}
+{"id":"r25","what":"a call that we know","event":{"day":3,"caller":"shop","callee":"orders","days_with_this_pair":2,"days_we_know_the_caller":2,"days_we_know_the_callee":2}}
+{"id":"r26","what":"a call that we know","event":{"day":4,"caller":"gateway","callee":"shop","days_with_this_pair":3,"days_we_know_the_caller":3,"days_we_know_the_callee":3}}
+{"id":"r27","what":"a call that we know","event":{"day":4,"caller":"monitor","callee":"orders","days_with_this_pair":3,"days_we_know_the_caller":3,"days_we_know_the_callee":3}}
+{"id":"r28","what":"a call that we know","event":{"day":4,"caller":"monitor","callee":"payments","days_with_this_pair":3,"days_we_know_the_caller":3,"days_we_know_the_callee":3}}
+{"id":"r29","what":"a call that we know","event":{"day":4,"caller":"monitor","callee":"shop","days_with_this_pair":3,"days_we_know_the_caller":3,"days_we_know_the_callee":3}}
+{"id":"r30","what":"a call that we know","event":{"day":4,"caller":"newsletter","callee":"mail","days_with_this_pair":3,"days_we_know_the_caller":3,"days_we_know_the_callee":3}}
+{"id":"r31","what":"a call that we know","event":{"day":4,"caller":"orders","callee":"mail","days_with_this_pair":3,"days_we_know_the_caller":3,"days_we_know_the_callee":3}}
+{"id":"r32","what":"a call that we know","event":{"day":4,"caller":"orders","callee":"payments","days_with_this_pair":3,"days_we_know_the_caller":3,"days_we_know_the_callee":3}}
+{"id":"r33","what":"a call that we know","event":{"day":4,"caller":"shop","callee":"orders","days_with_this_pair":3,"days_we_know_the_caller":3,"days_we_know_the_callee":3}}
+{"id":"r34","what":"a call that we know","event":{"day":5,"caller":"gateway","callee":"shop","days_with_this_pair":4,"days_we_know_the_caller":4,"days_we_know_the_callee":4}}
+{"id":"r35","what":"a call that we know","event":{"day":5,"caller":"monitor","callee":"orders","days_with_this_pair":4,"days_we_know_the_caller":4,"days_we_know_the_callee":4}}
+{"id":"r36","what":"a call that we know","event":{"day":5,"caller":"monitor","callee":"payments","days_with_this_pair":4,"days_we_know_the_caller":4,"days_we_know_the_callee":4}}
+{"id":"r37","what":"a call that we know","event":{"day":5,"caller":"monitor","callee":"shop","days_with_this_pair":4,"days_we_know_the_caller":4,"days_we_know_the_callee":4}}
+{"id":"r38","what":"a call that we know","event":{"day":5,"caller":"newsletter","callee":"mail","days_with_this_pair":4,"days_we_know_the_caller":4,"days_we_know_the_callee":4}}
+{"id":"r39","what":"a call that we know","event":{"day":5,"caller":"orders","callee":"mail","days_with_this_pair":4,"days_we_know_the_caller":4,"days_we_know_the_callee":4}}
+{"id":"r40","what":"a call that we know","event":{"day":5,"caller":"orders","callee":"payments","days_with_this_pair":4,"days_we_know_the_caller":4,"days_we_know_the_callee":4}}
+{"id":"r41","what":"a call that we know","event":{"day":5,"caller":"shop","callee":"orders","days_with_this_pair":4,"days_we_know_the_caller":4,"days_we_know_the_callee":4}}
+{"id":"r42","what":"a call that we know","event":{"day":6,"caller":"gateway","callee":"shop","days_with_this_pair":5,"days_we_know_the_caller":5,"days_we_know_the_callee":5}}
+{"id":"r43","what":"a new service of ours started","event":{"day":6,"caller":"gift","callee":"mail","days_with_this_pair":0,"days_we_know_the_caller":0,"days_we_know_the_callee":5}}
+{"id":"r44","what":"a new service of ours started","event":{"day":6,"caller":"gift","callee":"orders","days_with_this_pair":0,"days_we_know_the_caller":0,"days_we_know_the_callee":5}}
+{"id":"r45","what":"a call that we know","event":{"day":6,"caller":"monitor","callee":"orders","days_with_this_pair":5,"days_we_know_the_caller":5,"days_we_know_the_callee":5}}
+{"id":"r46","what":"a call that we know","event":{"day":6,"caller":"monitor","callee":"payments","days_with_this_pair":5,"days_we_know_the_caller":5,"days_we_know_the_callee":5}}
+{"id":"r47","what":"a call that we know","event":{"day":6,"caller":"monitor","callee":"shop","days_with_this_pair":5,"days_we_know_the_caller":5,"days_we_know_the_callee":5}}
+{"id":"r48","what":"a call that we know","event":{"day":6,"caller":"newsletter","callee":"mail","days_with_this_pair":5,"days_we_know_the_caller":5,"days_we_know_the_callee":5}}
+{"id":"r49","what":"a call that we know","event":{"day":6,"caller":"orders","callee":"mail","days_with_this_pair":5,"days_we_know_the_caller":5,"days_we_know_the_callee":5}}
+{"id":"r50","what":"a call that we know","event":{"day":6,"caller":"orders","callee":"payments","days_with_this_pair":5,"days_we_know_the_caller":5,"days_we_know_the_callee":5}}
+{"id":"r51","what":"a call that we know","event":{"day":6,"caller":"shop","callee":"orders","days_with_this_pair":5,"days_we_know_the_caller":5,"days_we_know_the_callee":5}}
+{"id":"r52","what":"a new service of the thief called payments","event":{"day":7,"caller":"cache-helper","callee":"payments","days_with_this_pair":0,"days_we_know_the_caller":0,"days_we_know_the_callee":6}}
+{"id":"r53","what":"a call that we know","event":{"day":7,"caller":"gateway","callee":"shop","days_with_this_pair":6,"days_we_know_the_caller":6,"days_we_know_the_callee":6}}
+{"id":"r54","what":"the mail service called orders","event":{"day":7,"caller":"mail","callee":"orders","days_with_this_pair":0,"days_we_know_the_caller":6,"days_we_know_the_callee":6}}
+{"id":"r55","what":"a call that we know","event":{"day":7,"caller":"monitor","callee":"orders","days_with_this_pair":6,"days_we_know_the_caller":6,"days_we_know_the_callee":6}}
+{"id":"r56","what":"a call that we know","event":{"day":7,"caller":"monitor","callee":"payments","days_with_this_pair":6,"days_we_know_the_caller":6,"days_we_know_the_callee":6}}
+{"id":"r57","what":"a call that we know","event":{"day":7,"caller":"monitor","callee":"shop","days_with_this_pair":6,"days_we_know_the_caller":6,"days_we_know_the_callee":6}}
+{"id":"r58","what":"a call that we know","event":{"day":7,"caller":"newsletter","callee":"mail","days_with_this_pair":6,"days_we_know_the_caller":6,"days_we_know_the_callee":6}}
+{"id":"r59","what":"the newsletter called payments","event":{"day":7,"caller":"newsletter","callee":"payments","days_with_this_pair":0,"days_we_know_the_caller":6,"days_we_know_the_callee":6}}
+{"id":"r60","what":"a call that we know","event":{"day":7,"caller":"orders","callee":"mail","days_with_this_pair":6,"days_we_know_the_caller":6,"days_we_know_the_callee":6}}
+{"id":"r61","what":"a call that we know","event":{"day":7,"caller":"orders","callee":"payments","days_with_this_pair":6,"days_we_know_the_caller":6,"days_we_know_the_callee":6}}
+{"id":"r62","what":"the weekly report","event":{"day":7,"caller":"report","callee":"orders","days_with_this_pair":1,"days_we_know_the_caller":1,"days_we_know_the_callee":6}}
+{"id":"r63","what":"a call that we know","event":{"day":7,"caller":"shop","callee":"orders","days_with_this_pair":6,"days_we_know_the_caller":6,"days_we_know_the_callee":6}}

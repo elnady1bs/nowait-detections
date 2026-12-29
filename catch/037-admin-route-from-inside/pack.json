@@ -1,0 +1,150 @@
+{
+ "no": 37,
+ "slug": "admin-route-from-inside",
+ "title": "The Admin Route Called From Inside",
+ "technique": [],
+ "no_exact_technique": "MITRE ATT&CK has no exact technique for this case. T1078 is about the account of somebody else. Here no account is used at all: the service answers everybody who is inside.",
+ "review": "2027-06-29",
+ "log": "service",
+ "rules": [
+  [
+   "v1",
+   "history/v1.yml",
+   "from the internet"
+  ],
+  [
+   "v2",
+   "history/v2.yml",
+   "an address with /admin/"
+  ],
+  [
+   "v3",
+   "rule.yml",
+   "the route, and who needs it"
+  ]
+ ],
+ "hunt": {
+  "question": "Which services called an admin route in the last 30 days, and which of them have a reason?",
+  "how": [
+   "Take the accepted calls where the route begins with /admin/. Use the route that the service chose, not the address as it was written.",
+   "Group by caller. Two or three names are normal.",
+   "For each name, write down the reason. No reason means that the right goes away."
+  ],
+  "normal": "The back office. A monitor that reads one page.",
+  "strange": "A service for recommendations. An address with two slashes or strange capital letters."
+ },
+ "triage": [
+  "Which service called, and what did it get?",
+  "Was this service changed or attacked before? Look at its last release.",
+  "How many bytes went out? An export is large.",
+  "Does the route ask who is calling, or does it trust the network?",
+  "Close the route for everybody except the names on the list."
+ ],
+ "source": {
+  "need": "A log of the called service with the caller, the route and the size of the answer.",
+  "on": "The admin route on another port, or a check of the caller in the service itself.",
+  "trap": "The gateway sees only calls from outside. The strange call never passes it.",
+  "cost": "One line for each call. Keep only the admin routes for a long time.",
+  "check": "Call an admin page of a test service, and look for the field with the route."
+ },
+ "safe": [
+  "Take a test service with an admin page that returns nothing important.",
+  "Call it from a test workload that is not on the list.",
+  "Wait for the alert, and write down the minutes.",
+  "Call it with two slashes. The alert has to come again."
+ ],
+ "noise": [
+  {
+   "what": "A new service that needs the route",
+   "do": "Put it on the list, with an owner."
+  },
+  {
+   "what": "A person in an emergency",
+   "do": "She should come through the back office. Then it is quiet."
+  }
+ ],
+ "evades": [
+  {
+   "what": "He works inside the back office",
+   "why": "It is on the list.",
+   "next": "The number of exports for each day, and the person behind the call.",
+   "seen": "routes.jsonl",
+   "ids": "somebody works inside the back office"
+  },
+  {
+   "what": "He uses an ordinary route to read one order after the other",
+   "why": "No admin route.",
+   "next": "The count of different orders for each caller."
+  },
+  {
+   "what": "He finds an admin page that has another name",
+   "why": "It does not begin with /admin/.",
+   "next": "A mark in the code for each route that is only for a few."
+  }
+ ],
+ "card": [
+  [
+   "List all admin routes",
+   "The list surprises somebody"
+  ],
+  [
+   "Call one from a wrong service",
+   "An alert"
+  ],
+  [
+   "Call it with two slashes",
+   "The same alert"
+  ],
+  [
+   "Let the back office work",
+   "Silence"
+  ],
+  [
+   "Ask the route who may call it",
+   "It says no to strangers"
+  ]
+ ],
+ "evidence": {
+  "label": "Recorded in our lab",
+  "source": "Small services of our own on one computer, with real connections",
+  "url": "https://github.com/elnady1bs/nowait-detections/blob/main/catch/record_services.py",
+  "licence": "MIT",
+  "commit": "",
+  "changes": "The log is written by the service that is called, as a proxy next to it would do it. In your mesh the fields have other names. Our service treats two slashes and capital letters like the normal address. Some real programs do this and some do not, so try it with yours. There is no real gateway: our service answers 403 when the call has the address of the gateway. The names of services, people and images are invented.",
+  "files": [
+   {
+    "name": "routes.jsonl",
+    "sha256": "9af3506017dcb63f07acc480d44a3f6f641891950cb72eadd5dc448c6466a406",
+    "lines": 9
+   }
+  ]
+ },
+ "folder": "catch/037-admin-route-from-inside",
+ "hand": [
+  "sentinel"
+ ],
+ "results": {
+  "v1": {
+   "routes.jsonl": [
+    "r5"
+   ]
+  },
+  "v2": {
+   "routes.jsonl": [
+    "r1",
+    "r2",
+    "r5",
+    "r6",
+    "r8",
+    "r9"
+   ]
+  },
+  "v3": {
+   "routes.jsonl": [
+    "r6",
+    "r7",
+    "r8"
+   ]
+  }
+ }
+}

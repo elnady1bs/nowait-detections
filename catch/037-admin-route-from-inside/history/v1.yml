@@ -1,0 +1,21 @@
+title: The admin page was asked for from the internet
+id: 05ea7963-5c72-5dd8-94ab-a37c53e5b1ee
+status: experimental
+description: It watches the front door. Inside, nobody looks.
+references:
+- https://opentelemetry.io/docs/specs/semconv/http/http-spans/
+author: No, Wait.
+date: '2026-12-29'
+logsource:
+  product: nowait
+  service: service
+detection:
+  front:
+    caller: gateway
+    path|startswith: /admin/
+  condition: front
+falsepositives:
+- A new service that really needs the admin route. It has a name and an owner.
+level: high
+tags:
+- attack.collection

@@ -1,0 +1,9 @@
+// Written by hand, because the rule reads rows that catch/windows.py makes. Not run in Sentinel.
+// Counts of calls in a table of your own. Here it is called CallCounts_CL, with one line for each caller and minute.
+let Usual = CallCounts_CL | where TimeGenerated between (ago(14d) .. ago(1d)) | summarize Day = sum(Retries) by Caller, Callee, bin(TimeGenerated, 1d) | summarize Usual = percentile(Day, 50) by Caller, Callee;
+CallCounts_CL
+| where TimeGenerated > ago(1d)
+| summarize Retries = sum(Retries), Calls = sum(Calls) by Caller, Callee
+| join kind=leftouter Usual on Caller, Callee
+| extend Times = Retries / max_of(coalesce(todouble(Usual), 0.0), 1.0)
+| where Retries >= 50 and Times >= 10

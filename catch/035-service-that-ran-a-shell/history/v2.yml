@@ -1,0 +1,33 @@
+title: A known web program started a shell
+id: 79bb6848-1cad-5d4a-bae1-a9f2c8d59059
+status: experimental
+description: It knows some names of web programs and some names of shells.
+references:
+- https://attack.mitre.org/techniques/T1190/
+author: No, Wait.
+date: '2026-12-29'
+logsource:
+  product: nowait
+  service: service
+detection:
+  web:
+    parent:
+    - java
+    - node
+    - nginx
+    - httpd
+    - php-fpm
+  shell:
+    program:
+    - sh
+    - bash
+    - dash
+    - ash
+    - zsh
+  condition: web and shell
+falsepositives:
+- A service that really starts other programs. Write down which one, and with which words.
+level: high
+tags:
+- attack.initial-access
+- attack.t1190
