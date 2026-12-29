@@ -1,0 +1,26 @@
+title: Somebody signed in to the console without a second lock
+id: 365b8048-4e5b-5cce-8c47-cb9305f3fbe9
+status: experimental
+description: A login that worked, without MFA, by a user or by root. A role is left out, because its MFA happens at the identity provider and AWS writes No.
+references:
+- https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-event-reference-aws-console-sign-in-events.html
+author: No, Wait.
+date: '2026-12-29'
+logsource:
+  product: aws
+  service: cloudtrail
+detection:
+  login:
+    eventSource: signin.amazonaws.com
+    eventName: ConsoleLogin
+    additionalEventData.MFAUsed: 'No'
+    responseElements.ConsoleLogin: Success
+  role:
+    userIdentity.type: AssumedRole
+  condition: login and not role
+falsepositives:
+- A user for an emergency, used in a planned test.
+level: medium
+tags:
+- attack.initial-access
+- attack.t1078.004

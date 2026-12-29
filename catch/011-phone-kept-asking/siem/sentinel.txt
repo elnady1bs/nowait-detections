@@ -1,0 +1,9 @@
+// Written by hand. The converter reads a field with dots as a text. Not run in Sentinel.
+// For Entra. 500121 is a failed second factor. The table is for people who sign in at a page.
+let Storm = SigninLogs
+| where ResultType == "500121"
+| summarize Failed = count(), Last = max(TimeGenerated) by UserPrincipalName, bin(TimeGenerated, 10m)
+| where Failed >= 5;
+Storm
+| join kind=inner (SigninLogs | where ResultType == "0" and AuthenticationRequirement == "multiFactorAuthentication" | project UserPrincipalName, Yes = TimeGenerated, IPAddress, AppDisplayName) on UserPrincipalName
+| where Yes between (Last .. (Last + 10m))

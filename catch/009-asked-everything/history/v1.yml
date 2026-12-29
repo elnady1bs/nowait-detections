@@ -1,0 +1,21 @@
+title: Many calls in ten minutes
+id: 6b10b4d3-7007-526e-a27b-ac58e76ac73d
+status: experimental
+description: It counts calls, not questions.
+references:
+- https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-event-reference-user-identity.html
+author: No, Wait.
+date: '2026-12-29'
+logsource:
+  product: nowait
+  service: windows
+detection:
+  many:
+    calls|gte: 100
+  condition: many
+falsepositives:
+- A scanner that your own team runs. Allow its key and its address.
+level: medium
+tags:
+- attack.discovery
+- attack.t1580

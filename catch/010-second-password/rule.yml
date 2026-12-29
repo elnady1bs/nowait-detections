@@ -1,0 +1,26 @@
+title: An app got one more way to sign in
+id: 454fc007-ca7a-5237-a4e1-7a1be0d84753
+status: experimental
+description: 'What changed decides, not the name of the operation: a secret, a certificate or a trust, in the audit log of Entra or of Microsoft 365.'
+references:
+- https://learn.microsoft.com/entra/identity/monitoring-health/reference-audit-activities
+author: No, Wait.
+date: '2026-12-29'
+logsource:
+  product: azure
+  service: auditlogs
+detection:
+  made:
+  - properties.targetResources.modifiedProperties.displayName:
+    - KeyDescription
+    - FederatedIdentityCredentials
+  - ModifiedProperties.Name:
+    - KeyDescription
+    - FederatedIdentityCredentials
+  condition: made
+falsepositives:
+- A planned change of a secret before it ends. Ask the owner of the app.
+level: medium
+tags:
+- attack.persistence
+- attack.t1098.001

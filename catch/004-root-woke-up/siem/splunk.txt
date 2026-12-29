@@ -1,0 +1,1 @@
+userIdentity.type="Root" NOT userIdentity.invokedBy=* NOT eventType="AwsServiceEvent"

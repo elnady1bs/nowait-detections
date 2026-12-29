@@ -1,0 +1,6 @@
+// Written by hand in ES|QL, because the rule reads rows that catch/windows.py makes. Not run in Elastic.
+FROM logs-okta.system-*
+| WHERE event.action == "user.authentication.auth_via_mfa" AND okta.debug_context.debug_data.factor == "OKTA_VERIFY_PUSH"
+| EVAL window = DATE_TRUNC(10 minutes, @timestamp), no = CASE(okta.outcome.result == "FAILURE", 1, 0), last_no = CASE(okta.outcome.result == "FAILURE", @timestamp, NULL), last_yes = CASE(okta.outcome.result == "SUCCESS", @timestamp, NULL)
+| STATS failed = SUM(no), a = MAX(last_no), b = MAX(last_yes) BY window, okta.actor.alternate_id
+| WHERE failed >= 5 AND b > a

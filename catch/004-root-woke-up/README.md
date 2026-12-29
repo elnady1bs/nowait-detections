@@ -1,0 +1,21 @@
+# 4. The Root Account Woke Up
+
+When did a person last use the root account, and who was it?
+
+| File | For what |
+|---|---|
+| [hunt.md](hunt.md) | One question for your own log |
+| [rule.yml](rule.yml) | The rule, in Sigma. Look at it again by 2027-06-29 |
+| [siem/](siem) | The same rule for Sentinel, Splunk and Elastic. Not run there |
+| [events/](events) | The lines that we test it with |
+| [triage.md](triage.md) | The first ten minutes after an alert |
+| [source.md](source.md) | The log that has to be on |
+| [test.md](test.md) | A safe way to make the event happen |
+| [noise.md](noise.md) | Honest events that look like it |
+| [beat-this-rule.md](beat-this-rule.md) | What gets past it today |
+| [card.md](card.md) | An exercise for one hour |
+| [history/](history) | The versions that failed |
+
+Evidence: public dataset. splunk/attack_data, T1078, T1078.004, T1185, T1556.006, T1586.003 and T1621: seven files. We removed copies of the same event and kept the fields that the rules read. Names of people, addresses and account numbers are replaced. Two lines in own.jsonl are written by us, to show what the recording does not have. Licence: Apache 2.0.
+
+The story is on [No, Wait.](https://nowaitsec.com/catch/root-woke-up/)

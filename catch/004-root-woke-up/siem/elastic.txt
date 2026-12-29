@@ -1,0 +1,1 @@
+userIdentity.type:Root AND (NOT _exists_:userIdentity.invokedBy) AND (NOT eventType:AwsServiceEvent)

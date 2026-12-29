@@ -1,0 +1,4 @@
+{"id":"u1","what":"one push, one yes","event":{"start":"2024-03-18T15:47:42.439Z","failed_pushes":0,"success_after_first_failure":0,"push_approved_after_last_failure":0,"reason":[],"user":"user-11"}}
+{"id":"u2","what":"he said no, and then yes","event":{"start":"2024-03-18T16:36:07.663Z","failed_pushes":7,"success_after_first_failure":1,"push_approved_after_last_failure":1,"reason":["INVALID_CREDENTIALS"],"user":"user-11"}}
+{"id":"u3","what":"one push, one yes","event":{"start":"2024-03-18T15:56:55.741Z","failed_pushes":0,"success_after_first_failure":0,"push_approved_after_last_failure":0,"reason":[],"user":"user-12"}}
+{"id":"u4","what":"he said no every time","event":{"start":"2024-03-05T17:11:44.502Z","failed_pushes":16,"success_after_first_failure":15,"push_approved_after_last_failure":0,"reason":["INVALID_CREDENTIALS"],"user":"user-11"}}

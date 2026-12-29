@@ -1,0 +1,160 @@
+{
+ "no": 6,
+ "slug": "snapshot-for-a-stranger",
+ "title": "The Snapshot Shared With a Stranger",
+ "technique": [
+  "T1537"
+ ],
+ "review": "2027-06-29",
+ "log": "cloudtrail",
+ "rules": [
+  [
+   "v1",
+   "history/v1.yml",
+   "public only"
+  ],
+  [
+   "v2",
+   "history/v2.yml",
+   "anybody, also ourselves"
+  ],
+  [
+   "v3",
+   "rule.yml",
+   "public, or another account"
+  ]
+ ],
+ "hunt": {
+  "question": "Which copies of our disks can another account read today?",
+  "how": [
+   "Take every ModifySnapshotAttribute that adds somebody.",
+   "Compare the number that was added with the numbers of your own accounts.",
+   "For each foreign number, find the contract. Then look at the permission as it is today, because the share may still be there."
+  ],
+  "normal": "Your backup account, each night, from one role.",
+  "strange": "A number that nobody knows. The word all. A snapshot that was made one minute before."
+ },
+ "triage": [
+  "Whose account number is it?",
+  "Which server does the snapshot come from, and what is on its disk?",
+  "Is it encrypted, and did the key get a new user in the same hour?",
+  "Is the share still there? Take it away now.",
+  "Assume that the copy is gone. What on this disk has to be changed: passwords, keys, customers to inform?"
+ ],
+ "source": {
+  "need": "CloudTrail management events. They are recorded without any setup, and you can search 90 days in Event history.",
+  "on": "Block public access for snapshots, in each region. It stops the word all and not a private share.",
+  "trap": "You see the share. You do not see it when the other side reads the copy in their own account.",
+  "cost": "The first copy of management events in a trail costs nothing at AWS. Storage and your SIEM cost money.",
+  "check": "Share an empty test snapshot with your second account and search for the event."
+ },
+ "safe": [
+  "Make a snapshot of an empty test disk.",
+  "Share it with your own second account, which is not in the list yet.",
+  "Wait for the alert, and write down the minutes.",
+  "Take the share away and delete the snapshot."
+ ],
+ "noise": [
+  {
+   "what": "Backup into a second account of your company",
+   "do": "Allow the number of this account, and only for the role of the backup."
+  },
+  {
+   "what": "A shared image for a partner",
+   "do": "Allow the number until the contract ends. Write the date down."
+  }
+ ],
+ "evades": [
+  {
+   "what": "He shares the whole image",
+   "why": "That is another call, ModifyImageAttribute.",
+   "next": "The same comparison for images.",
+   "seen": "own.jsonl",
+   "ids": "the whole image is shared"
+  },
+  {
+   "what": "He copies the snapshot with a role from his own account",
+   "why": "The event then has another name, and the reader is a role.",
+   "next": "Watch the trust of your roles: who may take them from outside?"
+  },
+  {
+   "what": "He starts a server from the snapshot inside your account and reads it there",
+   "why": "Nothing is shared.",
+   "next": "A new server from an old snapshot is worth a question."
+  }
+ ],
+ "card": [
+  [
+   "List the snapshots that others can read",
+   "A list with contracts"
+  ],
+  [
+   "Share the test snapshot",
+   "An alert with the foreign number"
+  ],
+  [
+   "Share it with its own account",
+   "Silence"
+  ],
+  [
+   "Try to make it public",
+   "Refused, if the block is on"
+  ],
+  [
+   "Take the share away",
+   "The person on call can do it alone"
+  ]
+ ],
+ "evidence": {
+  "label": "Public dataset",
+  "source": "splunk/attack_data, T1537: aws_snapshot_exfil",
+  "url": "https://github.com/splunk/attack_data/tree/5950536c6392deaf5332da997ce41c48f4ac4e05/datasets/attack_techniques/T1537/aws_snapshot_exfil",
+  "licence": "Apache 2.0",
+  "commit": "5950536c6392deaf5332da997ce41c48f4ac4e05",
+  "changes": "We removed copies of the same event and kept the fields that the rules read. Names of people, addresses and account numbers are replaced. One line in own.jsonl are written by us, to show what the recording does not have.",
+  "files": [
+   {
+    "name": "cloudtrail.jsonl",
+    "sha256": "9d66a4a3f20a3b6d72d8e2908afb550e8a8ed59819bccf07d7c1d86af0dd52a5",
+    "lines": 9
+   },
+   {
+    "name": "own.jsonl",
+    "sha256": "055fb75f920d376e1cbd6590983e039561d4df130f3aac229863d0a97a3e499e",
+    "lines": 1
+   }
+  ]
+ },
+ "folder": "catch/006-snapshot-for-a-stranger",
+ "hand": [
+  "elastic",
+  "sentinel",
+  "splunk"
+ ],
+ "results": {
+  "v1": {
+   "cloudtrail.jsonl": [
+    "n1"
+   ],
+   "own.jsonl": []
+  },
+  "v2": {
+   "cloudtrail.jsonl": [
+    "n1",
+    "n3",
+    "n5",
+    "n6",
+    "n7",
+    "n9"
+   ],
+   "own.jsonl": []
+  },
+  "v3": {
+   "cloudtrail.jsonl": [
+    "n1",
+    "n9"
+   ],
+   "own.jsonl": []
+  }
+ }
+}

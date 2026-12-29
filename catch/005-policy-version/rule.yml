@@ -1,0 +1,30 @@
+title: A policy was opened with a version
+id: 46ef80cc-677f-5efa-9048-4ddb86f67409
+status: experimental
+description: Every right in a new version, in any spelling, or an old version that was switched on. The second event does not say what is inside.
+references:
+- https://docs.aws.amazon.com/IAM/latest/APIReference/API_CreatePolicyVersion.html
+author: No, Wait.
+date: '2026-12-29'
+logsource:
+  product: aws
+  service: cloudtrail
+detection:
+  open:
+    eventSource: iam.amazonaws.com
+    eventName: CreatePolicyVersion
+    requestParameters.policyDocument|re: '"Action"\s*:\s*(\[[^\]]*)?"\*"'
+  allows:
+    requestParameters.policyDocument|contains: '"Allow"'
+  switched:
+    eventSource: iam.amazonaws.com
+    eventName: SetDefaultPolicyVersion
+  refused:
+    errorCode|exists: true
+  condition: ((open and allows) or switched) and not refused
+falsepositives:
+- An administrator who goes back to an older version after a mistake.
+level: high
+tags:
+- attack.privilege-escalation
+- attack.t1098.003

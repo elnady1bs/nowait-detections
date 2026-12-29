@@ -1,0 +1,153 @@
+{
+ "no": 11,
+ "slug": "phone-kept-asking",
+ "title": "The Phone That Kept Asking",
+ "technique": [
+  "T1621"
+ ],
+ "review": "2027-06-29",
+ "log": "windows",
+ "rules": [
+  [
+   "v1",
+   "history/v1.yml",
+   "the word declined"
+  ],
+  [
+   "v2",
+   "history/v2.yml",
+   "a storm, then any success"
+  ],
+  [
+   "v3",
+   "rule.yml",
+   "a storm, then one approval"
+  ]
+ ],
+ "hunt": {
+  "question": "Who refused five or more pushes in ten minutes, and did one of them end with yes?",
+  "how": [
+   "Count the failed pushes for each user in windows of ten minutes. catch/windows.py does it for an Okta export.",
+   "Mark the windows where the last push was approved. Call these people today.",
+   "The other windows are not harmless. Somebody has these passwords."
+  ],
+  "normal": "One failed push, then a good one.",
+  "strange": "Seven failures in a minute. An approval at the end. The login comes from one network and the phone is in another."
+ },
+ "triage": [
+  "Call the person. Did you press yes, and did you try to sign in?",
+  "From which address did the login come, and from which address did the phone answer?",
+  "What did the session do after the approval?",
+  "End all sessions and change the password. The password is known, or there would be no push.",
+  "Look for a new device or a new factor on this account."
+ ],
+ "source": {
+  "need": "The system log of your identity provider: Okta, Entra or another one.",
+  "on": "Number matching. The person has to type a number, so a tired yes is not enough.",
+  "trap": "Okta wrote INVALID_CREDENTIALS for these failed pushes. In our Entra recording the text says that the user declined. One word does not work for both.",
+  "cost": "Small. These logs belong in every SIEM.",
+  "check": "Decline one push of your own and look at how your provider writes it."
+ },
+ "safe": [
+  "Use your own test account, and tell the help desk.",
+  "Start six logins and decline each push.",
+  "Approve the seventh.",
+  "Wait for the alert, and write down the minutes. Then sign out."
+ ],
+ "noise": [
+  {
+   "what": "A person whose app is broken",
+   "do": "Usually there is no approval at the end. Help the person."
+  },
+  {
+   "what": "A script with an old password",
+   "do": "It fails before the push, so it is not counted."
+  }
+ ],
+ "evades": [
+  {
+   "what": "He asks once a day",
+   "why": "One push never makes five.",
+   "next": "A count for a week."
+  },
+  {
+   "what": "He calls and says that he is the help desk",
+   "why": "The person approves the first push.",
+   "next": "A new network together with a new device, after one push."
+  },
+  {
+   "what": "The person says no every time",
+   "why": "No approval, so this rule is silent. The password is still known.",
+   "next": "A second rule with a lower level: a storm without an end.",
+   "seen": "windows.jsonl",
+   "ids": "he said no every time"
+  }
+ ],
+ "card": [
+  [
+   "Decline one push",
+   "You know which words your provider writes"
+  ],
+  [
+   "Decline six and approve one",
+   "An alert with the name"
+  ],
+  [
+   "Decline six and approve none",
+   "A report, not a call at night"
+  ],
+  [
+   "Type a password again and again",
+   "Silence"
+  ],
+  [
+   "Ask the help desk what they would say",
+   "They end the sessions, and then they ask"
+  ]
+ ],
+ "evidence": {
+  "label": "Public dataset",
+  "source": "splunk/attack_data, T1621: okta_multiple_failed_mfa_pushes, okta_multiple_failed_mfa_requests and azure_ad_multiple_denied_mfa_requests",
+  "url": "https://github.com/splunk/attack_data/tree/5950536c6392deaf5332da997ce41c48f4ac4e05/datasets/attack_techniques/T1621/okta_multiple_failed_mfa_pushes",
+  "licence": "Apache 2.0",
+  "commit": "5950536c6392deaf5332da997ce41c48f4ac4e05",
+  "changes": "We counted the Okta events in windows of ten minutes, with catch/windows.py. The single answers are in answers.jsonl. Names and addresses are replaced.",
+  "files": [
+   {
+    "name": "windows.jsonl",
+    "sha256": "e13aecd2657c23ab6934521168bd74dc6759d88ad8e72b0f8a770be1e41f3d00",
+    "lines": 4
+   },
+   {
+    "name": "answers.jsonl",
+    "sha256": "784e9cb32fab67e68fa6a0fceb17548fd0f5c7fa65f2073ad793f87bced0a857",
+    "lines": 19
+   }
+  ]
+ },
+ "folder": "catch/011-phone-kept-asking",
+ "hand": [
+  "elastic",
+  "sentinel",
+  "splunk"
+ ],
+ "results": {
+  "v1": {
+   "windows.jsonl": [],
+   "answers.jsonl": []
+  },
+  "v2": {
+   "windows.jsonl": [
+    "u2",
+    "u4"
+   ],
+   "answers.jsonl": []
+  },
+  "v3": {
+   "windows.jsonl": [
+    "u2"
+   ],
+   "answers.jsonl": []
+  }
+ }
+}

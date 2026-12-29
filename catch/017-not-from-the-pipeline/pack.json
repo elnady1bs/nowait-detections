@@ -1,0 +1,160 @@
+{
+ "no": 17,
+ "slug": "not-from-the-pipeline",
+ "title": "The Function Nobody Deployed From the Pipeline",
+ "technique": [
+  "T1525"
+ ],
+ "review": "2027-06-29",
+ "log": "cloudtrail",
+ "rules": [
+  [
+   "v1",
+   "history/v1.yml",
+   "the name from the documentation"
+  ],
+  [
+   "v2",
+   "history/v2.yml",
+   "the start of the name"
+  ],
+  [
+   "v3",
+   "rule.yml",
+   "and not the pipeline"
+  ]
+ ],
+ "hunt": {
+  "question": "Who changed the code of a function in the last 90 days without the pipeline?",
+  "how": [
+   "Take every event that starts with UpdateFunctionCode.",
+   "Take away the role of the pipeline. What is left should be short.",
+   "For each line, compare the code that runs now with the code in the repository."
+  ],
+  "normal": "Only the role of the pipeline. An emergency fix once in a few months.",
+  "strange": "A person at night. A role that belongs to support. A function that has strong rights."
+ },
+ "triage": [
+  "Which rights does the function have? The new code has them too.",
+  "Who changed it, and from which address?",
+  "What is different between the running code and the repository?",
+  "Did the function run after the change, and what did it call?",
+  "Deploy the last good version from the pipeline. Keep the bad package as evidence."
+ ],
+ "source": {
+  "need": "CloudTrail management events. They are recorded without any setup, and you can search 90 days in Event history.",
+  "on": "Code signing for functions, if you want a wall and not only a bell.",
+  "trap": "The API is called UpdateFunctionCode. The log writes UpdateFunctionCode20150331v2. AWS documents this, and few people read it.",
+  "cost": "The first copy of management events in a trail costs nothing at AWS. Storage and your SIEM cost money.",
+  "check": "Deploy a test function and look at the name of the event."
+ },
+ "safe": [
+  "Make a test function with no rights.",
+  "Change its code by hand, from your own user.",
+  "Wait for the alert, and write down the minutes.",
+  "Delete the function."
+ ],
+ "noise": [
+  {
+   "what": "An emergency fix by hand",
+   "do": "Keep the alert. The answer is a ticket and a new run of the pipeline."
+  },
+  {
+   "what": "A second pipeline of another team",
+   "do": "Allow its role by name, not every role with deploy in it."
+  }
+ ],
+ "evades": [
+  {
+   "what": "He adds a layer and leaves the code alone",
+   "why": "That is UpdateFunctionConfiguration.",
+   "next": "The same rule for this event, when layers are in the request.",
+   "seen": "own.jsonl",
+   "ids": "a layer was added, and the code stayed"
+  },
+  {
+   "what": "He takes the role of the pipeline",
+   "why": "The caller is then right.",
+   "next": "Case 51: the trust of this role. And a join with the runs of the pipeline.",
+   "seen": "own.jsonl",
+   "ids": "the pipeline changed the code"
+  },
+  {
+   "what": "He changes the image that the function starts from",
+   "why": "The function does not change.",
+   "next": "Case 45: a tag that moves."
+  }
+ ],
+ "card": [
+  [
+   "Search for UpdateFunctionCode, the exact name",
+   "Nothing. Now you know why"
+  ],
+  [
+   "Change the test function by hand",
+   "An alert with your name"
+  ],
+  [
+   "Let the pipeline deploy",
+   "Silence"
+  ],
+  [
+   "Ask which roles can change code",
+   "A list that is longer than you want"
+  ],
+  [
+   "Compare one function with its repository",
+   "You can do it in ten minutes"
+  ]
+ ],
+ "evidence": {
+  "label": "Public dataset",
+  "source": "splunk/attack_data, T1204: aws_updatelambdafunctioncode",
+  "url": "https://github.com/splunk/attack_data/tree/5950536c6392deaf5332da997ce41c48f4ac4e05/datasets/attack_techniques/T1204/aws_updatelambdafunctioncode",
+  "licence": "Apache 2.0",
+  "commit": "5950536c6392deaf5332da997ce41c48f4ac4e05",
+  "changes": "We removed copies of the same event and kept the fields that the rules read. Names of people, addresses and account numbers are replaced. Four lines in own.jsonl are written by us, to show what the recording does not have.",
+  "files": [
+   {
+    "name": "cloudtrail.jsonl",
+    "sha256": "c113739ea727111683eac39859c069021d0161db1cb9e443d1138cb519c4c98b",
+    "lines": 2
+   },
+   {
+    "name": "own.jsonl",
+    "sha256": "053e4a30d1db4596250a623f0bc3fdf194dc206208eea05a0bc715b4435d3aaf",
+    "lines": 4
+   }
+  ]
+ },
+ "folder": "catch/017-not-from-the-pipeline",
+ "hand": [
+  "sentinel"
+ ],
+ "results": {
+  "v1": {
+   "cloudtrail.jsonl": [],
+   "own.jsonl": []
+  },
+  "v2": {
+   "cloudtrail.jsonl": [
+    "l1",
+    "l2"
+   ],
+   "own.jsonl": [
+    "o1",
+    "o2",
+    "o4"
+   ]
+  },
+  "v3": {
+   "cloudtrail.jsonl": [
+    "l1",
+    "l2"
+   ],
+   "own.jsonl": [
+    "o2"
+   ]
+  }
+ }
+}

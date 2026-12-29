@@ -1,0 +1,190 @@
+{
+ "no": 2,
+ "slug": "no-second-lock",
+ "title": "The Console Door With No Second Lock",
+ "technique": [
+  "T1078.004"
+ ],
+ "review": "2027-06-29",
+ "log": "cloudtrail",
+ "rules": [
+  [
+   "v1",
+   "history/v1.yml",
+   "every sign-in without MFA"
+  ],
+  [
+   "v2",
+   "history/v2.yml",
+   "a user, and it worked"
+  ],
+  [
+   "v3",
+   "rule.yml",
+   "a user or root, and it worked"
+  ]
+ ],
+ "hunt": {
+  "question": "Who came into the cloud console in the last 90 days with only a password?",
+  "how": [
+   "Take every ConsoleLogin that worked and says MFAUsed No.",
+   "Put the roles in a second list. Their MFA is in the log of your identity provider, not here.",
+   "For each user and for root, ask why there is no second lock, and add it today."
+  ],
+  "normal": "No user and no root in the first list. Many roles in the second one, if you use single sign-on.",
+  "strange": "Root in the first list. A user who came in from a new network. A user who failed several times before."
+ },
+ "triage": [
+  "Was it root, a user or a role? A role is a question for the identity provider.",
+  "From which address and which program, and did this person use them before?",
+  "Were there failures in the hour before?",
+  "What did the session do next? Look for new keys, new users and new MFA devices.",
+  "End the session and change the password. Then add MFA before the person works again."
+ ],
+ "source": {
+  "need": "CloudTrail management events. They are recorded without any setup, and you can search 90 days in Event history.",
+  "on": "Nothing. Sign-in events are there. Send them to your SIEM.",
+  "trap": "The region of the event depends on the kind of user and on the address of the login page. Search in all regions.",
+  "cost": "The first copy of management events in a trail costs nothing at AWS. Storage and your SIEM cost money.",
+  "check": "Sign in with a test user, wait 15 minutes, and search for it in every region."
+ },
+ "safe": [
+  "Make a test user with a password, no MFA and no rights.",
+  "Sign in once and sign out.",
+  "Wait for the alert, and write down the minutes.",
+  "Delete the user."
+ ],
+ "noise": [
+  {
+   "what": "Single sign-on: every person arrives as a role, and AWS writes MFAUsed No",
+   "do": "Leave roles out here. Check MFA in the log of the identity provider."
+  },
+  {
+   "what": "A user for emergencies",
+   "do": "Give it a hardware key. If you cannot, alert each time and call the owner."
+  }
+ ],
+ "evades": [
+  {
+   "what": "He comes through single sign-on",
+   "why": "The rule leaves roles out.",
+   "next": "The sign-in log of the identity provider, with the same question.",
+   "seen": "sign-ins.jsonl",
+   "ids": "a role came in, MFA was somewhere else"
+  },
+  {
+   "what": "He guesses and fails",
+   "why": "Only logins that worked are in the rule.",
+   "next": "A count of failures for each address.",
+   "seen": "sign-ins.jsonl",
+   "ids": "refused, without MFA"
+  },
+  {
+   "what": "He has an access key and not a password",
+   "why": "No console, no ConsoleLogin.",
+   "next": "Case 1, and a list of old keys."
+  }
+ ],
+ "card": [
+  [
+   "List all sign-ins without MFA",
+   "Two lists: people and roles"
+  ],
+  [
+   "Sign in with the test user",
+   "An alert with the name and the address"
+  ],
+  [
+   "Sign in through single sign-on",
+   "No alert here, and a record at the identity provider"
+  ],
+  [
+   "Type a wrong password",
+   "No alert, and you know why"
+  ],
+  [
+   "Try to add MFA for the test user",
+   "The person on call can do it alone"
+  ]
+ ],
+ "evidence": {
+  "label": "Public dataset",
+  "source": "splunk/attack_data, T1078, T1078.004, T1110.003, T1586.003 and T1621: six files with console sign-ins",
+  "url": "https://github.com/splunk/attack_data/tree/5950536c6392deaf5332da997ce41c48f4ac4e05/datasets/attack_techniques/T1078/aws_createloginprofile",
+  "licence": "Apache 2.0",
+  "commit": "5950536c6392deaf5332da997ce41c48f4ac4e05",
+  "changes": "We removed copies of the same event and kept the fields that the rules read. Names of people, addresses and account numbers are replaced. We left out sign-ins where AWS hides the name.",
+  "files": [
+   {
+    "name": "sign-ins.jsonl",
+    "sha256": "2deb8b79342ad0909a9c0ba438aa57dde3e6af5e380a53188e8139d9cadc1a46",
+    "lines": 42
+   }
+  ]
+ },
+ "folder": "catch/002-no-second-lock",
+ "hand": [
+  "sentinel"
+ ],
+ "results": {
+  "v1": {
+   "sign-ins.jsonl": [
+    "s1",
+    "s2",
+    "s3",
+    "s4",
+    "s5",
+    "s6",
+    "s7",
+    "s8",
+    "s9",
+    "s10",
+    "s11",
+    "s12",
+    "s13",
+    "s14",
+    "s15",
+    "s16",
+    "s17",
+    "s18",
+    "s19",
+    "s20",
+    "s21",
+    "s22",
+    "s23",
+    "s24",
+    "s25",
+    "s26",
+    "s27",
+    "s28",
+    "s29",
+    "s30",
+    "s31",
+    "s32",
+    "s33",
+    "s37",
+    "s38",
+    "s39",
+    "s40",
+    "s41",
+    "s42"
+   ]
+  },
+  "v2": {
+   "sign-ins.jsonl": [
+    "s23",
+    "s25"
+   ]
+  },
+  "v3": {
+   "sign-ins.jsonl": [
+    "s23",
+    "s25",
+    "s37",
+    "s40",
+    "s41",
+    "s42"
+   ]
+  }
+ }
+}

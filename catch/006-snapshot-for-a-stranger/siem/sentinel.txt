@@ -1,0 +1,7 @@
+// Written by hand. The converter reads a field with dots as a text. Not run in Sentinel.
+AWSCloudTrail
+| where EventSource == "ec2.amazonaws.com" and EventName == "ModifySnapshotAttribute" and isempty(ErrorCode)
+| mv-expand Who = parse_json(RequestParameters).createVolumePermission.add.items
+| extend Account = tostring(Who.userId), Everybody = tostring(Who.group) == "all"
+| where Everybody or (isnotempty(Account) and Account != RecipientAccountId)
+| project TimeGenerated, UserIdentityUserName, SessionIssuerUserName, SourceIpAddress, Account, Everybody, RequestParameters

@@ -1,0 +1,23 @@
+title: Root signed in to the console
+id: 4a945366-78c9-5092-a06e-7bf6bc62a220
+status: experimental
+description: The door only. What root does after the door is not in it.
+references:
+- https://docs.aws.amazon.com/securityhub/latest/userguide/cloudwatch-controls.html
+author: No, Wait.
+date: '2026-12-29'
+logsource:
+  product: aws
+  service: cloudtrail
+detection:
+  root:
+    eventSource: signin.amazonaws.com
+    eventName: ConsoleLogin
+    userIdentity.type: Root
+  condition: root
+falsepositives:
+- A task that only root can do. Plan it, and write it down before.
+level: high
+tags:
+- attack.initial-access
+- attack.t1078.004

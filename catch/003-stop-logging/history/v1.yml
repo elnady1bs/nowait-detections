@@ -1,0 +1,22 @@
+title: StopLogging was called
+id: 2de0e46c-d6cd-5071-862b-fc27633b23f5
+status: experimental
+description: One call out of many that end in silence.
+references:
+- https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-delete-trails-console.html
+author: No, Wait.
+date: '2026-12-29'
+logsource:
+  product: aws
+  service: cloudtrail
+detection:
+  stop:
+    eventSource: cloudtrail.amazonaws.com
+    eventName: StopLogging
+  condition: stop
+falsepositives:
+- A trail that is replaced on purpose, with a change ticket.
+level: high
+tags:
+- attack.defense-impairment
+- attack.t1685.002

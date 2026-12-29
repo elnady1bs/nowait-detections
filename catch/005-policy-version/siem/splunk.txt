@@ -1,0 +1,4 @@
+*
+| rex field=requestParameters.policyDocument "(?<policyDocumentMatch>\"Action\"\\s*:\\s*(\\[[^\\]]*)?\"\\*\")"
+| eval policyDocumentCondition=if(isnotnull(policyDocumentMatch), "true", "false")
+| search ((eventSource="iam.amazonaws.com" eventName="CreatePolicyVersion" policyDocumentCondition="true" requestParameters.policyDocument="*\"Allow\"*") OR (eventSource="iam.amazonaws.com" eventName="SetDefaultPolicyVersion")) NOT errorCode=*

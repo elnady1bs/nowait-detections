@@ -1,0 +1,1 @@
+Not available. The rule needs a regular expression with \s, and Lucene does not know it. Use ES|QL with RLIKE and the field names of your own integration.

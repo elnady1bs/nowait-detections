@@ -1,0 +1,5 @@
+`comment("Written by hand. The rule reads rows that catch/windows.py makes. Not run in Splunk.")`
+sourcetype="aws:cloudtrail" userIdentity.accessKeyId=*
+| bin _time span=10m
+| stats count AS calls dc(eventName) AS different_calls dc(eventSource) AS services dc(awsRegion) AS regions count(errorCode) AS refused BY _time userIdentity.accessKeyId
+| where different_calls>=6 AND services>=3

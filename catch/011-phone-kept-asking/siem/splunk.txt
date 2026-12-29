@@ -1,0 +1,5 @@
+`comment("Written by hand. The rule reads rows that catch/windows.py makes. This one is for Okta. Not run in Splunk.")`
+eventType="user.authentication.auth_via_mfa" debugContext.debugData.factor="OKTA_VERIFY_PUSH"
+| bin _time AS window span=10m
+| stats count(eval('outcome.result'="FAILURE")) AS failed latest(outcome.result) AS last BY window actor.alternateId
+| where failed>=5 AND last="SUCCESS"

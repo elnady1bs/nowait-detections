@@ -1,0 +1,6 @@
+// Written by hand in ES|QL, because the rule reads rows that catch/windows.py makes. Not run in Elastic.
+FROM logs-aws.cloudtrail-*
+| WHERE aws.cloudtrail.user_identity.access_key_id IS NOT NULL
+| EVAL window = DATE_TRUNC(10 minutes, @timestamp)
+| STATS calls = COUNT(*), different_calls = COUNT_DISTINCT(event.action), services = COUNT_DISTINCT(event.provider) BY window, aws.cloudtrail.user_identity.access_key_id
+| WHERE different_calls >= 6 AND services >= 3

@@ -1,0 +1,8 @@
+// Written by hand. The converter reads a field with dots as a text. Not run in Sentinel.
+AWSCloudTrail
+| extend R = parse_json(RequestParameters)
+| where isempty(ErrorCode)
+| where (EventSource == "cloudtrail.amazonaws.com" and (EventName in ("StopLogging", "DeleteTrail", "PutEventSelectors")
+        or (EventName == "UpdateTrail" and (tostring(R.isMultiRegionTrail) =~ "false" or tostring(R.includeGlobalServiceEvents) =~ "false"))))
+    or (EventSource == "s3.amazonaws.com" and EventName in ("DeleteBucket", "PutBucketLifecycle") and tostring(R.bucketName) contains "cloudtrail")
+| project TimeGenerated, UserIdentityType, UserIdentityUserName, SessionIssuerUserName, SourceIpAddress, EventName, RequestParameters

@@ -1,0 +1,22 @@
+title: The secrets of an app were changed
+id: 23f85a27-8384-5a23-84ae-fa0a1a5bdc13
+status: experimental
+description: The start of the name. It does not know trusts, and it does not know the other log.
+references:
+- https://learn.microsoft.com/entra/identity/monitoring-health/reference-audit-activities
+author: No, Wait.
+date: '2026-12-29'
+logsource:
+  product: azure
+  service: auditlogs
+detection:
+  made:
+    operationName|startswith: Update application
+    properties.targetResources.modifiedProperties.displayName: KeyDescription
+  condition: made
+falsepositives:
+- A planned change of a secret before it ends. Ask the owner of the app.
+level: medium
+tags:
+- attack.persistence
+- attack.t1098.001

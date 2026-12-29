@@ -1,0 +1,153 @@
+{
+ "no": 10,
+ "slug": "second-password",
+ "title": "The App That Got a Second Password",
+ "technique": [
+  "T1098.001"
+ ],
+ "review": "2027-06-29",
+ "log": "entra",
+ "rules": [
+  [
+   "v1",
+   "history/v1.yml",
+   "the name, as we write it"
+  ],
+  [
+   "v2",
+   "history/v2.yml",
+   "the start of the name"
+  ],
+  [
+   "v3",
+   "rule.yml",
+   "what changed, in two logs"
+  ]
+ ],
+ "hunt": {
+  "question": "Which apps got a new secret, certificate or trust in the last 90 days, and who added it?",
+  "how": [
+   "Take every change where KeyDescription or FederatedIdentityCredentials is in the list of changed properties.",
+   "Compare the old value with the new one. Two secrets where there was one: who uses the second?",
+   "Sort the apps by their rights. Start with those that can read all mail or change the directory."
+  ],
+  "normal": "The same few owners, some days before a secret ends.",
+  "strange": "A second secret while the first is still good for months. A trust for a repository that is not yours. An owner who never did it."
+ },
+ "triage": [
+  "Which rights does the app have? That is the size of the problem.",
+  "Who added it, from which address, and is this person an owner?",
+  "Did the app sign in after that? Look into the sign-in log for service principals.",
+  "Is it a secret or a trust? A trust has no secret that you could change.",
+  "Remove the new credential. Then check the other apps of the same owner."
+ ],
+ "source": {
+  "need": "The audit log of Entra, or the unified audit log of Microsoft 365. Both have the change.",
+  "on": "Send the audit log and the sign-in log for service principals to your SIEM. The second one is a separate category.",
+  "trap": "The name of the operation has a long dash and a space at its end. A search that you type by hand finds nothing.",
+  "cost": "Audit logs are small. The sign-in log for service principals is large.",
+  "check": "Add a secret to a test app and search by the name of the app."
+ },
+ "safe": [
+  "Make a test app with no rights at all.",
+  "Add a secret that ends tomorrow.",
+  "Wait for the alert, and write down the minutes.",
+  "Delete the app."
+ ],
+ "noise": [
+  {
+   "what": "A secret is replaced before it ends",
+   "do": "Compare the dates. Allow the pipeline that does it."
+  },
+  {
+   "what": "A team moves from secrets to trusts",
+   "do": "A good change. Check that the repository is yours."
+  }
+ ],
+ "evades": [
+  {
+   "what": "He changes only the name of the app",
+   "why": "No way to sign in was added.",
+   "next": "Nothing. This is our test for silence.",
+   "seen": "entra.jsonl",
+   "ids": "a new name"
+  },
+  {
+   "what": "He makes a new app and gives it rights",
+   "why": "No old app was touched.",
+   "next": "An alert on consent and on new rights for apps."
+  },
+  {
+   "what": "He uses the secret that is already there",
+   "why": "Nothing changes.",
+   "next": "The sign-in log: a new address for an app that always came from one place."
+  }
+ ],
+ "card": [
+  [
+   "List the apps with two secrets",
+   "A reason for each one"
+  ],
+  [
+   "Add a secret to the test app",
+   "An alert with the name of the app"
+  ],
+  [
+   "Add a trust",
+   "The same alert"
+  ],
+  [
+   "Rename the app",
+   "Silence"
+  ],
+  [
+   "Ask for the sign-ins of the app",
+   "The log is on, or you know that it is off"
+  ]
+ ],
+ "evidence": {
+  "label": "Public dataset",
+  "source": "splunk/attack_data, T1098.001: azure_ad_service_principal_credentials, azure_ad_federated_identity_credential and o365_service_principal_credentials",
+  "url": "https://github.com/splunk/attack_data/tree/5950536c6392deaf5332da997ce41c48f4ac4e05/datasets/attack_techniques/T1098.001",
+  "licence": "Apache 2.0",
+  "commit": "5950536c6392deaf5332da997ce41c48f4ac4e05",
+  "changes": "We kept the fields that the rules read. Names of people, addresses and ids are replaced.",
+  "files": [
+   {
+    "name": "entra.jsonl",
+    "sha256": "55c7701191737ef74f56a5b7750edbf9e5dfd8e4fb5ba7c52c6ec8bab274ef4e",
+    "lines": 3
+   },
+   {
+    "name": "m365.jsonl",
+    "sha256": "c7c2bca119c97c0c2b46c048bd87b3c34c63a4b80d1708ec0106772ba172ae2c",
+    "lines": 3
+   }
+  ]
+ },
+ "folder": "catch/010-second-password",
+ "hand": [
+  "sentinel"
+ ],
+ "results": {
+  "v1": {
+   "entra.jsonl": [],
+   "m365.jsonl": []
+  },
+  "v2": {
+   "entra.jsonl": [
+    "e1"
+   ],
+   "m365.jsonl": []
+  },
+  "v3": {
+   "entra.jsonl": [
+    "e1",
+    "e3"
+   ],
+   "m365.jsonl": [
+    "m2"
+   ]
+  }
+ }
+}

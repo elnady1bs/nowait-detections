@@ -1,0 +1,40 @@
+title: The audit trail was stopped, cut or emptied
+id: f7db8fd4-17c7-5e9e-b948-2a6c7562bdac
+status: experimental
+description: The trail itself, what it records, and the bucket that keeps it. Put the name of your own log bucket into the rule.
+references:
+- https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-delete-trails-console.html
+author: No, Wait.
+date: '2026-12-29'
+logsource:
+  product: aws
+  service: cloudtrail
+detection:
+  stop:
+    eventSource: cloudtrail.amazonaws.com
+    eventName:
+    - StopLogging
+    - DeleteTrail
+    - PutEventSelectors
+  smaller:
+  - eventSource: cloudtrail.amazonaws.com
+    eventName: UpdateTrail
+    requestParameters.isMultiRegionTrail: false
+  - eventSource: cloudtrail.amazonaws.com
+    eventName: UpdateTrail
+    requestParameters.includeGlobalServiceEvents: false
+  bucket:
+    eventSource: s3.amazonaws.com
+    eventName:
+    - DeleteBucket
+    - PutBucketLifecycle
+    requestParameters.bucketName|contains: cloudtrail
+  refused:
+    errorCode|exists: true
+  condition: (stop or smaller or bucket) and not refused
+falsepositives:
+- A trail that is replaced on purpose, with a change ticket.
+level: high
+tags:
+- attack.defense-impairment
+- attack.t1685.002

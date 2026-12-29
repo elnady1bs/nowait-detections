@@ -1,0 +1,7 @@
+// Written by hand. The converter reads a field with dots as a text. Not run in Sentinel.
+AWSCloudTrail
+| where EventSource == "iam.amazonaws.com" and isempty(ErrorCode)
+| extend Doc = tostring(parse_json(RequestParameters).policyDocument)
+| where EventName == "SetDefaultPolicyVersion"
+    or (EventName == "CreatePolicyVersion" and Doc has "Allow" and Doc matches regex @'"Action"\s*:\s*(\[[^\]]*)?"\*"')
+| project TimeGenerated, UserIdentityType, UserIdentityUserName, SessionIssuerUserName, SourceIpAddress, EventName, RequestParameters

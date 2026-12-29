@@ -1,0 +1,4 @@
+// Written by hand. The converter reads a field with dots as a text. Not run in Sentinel.
+AWSCloudTrail
+| where UserIdentityType == "Root" and isempty(UserIdentityInvokedBy) and EventTypeName != "AwsServiceEvent"
+| project TimeGenerated, EventName, EventSource, SourceIpAddress, UserAgent, AWSRegion

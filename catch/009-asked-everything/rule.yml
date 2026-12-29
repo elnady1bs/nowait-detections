@@ -1,0 +1,22 @@
+title: One key asked many different things
+id: 91302252-ac9a-5774-a2f5-84b351105a1c
+status: experimental
+description: Six or more different calls, at three or more services, by one key in ten minutes. The rows are made by catch/windows.py.
+references:
+- https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-event-reference-user-identity.html
+author: No, Wait.
+date: '2026-12-29'
+logsource:
+  product: nowait
+  service: windows
+detection:
+  wide:
+    different_calls|gte: 6
+    services|gte: 3
+  condition: wide
+falsepositives:
+- A scanner that your own team runs. Allow its key and its address.
+level: medium
+tags:
+- attack.discovery
+- attack.t1580
