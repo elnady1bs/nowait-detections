@@ -1,0 +1,1 @@
+{"id":"o1","what":"the web pod asked, over IPv6","event":{"time":"2026-12-29T17:40:00Z","source":"fd00:10:244::7","namespace":"shop","workload":"web","host_network":false,"destination":"fd00:ec2::254","port":80,"protocol":"tcp","packets":6,"answered":true}}

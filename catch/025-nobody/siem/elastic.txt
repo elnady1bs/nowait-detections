@@ -1,0 +1,1 @@
+user.username:system\:anonymous AND (NOT responseStatus.code:>=400) AND (NOT (requestURI:(\/livez* OR \/readyz* OR \/healthz* OR \/version*))) AND (NOT (objectRef.namespace:kube\-public AND objectRef.name:cluster\-info))

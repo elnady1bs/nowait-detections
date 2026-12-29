@@ -1,0 +1,31 @@
+title: An admission webhook was removed or changed
+id: 60b4900c-a8ee-5f1a-9de6-0c84951d9fbb
+status: experimental
+description: The tool that renews certificates changes it, too. A guard that does not answer is no change.
+references:
+- https://kubernetes.io/docs/reference/access-authn-authz/extensible-admission-controllers/
+author: No, Wait.
+date: '2026-12-29'
+logsource:
+  product: kubernetes
+  service: audit
+detection:
+  change:
+    objectRef.apiGroup: admissionregistration.k8s.io
+    objectRef.resource:
+    - validatingwebhookconfigurations
+    - mutatingwebhookconfigurations
+    - validatingadmissionpolicies
+    - validatingadmissionpolicybindings
+    verb:
+    - delete
+    - deletecollection
+    - patch
+    - update
+  condition: change
+falsepositives:
+- A planned update of the guard. It has a ticket, and it lasts minutes.
+level: high
+tags:
+- attack.defense-impairment
+- attack.t1685

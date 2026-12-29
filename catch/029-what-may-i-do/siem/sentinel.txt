@@ -1,0 +1,6 @@
+// Written by hand, because the rule reads rows that catch/windows.py makes. Not run in Sentinel.
+AKSAudit
+| where tostring(User.username) startswith "system:serviceaccount:"
+| extend What = tostring(ObjectRef.resource)
+| summarize Questions = countif(What in ("selfsubjectrulesreviews", "selfsubjectaccessreviews")), Lists = dcountif(What, Verb == "list"), Refused = countif(toint(ResponseStatus.code) == 403) by Who = tostring(User.username), bin(TimeGenerated, 10m)
+| where Questions >= 1 and Lists >= 4

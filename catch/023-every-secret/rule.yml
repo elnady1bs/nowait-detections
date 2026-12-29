@@ -1,0 +1,30 @@
+title: Somebody read the secrets of the whole cluster
+id: ec6c3119-7a98-5fdb-a832-fa9f728ced79
+status: experimental
+description: A list or a watch without a namespace, by an account that is not on your list. Put your own controllers into the rule.
+references:
+- https://kubernetes.io/docs/concepts/security/rbac-good-practices/
+author: No, Wait.
+date: '2026-12-29'
+logsource:
+  product: kubernetes
+  service: audit
+detection:
+  all:
+    objectRef.resource: secrets
+    verb:
+    - list
+    - watch
+    objectRef.namespace: null
+  known:
+    user.username:
+    - system:serviceaccount:ingress:ingress-controller
+  refused:
+    responseStatus.code|gte: 400
+  condition: all and not known and not refused
+falsepositives:
+- A new controller that nobody wrote into the list. Its first start looks the same.
+level: high
+tags:
+- attack.credential-access
+- attack.t1552.007

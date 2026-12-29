@@ -1,0 +1,1 @@
+Not available. The names of the two fields have dots and a slash in them, and it depends on your pipeline how they are stored. Look for credential-id and pod-name in one event, and then compare the source address with the ranges of your pods and nodes.

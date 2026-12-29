@@ -1,0 +1,1 @@
+((objectRef.apiGroup:rbac.authorization.k8s.io AND (verb:(create OR update OR patch)) AND responseObject.roleRef.name:cluster\-admin) OR (objectRef.apiGroup:rbac.authorization.k8s.io AND (verb:(create OR update OR patch)) AND responseObject.rules.resources:/(\*)/ AND responseObject.rules.verbs:/(\*)/)) AND (NOT responseStatus.code:>=400)

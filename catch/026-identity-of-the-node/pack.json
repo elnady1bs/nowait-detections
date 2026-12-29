@@ -1,0 +1,162 @@
+{
+ "no": 26,
+ "slug": "identity-of-the-node",
+ "title": "The Pod That Asked for the Node's Identity",
+ "technique": [
+  "T1552.005"
+ ],
+ "review": "2027-06-29",
+ "log": "flows",
+ "rules": [
+  [
+   "v1",
+   "history/v1.yml",
+   "the metadata address"
+  ],
+  [
+   "v2",
+   "history/v2.yml",
+   "and not a node"
+  ],
+  [
+   "v3",
+   "rule.yml",
+   "both addresses, and not a known driver"
+  ]
+ ],
+ "hunt": {
+  "question": "Which pods talk to the metadata service of the cloud, and which of them have to?",
+  "how": [
+   "Take the flows from your network plugin or your sensor. The flow log of the cloud does not have them.",
+   "Keep the destinations 169.254.169.254 and fd00:ec2::254, or the ones of your cloud.",
+   "Take away the agents on the network of the node. Each name that is left needs a reason."
+  ],
+  "normal": "A storage driver and an agent or two.",
+  "strange": "A web pod. A pod that tries and gets no answer. A second address over IPv6."
+ },
+ "triage": [
+  "Which workload was it, and did it get an answer?",
+  "What may the role of the node do? That is what he got.",
+  "Was the role used from another address? See case 8.",
+  "Which other pods run the same image?",
+  "Block the address for pods, and give the pod its own small role."
+ ],
+ "source": {
+  "need": "Flows with the name of the pod: from the network plugin or from a sensor on the node.",
+  "on": "A hop limit of 1 for the metadata service, or a network policy. Then most pods get no answer.",
+  "trap": "AWS writes that VPC flow logs do not record traffic to 169.254.169.254. An empty search there means nothing.",
+  "cost": "Flows are large. Keep only this destination.",
+  "check": "Ask the address from a test pod, and look for the flow."
+ },
+ "safe": [
+  "Take a test cluster on nodes without rights.",
+  "Start a pod that opens a connection to the metadata address and closes it.",
+  "Wait for the alert with the name of the pod.",
+  "Do it with the network policy on. The alert has to come, too."
+ ],
+ "noise": [
+  {
+   "what": "A storage driver that has to know its node",
+   "do": "Allow it by namespace and name."
+  },
+  {
+   "what": "An agent on the network of the node",
+   "do": "The rule leaves it out. Keep the list of such agents short."
+  }
+ ],
+ "evades": [
+  {
+   "what": "He starts a pod on the network of the node",
+   "why": "It looks like the node.",
+   "next": "Case 22: the pod that asks for the host.",
+   "seen": "flows.jsonl",
+   "ids": "an agent that uses the network of the node"
+  },
+  {
+   "what": "He takes the name of the storage driver",
+   "why": "The name is allowed.",
+   "next": "Who may create pods in kube-system.",
+   "seen": "flows.jsonl",
+   "ids": "the storage driver asks which node it is on"
+  },
+  {
+   "what": "He reads the keys of another pod",
+   "why": "No question to the metadata service.",
+   "next": "Case 23, and small rights for each pod."
+  }
+ ],
+ "card": [
+  [
+   "Search your flow log for the address",
+   "Nothing. Now you know why"
+  ],
+  [
+   "Ask from the test pod",
+   "An alert, or a refusal and an alert"
+  ],
+  [
+   "Ask from the node",
+   "Silence"
+  ],
+  [
+   "Set the hop limit to 1",
+   "Find out who complains"
+  ],
+  [
+   "List the rights of the node",
+   "They are more than the node needs"
+  ]
+ ],
+ "evidence": {
+  "label": "Recorded in our lab",
+  "source": "Packets that we counted in an empty network of our own, with a small program in the place of the metadata service",
+  "url": "https://github.com/elnady1bs/nowait-detections/blob/main/catch/record_runtime.py",
+  "licence": "MIT",
+  "commit": "",
+  "changes": "No real metadata service was asked, and no packet left the computer. In the flow without an answer a firewall rule of ours dropped the question, as a network policy does. We did not test a hop limit. The names of the workloads are invented. The line over IPv6 in own.jsonl is written by us, because our kernel has no IPv6.",
+  "files": [
+   {
+    "name": "flows.jsonl",
+    "sha256": "50579a163db7ad22b3ac426eb64ac19d33442a3f6c5135299c027a68ea4b2e2d",
+    "lines": 7
+   },
+   {
+    "name": "own.jsonl",
+    "sha256": "447abbf22a99f68f210da144fe62c7de80a4f5a71b1c0bb6f592fc938314706b",
+    "lines": 1
+   }
+  ]
+ },
+ "folder": "catch/026-identity-of-the-node",
+ "hand": [
+  "sentinel"
+ ],
+ "results": {
+  "v1": {
+   "flows.jsonl": [
+    "f1",
+    "f2",
+    "f3",
+    "f4"
+   ],
+   "own.jsonl": []
+  },
+  "v2": {
+   "flows.jsonl": [
+    "f1",
+    "f2",
+    "f4"
+   ],
+   "own.jsonl": []
+  },
+  "v3": {
+   "flows.jsonl": [
+    "f1",
+    "f2"
+   ],
+   "own.jsonl": [
+    "o1"
+   ]
+  }
+ }
+}

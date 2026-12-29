@@ -1,0 +1,22 @@
+title: One token was used inside and outside
+id: 9a076021-d66d-5f9e-9095-20c217836185
+status: experimental
+description: It waits for both. A token that is used only outside stays quiet.
+references:
+- https://kubernetes.io/docs/reference/access-authn-authz/service-accounts-admin/
+author: No, Wait.
+date: '2026-12-29'
+logsource:
+  product: nowait
+  service: windows
+detection:
+  both:
+    from_pods|gte: 1
+    from_elsewhere|gte: 1
+  condition: both
+falsepositives:
+- A test with the token of a pod on a laptop. It is a bad habit, and worth the call.
+level: high
+tags:
+- attack.lateral-movement
+- attack.t1550.001

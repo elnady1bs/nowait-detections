@@ -1,0 +1,1 @@
+(destination:(169.254.169.254 OR fd00\:ec2\:\:254)) AND (NOT host_network:true) AND (NOT (namespace:kube\-system AND workload:storage\-driver))

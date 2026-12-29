@@ -1,0 +1,6 @@
+*
+| rex field=responseObject.rules.resources "(?<resourcesMatch>^\\*$)"
+| eval resourcesCondition=if(isnotnull(resourcesMatch), "true", "false")
+| rex field=responseObject.rules.verbs "(?<verbsMatch>^\\*$)"
+| eval verbsCondition=if(isnotnull(verbsMatch), "true", "false")
+| search ((objectRef.apiGroup="rbac.authorization.k8s.io" (verb IN ("create", "update", "patch")) responseObject.roleRef.name="cluster-admin") OR (objectRef.apiGroup="rbac.authorization.k8s.io" (verb IN ("create", "update", "patch")) resourcesCondition="true" verbsCondition="true")) NOT responseStatus.code>=400

@@ -1,0 +1,23 @@
+title: A pod asked the metadata service
+id: 887a7e2f-7c93-5149-be7f-77d241ec8d7e
+status: experimental
+description: Pods with their own address only. It knows one of the two addresses of the service.
+references:
+- https://docs.aws.amazon.com/vpc/latest/userguide/flow-logs-limitations.html
+author: No, Wait.
+date: '2026-12-29'
+logsource:
+  product: kubernetes
+  service: flows
+detection:
+  ask:
+    destination: 169.254.169.254
+  node:
+    host_network: true
+  condition: ask and not node
+falsepositives:
+- A new driver that has to know its node. Ask the platform team, and add its name.
+level: high
+tags:
+- attack.credential-access
+- attack.t1552.005

@@ -1,0 +1,6 @@
+// Written by hand. The names of the fields depend on your sensor. Not run in Sentinel.
+// Sentinel has no table for flows between pods and the metadata service. Send them from your network plugin or sensor to a table of your own. Here it is called PodFlows_CL.
+PodFlows_CL
+| where Destination in ("169.254.169.254", "fd00:ec2::254") and HostNetwork == false
+| where not(Namespace == "kube-system" and Workload == "storage-driver")
+| summarize Tries = count(), Answered = countif(Answered) by Namespace, Workload, Source, Destination, bin(TimeGenerated, 10m)

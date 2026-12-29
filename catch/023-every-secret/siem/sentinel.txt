@@ -1,0 +1,5 @@
+// Written by hand. The converter reads a field with dots as a text. Not run in Sentinel.
+AKSAudit
+| where tostring(ObjectRef.resource) == "secrets" and Verb in ("list", "watch") and isempty(tostring(ObjectRef.namespace)) and toint(ResponseStatus.code) < 400
+| where tostring(User.username) !in ("system:serviceaccount:ingress:ingress-controller")
+| project TimeGenerated, Who = tostring(User.username), From = tostring(SourceIps[0]), UserAgent, Verb, RequestUri, Code = toint(ResponseStatus.code)

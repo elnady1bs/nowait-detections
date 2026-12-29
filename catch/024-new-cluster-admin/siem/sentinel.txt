@@ -1,0 +1,5 @@
+// Written by hand. The converter reads a field with dots as a text. Not run in Sentinel.
+AKSAudit
+| where tostring(ObjectRef.apiGroup) == "rbac.authorization.k8s.io" and Verb in ("create", "update", "patch") and toint(ResponseStatus.code) < 400
+| where tostring(ResponseObject.roleRef.name) == "cluster-admin" or (tostring(ResponseObject.rules) has "\"resources\":[\"*\"]" and tostring(ResponseObject.rules) has "\"verbs\":[\"*\"]")
+| project TimeGenerated, Who = tostring(User.username), Verb, Kind = tostring(ObjectRef.resource), Name = tostring(ResponseObject.metadata.name), Now = ResponseObject.subjects

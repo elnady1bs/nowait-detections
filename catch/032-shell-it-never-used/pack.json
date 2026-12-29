@@ -1,0 +1,157 @@
+{
+ "no": 32,
+ "slug": "shell-it-never-used",
+ "title": "The Image With a Shell It Never Used",
+ "technique": [
+  "T1059.004"
+ ],
+ "review": "2027-06-29",
+ "log": "runtime",
+ "rules": [
+  [
+   "v1",
+   "history/v1.yml",
+   "any shell"
+  ],
+  [
+   "v2",
+   "history/v2.yml",
+   "a shell with a terminal"
+  ],
+  [
+   "v3",
+   "rule.yml",
+   "the first shell of a known workload"
+  ]
+ ],
+ "hunt": {
+  "question": "Which of our workloads never started a shell in the last two weeks?",
+  "how": [
+   "Take the starts of sh, bash, dash, ash and zsh in containers for two weeks.",
+   "Make two lists: workloads with a shell, and workloads without one.",
+   "For the second list, a shell is an alert from today. For the first list, ask if the shell can go."
+  ],
+  "normal": "Health checks and start scripts, in the same workloads each day.",
+  "strange": "A shell under a web program. The first one after months."
+ },
+ "triage": [
+  "Which program started the shell? A web program is worse than a person.",
+  "Was there a terminal? Then somebody typed.",
+  "What was started next?",
+  "Did the workload open a new connection?",
+  "Keep a copy of the container, then replace it with a new one."
+ ],
+ "source": {
+  "need": "A sensor on the node that sees which programs start, with the name of the workload.",
+  "on": "Images without a shell. Then the question is gone, for this one way.",
+  "trap": "A baseline learns. After the first shell the workload is no longer a workload without one.",
+  "cost": "Starts of programs are fewer than opened files, and still many.",
+  "check": "Open a shell in a test pod and look for its line."
+ },
+ "safe": [
+  "Take a test workload that never had a shell.",
+  "Let it run for two weeks, or tell the counter that it did.",
+  "Start sh with one harmless command in it.",
+  "Wait for the alert, and reset the counter."
+ ],
+ "noise": [
+  {
+   "what": "A health check with a shell",
+   "do": "The workload has shells every day, so it is quiet."
+  },
+  {
+   "what": "A new version with a start script",
+   "do": "One alert. Then it is normal."
+  }
+ ],
+ "evades": [
+  {
+   "what": "He uses the Python that is already there",
+   "why": "It is not a shell.",
+   "next": "The list of programs for each workload, not only shells.",
+   "seen": "starts.jsonl",
+   "ids": "he uses the Python that is there"
+  },
+  {
+   "what": "He copies the shell and gives it another name",
+   "why": "We look at names.",
+   "next": "An alert on each program that was written after the start.",
+   "seen": "starts.jsonl",
+   "ids": "a copy of the shell with another name"
+  },
+  {
+   "what": "He comes through a workload that always has a shell",
+   "why": "A shell is normal there.",
+   "next": "The command line of the shell, which is always the same in a health check.",
+   "seen": "starts.jsonl",
+   "ids": "a shell in a workload that always has one"
+  }
+ ],
+ "card": [
+  [
+   "List the workloads without a shell",
+   "A long list. Good"
+  ],
+  [
+   "Start a shell in one of them",
+   "An alert"
+  ],
+  [
+   "Let the health check run",
+   "Silence"
+  ],
+  [
+   "Build one image without a shell",
+   "It still works"
+  ],
+  [
+   "Ask who resets the counter",
+   "A name"
+  ]
+ ],
+ "evidence": {
+  "label": "Recorded in our lab",
+  "source": "Real containers on one computer, followed with strace",
+  "url": "https://github.com/elnady1bs/nowait-detections/blob/main/catch/record_runtime.py",
+  "licence": "MIT",
+  "commit": "",
+  "changes": "The image is made of programs of our own computer. A run plays the part of a day. The field for the terminal says what we asked docker for. The names of the workloads are invented.",
+  "files": [
+   {
+    "name": "starts.jsonl",
+    "sha256": "9ad3ee61f5bb12f29a2c7d33076482776a251195cccf67c18b342f92dc96743d",
+    "lines": 14
+   }
+  ]
+ },
+ "folder": "catch/032-shell-it-never-used",
+ "hand": [
+  "sentinel"
+ ],
+ "results": {
+  "v1": {
+   "starts.jsonl": [
+    "x1",
+    "x2",
+    "x3",
+    "x4",
+    "x5",
+    "x8",
+    "x9",
+    "x11",
+    "x14"
+   ]
+  },
+  "v2": {
+   "starts.jsonl": [
+    "x11"
+   ]
+  },
+  "v3": {
+   "starts.jsonl": [
+    "x8",
+    "x11"
+   ]
+  }
+ }
+}

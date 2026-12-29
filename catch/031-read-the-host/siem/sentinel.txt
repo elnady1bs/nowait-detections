@@ -1,0 +1,7 @@
+// Written by hand. The names of the fields depend on your sensor. Not run in Sentinel.
+// Your sensor writes the files that a container opened to a table of your own. Here it is called ContainerFiles_CL, and Mount is the mount of the host.
+let Seen = ContainerFiles_CL | where TimeGenerated between (ago(14d) .. ago(1h)) and isnotempty(Mount) | distinct Workload, Folder;
+ContainerFiles_CL
+| where TimeGenerated > ago(1h) and isnotempty(Mount)
+| join kind=leftanti Seen on Workload, Folder
+| project TimeGenerated, Workload, Process, File, Mount

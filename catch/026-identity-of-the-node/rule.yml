@@ -1,0 +1,28 @@
+title: A pod asked for the identity of its node
+id: 0b414e19-f2fd-58a1-8965-c6b5382022b8
+status: experimental
+description: Both addresses of the service, pods only, without the drivers that you know. A try without an answer counts.
+references:
+- https://docs.aws.amazon.com/vpc/latest/userguide/flow-logs-limitations.html
+author: No, Wait.
+date: '2026-12-29'
+logsource:
+  product: kubernetes
+  service: flows
+detection:
+  ask:
+    destination:
+    - 169.254.169.254
+    - fd00:ec2::254
+  node:
+    host_network: true
+  known:
+    namespace: kube-system
+    workload: storage-driver
+  condition: ask and not node and not known
+falsepositives:
+- A new driver that has to know its node. Ask the platform team, and add its name.
+level: high
+tags:
+- attack.credential-access
+- attack.t1552.005

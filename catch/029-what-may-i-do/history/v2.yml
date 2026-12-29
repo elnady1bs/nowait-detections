@@ -1,0 +1,21 @@
+title: Many refused requests in ten minutes
+id: 065a7774-1c64-51c8-a4fd-603e7a8ac7df
+status: experimental
+description: It waits for closed doors. A strong account has none.
+references:
+- https://kubernetes.io/docs/reference/access-authn-authz/authorization/
+author: No, Wait.
+date: '2026-12-29'
+logsource:
+  product: nowait
+  service: windows
+detection:
+  many:
+    refused|gte: 5
+  condition: many
+falsepositives:
+- A dashboard that asks for the rights of its users and then shows lists. Allow its account.
+level: medium
+tags:
+- attack.discovery
+- attack.t1613

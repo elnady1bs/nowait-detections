@@ -1,0 +1,6 @@
+// Written by hand. The converter reads a field with dots as a text. Not run in Sentinel.
+AKSAudit
+| where tostring(User.username) == "system:anonymous" and toint(ResponseStatus.code) < 400
+| where not(RequestUri matches regex @"^/(livez|readyz|healthz|version)")
+| where not(tostring(ObjectRef.namespace) == "kube-public" and tostring(ObjectRef.name) == "cluster-info")
+| project TimeGenerated, Who = tostring(User.username), From = tostring(SourceIps[0]), UserAgent, Verb, RequestUri, Code = toint(ResponseStatus.code)
