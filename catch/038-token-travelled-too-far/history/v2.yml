@@ -1,0 +1,21 @@
+title: A token at a service that is not in its audience
+id: 5412981a-66c9-5b99-8b40-db6e45d79f33
+status: experimental
+description: True for every customer who buys something, because the services hand the token on.
+references:
+- https://www.rfc-editor.org/rfc/rfc7519.html
+author: No, Wait.
+date: '2026-12-29'
+logsource:
+  product: nowait
+  service: windows
+detection:
+  far:
+    service_is_in_audience: false
+  condition: far
+falsepositives:
+- A new call in your design that nobody has written down yet.
+level: high
+tags:
+- attack.lateral-movement
+- attack.t1550.001

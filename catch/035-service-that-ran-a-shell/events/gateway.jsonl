@@ -1,0 +1,6 @@
+{"id":"g1","what":"a stranger sends a picture","event":{"time":"2026-12-29T19:02:37.638Z","client":"198.51.100.77","method":"POST","path":"/picture","bytes":41,"status":200}}
+{"id":"g2","what":"a stranger sends a small picture","event":{"time":"2026-12-29T19:02:38.357Z","client":"198.51.100.77","method":"POST","path":"/picture/small","bytes":17,"status":200}}
+{"id":"g3","what":"a customer wants an invoice","event":{"time":"2026-12-29T19:02:39.053Z","client":"192.0.2.10","method":"GET","path":"/invoice.pdf","bytes":0,"status":200}}
+{"id":"g4","what":"a customer looks at a page","event":{"time":"2026-12-29T19:02:39.730Z","client":"192.0.2.10","method":"GET","path":"/","bytes":0,"status":200}}
+{"id":"g5","what":"a scanner writes the name of a shell","event":{"time":"2026-12-29T19:02:39.730Z","client":"203.0.113.200","method":"GET","path":"/search?q=/bin/sh","bytes":0,"status":200}}
+{"id":"g6","what":"a stranger sends a picture","event":{"time":"2026-12-29T19:02:41.793Z","client":"198.51.100.77","method":"POST","path":"/picture","bytes":41,"status":200}}

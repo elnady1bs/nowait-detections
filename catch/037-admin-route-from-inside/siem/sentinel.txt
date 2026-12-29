@@ -1,0 +1,6 @@
+// Written by hand. The names of the fields depend on your mesh or sensor. Not run in Sentinel.
+// The log of the called service in a table of your own. Here it is called ServiceRoutes_CL.
+ServiceRoutes_CL
+| where Route startswith "/admin/" and Status < 400
+| where Caller != "backoffice" and not(Caller == "monitor" and Route == "/admin/health")
+| project TimeGenerated, Caller, Service, Path, Route, Status, Bytes

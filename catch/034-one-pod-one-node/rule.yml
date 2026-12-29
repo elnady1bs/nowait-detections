@@ -1,0 +1,25 @@
+title: A pod and its node, one story
+id: fc0c6f7a-ea65-5a34-a4c7-734a850b8e6c
+status: experimental
+description: The identity of the node from another address, or a pod that opened the key and then secrets of two or more namespaces in ten minutes. The rows are made by catch/windows.py.
+references:
+- https://kubernetes.io/docs/reference/access-authn-authz/node/
+author: No, Wait.
+date: '2026-12-29'
+logsource:
+  product: nowait
+  service: windows
+detection:
+  away:
+    calls_from_elsewhere|gte: 1
+  key:
+    key_of_the_node_opened_by_a_pod|gte: 1
+  many:
+    namespaces_of_secrets|gte: 2
+  condition: away or (key and many)
+falsepositives:
+- A backup of the disk of the node while the node starts again. Take the key out of the backup.
+level: critical
+tags:
+- attack.privilege-escalation
+- attack.t1611

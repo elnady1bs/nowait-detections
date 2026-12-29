@@ -1,0 +1,6 @@
+// Written by hand in ES|QL, because the rule reads rows that catch/windows.py makes. The names of the fields depend on your logs. Not run in Elastic.
+FROM logs-service.calls-*
+| EVAL way = CONCAT(caller, ">", callee), outside = CASE(in_audience == false AND http.response.status_code < 400, 1, 0)
+| EVAL strange = CASE(way IN ("gateway>shop", "shop>orders", "orders>payments"), 0, 1)
+| STATS outside = SUM(outside), strange = SUM(strange), services = VALUES(callee) BY token_id, user.name
+| WHERE outside >= 1 AND strange >= 1

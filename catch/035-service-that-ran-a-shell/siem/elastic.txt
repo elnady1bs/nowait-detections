@@ -1,0 +1,1 @@
+parent_listens_for_visitors:true AND (NOT (workload:shop AND command:*make\-pdf))

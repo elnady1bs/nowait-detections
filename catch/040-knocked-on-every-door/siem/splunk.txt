@@ -1,0 +1,6 @@
+`comment("Written by hand. The rule reads rows that catch/windows.py makes. Not run in Splunk.")`
+sourcetype="pod:flows" answered="false"
+| bin _time span=1d
+| eval door=destination.":".port
+| stats dc(door) AS doors count AS tries BY _time source_workload
+| where doors>=8

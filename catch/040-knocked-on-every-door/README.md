@@ -1,0 +1,21 @@
+# 40. The Service That Knocked on Every Door
+
+Which workload tried the largest number of different closed doors yesterday?
+
+| File | For what |
+|---|---|
+| [hunt.md](hunt.md) | One question for your own log |
+| [rule.yml](rule.yml) | The rule, in Sigma. Look at it again by 2027-06-29 |
+| [siem/](siem) | The same rule for Sentinel, Splunk and Elastic. Not run there |
+| [events/](events) | The lines that we test it with |
+| [triage.md](triage.md) | The first ten minutes after an alert |
+| [source.md](source.md) | The log that has to be on |
+| [test.md](test.md) | A safe way to make the event happen |
+| [noise.md](noise.md) | Honest events that look like it |
+| [beat-this-rule.md](beat-this-rule.md) | What gets past it today |
+| [card.md](card.md) | An exercise for one hour |
+| [history/](history) | The versions that failed |
+
+Evidence: recorded in our lab. Small services of our own on one computer, with real connections. One second of the recording is one minute in the log. The doors are ports of our own computer, and nobody else was asked. The rows are made by catch/windows.py. The names of services, people and images are invented. Licence: MIT.
+
+The story is on [No, Wait.](https://nowaitsec.com/catch/knocked-on-every-door/)

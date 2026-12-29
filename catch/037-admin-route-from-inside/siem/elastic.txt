@@ -1,0 +1,1 @@
+route:\/admin\/* AND (NOT (caller:backoffice OR (caller:monitor AND route:\/admin\/health))) AND (NOT status:>=400)

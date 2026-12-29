@@ -1,0 +1,170 @@
+{
+ "no": 39,
+ "slug": "path-nobody-designed",
+ "title": "The Call Path Nobody Designed",
+ "technique": [
+  "T1021"
+ ],
+ "review": "2027-06-29",
+ "log": "windows",
+ "rules": [
+  [
+   "v1",
+   "history/v1.yml",
+   "a call without an answer"
+  ],
+  [
+   "v2",
+   "history/v2.yml",
+   "a new pair"
+  ],
+  [
+   "v3",
+   "rule.yml",
+   "a new pair of old friends"
+  ]
+ ],
+ "hunt": {
+  "question": "Which pairs of services spoke for the first time this week, although we know both of them?",
+  "how": [
+   "Make the rows with catch/windows.py, or run the query. One row for each day, caller and callee.",
+   "Take the pairs with no earlier day.",
+   "Leave out services that are new themselves. What is left is short, and each line needs a release or a reason."
+  ],
+  "normal": "A new service with two new pairs. A weekly report.",
+  "strange": "A newsletter that calls payments. A mail service that calls back."
+ },
+ "triage": [
+  "Is there a release of one of the two today?",
+  "What did the caller ask for, and what did it get?",
+  "What else did the caller do that is new?",
+  "Would a network policy for this pair hurt anybody?",
+  "Close the pair, and see who complains."
+ ],
+ "source": {
+  "need": "A list of calls between services, from the mesh or from traces.",
+  "on": "A network policy for each pair, written from this list. Kubernetes allows every call until a policy selects the pod.",
+  "trap": "Traces are often only a sample. A single call can be missing.",
+  "cost": "Keep one line for each pair and day. That is almost nothing.",
+  "check": "Call a test service from a new place, and look for the pair."
+ },
+ "safe": [
+  "Take three test services that run for some days.",
+  "Let one call another that it never called.",
+  "Wait for the alert with both names.",
+  "Do it the next day. The rule is silent, because it learned."
+ ],
+ "noise": [
+  {
+   "what": "A release with a new neighbor",
+   "do": "One alert, one ticket."
+  },
+  {
+   "what": "A service that is new itself",
+   "do": "The rule is quiet. A list for the morning is enough."
+  }
+ ],
+ "evades": [
+  {
+   "what": "He starts a service of his own, with a new name",
+   "why": "A new caller has only new pairs.",
+   "next": "A list of new callers, next to the releases.",
+   "seen": "rows.jsonl",
+   "ids": "a new service of the thief called payments"
+  },
+  {
+   "what": "He uses a pair that exists",
+   "why": "Orders calls payments all day.",
+   "next": "The route and the size of the answer, case 37.",
+   "seen": "calls.jsonl",
+   "ids": "somebody inside orders calls payments"
+  },
+  {
+   "what": "He makes the new call once and waits",
+   "why": "Tomorrow the pair is old.",
+   "next": "A person closes each new pair, and not the clock."
+  }
+ ],
+ "card": [
+  [
+   "Draw the calls between five services",
+   "The drawing is wrong somewhere"
+  ],
+  [
+   "Make a new call between two of them",
+   "An alert"
+  ],
+  [
+   "Bring a new test service",
+   "Silence, and a line for the morning"
+  ],
+  [
+   "Write one network policy from the list",
+   "Nothing breaks"
+  ],
+  [
+   "Ask who closes new pairs",
+   "A name"
+  ]
+ ],
+ "evidence": {
+  "label": "Recorded in our lab",
+  "source": "Small services of our own on one computer, with real connections",
+  "url": "https://github.com/elnady1bs/nowait-detections/blob/main/catch/record_services.py",
+  "licence": "MIT",
+  "commit": "",
+  "changes": "Seven rounds play the part of seven days. There is no network policy: the ledger does not listen, and that plays the closed door. The log is written by the service that is called, as a proxy next to it would do it. In your mesh the fields have other names. The rows are made by catch/windows.py. The names of services, people and images are invented.",
+  "files": [
+   {
+    "name": "calls.jsonl",
+    "sha256": "6feed621b89b6517b021cc10758b0b551504fb1af14f7f22a764d88cd38d290e",
+    "lines": 65
+   },
+   {
+    "name": "rows.jsonl",
+    "sha256": "53a7b95da9cbc7fd04a5287090a72c12aa1ace78b932830cf616bc693e4cb42b",
+    "lines": 63
+   }
+  ]
+ },
+ "folder": "catch/039-path-nobody-designed",
+ "hand": [
+  "elastic",
+  "sentinel",
+  "splunk"
+ ],
+ "results": {
+  "v1": {
+   "calls.jsonl": [
+    "c63"
+   ],
+   "rows.jsonl": []
+  },
+  "v2": {
+   "calls.jsonl": [],
+   "rows.jsonl": [
+    "r1",
+    "r2",
+    "r3",
+    "r4",
+    "r5",
+    "r6",
+    "r7",
+    "r8",
+    "r9",
+    "r43",
+    "r44",
+    "r52",
+    "r54",
+    "r59"
+   ]
+  },
+  "v3": {
+   "calls.jsonl": [],
+   "rows.jsonl": [
+    "r54",
+    "r59"
+   ]
+  }
+ }
+}

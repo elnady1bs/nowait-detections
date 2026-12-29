@@ -1,0 +1,24 @@
+title: A program that waits for visitors started another program
+id: cebc56eb-9952-504b-be5e-b5a248a5a1a2
+status: experimental
+description: The kernel knows who listens. The name of the program does not matter. Put the honest children of your services into the rule.
+references:
+- https://attack.mitre.org/techniques/T1190/
+author: No, Wait.
+date: '2026-12-29'
+logsource:
+  product: nowait
+  service: service
+detection:
+  child:
+    parent_listens_for_visitors: true
+  pdf:
+    workload: shop
+    command|endswith: make-pdf
+  condition: child and not pdf
+falsepositives:
+- A service that really starts other programs. Write down which one, and with which words.
+level: high
+tags:
+- attack.initial-access
+- attack.t1190

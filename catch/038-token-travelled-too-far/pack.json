@@ -1,0 +1,161 @@
+{
+ "no": 38,
+ "slug": "token-travelled-too-far",
+ "title": "The User Token That Travelled Too Far",
+ "technique": [
+  "T1550.001"
+ ],
+ "review": "2027-06-29",
+ "log": "windows",
+ "rules": [
+  [
+   "v1",
+   "history/v1.yml",
+   "a refused token"
+  ],
+  [
+   "v2",
+   "history/v2.yml",
+   "outside its audience"
+  ],
+  [
+   "v3",
+   "rule.yml",
+   "outside, and on a strange way"
+  ]
+ ],
+ "hunt": {
+  "question": "Which services accept a user token that was not made for them?",
+  "how": [
+   "Make the rows with catch/windows.py, or run the query. One row for each token, with all services that saw it.",
+   "Take the tokens that were accepted by a service that is not in the audience.",
+   "Compare each call with your design. What is not in the design is the alert. What is in it is a task."
+  ],
+  "normal": "Tokens that go from the shop to orders and payments, because somebody built it like this.",
+  "strange": "A newsletter service with the token of a customer. One token in two different traces."
+ },
+ "triage": [
+  "Which service used the token, and which one accepted it?",
+  "What did it read or change in the name of the customer?",
+  "Where did it get the token: a log, a header, a queue?",
+  "How long does the token still live? End the session.",
+  "Make the called service check the audience today. It is often one line of settings."
+ ],
+ "source": {
+  "need": "A log or a trace with the id of the token and its audience, never the token itself.",
+  "on": "The check of the audience in every service, and a new token for each hop.",
+  "trap": "A service that does not check writes 200, and nobody sees that something was wrong.",
+  "cost": "One field more in each trace.",
+  "check": "Look at one trace of a customer, and count the services that saw his token."
+ },
+ "safe": [
+  "Take two test services and a test customer.",
+  "Send the token of the first service to the second one.",
+  "Wait for the alert with the id of the token.",
+  "Turn on the check of the audience. The call has to fail."
+ ],
+ "noise": [
+  {
+   "what": "A new call that nobody wrote down",
+   "do": "Add it to the design, or take it out."
+  },
+  {
+   "what": "Services that hand the token on",
+   "do": "It is in the design. The rule is quiet, and the task stays open."
+  }
+ ],
+ "evades": [
+  {
+   "what": "He sits in a service that is on the way",
+   "why": "His calls are in the design.",
+   "next": "A new token for each hop. Then an old one is worth nothing.",
+   "seen": "rows.jsonl",
+   "ids": "somebody inside orders used the token"
+  },
+  {
+   "what": "He asks for a new token with a larger audience",
+   "why": "The token is made for the service.",
+   "next": "The log of the server that gives tokens."
+  },
+  {
+   "what": "He uses the token before the service does",
+   "why": "One token, the same way.",
+   "next": "Two traces with one token."
+  }
+ ],
+ "card": [
+  [
+   "Ask each service if it checks the audience",
+   "Some teams have to look"
+  ],
+  [
+   "Send a token to the wrong service",
+   "An alert, or a 401"
+  ],
+  [
+   "Let a customer buy something",
+   "Silence"
+  ],
+  [
+   "Search the logs for whole tokens",
+   "None, please"
+  ],
+  [
+   "Turn the check on in one service",
+   "Nothing breaks, or you learn why"
+  ]
+ ],
+ "evidence": {
+  "label": "Recorded in our lab",
+  "source": "Small services of our own on one computer, with real connections and signed tokens",
+  "url": "https://github.com/elnady1bs/nowait-detections/blob/main/catch/record_services.py",
+  "licence": "MIT",
+  "commit": "",
+  "changes": "The log is written by the service that is called, as a proxy next to it would do it. In your mesh the fields have other names. The tokens are real signed tokens with a key that lived for one minute. Only the ledger checks the audience, because we built it like that. The design of the shop is ours. The rows are made by catch/windows.py. The names of services, people and images are invented.",
+  "files": [
+   {
+    "name": "calls.jsonl",
+    "sha256": "b37a106053085df991996a5873df6a352b33d5768bf63890cfcf2a7938946e3f",
+    "lines": 15
+   },
+   {
+    "name": "rows.jsonl",
+    "sha256": "27296c16cea76eda8ed0855bef13d2af820273609dd668e4c66de2d17c643f18",
+    "lines": 8
+   }
+  ]
+ },
+ "folder": "catch/038-token-travelled-too-far",
+ "hand": [
+  "elastic",
+  "sentinel",
+  "splunk"
+ ],
+ "results": {
+  "v1": {
+   "calls.jsonl": [
+    "c12",
+    "c13"
+   ],
+   "rows.jsonl": []
+  },
+  "v2": {
+   "calls.jsonl": [
+    "c2",
+    "c3",
+    "c5",
+    "c6",
+    "c11",
+    "c12",
+    "c15"
+   ],
+   "rows.jsonl": []
+  },
+  "v3": {
+   "calls.jsonl": [],
+   "rows.jsonl": [
+    "r6"
+   ]
+  }
+ }
+}

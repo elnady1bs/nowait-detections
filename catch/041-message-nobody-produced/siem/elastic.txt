@@ -1,0 +1,5 @@
+// Written by hand in ES|QL, because the rule reads rows that catch/windows.py makes. The names of the fields depend on your logs. Not run in Elastic.
+FROM logs-queue.messages-*
+| EVAL written = CASE(log == "producer", content, NULL), read = CASE(log == "consumer", content, NULL)
+| STATS written = MAX(written), read = MAX(read), orders = VALUES(order) BY queue, message_id
+| WHERE read IS NOT NULL AND (written IS NULL OR written != read)

@@ -1,0 +1,157 @@
+{
+ "no": 41,
+ "slug": "message-nobody-produced",
+ "title": "The Message Nobody Produced",
+ "technique": [
+  "T1565.002"
+ ],
+ "review": "2027-06-29",
+ "log": "windows",
+ "rules": [
+  [
+   "v1",
+   "history/v1.yml",
+   "a broken message"
+  ],
+  [
+   "v2",
+   "history/v2.yml",
+   "a message without a trace"
+  ],
+  [
+   "v3",
+   "rule.yml",
+   "no producer knows it"
+  ]
+ ],
+ "hunt": {
+  "question": "Which messages did our services read that no service of ours wrote?",
+  "how": [
+   "Make the rows with catch/windows.py, or run the query. One row for each message that was read.",
+   "Join the id of the message with the log of the producer. The queue gives this id, and the producer has to write it down.",
+   "What has no partner is the alert. What has a partner with another content is the alert, too."
+  ],
+  "normal": "A message that is read twice. An old import without a trace.",
+  "strange": "A message with a good trace that belongs to another order. A large amount, and no line at the producer."
+ },
+ "triage": [
+  "What did the message do? Stop the payment before it leaves.",
+  "Which account may write to the queue? Everybody with this password is a suspect.",
+  "Is only this message strange, or all since a certain minute? Then a producer lost its log.",
+  "From which address did the writer connect to the queue?",
+  "Give each service its own account at the queue."
+ ],
+ "source": {
+  "need": "A line of the producer for each message: the id from the queue and a fingerprint of the content.",
+  "on": "One account for each service at the queue, with the right to write only where it has to.",
+  "trap": "The trace is inside the message, and the writer chooses it. It is a help and not a proof.",
+  "cost": "One short line for each message.",
+  "check": "Send one test message, and find its id in both logs."
+ },
+ "safe": [
+  "Take a test queue with a test consumer that does nothing.",
+  "Write one message by hand, without a line in the log of the producer.",
+  "Wait for the alert with the id.",
+  "Write one with a trace that you copied. The alert has to come again."
+ ],
+ "noise": [
+  {
+   "what": "A producer that lost its log",
+   "do": "Many alerts in one minute. This is another ticket."
+  },
+  {
+   "what": "A message that is read twice",
+   "do": "The id is known, so the rule is quiet."
+  }
+ ],
+ "evades": [
+  {
+   "what": "He works inside the refund service",
+   "why": "The service writes the line for him.",
+   "next": "A second pair of eyes for large amounts, before the money leaves.",
+   "seen": "rows.jsonl",
+   "ids": "somebody works inside the refund service"
+  },
+  {
+   "what": "He writes into the log of the producer, too",
+   "why": "Both sides agree.",
+   "next": "Send the log to a place where the service cannot change it."
+  },
+  {
+   "what": "He removes a message",
+   "why": "The rule asks about messages that were read.",
+   "next": "The other direction: written, and never read."
+  }
+ ],
+ "card": [
+  [
+   "Ask who may write to the queue",
+   "Everybody, it turns out"
+  ],
+  [
+   "Write a message by hand",
+   "An alert"
+  ],
+  [
+   "Read a message twice",
+   "Silence"
+  ],
+  [
+   "Give one service its own account",
+   "The others are refused"
+  ],
+  [
+   "Compare written and read for a day",
+   "The numbers are equal, or you know why"
+  ]
+ ],
+ "evidence": {
+  "label": "Recorded in our lab",
+  "source": "A real queue (Redis 7.0 streams) and two small programs of our own",
+  "url": "https://github.com/elnady1bs/nowait-detections/blob/main/catch/record_services.py",
+  "licence": "MIT",
+  "commit": "",
+  "changes": "The ids of the messages come from the queue. The log of the producer is our idea of a good one, with the id and a fingerprint of the content. The amounts are invented, and the log does not contain them. The rows are made by catch/windows.py. The names of services, people and images are invented.",
+  "files": [
+   {
+    "name": "messages.jsonl",
+    "sha256": "7f6d0842b53b477add763809fd8ddfd3f532343d52a8de0d6d93f93e735347d8",
+    "lines": 17
+   },
+   {
+    "name": "rows.jsonl",
+    "sha256": "5145d3dfe69dd2a497615df0d51c3d57579f6d12de8edcf3a981034f91894108",
+    "lines": 10
+   }
+  ]
+ },
+ "folder": "catch/041-message-nobody-produced",
+ "hand": [
+  "elastic",
+  "sentinel",
+  "splunk"
+ ],
+ "results": {
+  "v1": {
+   "messages.jsonl": [
+    "m14"
+   ],
+   "rows.jsonl": [
+    "r7"
+   ]
+  },
+  "v2": {
+   "messages.jsonl": [],
+   "rows.jsonl": [
+    "r6"
+   ]
+  },
+  "v3": {
+   "messages.jsonl": [],
+   "rows.jsonl": [
+    "r8",
+    "r9"
+   ]
+  }
+ }
+}

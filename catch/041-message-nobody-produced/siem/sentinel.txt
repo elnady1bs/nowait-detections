@@ -1,0 +1,7 @@
+// Written by hand, because the rule reads rows that catch/windows.py makes. Not run in Sentinel.
+// Both logs in tables of your own. Here they are called Produced_CL and Consumed_CL. Give the producer some minutes to write its line.
+Consumed_CL
+| where TimeGenerated between (ago(70m) .. ago(10m))
+| join kind=leftouter (Produced_CL | where TimeGenerated > ago(2d) | project Queue, Message, Producer, Written = Content) on Queue, Message
+| where isempty(Producer) or Written != Content
+| project TimeGenerated, Queue, Message, Order, Producer

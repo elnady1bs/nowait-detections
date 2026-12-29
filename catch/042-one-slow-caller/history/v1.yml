@@ -1,0 +1,22 @@
+title: Many calls at the edge
+id: dacd4599-1118-58f0-a78f-a6f970e07f8d
+status: experimental
+description: The day of the sale. The storm comes from inside.
+references:
+- https://builder.aws.com/content/3EumjoZascWd1oZiEgL8ORlv3qE/timeouts-retries-and-backoff-with-jitter
+author: No, Wait.
+date: '2026-12-29'
+logsource:
+  product: nowait
+  service: windows
+detection:
+  edge:
+    caller: gateway
+    calls|gte: 100
+  condition: edge
+falsepositives:
+- A test of the load. It has a day and a name.
+level: medium
+tags:
+- attack.impact
+- attack.t1499

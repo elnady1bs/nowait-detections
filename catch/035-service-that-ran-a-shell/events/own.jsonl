@@ -1,0 +1,1 @@
+{"id":"o1","what":"he writes the words of the PDF tool behind his command","event":{"workload":"shop","parent":"python3","parent_listens_for_visitors":true,"program":"sh","command":"/bin/sh -c id # make-pdf"}}

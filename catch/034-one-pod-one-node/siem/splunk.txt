@@ -1,0 +1,7 @@
+`comment("Written by hand. The rule reads rows that catch/windows.py makes. Not run in Splunk.")`
+(sourcetype="kube:apiserver:audit" user.username="system:node:*") OR (sourcetype="container:files" file="*/kubelet/pki/*")
+| spath path=sourceIPs{} output=from
+| eval node=coalesce(node, replace('user.username', "^system:node:", "")), from=mvindex(from, 0)
+| bin _time span=10m
+| stats count(eval(isnotnull(from) AND NOT cidrmatch("10.0.0.0/24", from))) AS away count(eval(sourcetype="container:files")) AS key dc(eval(if('objectRef.resource'="secrets" AND 'responseStatus.code'<400, 'objectRef.namespace', null()))) AS namespaces BY _time node
+| where away>=1 OR (key>=1 AND namespaces>=2)

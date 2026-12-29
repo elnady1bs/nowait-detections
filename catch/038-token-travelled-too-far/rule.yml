@@ -1,0 +1,23 @@
+title: A token was accepted outside its audience, on a way that nobody designed
+id: 795804cc-3637-51d7-b1a7-3e332997b8db
+status: experimental
+description: The way of one token, next to the list of calls that you designed. The rows are made by catch/windows.py.
+references:
+- https://www.rfc-editor.org/rfc/rfc7519.html
+author: No, Wait.
+date: '2026-12-29'
+logsource:
+  product: nowait
+  service: windows
+detection:
+  far:
+    accepted_outside_the_audience|gte: 1
+  way:
+    calls_outside_the_design|gte: 1
+  condition: far and way
+falsepositives:
+- A new call in your design that nobody has written down yet.
+level: high
+tags:
+- attack.lateral-movement
+- attack.t1550.001

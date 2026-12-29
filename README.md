@@ -44,6 +44,16 @@ Each case of the series on the site has a folder in [`catch/`](catch): one quest
 | [30. The Admission Webhook That Went Missing](catch/030-webhook-missing) | Was the guard at the door of our cluster away in the last 90 days, and who came in? | Kubernetes audit log |
 | [31. The Container That Read the Host](catch/031-read-the-host) | Which containers open files of the host, and in which folders? | Files that containers open, from a sensor |
 | [32. The Image With a Shell It Never Used](catch/032-shell-it-never-used) | Which of our workloads never started a shell in the last two weeks? | Process starts in containers, from a sensor |
+| [33. From a Stolen Kubeconfig to a Miner](catch/033-kubeconfig-to-miner) | Which new workloads of the last 30 days run an image that nobody used before, and from which address were they started? | Kubernetes audit log and processor readings |
+| [34. One Pod, One Node, Every Namespace](catch/034-one-pod-one-node) | Did the identity of one of our nodes ever come from an address that is not this node? | Kubernetes audit log and files that containers open |
+| [35. The Service That Ran a Shell](catch/035-service-that-ran-a-shell) | Which of our services start other programs, and which ones have to? | Process starts in containers, from a sensor |
+| [36. The Call Without a Certificate](catch/036-call-without-a-certificate) | Which services still accept calls without a certificate, and from whom? | Access log of the mesh |
+| [37. The Admin Route Called From Inside](catch/037-admin-route-from-inside) | Which services called an admin route in the last 30 days, and which of them have a reason? | Log of the called service |
+| [38. The User Token That Travelled Too Far](catch/038-token-travelled-too-far) | Which services accept a user token that was not made for them? | Calls between services, with the id of the token |
+| [39. The Call Path Nobody Designed](catch/039-path-nobody-designed) | Which pairs of services spoke for the first time this week, although we know both of them? | Calls between services |
+| [40. The Service That Knocked on Every Door](catch/040-knocked-on-every-door) | Which workload tried the largest number of different closed doors yesterday? | Connections of pods, from the network plugin |
+| [41. The Message Nobody Produced](catch/041-message-nobody-produced) | Which messages did our services read that no service of ours wrote? | Logs of producer and consumer of a queue |
+| [42. One Slow Caller, Forty Slow Services](catch/042-one-slow-caller) | Which caller made the most second attempts yesterday, and how many does it usually make? | Counts of calls and second attempts |
 | [93. The Flag Had Thirty Spellings](catch/093-encoded-powershell) | Which accounts start PowerShell with a coded command? | Process starts |
 
 ```sh

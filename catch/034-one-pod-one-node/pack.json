@@ -1,0 +1,170 @@
+{
+ "no": 34,
+ "slug": "one-pod-one-node",
+ "title": "One Pod, One Node, Every Namespace",
+ "technique": [
+  "T1611"
+ ],
+ "review": "2027-06-29",
+ "log": "windows",
+ "rules": [
+  [
+   "v1",
+   "history/v1.yml",
+   "a node was refused"
+  ],
+  [
+   "v2",
+   "history/v2.yml",
+   "a node at a wrong address"
+  ],
+  [
+   "v3",
+   "rule.yml",
+   "the pod and its node, together"
+  ]
+ ],
+ "hunt": {
+  "question": "Did the identity of one of our nodes ever come from an address that is not this node?",
+  "how": [
+   "Write down the addresses of your nodes.",
+   "Take all requests of system:node: names, and compare the address.",
+   "Then take the pods that opened the folder of the kubelet, and look at what their node asked in the next ten minutes."
+  ],
+  "normal": "A node reads the secrets of its own pods, also many at once after a restart.",
+  "strange": "The name of a node with the address of a pod. A pod that opens the key, and secrets from three namespaces right after it."
+ },
+ "triage": [
+  "Which pod opened the key, and on which node?",
+  "Which secrets did this node read after it? All of them are known now.",
+  "Take the node out of service, and remove its certificate from use by replacing the node.",
+  "Change the secrets of all pods that ran there.",
+  "How did the pod get a window to the disk? See case 31."
+ ],
+ "source": {
+  "need": "The audit log at level Metadata for secrets, and a sensor that sees which files pods open.",
+  "on": "No mounts of the host in ordinary pods. Then the chain has no first step.",
+  "trap": "Kubernetes lets a node read the secrets of its own pods. For the server the thief does what a node does.",
+  "cost": "The audit log you have. The sensor is the price.",
+  "check": "Restart a test node and count the secrets that it reads."
+ },
+ "safe": [
+  "Take a test cluster with one test node.",
+  "Put the word FAKE into a file in a folder kubelet/pki of a test disk, and open it from a test pod.",
+  "Send one refused request with a test certificate for a node from another address.",
+  "Wait for the alert, and remove all of it."
+ ],
+ "noise": [
+  {
+   "what": "A node that starts again",
+   "do": "It reads many secrets and no pod opened the key. The rule is quiet."
+  },
+  {
+   "what": "A backup of the disk of the node",
+   "do": "It opens the key. Alone it is quiet, with a restart it rings. Leave the key out of the backup."
+  }
+ ],
+ "evades": [
+  {
+   "what": "He reads the passwords from the disk and never asks the server",
+   "why": "No request, and the key stays closed.",
+   "next": "The folders of each pod on the disk, case 31.",
+   "seen": "rows.jsonl",
+   "ids": "a pod read a password from the disk"
+  },
+  {
+   "what": "He waits eleven minutes between the key and the first question",
+   "why": "The window is over.",
+   "next": "The same join for a day."
+  },
+  {
+   "what": "He waits for a restart of the node and reads the secrets then",
+   "why": "It looks like the restart.",
+   "next": "The key was opened by a pod. This part of the row is always worth a look."
+  }
+ ],
+ "card": [
+  [
+   "Write down the addresses of the nodes",
+   "A list with an owner"
+  ],
+  [
+   "Restart a test node",
+   "Silence"
+  ],
+  [
+   "Open the fake key from the test pod",
+   "A line in the row, no alert yet"
+  ],
+  [
+   "Use the test certificate from another address",
+   "An alert"
+  ],
+  [
+   "Replace a node",
+   "You know how long it takes"
+  ]
+ ],
+ "evidence": {
+  "label": "Recorded in our lab",
+  "source": "A real Kubernetes API server, v1.38.0, on one machine, without a node and without controllers. Real containers on the same computer, followed with strace",
+  "url": "https://github.com/elnady1bs/nowait-detections/blob/main/catch/record_chains.py",
+  "licence": "MIT",
+  "commit": "",
+  "changes": "The certificates of the nodes and the answers of the server are real. The disk is a fake folder, and its key contains only the word FAKE: we signed the certificates of the nodes ourselves. The names of services, people and images are invented.",
+  "files": [
+   {
+    "name": "audit.jsonl",
+    "sha256": "e0e3154a83df43e2f8418b545182319eea513505c7757105ee872d37ed4f0ceb",
+    "lines": 15
+   },
+   {
+    "name": "opens.jsonl",
+    "sha256": "1cf1cd58a78b822d66c360a718dc674e46e33776bb82e4eb4ea4df4ca5f68e81",
+    "lines": 4
+   },
+   {
+    "name": "rows.jsonl",
+    "sha256": "95e29c41032d3f119e8d2011d1bf7adc95373899ed47f1fe849d8507b20d0202",
+    "lines": 5
+   }
+  ]
+ },
+ "folder": "catch/034-one-pod-one-node",
+ "hand": [
+  "elastic",
+  "sentinel",
+  "splunk"
+ ],
+ "results": {
+  "v1": {
+   "audit.jsonl": [
+    "a5",
+    "a6",
+    "a13"
+   ],
+   "opens.jsonl": [],
+   "rows.jsonl": []
+  },
+  "v2": {
+   "audit.jsonl": [
+    "a1",
+    "a2",
+    "a3",
+    "a4",
+    "a5",
+    "a6"
+   ],
+   "opens.jsonl": [],
+   "rows.jsonl": []
+  },
+  "v3": {
+   "audit.jsonl": [],
+   "opens.jsonl": [],
+   "rows.jsonl": [
+    "r1",
+    "r2"
+   ]
+  }
+ }
+}

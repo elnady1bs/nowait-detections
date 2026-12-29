@@ -1,0 +1,21 @@
+title: Many different doors in ten minutes
+id: 66ce732f-5295-55d6-908b-c1be1f5acaa9
+status: experimental
+description: The monitor does it all day. A patient visitor does not.
+references:
+- https://kubernetes.io/docs/concepts/services-networking/network-policies/
+author: No, Wait.
+date: '2026-12-29'
+logsource:
+  product: nowait
+  service: windows
+detection:
+  many:
+    most_doors_in_ten_minutes|gte: 10
+  condition: many
+falsepositives:
+- A scanner of your own team. Allow its workload, and only on its day.
+level: medium
+tags:
+- attack.discovery
+- attack.t1046

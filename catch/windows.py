@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Makes one row out of many events. One event cannot answer "how many different things did this key ask?", so the rules of cases 9, 11, 12, 13, 15, 16, 18, 19, 20, 27, 28 and 29 read these rows.
+"""Makes one row out of many events. One event cannot answer "how many different things did this key ask?", so the rules of cases 9, 11, 12, 13, 15, 16, 18, 19, 20, 27, 28, 29, 33, 34 and 38 to 42 read these rows.
 
   python3 catch/windows.py calls cloudtrail.jsonl     one row for each access key and window
   python3 catch/windows.py pushes okta.jsonl          one row for each user and window
@@ -13,6 +13,13 @@
   python3 catch/windows.py jobs audit.jsonl           one row for each change of a CronJob, from the audit log of Kubernetes
   python3 catch/windows.py tokens audit.jsonl 10.244. 10.0.0.     one row for each token of a service account, then how the addresses of pods and of nodes begin
   python3 catch/windows.py rights audit.jsonl         one row for each account and window
+  python3 catch/windows.py strangers both.jsonl       one row for each new workload, the audit log and the readings of the processor in one file
+  python3 catch/windows.py nodes both.jsonl 10.0.0.   one row for each node and window, the audit log and the opened files in one file, then how the addresses of nodes begin
+  python3 catch/windows.py audiences calls.jsonl "gateway>shop,shop>orders"     one row for each token, then the calls that your design has
+  python3 catch/windows.py pairs calls.jsonl          one row for each day, caller and callee
+  python3 catch/windows.py knocks connections.jsonl   one row for each workload and day
+  python3 catch/windows.py messages both.jsonl        one row for each message that was read, the logs of producer and consumer in one file
+  python3 catch/windows.py retries counts.jsonl       one row for each caller and run, next to its own earlier runs
 
 A line is one event, as the log writes it. The files in the folders events/ of the packs have two more fields around each event, so take the field event out of them first. A window starts at the first event, not at a round minute."""
 import json, math, re, statistics, sys
@@ -173,8 +180,69 @@ def rights(events):
         yield w, l, {"account": w, "start": l[0]["requestReceivedTimestamp"], "is_a_program": w.startswith("system:serviceaccount:"), "questions_about_rights": sum(e["objectRef"]["resource"] in ("selfsubjectrulesreviews", "selfsubjectaccessreviews") for e in l), "different_lists": len({e["objectRef"]["resource"] for e in l if e["verb"] == "list"}), "refused": sum(e["responseStatus"]["code"] == 403 for e in l)}
 
 
-KINDS = {"jobs": jobs, "tokens": tokens, "rights": rights, "calls": calls, "pushes": pushes, "sessions": sessions, "runs": runs, "travel": travel, "downloads": downloads, "chain": chain, "people": people, "locks": locks}
+def strangers(events):
+    """Who started a new workload, from where, with which image, and what the processor did in the time after it. The credential has an id in the audit log."""
+    ev = sorted((e for e in events if "auditID" in e and (e.get("responseStatus") or {}).get("code", 0) < 400), key=lambda e: e["requestReceivedTimestamp"]); cpu, seen, home = defaultdict(list), set(), defaultdict(set)
+    for e in events:
+        if "cpu_percent" in e: cpu[e["workload"]].append(e["cpu_percent"])
+    for e in ev:
+        who = ((e["user"].get("extra") or {}).get("authentication.kubernetes.io/credential-id") or [e["user"].get("username")])[0]; a = e["sourceIPs"][0]; o = e.get("objectRef") or {}; images = {repository(i) for i in containers(e.get("responseObject"))}
+        if e["verb"] == "create" and o.get("resource") in ("deployments", "daemonsets", "statefulsets", "jobs", "cronjobs", "pods") and images:
+            c = cpu.get(o.get("name"), []); yield e["user"]["username"], [e], {"start": e["requestReceivedTimestamp"], "who": e["user"]["username"], "workload": o["name"], "image": sorted(images)[0], "image_never_seen": bool(images - seen), "address": a, "address_never_seen_for_this_key": bool(home[who]) and a not in home[who], "cpu_readings": len(c), "cpu_middle": round(statistics.median(c)) if c else None, "cpu_lowest": min(c) if c else None}
+        seen |= images; home[who].add(a) if a in home[who] or not home[who] else None  # a new address does not become a friend by itself
+
+
+def nodes(events, own=("10.0.0.",)):
+    """The identity of a node in the audit log, next to the pods on this node that opened its key."""
+    ev = [{"node": e["user"]["username"][12:], "at": e["requestReceivedTimestamp"], "e": e} for e in events if "auditID" in e and (e.get("user") or {}).get("username", "").startswith("system:node:")] + [{"node": e["node"], "at": e["time"], "f": e} for e in events if "file" in e]
+    for n, l in groups(ev, lambda x: x["node"], lambda x: x["at"]):
+        c = [x["e"] for x in l if "e" in x]; f = [x["f"] for x in l if "f" in x]; ok = [e for e in c if e["responseStatus"]["code"] < 400]; secret = {e["objectRef"].get("namespace") for e in ok if e["objectRef"]["resource"] == "secrets"}
+        yield n, l, {"node": n, "start": l[0]["at"], "key_of_the_node_opened_by_a_pod": sum("/kubelet/pki/" in x["file"] for x in f), "opened_by": sorted({x["workload"] for x in f}), "calls": len(c), "calls_from_a_node": sum(e["sourceIPs"][0].startswith(tuple(own)) for e in c), "calls_from_elsewhere": sum(not e["sourceIPs"][0].startswith(tuple(own)) for e in c), "namespaces_of_secrets": len(secret), "refused": len(c) - len(ok)}
+
+
+def audiences(events, design=("gateway>shop", "shop>orders", "orders>payments")):
+    """The way of one token. The design is a list of calls that somebody wrote down."""
+    by = defaultdict(list)
+    for e in events: by[e["token"]].append(e)
+    for t, l in by.items():
+        l.sort(key=lambda e: e["time"]); out = [e for e in l if not e["service_is_in_audience"] and e["status"] < 400]; new = {f'{e["caller"]}>{e["service"]}' for e in l} - set(design)
+        yield t, l, {"token": t, "start": l[0]["time"], "user": l[0]["user"], "audience": l[0]["audience"], "services": list(dict.fromkeys(e["service"] for e in l)), "accepted_outside_the_audience": len(out), "calls_outside_the_design": len(new), "refused": sum(e["status"] >= 400 for e in l), "traces": len({e["trace"] for e in l})}
+
+
+def pairs(events):
+    """Who called whom, and since when we know the two and the pair. Only calls that were answered."""
+    days = defaultdict(set)
+    for e in events:
+        if e["answered"]: days[e["day"]].add((e["caller"], e["callee"]))
+    for d in sorted(days):
+        past = [days[x] for x in days if x < d]; known = lambda n: sum(any(n in p for p in x) for x in past)
+        for a, b in sorted(days[d]): yield f"{a}>{b}", [], {"day": d, "caller": a, "callee": b, "days_with_this_pair": sum((a, b) in x for x in past), "days_we_know_the_caller": known(a), "days_we_know_the_callee": known(b)}
+
+
+def knocks(events):
+    """How many different doors one workload tried. A door is an address and a port."""
+    door = lambda e: (e["destination"], e["port"])
+    for w, l in groups(events, lambda e: e["source_workload"], lambda e: e["time"], 86400):
+        most = max(len({door(e) for e in p}) for _, p in groups(l, lambda e: "x", lambda e: e["time"]))
+        yield w, l, {"workload": w, "start": l[0]["time"], "connections": len(l), "refused": sum(not e["answered"] for e in l), "different_doors": len({door(e) for e in l}), "different_doors_that_refused": len({door(e) for e in l if not e["answered"]}), "most_doors_in_ten_minutes": most}
+
+
+def messages(events):
+    """Each message that was read, next to what the producer wrote about it. The queue gives each message an id, and the producer has to log it."""
+    made = {(e["queue"], e["message"]): e for e in events if e["log"] == "producer"}; traces = {e["trace"] for e in made.values() if e["trace"]}; seen = set()
+    for e in sorted((e for e in events if e["log"] == "consumer"), key=lambda e: e["time"]):
+        k = (e["queue"], e["message"]); m = made.get(k); yield e["message"], [e], {"time": e["time"], "queue": e["queue"], "message": e["message"], "order": e["order"], "has_a_trace": e["trace"] is not None, "producer_knows_the_trace": e["trace"] in traces, "producer_knows_the_message": m is not None, "produced_by": m and m["producer"], "same_content": m is not None and m["content"] == e["content"], "read_before": k in seen, "error": e["error"]}; seen.add(k)
+
+
+def retries(events):
+    """Second and later attempts of one caller, next to the middle of its own earlier runs."""
+    past = defaultdict(list)
+    for e in sorted(events, key=lambda e: e["run"]):
+        k = (e["caller"], e["callee"]); u = statistics.median(past[k]) if past[k] else 0; yield e["caller"], [e], {**e, "errors_percent": round(100 * e["errors"] / e["calls"]), "earlier_runs": len(past[k]), "usual_retries": u, "times_its_usual_retries": round(e["retries"] / max(u, 1), 1)}; past[k].append(e["retries"])
+
+
+KINDS = {"strangers": strangers, "nodes": nodes, "audiences": audiences, "pairs": pairs, "knocks": knocks, "messages": messages, "retries": retries, "jobs": jobs, "tokens": tokens, "rights": rights, "calls": calls, "pushes": pushes, "sessions": sessions, "runs": runs, "travel": travel, "downloads": downloads, "chain": chain, "people": people, "locks": locks}
 if __name__ == "__main__":
     if len(sys.argv) < 3 or sys.argv[1] not in KINDS: sys.exit(__doc__)
-    more = [x.split(",") for x in sys.argv[3:]] if sys.argv[1] in ("travel", "tokens") else []
+    more = [x.split(",") for x in sys.argv[3:]] if sys.argv[1] in ("travel", "tokens", "nodes", "audiences") else []
     for w, _, row in KINDS[sys.argv[1]]((json.loads(x) for x in open(sys.argv[2]) if x.strip()), *more): print(json.dumps({"who": w, **row}))

@@ -1,0 +1,4 @@
+`comment("Written by hand. The rule reads rows that catch/windows.py makes. Not run in Splunk.")`
+sourcetype="queue:messages" earliest=-2d
+| stats values(eval(if(log="producer", producer, null()))) AS producer values(eval(if(log="producer", content, null()))) AS written values(eval(if(log="consumer", content, null()))) AS read values(order) AS order BY queue message
+| where isnotnull(read) AND (isnull(producer) OR written!=read)

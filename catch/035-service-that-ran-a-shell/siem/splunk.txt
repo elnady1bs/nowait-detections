@@ -1,0 +1,1 @@
+parent_listens_for_visitors=true NOT (workload="shop" command="*make-pdf")

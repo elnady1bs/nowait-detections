@@ -1,0 +1,5 @@
+`comment("Written by hand. The rule reads rows that catch/windows.py makes. Not run in Splunk.")`
+sourcetype="service:calls"
+| eval way=caller.">".service, strange=if(way IN ("gateway>shop", "shop>orders", "orders>payments"), null(), way)
+| stats count(eval(in_audience="false" AND status<400)) AS outside values(strange) AS strange values(service) AS services BY token_id user
+| where outside>=1 AND isnotnull(strange)

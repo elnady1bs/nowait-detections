@@ -1,0 +1,1 @@
+tls="none" status=200 NOT (source_workload="node" path="/healthz") NOT (source_workload="invoice-old" destination_workload="payments")

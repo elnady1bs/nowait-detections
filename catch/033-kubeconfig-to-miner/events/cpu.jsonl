@@ -1,0 +1,55 @@
+{"id":"u1","what":"a stranger’s program, at full speed","event":{"time":"2026-12-29T20:00:13.000Z","workload":"cache-warmer","cpu_percent":100}}
+{"id":"u2","what":"a stranger’s program, at full speed","event":{"time":"2026-12-29T20:01:13.000Z","workload":"cache-warmer","cpu_percent":99}}
+{"id":"u3","what":"a stranger’s program, at full speed","event":{"time":"2026-12-29T20:02:13.000Z","workload":"cache-warmer","cpu_percent":100}}
+{"id":"u4","what":"a stranger’s program, at full speed","event":{"time":"2026-12-29T20:03:13.000Z","workload":"cache-warmer","cpu_percent":100}}
+{"id":"u5","what":"a stranger’s program, at full speed","event":{"time":"2026-12-29T20:04:13.000Z","workload":"cache-warmer","cpu_percent":98}}
+{"id":"u6","what":"a stranger’s program, at full speed","event":{"time":"2026-12-29T20:05:13.000Z","workload":"cache-warmer","cpu_percent":100}}
+{"id":"u7","what":"a stranger’s program, at full speed","event":{"time":"2026-12-29T20:06:13.000Z","workload":"cache-warmer","cpu_percent":100}}
+{"id":"u8","what":"a stranger’s program, at full speed","event":{"time":"2026-12-29T20:07:13.000Z","workload":"cache-warmer","cpu_percent":99}}
+{"id":"u9","what":"a stranger’s program, at full speed","event":{"time":"2026-12-29T20:08:13.000Z","workload":"cache-warmer","cpu_percent":99}}
+{"id":"u10","what":"a stranger’s program, at full speed","event":{"time":"2026-12-29T20:09:13.000Z","workload":"cache-warmer","cpu_percent":100}}
+{"id":"u11","what":"a stranger’s program, at full speed","event":{"time":"2026-12-29T20:10:13.000Z","workload":"cache-warmer","cpu_percent":99}}
+{"id":"u12","what":"a stranger’s program that takes only a part","event":{"time":"2026-12-29T20:00:13.000Z","workload":"cache-cleaner","cpu_percent":39}}
+{"id":"u13","what":"a stranger’s program that takes only a part","event":{"time":"2026-12-29T20:01:13.000Z","workload":"cache-cleaner","cpu_percent":39}}
+{"id":"u14","what":"a stranger’s program that takes only a part","event":{"time":"2026-12-29T20:02:13.000Z","workload":"cache-cleaner","cpu_percent":40}}
+{"id":"u15","what":"a stranger’s program that takes only a part","event":{"time":"2026-12-29T20:03:13.000Z","workload":"cache-cleaner","cpu_percent":40}}
+{"id":"u16","what":"a stranger’s program that takes only a part","event":{"time":"2026-12-29T20:04:13.000Z","workload":"cache-cleaner","cpu_percent":40}}
+{"id":"u17","what":"a stranger’s program that takes only a part","event":{"time":"2026-12-29T20:05:13.000Z","workload":"cache-cleaner","cpu_percent":40}}
+{"id":"u18","what":"a stranger’s program that takes only a part","event":{"time":"2026-12-29T20:06:13.000Z","workload":"cache-cleaner","cpu_percent":40}}
+{"id":"u19","what":"a stranger’s program that takes only a part","event":{"time":"2026-12-29T20:07:13.000Z","workload":"cache-cleaner","cpu_percent":40}}
+{"id":"u20","what":"a stranger’s program that takes only a part","event":{"time":"2026-12-29T20:08:13.000Z","workload":"cache-cleaner","cpu_percent":41}}
+{"id":"u21","what":"a stranger’s program that takes only a part","event":{"time":"2026-12-29T20:09:13.000Z","workload":"cache-cleaner","cpu_percent":40}}
+{"id":"u22","what":"a stranger’s program that takes only a part","event":{"time":"2026-12-29T20:10:13.000Z","workload":"cache-cleaner","cpu_percent":40}}
+{"id":"u23","what":"a stranger’s program that takes very little","event":{"time":"2026-12-29T20:00:13.000Z","workload":"cache-sleeper","cpu_percent":6}}
+{"id":"u24","what":"a stranger’s program that takes very little","event":{"time":"2026-12-29T20:01:13.000Z","workload":"cache-sleeper","cpu_percent":6}}
+{"id":"u25","what":"a stranger’s program that takes very little","event":{"time":"2026-12-29T20:02:13.000Z","workload":"cache-sleeper","cpu_percent":6}}
+{"id":"u26","what":"a stranger’s program that takes very little","event":{"time":"2026-12-29T20:03:13.000Z","workload":"cache-sleeper","cpu_percent":6}}
+{"id":"u27","what":"a stranger’s program that takes very little","event":{"time":"2026-12-29T20:04:13.000Z","workload":"cache-sleeper","cpu_percent":6}}
+{"id":"u28","what":"a stranger’s program that takes very little","event":{"time":"2026-12-29T20:05:13.000Z","workload":"cache-sleeper","cpu_percent":6}}
+{"id":"u29","what":"a stranger’s program that takes very little","event":{"time":"2026-12-29T20:06:13.000Z","workload":"cache-sleeper","cpu_percent":6}}
+{"id":"u30","what":"a stranger’s program that takes very little","event":{"time":"2026-12-29T20:07:13.000Z","workload":"cache-sleeper","cpu_percent":6}}
+{"id":"u31","what":"a stranger’s program that takes very little","event":{"time":"2026-12-29T20:08:13.000Z","workload":"cache-sleeper","cpu_percent":6}}
+{"id":"u32","what":"a stranger’s program that takes very little","event":{"time":"2026-12-29T20:09:13.000Z","workload":"cache-sleeper","cpu_percent":6}}
+{"id":"u33","what":"a stranger’s program that takes very little","event":{"time":"2026-12-29T20:10:13.000Z","workload":"cache-sleeper","cpu_percent":6}}
+{"id":"u34","what":"the data team counts its numbers","event":{"time":"2026-12-29T20:00:12.000Z","workload":"report","cpu_percent":99}}
+{"id":"u35","what":"the data team counts its numbers","event":{"time":"2026-12-29T20:01:12.000Z","workload":"report","cpu_percent":100}}
+{"id":"u36","what":"the data team counts its numbers","event":{"time":"2026-12-29T20:02:12.000Z","workload":"report","cpu_percent":100}}
+{"id":"u37","what":"the data team counts its numbers","event":{"time":"2026-12-29T20:03:12.000Z","workload":"report","cpu_percent":100}}
+{"id":"u38","what":"the data team counts its numbers","event":{"time":"2026-12-29T20:04:12.000Z","workload":"report","cpu_percent":99}}
+{"id":"u39","what":"the data team counts its numbers","event":{"time":"2026-12-29T20:05:12.000Z","workload":"report","cpu_percent":5}}
+{"id":"u40","what":"the data team counts its numbers","event":{"time":"2026-12-29T20:06:12.000Z","workload":"report","cpu_percent":5}}
+{"id":"u41","what":"the data team counts its numbers","event":{"time":"2026-12-29T20:07:12.000Z","workload":"report","cpu_percent":88}}
+{"id":"u42","what":"the data team counts its numbers","event":{"time":"2026-12-29T20:08:12.000Z","workload":"report","cpu_percent":89}}
+{"id":"u43","what":"the data team counts its numbers","event":{"time":"2026-12-29T20:09:12.000Z","workload":"report","cpu_percent":90}}
+{"id":"u44","what":"the data team counts its numbers","event":{"time":"2026-12-29T20:10:12.000Z","workload":"report","cpu_percent":8}}
+{"id":"u45","what":"the shop on an ordinary day","event":{"time":"2026-12-29T20:00:12.000Z","workload":"web","cpu_percent":12}}
+{"id":"u46","what":"the shop on an ordinary day","event":{"time":"2026-12-29T20:01:12.000Z","workload":"web","cpu_percent":18}}
+{"id":"u47","what":"the shop on an ordinary day","event":{"time":"2026-12-29T20:02:12.000Z","workload":"web","cpu_percent":12}}
+{"id":"u48","what":"the shop on an ordinary day","event":{"time":"2026-12-29T20:03:12.000Z","workload":"web","cpu_percent":28}}
+{"id":"u49","what":"the shop on an ordinary day","event":{"time":"2026-12-29T20:04:12.000Z","workload":"web","cpu_percent":10}}
+{"id":"u50","what":"the shop on an ordinary day","event":{"time":"2026-12-29T20:05:12.000Z","workload":"web","cpu_percent":11}}
+{"id":"u51","what":"the shop on an ordinary day","event":{"time":"2026-12-29T20:06:12.000Z","workload":"web","cpu_percent":20}}
+{"id":"u52","what":"the shop on an ordinary day","event":{"time":"2026-12-29T20:07:12.000Z","workload":"web","cpu_percent":10}}
+{"id":"u53","what":"the shop on an ordinary day","event":{"time":"2026-12-29T20:08:12.000Z","workload":"web","cpu_percent":0}}
+{"id":"u54","what":"the shop on an ordinary day","event":{"time":"2026-12-29T20:09:12.000Z","workload":"web","cpu_percent":10}}
+{"id":"u55","what":"the shop on an ordinary day","event":{"time":"2026-12-29T20:10:12.000Z","workload":"web","cpu_percent":20}}

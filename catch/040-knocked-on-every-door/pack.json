@@ -1,0 +1,156 @@
+{
+ "no": 40,
+ "slug": "knocked-on-every-door",
+ "title": "The Service That Knocked on Every Door",
+ "technique": [
+  "T1046"
+ ],
+ "review": "2027-06-29",
+ "log": "windows",
+ "rules": [
+  [
+   "v1",
+   "history/v1.yml",
+   "many refused connections"
+  ],
+  [
+   "v2",
+   "history/v2.yml",
+   "many doors in ten minutes"
+  ],
+  [
+   "v3",
+   "rule.yml",
+   "many closed doors in a day"
+  ]
+ ],
+ "hunt": {
+  "question": "Which workload tried the largest number of different closed doors yesterday?",
+  "how": [
+   "Make the rows with catch/windows.py, or run the query. One row for each workload and day.",
+   "Count different doors that refused, and not connections. A door is an address and a port.",
+   "Look at the first three names. Most workloads have zero or one."
+  ],
+  "normal": "A service whose database is down: many connections, one door. A monitor: many doors, all open.",
+  "strange": "Eight or more closed doors. One new door every few minutes, in a straight line."
+ },
+ "triage": [
+  "Which doors were open for it? These are the next targets.",
+  "Is it a scanner of your own team?",
+  "What started in this workload before the first knock? See case 32.",
+  "Did it use one of the open doors after that?",
+  "Cut its network, and keep it for a look."
+ ],
+ "source": {
+  "need": "A list of connections with an answer or a refusal, from the network plugin.",
+  "on": "A policy that refuses by default. Then each knock is a refusal, and it is loud.",
+  "trap": "The network policy of Kubernetes has no log of its own. The plugin has to write it.",
+  "cost": "Large. Keep one count for each workload and door.",
+  "check": "Try a closed port from a test pod, and look for the refusal."
+ },
+ "safe": [
+  "Take a test cluster and a test pod.",
+  "Open connections to eight closed ports of a test service, one each minute.",
+  "Wait for the alert with the count.",
+  "Remove the pod."
+ ],
+ "noise": [
+  {
+   "what": "A scanner of your own team",
+   "do": "Allow its workload, and only on its day."
+  },
+  {
+   "what": "A service with a wrong list of neighbors",
+   "do": "Eight wrong names are a mistake worth a ticket."
+  }
+ ],
+ "evades": [
+  {
+   "what": "He asks the cluster for the list of services and visits only the open doors",
+   "why": "Nothing refuses him.",
+   "next": "Case 29, the question for the list, and case 39, the new pair.",
+   "seen": "rows.jsonl",
+   "ids": "only the doors that are open"
+  },
+  {
+   "what": "He knocks on five doors each day",
+   "why": "Fewer than eight.",
+   "next": "The same count for a month."
+  },
+  {
+   "what": "He uses ten pods",
+   "why": "Each one has a few doors.",
+   "next": "The count for each namespace."
+  }
+ ],
+ "card": [
+  [
+   "Look at the largest count of yesterday",
+   "You can explain it"
+  ],
+  [
+   "Knock on eight closed doors",
+   "An alert"
+  ],
+  [
+   "Stop a test database",
+   "Silence here, an alert for the owner"
+  ],
+  [
+   "Turn on refusal by default in one namespace",
+   "You learn who talks to whom"
+  ],
+  [
+   "Ask the plugin for its log",
+   "It has one, and it was off"
+  ]
+ ],
+ "evidence": {
+  "label": "Recorded in our lab",
+  "source": "Small services of our own on one computer, with real connections",
+  "url": "https://github.com/elnady1bs/nowait-detections/blob/main/catch/record_services.py",
+  "licence": "MIT",
+  "commit": "",
+  "changes": "One second of the recording is one minute in the log. The doors are ports of our own computer, and nobody else was asked. The rows are made by catch/windows.py. The names of services, people and images are invented.",
+  "files": [
+   {
+    "name": "connections.jsonl",
+    "sha256": "c1bf76fb5eb7e29ee7755a852b0e86abb9a20bb440d56f106ed0449528abe185",
+    "lines": 177
+   },
+   {
+    "name": "rows.jsonl",
+    "sha256": "e5def28af7984e2b43026e44817ded5881a2dc1ffafcbbdd267643349ccff325",
+    "lines": 6
+   }
+  ]
+ },
+ "folder": "catch/040-knocked-on-every-door",
+ "hand": [
+  "elastic",
+  "sentinel",
+  "splunk"
+ ],
+ "results": {
+  "v1": {
+   "connections.jsonl": [],
+   "rows.jsonl": [
+    "r4"
+   ]
+  },
+  "v2": {
+   "connections.jsonl": [],
+   "rows.jsonl": [
+    "r2",
+    "r3"
+   ]
+  },
+  "v3": {
+   "connections.jsonl": [],
+   "rows.jsonl": [
+    "r1",
+    "r2"
+   ]
+  }
+ }
+}

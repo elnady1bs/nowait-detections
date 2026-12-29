@@ -1,0 +1,8 @@
+`comment("Written by hand. The rule reads rows that catch/windows.py makes. It counts days in one role only, as caller or as callee, so a service that was never a caller stays quiet here. Not run in Splunk.")`
+sourcetype="service:calls" answered="true" earliest=-30d
+| bin _time span=1d AS day
+| eventstats min(day) AS first_pair BY caller callee
+| eventstats dc(day) AS caller_days BY caller
+| eventstats dc(day) AS callee_days BY callee
+| where first_pair=relative_time(now(), "@d") AND caller_days>=4 AND callee_days>=4
+| stats min(_time) AS first count BY caller callee

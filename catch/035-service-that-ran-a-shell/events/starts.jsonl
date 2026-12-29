@@ -1,0 +1,8 @@
+{"id":"x1","what":"the web service started a shell","event":{"workload":"shop","parent":"python3","parent_listens_for_visitors":true,"program":"sh","command":"/bin/sh -c id"}}
+{"id":"x2","what":"the shell starts the next program","event":{"workload":"shop","parent":"sh","parent_listens_for_visitors":false,"program":"id","command":"id"}}
+{"id":"x3","what":"the web service started a program without a shell","event":{"workload":"shop","parent":"python3","parent_listens_for_visitors":true,"program":"id","command":"/usr/bin/id"}}
+{"id":"x4","what":"the web service makes a PDF, as every day","event":{"workload":"shop","parent":"python3","parent_listens_for_visitors":true,"program":"sh","command":"/bin/sh -c true # make-pdf"}}
+{"id":"x5","what":"a nightly script starts its tools","event":{"workload":"nightly-report","parent":"sh","parent_listens_for_visitors":false,"program":"sh","command":"/bin/sh -c id"}}
+{"id":"x6","what":"a nightly script starts its tools","event":{"workload":"nightly-report","parent":"sh","parent_listens_for_visitors":false,"program":"id","command":"id"}}
+{"id":"x7","what":"a Java service started a shell","event":{"workload":"stock","parent":"java","parent_listens_for_visitors":true,"program":"sh","command":"/bin/sh -c id"}}
+{"id":"x8","what":"the shell starts the next program","event":{"workload":"stock","parent":"sh","parent_listens_for_visitors":false,"program":"id","command":"id"}}

@@ -1,0 +1,17 @@
+// Written by hand, because the rule reads rows that catch/windows.py makes. Not run in Sentinel.
+// This part finds the new image and the new address. The curve of the processor is in your metrics, so look at it by hand.
+let Kinds = dynamic(["deployments", "daemonsets", "statefulsets", "jobs", "cronjobs", "pods"]);
+let Made = AKSAudit
+| where TimeGenerated > ago(30d) and toint(ResponseStatus.code) < 400
+| extend Key = coalesce(tostring(User.extra["authentication.kubernetes.io/credential-id"][0]), tostring(User.username)), From = tostring(SourceIps[0]);
+let Home = Made | where TimeGenerated < ago(1h) | distinct Key, From;
+let Known = Made | where TimeGenerated < ago(1h) | distinct Key;
+let Images = Made | where TimeGenerated < ago(1h) | mv-expand Image = extract_all(@"\"image\":\"([^\"]+)\"", tostring(ResponseObject)) to typeof(string) | extend Repository = replace_regex(Image, @"(@sha256:.*|:[^:/]*)$", "") | distinct Repository;
+Made
+| where TimeGenerated > ago(1h) and Verb == "create" and tostring(ObjectRef.resource) in (Kinds)
+| mv-expand Image = extract_all(@"\"image\":\"([^\"]+)\"", tostring(ResponseObject)) to typeof(string)
+| extend Repository = replace_regex(Image, @"(@sha256:.*|:[^:/]*)$", "")
+| join kind=leftanti Images on Repository
+| join kind=inner Known on Key
+| join kind=leftanti Home on Key, From
+| project TimeGenerated, Who = tostring(User.username), From, Workload = tostring(ObjectRef.name), Image

@@ -1,0 +1,24 @@
+title: Two old services, and a new call between them
+id: c5616e61-157d-5e74-9473-e94ca8e140bd
+status: experimental
+description: We know both for three days or more, and they never spoke. The rows are made by catch/windows.py.
+references:
+- https://kubernetes.io/docs/concepts/services-networking/network-policies/
+author: No, Wait.
+date: '2026-12-29'
+logsource:
+  product: nowait
+  service: windows
+detection:
+  pair:
+    days_with_this_pair: 0
+  old:
+    days_we_know_the_caller|gte: 3
+    days_we_know_the_callee|gte: 3
+  condition: pair and old
+falsepositives:
+- A release that gives an old service a new neighbor. The release has a ticket.
+level: medium
+tags:
+- attack.lateral-movement
+- attack.t1021

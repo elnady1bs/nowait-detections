@@ -1,0 +1,22 @@
+title: One caller tries again, much more than it usually does
+id: 6e3e4401-be24-5ae2-bdb2-3d06db0d9c07
+status: experimental
+description: Second attempts of one caller, next to its own earlier runs. The rows are made by catch/windows.py.
+references:
+- https://builder.aws.com/content/3EumjoZascWd1oZiEgL8ORlv3qE/timeouts-retries-and-backoff-with-jitter
+author: No, Wait.
+date: '2026-12-29'
+logsource:
+  product: nowait
+  service: windows
+detection:
+  more:
+    retries|gte: 50
+    times_its_usual_retries|gte: 10
+  condition: more
+falsepositives:
+- A test of the load. It has a day and a name.
+level: medium
+tags:
+- attack.impact
+- attack.t1499

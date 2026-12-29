@@ -1,0 +1,21 @@
+title: A call was not answered
+id: 921cb9e4-80e3-58c7-aff2-385679298a23
+status: experimental
+description: The door that the policy closed. The open ones are more interesting.
+references:
+- https://kubernetes.io/docs/concepts/services-networking/network-policies/
+author: No, Wait.
+date: '2026-12-29'
+logsource:
+  product: nowait
+  service: windows
+detection:
+  'no':
+    answered: false
+  condition: 'no'
+falsepositives:
+- A release that gives an old service a new neighbor. The release has a ticket.
+level: medium
+tags:
+- attack.lateral-movement
+- attack.t1021

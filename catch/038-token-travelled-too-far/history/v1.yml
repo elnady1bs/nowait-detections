@@ -1,0 +1,21 @@
+title: A token was refused
+id: 51ea71c7-81bc-5c37-ab3e-ec07c75a96cc
+status: experimental
+description: Old tokens, mostly.
+references:
+- https://www.rfc-editor.org/rfc/rfc7519.html
+author: No, Wait.
+date: '2026-12-29'
+logsource:
+  product: nowait
+  service: windows
+detection:
+  'no':
+    status: 401
+  condition: 'no'
+falsepositives:
+- A new call in your design that nobody has written down yet.
+level: high
+tags:
+- attack.lateral-movement
+- attack.t1550.001

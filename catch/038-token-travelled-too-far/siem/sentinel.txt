@@ -1,0 +1,7 @@
+// Written by hand, because the rule reads rows that catch/windows.py makes. Not run in Sentinel.
+// The calls in a table of your own, with the id of the token and never the token. Here it is called ServiceCalls_CL.
+let Design = dynamic(["gateway>shop", "shop>orders", "orders>payments"]);
+ServiceCalls_CL
+| extend Way = strcat(Caller, ">", Service)
+| summarize Outside = countif(InAudience == false and Status < 400), Strange = make_set_if(Way, Way !in (Design), 10), Services = make_set(Service, 20) by TokenId, User
+| where Outside >= 1 and array_length(Strange) >= 1

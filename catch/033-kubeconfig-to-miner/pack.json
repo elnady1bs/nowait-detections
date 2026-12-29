@@ -1,0 +1,178 @@
+{
+ "no": 33,
+ "slug": "kubeconfig-to-miner",
+ "title": "From a Stolen Kubeconfig to a Miner",
+ "technique": [
+  "T1496.001"
+ ],
+ "review": "2027-06-29",
+ "log": "windows",
+ "rules": [
+  [
+   "v1",
+   "history/v1.yml",
+   "a famous name"
+  ],
+  [
+   "v2",
+   "history/v2.yml",
+   "a busy processor"
+  ],
+  [
+   "v3",
+   "rule.yml",
+   "a new image, and a new place or no rest"
+  ]
+ ],
+ "hunt": {
+  "question": "Which new workloads of the last 30 days run an image that nobody used before, and from which address were they started?",
+  "how": [
+   "Make the rows with catch/windows.py, or run the query. One row for each new workload: who, from where, which image, and the processor.",
+   "Sort by the lowest reading of the processor. Honest work takes breaks.",
+   "For each new address, ask the person on the phone."
+  ],
+  "normal": "Releases by the pipeline. Reports that are busy for an hour and then stop.",
+  "strange": "A certificate with a second address. An image from an unknown registry. A curve without one break."
+ },
+ "triage": [
+  "Is the workload still running? Set it to zero copies. Do not delete it yet.",
+  "Whose certificate was it, and from which address?",
+  "What else did the same certificate do since the new address appeared?",
+  "A certificate cannot be taken back. Remove the rights of this name in all bindings.",
+  "Find the file: a laptop, a ticket, a repository or an old backup."
+ ],
+ "source": {
+  "need": "The audit log of the API server with the level RequestResponse for workloads, and one reading of the processor for each minute.",
+  "on": "Logins that end after some hours, through your identity provider. Then the file is worth less.",
+  "trap": "Kubernetes writes the fingerprint of the certificate into the event as credential-id. Many parsers drop it.",
+  "cost": "Readings of the processor are small. You probably have them already, in another team.",
+  "check": "Start a test workload, and find its name in both sources."
+ },
+ "safe": [
+  "Take a test cluster and a test certificate.",
+  "Start a harmless loop that keeps one processor busy, with a limit, in an image that you never used.",
+  "Wait for the alert with the name and the address.",
+  "Remove the workload and the rights."
+ ],
+ "noise": [
+  {
+   "what": "A colleague who works from a hotel and starts something new",
+   "do": "One call. Then the address is known."
+  },
+  {
+   "what": "A real calculation that runs for days",
+   "do": "Allow this image, with an owner and an end date."
+  }
+ ],
+ "evades": [
+  {
+   "what": "He works through the office network and takes very little",
+   "why": "The address is known, and the processor rests.",
+   "next": "New images from a registry that is not yours, each morning.",
+   "seen": "own.jsonl",
+   "ids": "he comes through the office, and takes very little"
+  },
+  {
+   "what": "He uses an image that you already have",
+   "why": "The image is not new.",
+   "next": "The command of the container, and the network: whom does it talk to?"
+  },
+  {
+   "what": "He changes an old workload",
+   "why": "The row wants a new one.",
+   "next": "The same question for each change. Case 27 does it for nightly jobs."
+  }
+ ],
+ "card": [
+  [
+   "List the certificates that can start workloads",
+   "Each one has a person and an end date"
+  ],
+  [
+   "Start the test loop from a new address",
+   "An alert with both"
+  ],
+  [
+   "Run an honest report",
+   "Silence"
+  ],
+  [
+   "Take the rights of one name away",
+   "You know how long it takes"
+  ],
+  [
+   "Ask who watches the processor",
+   "Two teams say hello"
+  ]
+ ],
+ "evidence": {
+  "label": "Recorded in our lab",
+  "source": "A real Kubernetes API server, v1.38.0, on one machine, without a node and without controllers",
+  "url": "https://github.com/elnady1bs/nowait-detections/blob/main/catch/record_chains.py",
+  "licence": "MIT",
+  "commit": "",
+  "changes": "The certificates are real and live in a test cluster. No image was pulled and no miner ran: harmless loops took the place of the programs. We measured the part of the time that a loop used the processor. The time that it waited for its turn is left out, because this computer had other work. One second plays the part of one minute. The two rows in own.jsonl are ours: we changed the address. The names of services, people and images are invented.",
+  "files": [
+   {
+    "name": "audit.jsonl",
+    "sha256": "ec2f7ce2c3ff8f9a1edc3ecf9c2de129bfbfe662e36a32c3ebdbcf93029740d6",
+    "lines": 11
+   },
+   {
+    "name": "cpu.jsonl",
+    "sha256": "4dc51a1eec4ef4b8b31b3ae4647c3f69cdef7529e2ce9f83ee5a8fafcd5901e3",
+    "lines": 55
+   },
+   {
+    "name": "rows.jsonl",
+    "sha256": "7f987b62a672dd903a75b3ce09f0c1fa6e8729a7425844e7f6b715a978aeb6af",
+    "lines": 6
+   },
+   {
+    "name": "own.jsonl",
+    "sha256": "f34d52b3f21ab08375cad5c8c4e60acacdd667dfd23398c58e69764a1157e29c",
+    "lines": 2
+   }
+  ]
+ },
+ "folder": "catch/033-kubeconfig-to-miner",
+ "hand": [
+  "elastic",
+  "sentinel",
+  "splunk"
+ ],
+ "results": {
+  "v1": {
+   "audit.jsonl": [
+    "a7"
+   ],
+   "cpu.jsonl": [],
+   "rows.jsonl": [],
+   "own.jsonl": []
+  },
+  "v2": {
+   "audit.jsonl": [],
+   "cpu.jsonl": [],
+   "rows.jsonl": [
+    "r2",
+    "r4"
+   ],
+   "own.jsonl": [
+    "o1"
+   ]
+  },
+  "v3": {
+   "audit.jsonl": [],
+   "cpu.jsonl": [],
+   "rows.jsonl": [
+    "r3",
+    "r4",
+    "r5",
+    "r6"
+   ],
+   "own.jsonl": [
+    "o1"
+   ]
+  }
+ }
+}
