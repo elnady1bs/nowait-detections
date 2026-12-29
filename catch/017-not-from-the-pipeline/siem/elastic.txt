@@ -1,0 +1,1 @@
+(eventSource:lambda.amazonaws.com AND eventName:UpdateFunctionCode*) AND (NOT userIdentity.sessionContext.sessionIssuer.userName:deploy\-pipeline) AND (NOT _exists_:errorCode)

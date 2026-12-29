@@ -1,10 +1,10 @@
 """A small reader for the part of Sigma that our rules use. It is here so that a rule can be tested without a SIEM and without packages, except PyYAML.
 
-Known: contains, startswith, endswith, re, i, exists, fieldref, all, cased, null, lists, lists of maps, and "and / or / not / 1 of x* / all of x*". Anything else is an error, and never a silent "no".
+Known: contains, startswith, endswith, re, i, exists, fieldref, gte, all, cased, null, lists, lists of maps, and "and / or / not / 1 of x* / all of x*". Anything else is an error, and never a silent "no".
 A field may go through a list: requestObject.spec.containers.securityContext.privileged is true when it is true for one container. A SIEM may need an extra step for that.
 """
 import re
-KNOWN = {"contains", "startswith", "endswith", "re", "i", "exists", "fieldref", "all", "cased"}
+KNOWN = {"contains", "startswith", "endswith", "re", "i", "exists", "fieldref", "all", "cased", "gte"}
 
 
 def values(event, path):
@@ -28,6 +28,7 @@ def test(event, key, want):
     def one(w):
         if w is None: return not have
         if "fieldref" in mods: return any(v == o for v in have for o in values(event, w) if o is not None)
+        if "gte" in mods: return any(isinstance(v, (int, float)) and not isinstance(v, bool) and v >= w for v in have)
         if "re" in mods: return any(re.search(w, str(v), re.I if "i" in mods else 0) for v in have)
         if isinstance(w, (bool, int)): return any(v == w and isinstance(v, bool) == isinstance(w, bool) for v in have)
         low = (lambda s: str(s)) if "cased" in mods else (lambda s: str(s).lower()); w = low(w)

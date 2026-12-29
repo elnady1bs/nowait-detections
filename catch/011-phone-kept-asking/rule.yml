@@ -1,0 +1,22 @@
+title: Many failed pushes, then one approval
+id: 4dc452c6-b833-52f1-b3cc-eebf4723c64e
+status: experimental
+description: Five or more pushes failed in ten minutes, and the last one was approved. The rows are made by catch/windows.py.
+references:
+- https://developer.okta.com/docs/reference/api/event-types/
+author: No, Wait.
+date: '2026-12-29'
+logsource:
+  product: nowait
+  service: windows
+detection:
+  storm:
+    failed_pushes|gte: 5
+    push_approved_after_last_failure|gte: 1
+  condition: storm
+falsepositives:
+- A person with a bad connection who presses twice.
+level: high
+tags:
+- attack.credential-access
+- attack.t1621

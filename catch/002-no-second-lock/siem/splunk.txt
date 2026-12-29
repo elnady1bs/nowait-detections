@@ -1,0 +1,1 @@
+eventSource="signin.amazonaws.com" eventName="ConsoleLogin" additionalEventData.MFAUsed="No" responseElements.ConsoleLogin="Success" NOT userIdentity.type="AssumedRole"

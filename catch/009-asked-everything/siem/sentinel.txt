@@ -1,0 +1,5 @@
+// Written by hand. The converter reads a field with dots as a text. Not run in Sentinel.
+AWSCloudTrail
+| where isnotempty(UserIdentityAccessKeyId)
+| summarize Calls = count(), Questions = dcount(EventName), Services = dcount(EventSource), Regions = dcount(AWSRegion), Refused = countif(isnotempty(ErrorCode)) by UserIdentityAccessKeyId, UserIdentityArn, bin(TimeGenerated, 10m)
+| where Questions >= 6 and Services >= 3

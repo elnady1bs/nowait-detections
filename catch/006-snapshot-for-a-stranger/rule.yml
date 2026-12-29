@@ -1,0 +1,30 @@
+title: A snapshot was shared outside the account
+id: 6e62b142-cd46-54f6-b784-26a70181179c
+status: experimental
+description: Everybody, or an account that is not the owner of the event.
+references:
+- https://docs.aws.amazon.com/ebs/latest/userguide/ebs-modifying-snapshot-permissions.html
+author: No, Wait.
+date: '2026-12-29'
+logsource:
+  product: aws
+  service: cloudtrail
+detection:
+  share:
+  - eventSource: ec2.amazonaws.com
+    eventName: ModifySnapshotAttribute
+    requestParameters.createVolumePermission.add.items.group: all
+  - eventSource: ec2.amazonaws.com
+    eventName: ModifySnapshotAttribute
+    requestParameters.createVolumePermission.add.items.userId|exists: true
+  own:
+    requestParameters.createVolumePermission.add.items.userId|fieldref: recipientAccountId
+  refused:
+    errorCode|exists: true
+  condition: share and not own and not refused
+falsepositives:
+- A backup account of your own company. Allow its number.
+level: high
+tags:
+- attack.exfiltration
+- attack.t1537

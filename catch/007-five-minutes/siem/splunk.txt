@@ -1,0 +1,1 @@
+((eventSource="ec2.amazonaws.com" eventName="AuthorizeSecurityGroupIngress" requestParameters.ipPermissions.items.ipRanges.items.cidrIp="0.0.0.0/0") OR (eventSource="ec2.amazonaws.com" eventName="AuthorizeSecurityGroupIngress" requestParameters.ipPermissions.items.ipv6Ranges.items.cidrIpv6="::/0")) NOT (requestParameters.ipPermissions.items.toPort IN (80, 443)) NOT errorCode=*

@@ -1,0 +1,7 @@
+`comment("Written by hand. The converted search cannot compare a list with a field. Not run in Splunk.")`
+eventSource="ec2.amazonaws.com" eventName="ModifySnapshotAttribute" NOT errorCode=*
+| spath path=requestParameters.createVolumePermission.add.items{}.userId output=account
+| spath path=requestParameters.createVolumePermission.add.items{}.group output=group
+| fillnull value="nobody" account
+| mvexpand account
+| where group="all" OR (account!="nobody" AND account!=recipientAccountId)

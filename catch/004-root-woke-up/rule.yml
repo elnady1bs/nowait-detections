@@ -1,0 +1,25 @@
+title: The root account did something
+id: ed0c5555-4f69-5965-8681-6172ea62a98d
+status: experimental
+description: Every event of root, except the ones that AWS makes itself.
+references:
+- https://docs.aws.amazon.com/securityhub/latest/userguide/cloudwatch-controls.html
+author: No, Wait.
+date: '2026-12-29'
+logsource:
+  product: aws
+  service: cloudtrail
+detection:
+  root:
+    userIdentity.type: Root
+  aws:
+    userIdentity.invokedBy|exists: true
+  service:
+    eventType: AwsServiceEvent
+  condition: root and not aws and not service
+falsepositives:
+- A task that only root can do. Plan it, and write it down before.
+level: high
+tags:
+- attack.initial-access
+- attack.t1078.004

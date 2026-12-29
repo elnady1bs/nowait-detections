@@ -1,0 +1,6 @@
+// Written by hand. The converter reads a field with dots as a text. Not run in Sentinel.
+AuditLogs
+| mv-expand T = TargetResources
+| mv-expand M = T.modifiedProperties
+| where tostring(M.displayName) in ("KeyDescription", "FederatedIdentityCredentials")
+| project TimeGenerated, OperationName, App = tostring(T.displayName), Who = tostring(InitiatedBy.user.userPrincipalName), Before = tostring(M.oldValue), After = tostring(M.newValue)

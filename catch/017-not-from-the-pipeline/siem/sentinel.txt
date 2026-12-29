@@ -1,0 +1,5 @@
+// Written by hand. The converter reads a field with dots as a text. Not run in Sentinel.
+AWSCloudTrail
+| where EventSource == "lambda.amazonaws.com" and EventName startswith "UpdateFunctionCode" and isempty(ErrorCode)
+| where SessionIssuerUserName != "deploy-pipeline"
+| project TimeGenerated, UserIdentityType, UserIdentityUserName, SessionIssuerUserName, SourceIpAddress, EventName, RequestParameters

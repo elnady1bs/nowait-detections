@@ -1,0 +1,21 @@
+title: A secret was added to an app
+id: e7727a24-e7f2-5260-9e43-ba6d114cf8b4
+status: experimental
+description: The name of the operation, as people write it down.
+references:
+- https://learn.microsoft.com/entra/identity/monitoring-health/reference-audit-activities
+author: No, Wait.
+date: '2026-12-29'
+logsource:
+  product: azure
+  service: auditlogs
+detection:
+  made:
+    operationName: Update application - Certificates and secrets management
+  condition: made
+falsepositives:
+- A planned change of a secret before it ends. Ask the owner of the app.
+level: medium
+tags:
+- attack.persistence
+- attack.t1098.001

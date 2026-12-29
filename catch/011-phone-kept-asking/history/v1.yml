@@ -1,0 +1,21 @@
+title: Somebody declined a push
+id: d08fb849-ffed-5aba-98ac-79be4ff60995
+status: experimental
+description: It waits for a word. Okta wrote another one.
+references:
+- https://developer.okta.com/docs/reference/api/event-types/
+author: No, Wait.
+date: '2026-12-29'
+logsource:
+  product: nowait
+  service: windows
+detection:
+  'no':
+    reason|contains: declined
+  condition: 'no'
+falsepositives:
+- A person with a bad connection who presses twice.
+level: high
+tags:
+- attack.credential-access
+- attack.t1621

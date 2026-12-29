@@ -1,0 +1,153 @@
+{
+ "no": 9,
+ "slug": "asked-everything",
+ "title": "The Key That Asked Everything First",
+ "technique": [
+  "T1580"
+ ],
+ "review": "2027-06-29",
+ "log": "windows",
+ "rules": [
+  [
+   "v1",
+   "history/v1.yml",
+   "100 calls"
+  ],
+  [
+   "v2",
+   "history/v2.yml",
+   "10 refusals"
+  ],
+  [
+   "v3",
+   "rule.yml",
+   "6 different questions, 3 services"
+  ]
+ ],
+ "hunt": {
+  "question": "Which keys asked the most different questions in ten minutes, and are they scanners that we know?",
+  "how": [
+   "Count different calls and different services for each key, in windows of ten minutes. catch/windows.py does it for a file.",
+   "Sort by different calls, not by the number of calls.",
+   "The top of the list is your own scanner or an incident. There is not much in between."
+  ],
+  "normal": "One or two scanners, always the same key, always at the same hour.",
+  "strange": "A key that made one kind of call for a year and now makes forty. All regions within minutes."
+ },
+ "triage": [
+  "Whose key is it, and what is its normal work?",
+  "Which calls worked? A refused call tells him nothing about the data. The others do.",
+  "From which address, and did this key use it before?",
+  "Did it find something? Look for GetObject, GetSecretValue and AssumeRole after the window.",
+  "Turn the key off. Do not delete it yet."
+ ],
+ "source": {
+  "need": "CloudTrail management events. They are recorded without any setup, and you can search 90 days in Event history.",
+  "on": "Read events in your trail. Some teams leave them out to save money, and then this case is blind.",
+  "trap": "A count of calls finds backup jobs. A count of refusals misses a key with good rights.",
+  "cost": "The first copy of management events in a trail costs nothing at AWS. Storage and your SIEM cost money. Read events are most of the volume.",
+  "check": "Run one harmless list command with a test key and search for it."
+ },
+ "safe": [
+  "Make a test key with the policy ViewOnlyAccess.",
+  "Run ten different list commands at five services within five minutes.",
+  "Wait for the alert, and write down the minutes.",
+  "Turn the key off and delete it."
+ ],
+ "noise": [
+  {
+   "what": "A security scanner of your own team",
+   "do": "Allow the key together with its address. If the key comes from elsewhere, alert."
+  },
+  {
+   "what": "An inventory tool, such as AWS Config or a CMDB",
+   "do": "It works as a role with a fixed name. Allow the role."
+  }
+ ],
+ "evades": [
+  {
+   "what": "He asks slowly",
+   "why": "Two questions in an hour never make six in ten minutes.",
+   "next": "The same count for a day, for keys that are older than a month."
+  },
+  {
+   "what": "He asks one service about everything",
+   "why": "The rule wants three services.",
+   "next": "A second rule for one service in many regions. Our recording has one, and it was honest.",
+   "seen": "windows.jsonl",
+   "ids": "one service, asked in every region"
+  },
+  {
+   "what": "He knows already what is there",
+   "why": "He goes straight to the bucket.",
+   "next": "Case 16 and case 18."
+  }
+ ],
+ "card": [
+  [
+   "Name the scanners that we run",
+   "A list with keys and addresses"
+  ],
+  [
+   "Run ten list commands with the test key",
+   "An alert with the number of questions"
+  ],
+  [
+   "Run one command 200 times",
+   "Silence"
+  ],
+  [
+   "Use the key of the scanner from another address",
+   "An alert"
+  ],
+  [
+   "Turn the key off",
+   "The person on call can do it alone"
+  ]
+ ],
+ "evidence": {
+  "label": "Public dataset",
+  "source": "splunk/attack_data, T1580, T1526 and T1486: four files, 6,095 events",
+  "url": "https://github.com/splunk/attack_data/tree/5950536c6392deaf5332da997ce41c48f4ac4e05/datasets/attack_techniques/T1580",
+  "licence": "Apache 2.0",
+  "commit": "5950536c6392deaf5332da997ce41c48f4ac4e05",
+  "changes": "We counted 6,095 events in windows of ten minutes for each key, with catch/windows.py. That made 1,483 rows. We keep all 27 rows with more than one kind of call, and each 36th of the other 1,456. Key ids are replaced.",
+  "files": [
+   {
+    "name": "windows.jsonl",
+    "sha256": "ca37169baa35477eac28390d3f61276dd6dbc543fca0c1542aedef16300c2492",
+    "lines": 68
+   }
+  ]
+ },
+ "folder": "catch/009-asked-everything",
+ "hand": [
+  "elastic",
+  "sentinel",
+  "splunk"
+ ],
+ "results": {
+  "v1": {
+   "windows.jsonl": [
+    "w1",
+    "w24",
+    "w26",
+    "w27"
+   ]
+  },
+  "v2": {
+   "windows.jsonl": [
+    "w24",
+    "w27"
+   ]
+  },
+  "v3": {
+   "windows.jsonl": [
+    "w24",
+    "w25",
+    "w26",
+    "w27"
+   ]
+  }
+ }
+}

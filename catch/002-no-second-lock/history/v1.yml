@@ -1,0 +1,23 @@
+title: Console login where MFA was not used
+id: a09ddd36-ae4c-5433-b665-9ffe663bd104
+status: experimental
+description: Every sign-in event that says MFAUsed No, also failures and roles.
+references:
+- https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-event-reference-aws-console-sign-in-events.html
+author: No, Wait.
+date: '2026-12-29'
+logsource:
+  product: aws
+  service: cloudtrail
+detection:
+  login:
+    eventSource: signin.amazonaws.com
+    eventName: ConsoleLogin
+    additionalEventData.MFAUsed: 'No'
+  condition: login
+falsepositives:
+- A user for an emergency, used in a planned test.
+level: medium
+tags:
+- attack.initial-access
+- attack.t1078.004

@@ -1,0 +1,164 @@
+{
+ "no": 3,
+ "slug": "stop-logging",
+ "title": "StopLogging Was the Last Line",
+ "technique": [
+  "T1685.002"
+ ],
+ "review": "2027-06-29",
+ "log": "cloudtrail",
+ "rules": [
+  [
+   "v1",
+   "history/v1.yml",
+   "StopLogging"
+  ],
+  [
+   "v2",
+   "history/v2.yml",
+   "stopped or deleted"
+  ],
+  [
+   "v3",
+   "rule.yml",
+   "the trail, its size and its bucket"
+  ]
+ ],
+ "hunt": {
+  "question": "Did anybody make our audit trail smaller in the last 90 days?",
+  "how": [
+   "List your trails and the buckets behind them. Write the names into the rule.",
+   "Search for each call that stops, deletes or changes a trail, and for each rule that deletes files in those buckets.",
+   "For each hit, find the change ticket. No ticket means an incident until somebody explains it."
+  ],
+  "normal": "Zero, or one planned change in a year.",
+  "strange": "A change at night. A rule that deletes logs after one day. A person who never touched the trail before."
+ },
+ "triage": [
+  "Does the trail record now? Look at its status before anything else.",
+  "Who did it, and with which key or role?",
+  "What did the same identity do in the hour before? That is what he wanted to hide.",
+  "Search Event history. It still has 90 days of management events.",
+  "Switch the trail on again, and take the right away from this identity."
+ ],
+ "source": {
+  "need": "CloudTrail management events, with a copy in a second account.",
+  "on": "An organization trail. The accounts below cannot stop it.",
+  "trap": "If the only copy is in the same account, the person who stops the trail can also empty the bucket.",
+  "cost": "The first copy of management events in a trail costs nothing at AWS. Storage and your SIEM cost money.",
+  "check": "Stop a test trail and search for StopLogging. It has to arrive in the second account."
+ },
+ "safe": [
+  "Make a second trail with the name test-trail and its own bucket.",
+  "Stop it. Wait for the alert, and write down the minutes.",
+  "Put a rule on its bucket that deletes after one day. Wait again.",
+  "Delete the trail and the bucket. That is the third alert."
+ ],
+ "noise": [
+  {
+   "what": "A trail is replaced by an organization trail",
+   "do": "One day, one ticket, one person."
+  },
+  {
+   "what": "Somebody changes which events are recorded, to save money",
+   "do": "Good work, and still an alert. Read what was left out."
+  }
+ ],
+ "evades": [
+  {
+   "what": "He changes nothing on the trail and works in a region that you do not search",
+   "why": "The trail is healthy. You do not look.",
+   "next": "One trail for all regions, and a search without a region."
+  },
+  {
+   "what": "He takes away the rights of CloudTrail on the bucket",
+   "why": "PutBucketPolicy is normal work when a trail is made.",
+   "next": "An alert when files stop to arrive.",
+   "seen": "cloudtrail.jsonl",
+   "ids": "normal work on a trail"
+  },
+  {
+   "what": "He turns off another log, such as VPC flow logs",
+   "why": "This rule knows only the trail.",
+   "next": "The same three questions for each log that you need."
+  }
+ ],
+ "card": [
+  [
+   "Ask who can stop the trail",
+   "A short list, with names"
+  ],
+  [
+   "Stop the test trail",
+   "An alert in the second account"
+  ],
+  [
+   "Change its bucket to delete after one day",
+   "The same alert"
+  ],
+  [
+   "Make a new trail",
+   "Silence"
+  ],
+  [
+   "Ask for the events of the last hour",
+   "Somebody finds them without the trail"
+  ]
+ ],
+ "evidence": {
+  "label": "Public dataset",
+  "source": "splunk/attack_data, T1562.008: stop_delete_cloudtrail, update_cloudtrail and put_bucketlifecycle",
+  "url": "https://github.com/splunk/attack_data/tree/5950536c6392deaf5332da997ce41c48f4ac4e05/datasets/attack_techniques/T1562.008",
+  "licence": "Apache 2.0",
+  "commit": "5950536c6392deaf5332da997ce41c48f4ac4e05",
+  "changes": "We removed copies of the same event and kept the fields that the rules read. Names of people, addresses and account numbers are replaced. We left out three storage rules on other buckets. Two lines in own.jsonl are written by us, to show what the recording does not have.",
+  "files": [
+   {
+    "name": "cloudtrail.jsonl",
+    "sha256": "d8859583c34cdad37e22cf78cc4bef457124adfd55a2d025ee1830359b1b4fd0",
+    "lines": 12
+   },
+   {
+    "name": "own.jsonl",
+    "sha256": "cac8f331bd471704c87aee7774b3023256461ed8ce7b1ac1e7283d2135411c40",
+    "lines": 2
+   }
+  ]
+ },
+ "folder": "catch/003-stop-logging",
+ "hand": [
+  "sentinel"
+ ],
+ "results": {
+  "v1": {
+   "cloudtrail.jsonl": [
+    "t1"
+   ],
+   "own.jsonl": []
+  },
+  "v2": {
+   "cloudtrail.jsonl": [
+    "t1",
+    "t2",
+    "t3",
+    "t11"
+   ],
+   "own.jsonl": []
+  },
+  "v3": {
+   "cloudtrail.jsonl": [
+    "t1",
+    "t2",
+    "t3",
+    "t4",
+    "t5",
+    "t11",
+    "t12"
+   ],
+   "own.jsonl": [
+    "o1",
+    "o2"
+   ]
+  }
+ }
+}

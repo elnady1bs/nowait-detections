@@ -1,0 +1,1 @@
+eventSource="lambda.amazonaws.com" eventName="UpdateFunctionCode*" NOT userIdentity.sessionContext.sessionIssuer.userName="deploy-pipeline" NOT errorCode=*

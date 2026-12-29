@@ -1,0 +1,6 @@
+// Written by hand. The converter reads a field with dots as a text. Not run in Sentinel.
+AWSCloudTrail
+| where EventName == "ConsoleLogin" and UserIdentityType != "AssumedRole"
+| extend Result = tostring(parse_json(ResponseElements).ConsoleLogin), MFA = tostring(parse_json(AdditionalEventData).MFAUsed)
+| where Result == "Success" and MFA == "No"
+| project TimeGenerated, UserIdentityType, UserIdentityUserName, SourceIpAddress, UserAgent, AWSRegion

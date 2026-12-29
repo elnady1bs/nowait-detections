@@ -1,0 +1,175 @@
+{
+ "no": 7,
+ "slug": "five-minutes",
+ "title": "The Security Group Opened for Five Minutes",
+ "technique": [
+  "T1686.001"
+ ],
+ "review": "2027-06-29",
+ "log": "cloudtrail",
+ "rules": [
+  [
+   "v1",
+   "history/v1.yml",
+   "port 22 for everybody"
+  ],
+  [
+   "v2",
+   "history/v2.yml",
+   "any port for everybody, IPv4"
+  ],
+  [
+   "v3",
+   "rule.yml",
+   "any port except the web, IPv4 and IPv6"
+  ]
+ ],
+ "hunt": {
+  "question": "Which ports did somebody open for the whole internet in the last 90 days, and for how long?",
+  "how": [
+   "Take every rule that was added for 0.0.0.0/0 or ::/0.",
+   "Find the call that took it away, RevokeSecurityGroupIngress, and count the minutes between them.",
+   "For the open minutes, ask the flow logs who came in."
+  ],
+  "normal": "Ports 80 and 443 for load balancers, from the pipeline.",
+  "strange": "All ports. Port 22 or 3389. A rule that lived for a few minutes."
+ },
+ "triage": [
+  "Is it still open? Close it first.",
+  "Which servers are behind this group?",
+  "Who came in while it was open? Ask the flow logs.",
+  "Who did it, from where, and is there a ticket?",
+  "Did something new start on these servers in the same time?"
+ ],
+ "source": {
+  "need": "CloudTrail management events. They are recorded without any setup, and you can search 90 days in Event history.",
+  "on": "VPC flow logs for the second half of the answer: who came in.",
+  "trap": "A weekly scan sees the state of one moment. A rule that lives for five minutes is not in it.",
+  "cost": "The first copy of management events in a trail costs nothing at AWS. Storage and your SIEM cost money. Flow logs cost more. Start with the networks that have public addresses.",
+  "check": "Open port 65000 of an empty test group and search for the event."
+ },
+ "safe": [
+  "Make an empty security group. No server uses it.",
+  "Add a rule for 0.0.0.0/0 on port 65000, and take it away after one minute.",
+  "Wait for the alert, and write down the minutes.",
+  "Delete the group."
+ ],
+ "noise": [
+  {
+   "what": "A website",
+   "do": "Ports 80 and 443 are left out."
+  },
+  {
+   "what": "A mail or DNS server that has to be public",
+   "do": "Allow this group by its id, with an owner."
+  }
+ ],
+ "evades": [
+  {
+   "what": "He writes the internet as two halves",
+   "why": "0.0.0.0/1 and 128.0.0.0/1 are the same as everything.",
+   "next": "Count the addresses. Alert on every range larger than /8.",
+   "seen": "own.jsonl",
+   "ids": "the internet in two halves"
+  },
+  {
+   "what": "He changes an old rule and adds none",
+   "why": "ModifySecurityGroupRules has another form.",
+   "next": "A second rule for this event.",
+   "seen": "own.jsonl",
+   "ids": "an old rule was changed"
+  },
+  {
+   "what": "He opens 443 and 22 in one call",
+   "why": "One web port in the call is enough to make the rule silent.",
+   "next": "Look at each port alone. Our small reader cannot do it, and your SIEM can."
+  },
+  {
+   "what": "He opens it for one address, his own",
+   "why": "It looks like the work of an administrator.",
+   "next": "The list of addresses that your administrators use.",
+   "seen": "cloudtrail.jsonl",
+   "ids": "SSH from one address"
+  }
+ ],
+ "card": [
+  [
+   "List the groups that are open today",
+   "A list with owners"
+  ],
+  [
+   "Open the test port for one minute",
+   "An alert, although it is closed again"
+  ],
+  [
+   "Do it with IPv6",
+   "The same alert"
+  ],
+  [
+   "Open port 443",
+   "Silence"
+  ],
+  [
+   "Ask who came in during the minute",
+   "Flow logs can answer, or you know that they are off"
+  ]
+ ],
+ "evidence": {
+  "label": "Public dataset",
+  "source": "splunk/attack_data, T1578.005: aws_authorize_security_group",
+  "url": "https://github.com/splunk/attack_data/tree/5950536c6392deaf5332da997ce41c48f4ac4e05/datasets/attack_techniques/T1578.005/aws_authorize_security_group",
+  "licence": "Apache 2.0",
+  "commit": "5950536c6392deaf5332da997ce41c48f4ac4e05",
+  "changes": "We removed copies of the same event and kept the fields that the rules read. Names of people, addresses and account numbers are replaced. Five lines in own.jsonl are written by us, to show what the recording does not have.",
+  "files": [
+   {
+    "name": "cloudtrail.jsonl",
+    "sha256": "b4372800a16ded95674cf5b5982e0d92d08191476ead59263706207260e22098",
+    "lines": 10
+   },
+   {
+    "name": "own.jsonl",
+    "sha256": "b683932bc9065b07ab1b849469c196c8b92cb22af1493967744d91c879b108b7",
+    "lines": 5
+   }
+  ]
+ },
+ "folder": "catch/007-five-minutes",
+ "hand": [
+  "sentinel"
+ ],
+ "results": {
+  "v1": {
+   "cloudtrail.jsonl": [],
+   "own.jsonl": [
+    "o2"
+   ]
+  },
+  "v2": {
+   "cloudtrail.jsonl": [
+    "g6",
+    "g7",
+    "g8",
+    "g9",
+    "g10"
+   ],
+   "own.jsonl": [
+    "o2",
+    "o3"
+   ]
+  },
+  "v3": {
+   "cloudtrail.jsonl": [
+    "g6",
+    "g7",
+    "g8",
+    "g9",
+    "g10"
+   ],
+   "own.jsonl": [
+    "o1",
+    "o2"
+   ]
+  }
+ }
+}

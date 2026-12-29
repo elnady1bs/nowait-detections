@@ -1,9 +1,9 @@
-# Start here: one hour with the first three packs
+# Start here: one hour with the packs
 
 You need Python with PyYAML, and an export of one of your own logs. Nothing leaves your computer.
 
 1. **Ten minutes.** Run `python3 catch/catch.py --self-test`. You see how many of our own events each rule finds. If the numbers differ from the tests, stop and tell us.
-2. **Ten minutes.** Choose the log that you have today. CloudTrail: case 1. The audit log of Kubernetes: case 22. Process starts from Sysmon: case 93. If you have none of them, read `source.md` in the pack and ask for the log. That is a good result for a first hour.
+2. **Ten minutes.** Choose the log that you have today. CloudTrail: start with case 4, because root should be quiet, then case 2, case 3, case 5, case 6, case 7, case 17 and case 1. The audit log of Entra: case 10. The audit log of Kubernetes: case 22. Process starts from Sysmon: case 93. Case 9 and case 11 count events first, with `python3 catch/windows.py`. If you have none of them, read `source.md` in the pack and ask for the log. That is a good result for a first hour.
 3. **Twenty minutes.** Export one day as JSON, one event in each line, and run `python3 catch/catch.py 22 your-log.jsonl`. No hit can mean a quiet day or a missing field. So look at one raw event, and check that the fields in `rule.yml` are really there.
 4. **Ten minutes.** Take the hits and read `noise.md`. Write down the owner of each honest one.
 5. **Ten minutes.** Put `card.md` in the calendar, for two people and one hour.

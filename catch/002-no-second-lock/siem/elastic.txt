@@ -1,0 +1,1 @@
+(eventSource:signin.amazonaws.com AND eventName:ConsoleLogin AND additionalEventData.MFAUsed:No AND responseElements.ConsoleLogin:Success) AND (NOT userIdentity.type:AssumedRole)

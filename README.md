@@ -13,6 +13,16 @@ Each case of the series on the site has a folder in [`catch/`](catch): one quest
 | Case | The question | Log |
 |---|---|---|
 | [1. The Key Had Another Name on It](catch/001-key-for-somebody-else) | Who made an access key for somebody else, and did that person ask for it? | CloudTrail |
+| [2. The Console Door With No Second Lock](catch/002-no-second-lock) | Who came into the cloud console in the last 90 days with only a password? | CloudTrail |
+| [3. StopLogging Was the Last Line](catch/003-stop-logging) | Did anybody make our audit trail smaller in the last 90 days? | CloudTrail |
+| [4. The Root Account Woke Up](catch/004-root-woke-up) | When did a person last use the root account, and who was it? | CloudTrail |
+| [5. The Policy Version That Opened Everything](catch/005-policy-version) | Which policies got a new version in the last 90 days, and what does the new version allow? | CloudTrail |
+| [6. The Snapshot Shared With a Stranger](catch/006-snapshot-for-a-stranger) | Which copies of our disks can another account read today? | CloudTrail |
+| [7. The Security Group Opened for Five Minutes](catch/007-five-minutes) | Which ports did somebody open for the whole internet in the last 90 days, and for how long? | CloudTrail |
+| [9. The Key That Asked Everything First](catch/009-asked-everything) | Which keys asked the most different questions in ten minutes, and are they scanners that we know? | Counted in windows of ten minutes |
+| [10. The App That Got a Second Password](catch/010-second-password) | Which apps got a new secret, certificate or trust in the last 90 days, and who added it? | Entra or Microsoft 365 audit log |
+| [11. The Phone That Kept Asking](catch/011-phone-kept-asking) | Who refused five or more pushes in ten minutes, and did one of them end with yes? | Counted in windows of ten minutes |
+| [17. The Function Nobody Deployed From the Pipeline](catch/017-not-from-the-pipeline) | Who changed the code of a function in the last 90 days without the pipeline? | CloudTrail |
 | [22. The Pod That Asked for the Host](catch/022-host-pod) | Which workloads broke the baseline, and who let them in? | Kubernetes audit |
 | [93. The Flag Had Thirty Spellings](catch/093-encoded-powershell) | Which accounts start PowerShell with a coded command? | Process starts |
 
@@ -21,7 +31,7 @@ python3 catch/catch.py                  # what is in here
 python3 catch/catch.py 22 audit.log     # one rule over a file on your computer
 ```
 
-New here? [One hour with the first three packs](catch/start-here.md). Somebody has to approve that hour? [One page for your manager](catch/for-your-manager.md).
+New here? [One hour with the packs](catch/start-here.md). Somebody has to approve that hour? [One page for your manager](catch/for-your-manager.md).
 
 Can you beat one of these rules? Open an issue with one harmless line that should match and does not. We repair the rule and write your name next to it.
 

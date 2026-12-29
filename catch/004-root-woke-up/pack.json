@@ -1,0 +1,172 @@
+{
+ "no": 4,
+ "slug": "root-woke-up",
+ "title": "The Root Account Woke Up",
+ "technique": [
+  "T1078.004"
+ ],
+ "review": "2027-06-29",
+ "log": "cloudtrail",
+ "rules": [
+  [
+   "v1",
+   "history/v1.yml",
+   "a user with the name root"
+  ],
+  [
+   "v2",
+   "history/v2.yml",
+   "root signed in"
+  ],
+  [
+   "v3",
+   "rule.yml",
+   "root did anything"
+  ]
+ ],
+ "hunt": {
+  "question": "When did a person last use the root account, and who was it?",
+  "how": [
+   "Take every event with the identity type Root. Leave out the ones that AWS made.",
+   "Group them by day and address.",
+   "For each day, name the person and the task. If nobody can, it is an incident."
+  ],
+  "normal": "Two or three days in a year, with a ticket.",
+  "strange": "A page that was opened at night. A new MFA device. An access key for root."
+ },
+ "triage": [
+  "Which person was it? Call the two people who can open the safe.",
+  "Did root change an MFA device, a password or the email address?",
+  "Is there an access key for root? There should be none.",
+  "What else happened in the account in the same hour?",
+  "If nobody knows about it, change the password and the MFA device, and call AWS Support."
+ ],
+ "source": {
+  "need": "CloudTrail management events. They are recorded without any setup, and you can search 90 days in Event history.",
+  "on": "A trail for all accounts. Each account has its own root.",
+  "trap": "Root has no user name in the event. A search for the name root finds nothing and looks like good news.",
+  "cost": "The first copy of management events in a trail costs nothing at AWS. Storage and your SIEM cost money.",
+  "check": "Sign in with root once, as a planned test, and look at a page. Both events have to arrive."
+ },
+ "safe": [
+  "Plan it with the owner of the account, and write a ticket.",
+  "Sign in with root in a test account and open one page. Change nothing.",
+  "Wait for two alerts, and write down the minutes.",
+  "Sign out and lock the MFA device away again."
+ ],
+ "noise": [
+  {
+   "what": "AWS works for you, and the event has the type Root",
+   "do": "Leave out events with invokedBy, and events with the type AwsServiceEvent."
+  },
+  {
+   "what": "A task that only root can do",
+   "do": "Allow it for one day, with a ticket."
+  }
+ ],
+ "evades": [
+  {
+   "what": "AWS itself is the caller",
+   "why": "The rule leaves it out on purpose.",
+   "next": "Nothing. This is our test for silence.",
+   "seen": "own.jsonl",
+   "ids": "AWS worked in the name of root"
+  },
+  {
+   "what": "He uses an administrator role and not root",
+   "why": "It has almost the same power and another type.",
+   "next": "Cases 1, 5 and 19.",
+   "seen": "cloudtrail.jsonl",
+   "ids": "somebody else signed in"
+  },
+  {
+   "what": "He asks AWS Support to give him the account",
+   "why": "That happens in email and on the phone.",
+   "next": "Protect the mailbox of root like root itself."
+  }
+ ],
+ "card": [
+  [
+   "Find the last use of root",
+   "A date and a name"
+  ],
+  [
+   "Sign in with root in a test account",
+   "An alert within 20 minutes"
+  ],
+  [
+   "Open one page",
+   "A second alert. The old rule would be silent"
+  ],
+  [
+   "Look for access keys of root",
+   "None"
+  ],
+  [
+   "Ask who opens the safe",
+   "Two people, and both are reachable"
+  ]
+ ],
+ "evidence": {
+  "label": "Public dataset",
+  "source": "splunk/attack_data, T1078, T1078.004, T1185, T1556.006, T1586.003 and T1621: seven files",
+  "url": "https://github.com/splunk/attack_data/tree/5950536c6392deaf5332da997ce41c48f4ac4e05/datasets/attack_techniques/T1185/aws_concurrent_sessions_from_different_ips",
+  "licence": "Apache 2.0",
+  "commit": "5950536c6392deaf5332da997ce41c48f4ac4e05",
+  "changes": "We removed copies of the same event and kept the fields that the rules read. Names of people, addresses and account numbers are replaced. Two lines in own.jsonl are written by us, to show what the recording does not have.",
+  "files": [
+   {
+    "name": "cloudtrail.jsonl",
+    "sha256": "fcdc936e3235e89b6c34ebd7de59f922d4e20ee9397946e2c02235201ecf2f87",
+    "lines": 48
+   },
+   {
+    "name": "own.jsonl",
+    "sha256": "0b36dd0550702ee66b063ccb551ef9d6d7bbf773d433c734ec2c9e4f1241abc7",
+    "lines": 2
+   }
+  ]
+ },
+ "folder": "catch/004-root-woke-up",
+ "hand": [
+  "sentinel"
+ ],
+ "results": {
+  "v1": {
+   "cloudtrail.jsonl": [],
+   "own.jsonl": []
+  },
+  "v2": {
+   "cloudtrail.jsonl": [
+    "r35",
+    "r36",
+    "r37",
+    "r40",
+    "r41",
+    "r42",
+    "r43",
+    "r44"
+   ],
+   "own.jsonl": []
+  },
+  "v3": {
+   "cloudtrail.jsonl": [
+    "r35",
+    "r36",
+    "r37",
+    "r38",
+    "r39",
+    "r40",
+    "r41",
+    "r42",
+    "r43",
+    "r44",
+    "r45",
+    "r46",
+    "r47",
+    "r48"
+   ],
+   "own.jsonl": []
+  }
+ }
+}

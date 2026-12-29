@@ -1,0 +1,164 @@
+{
+ "no": 5,
+ "slug": "policy-version",
+ "title": "The Policy Version That Opened Everything",
+ "technique": [
+  "T1098.003"
+ ],
+ "review": "2027-06-29",
+ "log": "cloudtrail",
+ "rules": [
+  [
+   "v1",
+   "history/v1.yml",
+   "every right, and switched on"
+  ],
+  [
+   "v2",
+   "history/v2.yml",
+   "every right, one spelling"
+  ],
+  [
+   "v3",
+   "rule.yml",
+   "every right in any spelling, or an old version"
+  ]
+ ],
+ "hunt": {
+  "question": "Which policies got a new version in the last 90 days, and what does the new version allow?",
+  "how": [
+   "Take each CreatePolicyVersion and each SetDefaultPolicyVersion.",
+   "For the first, compare the new text with the version before. For the second, open the policy and read the version. The event does not contain it.",
+   "Ask the owner of the application, not the person who made the change."
+  ],
+  "normal": "Changes from the pipeline, each with a review.",
+  "strange": "A star for the actions. A change from the console. An old version that comes back at night."
+ },
+ "triage": [
+  "Which version is the default now, and what does it allow?",
+  "Who carries this policy: which users, groups and roles?",
+  "Did one of them do something new after the change?",
+  "Is there another version with more rights that waits?",
+  "Set the last good version as default. Keep the bad one until the investigation is over."
+ ],
+ "source": {
+  "need": "CloudTrail management events. They are recorded without any setup, and you can search 90 days in Event history.",
+  "on": "Nothing more. Keep requestParameters in your pipeline, because the text of the policy is there.",
+  "trap": "SetDefaultPolicyVersion says v1 and not what is in v1. You need the policy itself.",
+  "cost": "The first copy of management events in a trail costs nothing at AWS. Storage and your SIEM cost money.",
+  "check": "Make a version of a test policy and search for it in US East (N. Virginia)."
+ },
+ "safe": [
+  "Make a test policy that nobody carries.",
+  "Give it a new version that allows every action, and do not set it as default.",
+  "Wait for the alert, and write down the minutes.",
+  "Delete the version and the policy."
+ ],
+ "noise": [
+  {
+   "what": "The administrator policy of your own team is changed",
+   "do": "It should come from the pipeline. Allow the role of the pipeline and nobody else."
+  },
+  {
+   "what": "Somebody goes back to an old version after a mistake",
+   "do": "Keep the alert. It takes one minute to read."
+  }
+ ],
+ "evades": [
+  {
+   "what": "He takes every right on IAM and not on everything",
+   "why": "The rule looks for a star alone.",
+   "next": "A list of actions that lead to more rights, starting with iam.",
+   "seen": "own.jsonl",
+   "ids": "every right on IAM only"
+  },
+  {
+   "what": "He allows everything except one thing",
+   "why": "NotAction has no star.",
+   "next": "Alert on NotAction together with Allow.",
+   "seen": "own.jsonl",
+   "ids": "everything except one thing"
+  },
+  {
+   "what": "He writes the policy into the user or role itself",
+   "why": "That is PutUserPolicy or PutRolePolicy.",
+   "next": "The same check of the text for these two events."
+  }
+ ],
+ "card": [
+  [
+   "List the policies with more than one version",
+   "You know why each one is there"
+  ],
+  [
+   "Make the test version",
+   "An alert, although it is not the default"
+  ],
+  [
+   "Switch an old version on",
+   "An alert that tells you to open the policy"
+  ],
+  [
+   "Make a small policy",
+   "Silence"
+  ],
+  [
+   "Go back to the good version",
+   "The person on call can do it alone"
+  ]
+ ],
+ "evidence": {
+  "label": "Public dataset",
+  "source": "splunk/attack_data, T1078: aws_create_policy_version and aws_setdefaultpolicyversion",
+  "url": "https://github.com/splunk/attack_data/tree/5950536c6392deaf5332da997ce41c48f4ac4e05/datasets/attack_techniques/T1078/aws_create_policy_version",
+  "licence": "Apache 2.0",
+  "commit": "5950536c6392deaf5332da997ce41c48f4ac4e05",
+  "changes": "We removed copies of the same event and kept the fields that the rules read. Names of people, addresses and account numbers are replaced. Seven lines in own.jsonl are written by us, to show what the recording does not have.",
+  "files": [
+   {
+    "name": "cloudtrail.jsonl",
+    "sha256": "6228ce07f22cc5a18c3e59a992ce494c2d5ddc4be8be813e10f33323ab141ed2",
+    "lines": 5
+   },
+   {
+    "name": "own.jsonl",
+    "sha256": "29f859f49c4982eeb303df683e20db491cb30fd0914a3acf167b0c56e0c71413",
+    "lines": 7
+   }
+  ]
+ },
+ "folder": "catch/005-policy-version",
+ "hand": [
+  "elastic",
+  "sentinel"
+ ],
+ "results": {
+  "v1": {
+   "cloudtrail.jsonl": [],
+   "own.jsonl": [
+    "o1"
+   ]
+  },
+  "v2": {
+   "cloudtrail.jsonl": [
+    "p5"
+   ],
+   "own.jsonl": [
+    "o1"
+   ]
+  },
+  "v3": {
+   "cloudtrail.jsonl": [
+    "p1",
+    "p2",
+    "p4",
+    "p5"
+   ],
+   "own.jsonl": [
+    "o1",
+    "o2",
+    "o3"
+   ]
+  }
+ }
+}
