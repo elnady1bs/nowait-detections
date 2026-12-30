@@ -78,6 +78,16 @@
 | [72](072-answer-with-a-card) | The assistant writes a card number into an answer | Why it can read card numbers |
 | [73](073-prompt-came-back-out) | The hidden text of our assistant is outside | That nothing secret is in this text |
 | [74](074-answer-was-a-script) | An answer of the assistant runs as a program in the browser | That answers are shown as text |
+| [75](075-key-bought-the-night) | A stranger pays for his own work with our key | Who may call a model, and from where |
+| [76](076-search-crossed-two-customers) | Our assistant finds a page of one customer for another one | Whether two customers can meet in our search |
+| [77](077-page-edited-before-learning) | Somebody changes a page, and our assistant repeats it the next day | How long a wrong answer would live |
+| [79](079-fifty-polite-questions) | One person asks politely, again and again, for things that our assistant must not say | Who reads the questions that were refused |
+| [81](081-strange-arguments) | An agent opens a file that its task did not need | Which folders and addresses each task has |
+| [82](082-server-changed-its-description) | A helper program of our agents changes its own description | Who reads the difference |
+| [83](083-agent-opened-a-shell) | A coding agent starts a program next to its box | Whether our agents have a box |
+| [84](084-agent-used-your-name) | A helper does something in the name of the wrong person | Whose keys our helpers hold |
+| [85](085-page-changed-the-task) | A web page gives our agent a new task | What an agent can carry out of the house |
+| [88](088-approved-in-two-seconds) | People say yes to an agent without reading | Nothing about people. Which buttons we have to change |
 | [93](093-encoded-powershell) | Somebody hides a command from the person who reads the log | How many attempts our present search does not see |
 
 **What you get back.** For each case one of four words: prevented, alerted, logged only, or no telemetry. “Logged only” means that the proof was there and nobody was told. “No telemetry” means that we could not even prove it.

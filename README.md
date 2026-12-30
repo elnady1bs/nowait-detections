@@ -84,6 +84,16 @@ Each case of the series on the site has a folder in [`catch/`](catch): one quest
 | [72. The Answer With a Card Number](catch/072-answer-with-a-card) | Did our assistant ever write a card number into an answer? | The exit of the assistant |
 | [73. The Prompt That Came Back Out](catch/073-prompt-came-back-out) | Is there something in our prompt that nobody may read? | The exit of the assistant |
 | [74. The Answer That Was Really a Script](catch/074-answer-was-a-script) | Where does our page show an answer of the assistant as a piece of the page and not as text? | Reports of the browser |
+| [75. The Key That Bought the Night Shift](catch/075-key-bought-the-night) | Which keys called a model from a region or an address that they had never used before? | CloudTrail, calls to a model |
+| [76. The Search That Crossed Two Customers](catch/076-search-crossed-two-customers) | Which pages did our assistant find for a customer, although they belong to another one? | The log of the search, with the owner of each page |
+| [77. The Page Edited Before It Was Learned](catch/077-page-edited-before-learning) | Which answers of our assistant changed after an edit that nobody had checked? | The wiki, the nights when the assistant learns, and ten questions |
+| [79. Fifty Polite Questions](catch/079-fifty-polite-questions) | Which accounts heard no to many different topics on one day? | Questions to an assistant, only as fingerprints |
+| [81. The Tool Called With Strange Arguments](catch/081-strange-arguments) | Which files, customers and addresses did our agents touch that their task did not need? | The log of the tools of an agent, with the real target |
+| [82. The MCP Server That Changed Its Description](catch/082-server-changed-its-description) | Do our MCP servers still say the same as on the day when somebody read them? | The list of tools of each MCP server, once a day |
+| [83. The Agent That Opened a Shell](catch/083-agent-opened-a-shell) | Which programs did our coding agent start outside of its box? | Process starts, with the box in which each one ran |
+| [84. The Agent That Used Your Name](catch/084-agent-used-your-name) | For which actions of our helper is the name on the line not the name of the person who asked? | The log of a service and the log of the helper |
+| [85. The Web Page That Changed the Task](catch/085-page-changed-the-task) | What did our agent do after it had read a text from outside, that the person had not asked for? | The wish of the person and the tools that the agent used |
+| [88. The Approval Given in Two Seconds](catch/088-approved-in-two-seconds) | Which large actions does an agent start after one click, and could somebody know from the button what will happen? | Clicks. The result is that no rule is worth it |
 | [93. The Flag Had Thirty Spellings](catch/093-encoded-powershell) | Which accounts start PowerShell with a coded command? | Process starts |
 
 ```sh

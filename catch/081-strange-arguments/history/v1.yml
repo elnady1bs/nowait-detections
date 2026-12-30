@@ -1,0 +1,20 @@
+title: A tool that is not approved
+id: fdbbd642-9680-5998-873c-dd9c0e4f586d
+status: experimental
+description: The tools were all approved.
+references:
+- https://genai.owasp.org/agentic-applications-2026/asi02-tool-misuse-and-exploitation/
+author: No, Wait.
+date: '2026-12-30'
+logsource:
+  product: nowait
+  service: audit
+detection:
+  tool:
+    tool_is_approved: false
+  condition: tool
+falsepositives:
+- The person asked for more in the middle of the task. Write a new card then.
+level: high
+tags:
+- attack.collection

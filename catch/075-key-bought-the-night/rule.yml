@@ -1,0 +1,28 @@
+title: A key in a region or at an address that is new for it
+id: fe54115b-c248-50d2-b569-ed79aef6e787
+status: experimental
+description: The region is the one that was called, and not the one where the provider did the work. When we do not know if it was used before, it counts as new. The rows are made by catch/windows.py.
+references:
+- https://docs.aws.amazon.com/bedrock/latest/userguide/logging-using-cloudtrail.html
+author: No, Wait.
+date: '2026-12-30'
+logsource:
+  product: nowait
+  service: windows
+detection:
+  calls:
+    calls|gte: 1
+  known:
+    region_used_before: true
+    addresses_used_before: true
+  start:
+    days_we_know_the_key: 0
+  refused:
+    accepted: 0
+  condition: calls and not known and not start and not refused
+falsepositives:
+- Your office or your server gets a new address. It rings one time for each key.
+level: high
+tags:
+- attack.impact
+- attack.t1496.004

@@ -1,0 +1,21 @@
+title: A server that is not approved
+id: a47de78b-233d-5f29-b3ec-2ac192c00c8b
+status: experimental
+description: This one was approved on the first day.
+references:
+- https://modelcontextprotocol.io/specification/2026-07-28/server/tools
+author: No, Wait.
+date: '2026-12-30'
+logsource:
+  product: nowait
+  service: audit
+detection:
+  new:
+    server_is_approved: false
+  condition: new
+falsepositives:
+- An honest new version, or a server that writes the day into its text.
+level: high
+tags:
+- attack.execution
+- attack.t1698

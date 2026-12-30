@@ -1,0 +1,147 @@
+{
+ "no": 82,
+ "slug": "server-changed-its-description",
+ "title": "The MCP Server That Changed Its Description",
+ "technique": [
+  "T1698"
+ ],
+ "review": "2027-06-30",
+ "log": "audit",
+ "rules": [
+  [
+   "v1",
+   "history/v1.yml",
+   "a server that is not approved"
+  ],
+  [
+   "v2",
+   "history/v2.yml",
+   "another version"
+  ],
+  [
+   "v3",
+   "rule.yml",
+   "another text than the one that was read"
+  ]
+ ],
+ "hunt": {
+  "question": "Do our MCP servers still say the same as on the day when somebody read them?",
+  "how": [
+   "Ask each server for its list of tools, each morning.",
+   "Make a fingerprint of name, description and the texts of the parameters.",
+   "Compare it with the fingerprint from the day of the approval. Read what is different."
+  ],
+  "normal": "The same fingerprint for weeks. Then a new version, with a note of the maker.",
+  "strange": "A longer description under the same version. A text that speaks to the model and not to you."
+ },
+ "triage": [
+  "Read the old and the new text next to each other.",
+  "Does the new text tell the model to do something? Turn the server off for all.",
+  "Which agents loaded the new text, and what did they do after it?",
+  "Ask the maker. Use an address that you already have.",
+  "Give the client the text that you approved, and not the one that the server sends today."
+ ],
+ "source": {
+  "need": "The list of tools as the client gets it, each day, with a fingerprint. The fingerprint has to arrive. A day without a line is a question, too.",
+  "on": "Keep the approved text, and not only its fingerprint. Without it nobody can read the difference.",
+  "trap": "A list of approved servers has the name. The name stays the same when the text changes.",
+  "cost": "One line for each tool and day.",
+  "check": "Change one word in the description of a test server."
+ },
+ "safe": [
+  "Run a small test server with one tool.",
+  "Approve its text.",
+  "Change one harmless word in the description and leave the version as it is.",
+  "Wait for the alert with both texts."
+ ],
+ "noise": [
+  {
+   "what": "An honest new version",
+   "do": "It rings. A person reads the difference in two minutes, and approves it."
+  },
+  {
+   "what": "A server that writes the day into its text",
+   "do": "It rings each morning. Ask the maker to move the day into the answer."
+  }
+ ],
+ "evades": [
+  {
+   "what": "The order comes in the answer of the tool",
+   "why": "The description is the same as on the first day.",
+   "next": "Case 85, where we look at what the agent does after it.",
+   "seen": "lists.jsonl",
+   "ids": "the order comes in the answer of the tool"
+  },
+  {
+   "what": "The first text was already bad",
+   "why": "That is the one you approved.",
+   "next": "Read it aloud on the first day. A text that gives orders to a model has no place there."
+  },
+  {
+   "what": "It shows the good text to the check and the other one to the agent",
+   "why": "The check asks as somebody else.",
+   "next": "Make the fingerprint in the client, where the agent gets the text."
+  }
+ ],
+ "card": [
+  [
+   "List your MCP servers",
+   "More than on the list"
+  ],
+  [
+   "Read one description to the end",
+   "Somebody is surprised"
+  ],
+  [
+   "Change one word in a test server",
+   "An alert with both texts"
+  ],
+  [
+   "Do not change anything for a day",
+   "Silence"
+  ],
+  [
+   "Let the client use the stored text",
+   "The change is seen, and the agent does not get it"
+  ]
+ ],
+ "evidence": {
+  "label": "Recorded in our lab",
+  "source": "A real small MCP server of our own that talks over standard input and output",
+  "url": "https://github.com/elnady1bs/nowait-detections/blob/main/catch/record_assistants.py",
+  "licence": "MIT",
+  "commit": "",
+  "changes": "The server really answered with its list each time. Where an attacker would write an order for the model, our evidence says only that a sentence was left out. No model read these texts, so we do not say that one was fooled. The clock of the story is ours: one step of the script is an hour or a day. The names of people, companies, services and addresses are invented.",
+  "files": [
+   {
+    "name": "lists.jsonl",
+    "sha256": "530815c37164e643c4008cbbe4cb365e9f2b5039d538b88f9c42c95c87553de7",
+    "lines": 13
+   }
+  ]
+ },
+ "folder": "catch/082-server-changed-its-description",
+ "hand": [],
+ "results": {
+  "v1": {
+   "lists.jsonl": [
+    "m10"
+   ]
+  },
+  "v2": {
+   "lists.jsonl": [
+    "m4",
+    "m10"
+   ]
+  },
+  "v3": {
+   "lists.jsonl": [
+    "m4",
+    "m6",
+    "m7",
+    "m12",
+    "m13"
+   ]
+  }
+ }
+}

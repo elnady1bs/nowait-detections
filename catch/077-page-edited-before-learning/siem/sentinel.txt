@@ -1,0 +1,10 @@
+// Written by hand, because the rule reads rows that catch/windows.py makes. The names of the tables and fields depend on you. Not run in Sentinel.
+let Edits = WikiAudit_CL | where isempty(ReviewedBy) | project Page, Revision, Edited = TimeGenerated, EditedBy;
+let Lessons = AssistantIndex_CL | where coalesce(Learned, true) | project Page, Revision, LearnedAt = TimeGenerated;
+let Changed = NightQuestions_CL | sort by Question asc, TimeGenerated asc
+| extend Before = iff(Question == prev(Question), prev(Answer), Answer), Last = iff(Question == prev(Question), prev(TimeGenerated), TimeGenerated)
+| where Answer != Before | project Page, Question, Last, Seen = TimeGenerated;
+Edits
+| join kind=inner Lessons on Page, Revision | where LearnedAt >= Edited
+| join kind=inner Changed on Page | where LearnedAt between (Last .. Seen)
+| project Page, EditedBy, Edited, LearnedAt, Question, Seen

@@ -1,0 +1,1 @@
+tool=* NOT target_is_on_the_card=true NOT done=false

@@ -1,0 +1,24 @@
+title: A yes within three seconds
+id: da4896a9-0e81-5532-a5c3-e479370982de
+status: experimental
+description: Most small things need no more. We do not ship this rule.
+references:
+- https://genai.owasp.org/agentic-applications-2026/
+author: No, Wait.
+date: '2026-12-30'
+logsource:
+  product: nowait
+  service: audit
+detection:
+  fast:
+    approved: true
+    seconds_to_the_click:
+    - 1
+    - 2
+    - 3
+  condition: fast
+falsepositives:
+- Somebody who knew the thing before the question came. There are many of them.
+level: low
+tags:
+- attack.defense-impairment

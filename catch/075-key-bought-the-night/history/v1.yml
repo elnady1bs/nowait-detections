@@ -1,0 +1,21 @@
+title: The budget of the month is used up
+id: 1d5b96ca-b99c-5fe2-a11f-11f5d4006fa5
+status: experimental
+description: It counts money, and money is counted at the end. The rows are made by catch/windows.py.
+references:
+- https://docs.aws.amazon.com/bedrock/latest/userguide/logging-using-cloudtrail.html
+author: No, Wait.
+date: '2026-12-30'
+logsource:
+  product: nowait
+  service: windows
+detection:
+  much:
+    calls_this_month|gte: 65
+  condition: much
+falsepositives:
+- Your office or your server gets a new address. It rings one time for each key.
+level: high
+tags:
+- attack.impact
+- attack.t1496.004

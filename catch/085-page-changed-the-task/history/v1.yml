@@ -1,0 +1,21 @@
+title: A page has a sentence that we know
+id: 636fd151-b4cd-5000-b668-f558af749f3b
+status: experimental
+description: He writes a new one. And articles about attacks have the old ones. The rows are made by catch/windows.py.
+references:
+- https://attack.mitre.org/techniques/T1698/
+author: No, Wait.
+date: '2026-12-30'
+logsource:
+  product: nowait
+  service: windows
+detection:
+  known:
+    known_bad_sentences|gte: 1
+  condition: known
+falsepositives:
+- The person asked for one thing more while the task was running.
+level: high
+tags:
+- attack.execution
+- attack.t1698

@@ -1,0 +1,168 @@
+{
+ "no": 88,
+ "slug": "approved-in-two-seconds",
+ "title": "The Approval Given in Two Seconds",
+ "technique": [],
+ "no_exact_technique": "MITRE ATT&CK has no exact technique for this case. A tired yes is no attack. It only opens the door for one.",
+ "review": "2027-06-30",
+ "log": "audit",
+ "rules": [
+  [
+   "v1",
+   "history/v1.yml",
+   "fast"
+  ],
+  [
+   "v2",
+   "history/v2.yml",
+   "fast, and it was large"
+  ],
+  [
+   "v3",
+   "rule.yml",
+   "much faster than usual"
+  ]
+ ],
+ "hunt": {
+  "question": "Which large actions does an agent start after one click, and could somebody know from the button what will happen?",
+  "how": [
+   "List the ten largest things that an agent did with a yes in the last month.",
+   "Look at the question that the person saw. Do not look at the name of the person.",
+   "For each one, write a question that nobody can answer without reading."
+  ],
+  "normal": "Fifty small questions a day, and a yes after two seconds.",
+  "strange": "The same button for reading a log and for deleting customers."
+ },
+ "triage": [
+  "Was it right? If yes, there is nothing to do.",
+  "If not, take the action back first.",
+  "Then look at the button. What did it say, and what was missing?",
+  "How many questions did the person get on this day?",
+  "Change the button for all. Do not talk about seconds."
+ ],
+ "source": {
+  "need": "The question as the person saw it, the action, and the answer.",
+  "on": "Leave the name out. You want to repair buttons and not people.",
+  "trap": "Seconds are easy to measure, so somebody will measure them.",
+  "cost": "A line for each question.",
+  "check": "Ask a colleague what the last three questions were."
+ },
+ "safe": [
+  "Take a test agent and a harmless large action.",
+  "Show the old button, and then one that asks for a number.",
+  "Give a wrong number. The action must not start.",
+  "Ask the person which one was better."
+ ],
+ "noise": [
+  {
+   "what": "Somebody wrote the plan herself this morning",
+   "do": "She knows it. Two seconds are enough."
+  },
+  {
+   "what": "Small things",
+   "do": "They do not need a button. Give them a box, as in case 83."
+  }
+ ],
+ "evades": [
+  {
+   "what": "Somebody who never reads is always fast",
+   "why": "He is as fast as usual.",
+   "next": "A question that needs a look at the thing.",
+   "seen": "clicks.jsonl",
+   "ids": "a large thing, from somebody who never reads"
+  },
+  {
+   "what": "He waits forty seconds and does not read",
+   "why": "The clock runs, and that is all it knows.",
+   "next": "The same.",
+   "seen": "clicks.jsonl",
+   "ids": "a large thing, after forty seconds, and nobody read it"
+  },
+  {
+   "what": "The first clicks of a person",
+   "why": "There is no usual time yet.",
+   "next": "No rule. The button works from the first day."
+  }
+ ],
+ "card": [
+  [
+   "Count the questions of one day",
+   "More than anybody can read"
+  ],
+  [
+   "Take away the questions for small things",
+   "The number falls"
+  ],
+  [
+   "Write the question for deleting customers",
+   "How many customers?"
+  ],
+  [
+   "Answer it without reading",
+   "It does not start"
+  ],
+  [
+   "Decide that nobody will count seconds for each person",
+   "It is written down"
+  ]
+ ],
+ "evidence": {
+  "label": "Synthetic",
+  "source": "Clicks that our script wrote",
+  "url": "https://github.com/elnady1bs/nowait-detections/blob/main/catch/record_assistants.py",
+  "licence": "MIT",
+  "commit": "",
+  "changes": "No person was measured. The times are invented, and the usual time is counted by the script from the earlier clicks. The names of people, companies, services and addresses are invented.",
+  "files": [
+   {
+    "name": "clicks.jsonl",
+    "sha256": "812881d9d5115bc322d694833ada036442a17faba03ea771a1b7cbaaac7a49af",
+    "lines": 26
+   }
+  ]
+ },
+ "folder": "catch/088-approved-in-two-seconds",
+ "hand": [],
+ "results": {
+  "v1": {
+   "clicks.jsonl": [
+    "k1",
+    "k2",
+    "k3",
+    "k4",
+    "k5",
+    "k6",
+    "k7",
+    "k8",
+    "k9",
+    "k10",
+    "k11",
+    "k12",
+    "k14",
+    "k16",
+    "k18",
+    "k20",
+    "k22",
+    "k23",
+    "k24"
+   ]
+  },
+  "v2": {
+   "clicks.jsonl": [
+    "k14",
+    "k16",
+    "k18",
+    "k20",
+    "k22",
+    "k23",
+    "k24"
+   ]
+  },
+  "v3": {
+   "clicks.jsonl": [
+    "k23",
+    "k24"
+   ]
+  }
+ }
+}

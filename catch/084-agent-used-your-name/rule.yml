@@ -1,0 +1,29 @@
+title: The helper used one name, and somebody else had asked
+id: 8855a3ea-456e-5508-a988-d7629995e921
+status: experimental
+description: When we do not know who asked, it counts as somebody else. The rows are made by catch/windows.py.
+references:
+- https://www.rfc-editor.org/rfc/rfc8693.html
+author: No, Wait.
+date: '2026-12-30'
+logsource:
+  product: nowait
+  service: windows
+detection:
+  line:
+    user|exists: true
+  own:
+    came_from_the_helper: false
+  same:
+    asked_by|fieldref: user
+  deputy:
+    user: nadia
+    asked_by: lina
+  refused:
+    status: 403
+  condition: line and not own and not same and not deputy and not refused
+falsepositives:
+- A deputy who may ask for somebody. Write the pair on the list, with an end date.
+level: high
+tags:
+- attack.privilege-escalation

@@ -1,0 +1,9 @@
+`comment("Written by hand. The rule reads rows that catch/windows.py makes. Not run in Splunk.")`
+sourcetype="wiki:audit" OR sourcetype="assistant:index" OR sourcetype="night:questions"
+| sort 0 question _time
+| streamstats current=f last(answer) AS before BY question
+| eval alone=if(sourcetype="wiki:audit" AND (isnull(reviewed_by) OR reviewed_by=""), 1, null()), other=if(sourcetype="night:questions" AND isnotnull(before) AND answer!=before, 1, null())
+| bin _time span=7d
+| stats sum(alone) AS alone sum(other) AS changed values(edited_by) AS edited_by BY _time page
+| where alone>=1 AND changed>=1
+`comment("It puts both into one week and does not look which came first. windows.py does.")`

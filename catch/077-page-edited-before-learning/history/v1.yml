@@ -1,0 +1,21 @@
+title: A page was changed, and nobody checked it
+id: a9fbeb45-ac05-50d1-a670-9b324452695c
+status: experimental
+description: In a wiki that is a normal day. The rows are made by catch/windows.py.
+references:
+- https://attack.mitre.org/techniques/T1565/001/
+author: No, Wait.
+date: '2026-12-30'
+logsource:
+  product: nowait
+  service: windows
+detection:
+  alone:
+    edits_that_nobody_checked|gte: 1
+  condition: alone
+falsepositives:
+- A colleague who repairs an old fact without asking. Read the page and say thank you.
+level: medium
+tags:
+- attack.impact
+- attack.t1565.001

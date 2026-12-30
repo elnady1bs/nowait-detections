@@ -1,0 +1,6 @@
+// Written by hand in ES|QL, because Lucene cannot compare two fields. The names of the fields depend on your logs. Not run in Elastic.
+FROM logs-assistant.search-*
+| WHERE document IS NOT NULL
+| EVAL owner = COALESCE(document_owner, "nobody"), who = COALESCE(caller, "somebody")
+| WHERE owner != who AND owner != "everyone" AND NOT (who == "support" AND ticket IS NOT NULL)
+| KEEP @timestamp, who, document, owner, route

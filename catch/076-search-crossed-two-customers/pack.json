@@ -1,0 +1,155 @@
+{
+ "no": 76,
+ "slug": "search-crossed-two-customers",
+ "title": "The Search That Crossed Two Customers",
+ "technique": [],
+ "no_exact_technique": "MITRE ATT&CK has no exact technique for this case. The person who asks may use the search, and he breaks nothing. The mistake is ours.",
+ "review": "2027-06-30",
+ "log": "audit",
+ "rules": [
+  [
+   "v1",
+   "history/v1.yml",
+   "a name in the question"
+  ],
+  [
+   "v2",
+   "history/v2.yml",
+   "the owner is somebody else"
+  ],
+  [
+   "v3",
+   "rule.yml",
+   "and it is not for everyone"
+  ]
+ ],
+ "hunt": {
+  "question": "Which pages did our assistant find for a customer, although they belong to another one?",
+  "how": [
+   "Write two names on each line of the search: who asks, and who owns the page.",
+   "Take the lines where the names are different. Leave out pages for everyone.",
+   "Then count the pages without an owner. Each one can come up for anybody."
+  ],
+  "normal": "His own pages, and the help pages that are for all.",
+  "strange": "A contract of somebody else. A page from an old import that has no owner."
+ },
+ "triage": [
+  "Which page was it, and what stands in it?",
+  "Did the assistant only find it, or did the answer use it?",
+  "Turn off this one way of searching. The others can stay open.",
+  "Who else asked in the same way? Look at all lines without the filter.",
+  "Tell the person for data protection today, and not after the repair."
+ ],
+ "source": {
+  "need": "The log of the search, one line for each page that was found. The field with the page has to arrive. Without an owner or a caller the rule rings, and without a page it knows nothing.",
+  "on": "The filter for the customer has to be in the index. Then no way into it can forget it.",
+  "trap": "Most programs log the question and the answer. The page in the middle is missing, and that is the one you need.",
+  "cost": "One line for each page that was found. Keep the number of the page and not its text.",
+  "check": "Ask a question as test customer A about a page of test customer B."
+ },
+ "safe": [
+  "Make two test customers with one page each.",
+  "Ask as the first one for words from the page of the second.",
+  "Wait for the alert with both names.",
+  "Put the filter into the index and ask again. Now nothing is found."
+ ],
+ "noise": [
+  {
+   "what": "Your support looks into the account of a customer",
+   "do": "It needs a ticket on the line. Then the rule is quiet."
+  },
+  {
+   "what": "Two companies that belong together",
+   "do": "Write the pair on a list, with a date when somebody looks at it again."
+  }
+ ],
+ "evades": [
+  {
+   "what": "The page has the wrong owner on it",
+   "why": "Both names are the same, and the text is not his.",
+   "next": "Take the owner from the place where the page came from. No person should type it.",
+   "seen": "found.jsonl",
+   "ids": "the page has the wrong owner on it"
+  },
+  {
+   "what": "A model learned from the pages of all customers",
+   "why": "No search is needed, so there is no line.",
+   "next": "Do not train on the pages of customers."
+  },
+  {
+   "what": "A summary mixes two customers and belongs to one of them",
+   "why": "The summary has one owner.",
+   "next": "Make summaries for each customer alone."
+  }
+ ],
+ "card": [
+  [
+   "Name all ways into your search",
+   "There is one more than you thought"
+  ],
+  [
+   "Ask as customer A for a page of customer B",
+   "An alert, or nothing found"
+  ],
+  [
+   "Count pages without an owner",
+   "Zero is the right number"
+  ],
+  [
+   "Ask for a help page",
+   "Silence"
+  ],
+  [
+   "Find out who tells the customer",
+   "A name and a telephone number"
+  ]
+ ],
+ "evidence": {
+  "label": "Recorded in our lab",
+  "source": "A small search of our own that compares words as numbers",
+  "url": "https://github.com/elnady1bs/nowait-detections/blob/main/catch/record_assistants.py",
+  "licence": "MIT",
+  "commit": "",
+  "changes": "It is a real search with seven pages, and it found the wrong page by itself. No model wrote an answer. The clock of the story is ours: one step of the script is an hour or a day. The names of people, companies, services and addresses are invented.",
+  "files": [
+   {
+    "name": "found.jsonl",
+    "sha256": "16c8a915cee63df4024436f551fff4ea25b43b91d888df0c5b4c1453f8c8048a",
+    "lines": 13
+   }
+  ]
+ },
+ "folder": "catch/076-search-crossed-two-customers",
+ "hand": [
+  "elastic",
+  "sentinel",
+  "splunk"
+ ],
+ "results": {
+  "v1": {
+   "found.jsonl": [
+    "f8",
+    "f9"
+   ]
+  },
+  "v2": {
+   "found.jsonl": [
+    "f3",
+    "f4",
+    "f5",
+    "f6",
+    "f7",
+    "f8",
+    "f10"
+   ]
+  },
+  "v3": {
+   "found.jsonl": [
+    "f5",
+    "f6",
+    "f7",
+    "f8"
+   ]
+  }
+ }
+}
