@@ -134,6 +134,13 @@ def case_82():
 
 
 # ---- 83: real processes. The agent is a small program, and its box is made with bwrap
+def whose_box(words, exe, ours):
+    """Our box has our settings and then a program. One more setting after ours can open it again, so then it is another box."""
+    n = len(ours) + 1
+    if exe != "/usr/bin/bwrap": return None
+    return "our box" if words[1:n] == ours and len(words) > n and not words[n].startswith("-") else "another box"
+
+
 AGENT = r'''
 import json, subprocess, sys
 for c in json.loads(sys.argv[1]): subprocess.run(c, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
@@ -155,7 +162,7 @@ def case_83():
                     try: s = (x / "stat").read_text(); table[int(x.name)] = (int(s.rsplit(")", 1)[1].split()[1]), [c.decode() for c in (x / "cmdline").read_bytes().split(b"\0")[:-1]], os.readlink(x / "ns/pid"), os.readlink(x / "exe"))
                     except (OSError, ValueError, IndexError): pass
             def under(i): return i == p.pid or i in table and table[i][0] in table and under(table[i][0])
-            def builds(i): cmd, exe = table[i][1], table[i][3]; return None if exe != "/usr/bin/bwrap" else "our box" if cmd[1:len(OURS) + 1] == OURS else "another box"
+            def builds(i): return whose_box(table[i][1], table[i][3], OURS)
             def ours(i): return i in table and (table[i][0] in table and builds(table[i][0]) == "our box" or ours(table[i][0]))
             for i, (up, words, ns, exe) in table.items():
                 if i == p.pid and agent or not words or not under(i): continue

@@ -399,3 +399,11 @@ def test_case_88_has_two_clicks_that_no_limit_can_tell_apart():
     a, b = (next(e["event"] for e in ev(P["088"], "clicks.jsonl") if e["what"] == w) for w in ("a large thing, on a tired evening", "a large thing that she wrote herself this morning"))
     assert all(a[k] == b[k] for k in ("person", "size", "seconds_to_the_click", "approved")) and abs(a["usual_seconds"] - b["usual_seconds"]) < 5
     for v in ("history/v1.yml", "history/v2.yml", "rule.yml"): assert reader.fires(rule(P["088"], v), a) == reader.fires(rule(P["088"], v), b), v
+
+
+def test_more_settings_after_ours_make_another_box():
+    from record_assistants import whose_box
+    ours = ["--ro-bind", "/usr", "/usr", "--unshare-all"]; box = lambda *more, exe="/usr/bin/bwrap": whose_box(["bwrap", *ours, *more], exe, ours)
+    assert box("sh", "-c", "true") == "our box" and box("sh", exe="/home/dev/bwrap") is None
+    for more in (["--bind", "/", "/", "sh"], ["--share-net", "sh"], ["--bind", "/", "/", "--share-net", "sh"], ["--args", "9", "sh"], []): assert box(*more) == "another box", more
+    assert whose_box(["bwrap", "--share-net", *ours, "sh"], "/usr/bin/bwrap", ours) == whose_box(["bwrap", *ours[:-1], "sh"], "/usr/bin/bwrap", ours) == "another box"

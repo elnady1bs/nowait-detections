@@ -4,7 +4,7 @@
 
 **Switch on:** The agent has to have a box, and the log has to say which settings it has. Without this every start counts as outside, and the rule rings all day.
 
-**The trap:** A number says that a program is in a box, and not in which one. Compare the settings of the box as well. A sensor that writes only the name of the program cannot tell you where it ran.
+**The trap:** A number says that a program is in a box, and not in which one. Compare the settings of the box as well, and all of them: after our settings has to come the program. One more setting there can open the box again. A sensor that writes only the name of the program cannot tell you where it ran.
 
 **The cost:** Many lines. Keep the ones outside, and count the others.
 
