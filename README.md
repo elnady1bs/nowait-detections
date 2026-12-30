@@ -59,6 +59,7 @@ Each case of the series on the site has a folder in [`catch/`](catch): one quest
 ```sh
 python3 catch/catch.py                  # what is in here
 python3 catch/catch.py 22 audit.log     # one rule over a file on your computer
+python3 catch/siem_run.py plan          # what one run in a real Elasticsearch or Splunk would test
 ```
 
 Never wrote a rule before? [Your first rule](first-rules) has a template, a check that tells you what is missing, and a place for your name.
