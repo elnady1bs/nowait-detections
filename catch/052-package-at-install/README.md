@@ -16,6 +16,6 @@ Whom do our build machines call while they install packages?
 | [card.md](card.md) | An exercise for one hour |
 | [history/](history) | The versions that failed |
 
-Evidence: recorded in our lab. A real npm with a small registry of our own, followed with strace. The five packages are ours. The script of the stranger only says hello to an address on the same computer. The names of services, people, repositories and addresses are invented. Licence: MIT.
+Evidence: recorded in our lab. A real npm, version 10.9.9, with a small registry of our own, followed with strace. npm 12 would not run these scripts unless you allow them. The five packages are ours. The script of the stranger only says hello to an address on the same computer. The names of services, people, repositories and addresses are invented. Licence: MIT.
 
 The story is on [No, Wait.](https://nowaitsec.com/catch/package-at-install/)

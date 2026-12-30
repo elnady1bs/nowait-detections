@@ -70,7 +70,7 @@
   {
    "what": "A repository gets a new name, and somebody takes the old one",
    "why": "The name is right, and it is another place.",
-   "next": "Use the number of the repository in the trust rule, where the platform offers it."
+   "next": "Use the number of the repository in the trust rule. GitHub writes it into the subject for repositories made after 15 July 2026."
   },
   {
    "what": "He takes the role from inside of the cloud",

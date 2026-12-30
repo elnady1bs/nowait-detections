@@ -2,7 +2,7 @@
 
 **You need:** A sensor on the build machine: which program connects to which address, and in which step.
 
-**Switch on:** Install without scripts. npm has a setting for it, and most packages do not need them.
+**Switch on:** Install without scripts. Since npm 12 this is the default, and older versions have a setting for it.
 
 **The trap:** The lock file says which version you get. It does not say what this version does.
 

@@ -43,7 +43,7 @@
  ],
  "source": {
   "need": "A sensor on the build machine: which program connects to which address, and in which step.",
-  "on": "Install without scripts. npm has a setting for it, and most packages do not need them.",
+  "on": "Install without scripts. Since npm 12 this is the default, and older versions have a setting for it.",
   "trap": "The lock file says which version you get. It does not say what this version does.",
   "cost": "Keep only the connections of this one step.",
   "check": "Install a test package of your own that calls an address of your own."
@@ -107,11 +107,11 @@
  ],
  "evidence": {
   "label": "Recorded in our lab",
-  "source": "A real npm with a small registry of our own, followed with strace",
+  "source": "A real npm, version 10.9.9, with a small registry of our own, followed with strace",
   "url": "https://github.com/elnady1bs/nowait-detections/blob/main/catch/record_delivery.py",
   "licence": "MIT",
   "commit": "",
-  "changes": "The five packages are ours. The script of the stranger only says hello to an address on the same computer. The names of services, people, repositories and addresses are invented.",
+  "changes": "npm 12 would not run these scripts unless you allow them. The five packages are ours. The script of the stranger only says hello to an address on the same computer. The names of services, people, repositories and addresses are invented.",
   "files": [
    {
     "name": "sensor.jsonl",
