@@ -1,0 +1,22 @@
+title: An answer with a shape that we never saw
+id: a75cd110-b60a-5aee-8dfe-97a0e2be6c70
+status: experimental
+description: Each release of the partner is new, and so is the first city with an apostrophe. The rows are made by catch/windows.py.
+references:
+- https://api-security.owasp.org/editions/2023/en/0xaa-unsafe-consumption-of-apis/
+author: No, Wait.
+date: '2026-12-30'
+logsource:
+  product: nowait
+  service: windows
+detection:
+  any:
+    asked|exists: true
+  seen:
+    shape_was_seen_before: true
+  condition: any and not seen
+falsepositives:
+- The partner is broken. Somebody should call him in this case, too.
+level: high
+tags:
+- attack.initial-access

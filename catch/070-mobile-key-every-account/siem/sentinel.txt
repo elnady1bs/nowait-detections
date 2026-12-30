@@ -1,0 +1,5 @@
+// Written by hand, because the rule reads rows that catch/windows.py makes. The names of the tables and fields depend on you. Not run in Sentinel.
+AppIdentity_CL
+| summarize Asked = countif(Log == "accounts"), Wrong = countif(Log == "codes" and Result == "wrong"), Opened = countif(Log == "codes" and Result == "opened") by Address, Phone, bin(TimeGenerated, 1h)
+| summarize Left = countif(Asked > 0 and Opened == 0), Late = countif(Opened > 0 and Wrong >= 5) by Address, TimeGenerated
+| where Left >= 10 and Late >= 1

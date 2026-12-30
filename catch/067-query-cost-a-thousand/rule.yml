@@ -1,0 +1,21 @@
+title: A query with twenty times the usual work of this caller
+id: 6377d9c1-37ed-52b0-9be1-6fc12226add3
+status: experimental
+description: Somebody without a past is compared with everybody. The rows are made by catch/windows.py.
+references:
+- https://api-security.owasp.org/editions/2023/en/0xa4-unrestricted-resource-consumption/
+author: No, Wait.
+date: '2026-12-30'
+logsource:
+  product: nowait
+  service: windows
+detection:
+  much:
+    times_the_usual_work|gte: 20
+  condition: much
+falsepositives:
+- The first heavy report of somebody new. Ask once.
+level: medium
+tags:
+- attack.impact
+- attack.t1499.003

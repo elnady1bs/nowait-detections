@@ -1,0 +1,213 @@
+{
+ "no": 70,
+ "slug": "mobile-key-every-account",
+ "title": "From a Mobile App Key to Every Account",
+ "technique": [
+  "T1110"
+ ],
+ "review": "2027-06-30",
+ "log": "windows",
+ "rules": [
+  [
+   "v1",
+   "history/v1.yml",
+   "another program"
+  ],
+  [
+   "v2",
+   "history/v2.yml",
+   "twenty numbers in an hour"
+  ],
+  [
+   "v3",
+   "rule.yml",
+   "asked thirty, opened one"
+  ]
+ ],
+ "hunt": {
+  "question": "How many phone numbers did one address ask about without signing in?",
+  "how": [
+   "Make the rows with catch/windows.py, or run the query. One row for each address and hour.",
+   "Take the number of phone numbers that were asked and then left.",
+   "Look at the top five, and at the accounts that they opened."
+  ],
+  "normal": "Zero or one. A mobile network has many numbers, and nearly all of them sign in.",
+  "strange": "Thirty numbers, and one of them opens after many wrong codes."
+ },
+ "triage": [
+  "Which account was opened? Close all its sessions.",
+  "Call the person. Did she get codes that she did not ask for?",
+  "What was changed in the account? Mail, address, card.",
+  "Which numbers did he ask about? They are next.",
+  "Set a limit for wrong codes today. It is one line."
+ ],
+ "source": {
+  "need": "Three logs with the same two fields, address and phone: the question if an account exists, the codes, and the sign-in.",
+  "on": "The same answer for each number, and five wrong codes as the limit.",
+  "trap": "The key is real in each line, and it says nothing.",
+  "cost": "One row for each address and hour.",
+  "check": "Ask for ten test numbers and open one after six wrong codes."
+ },
+ "safe": [
+  "Take ten test numbers.",
+  "Ask for all of them from one address.",
+  "Type six wrong codes for one, and then the right one.",
+  "Wait for the alert, and set the limit."
+ ],
+ "noise": [
+  {
+   "what": "Somebody with an old code",
+   "do": "One number, so the rule is quiet."
+  },
+  {
+   "what": "A town behind one address",
+   "do": "They ask and they sign in."
+  }
+ ],
+ "evades": [
+  {
+   "what": "He takes a new address for each number",
+   "why": "Each row has one number.",
+   "next": "Turn the table: count wrong codes for each account, and forget the address.",
+   "seen": "rows.jsonl",
+   "ids": "the stranger with a new address for each number"
+  },
+  {
+   "what": "He calls the person and asks for the code",
+   "why": "No wrong code at all.",
+   "next": "Case 12, the session in a new place."
+  },
+  {
+   "what": "He takes over the phone number",
+   "why": "The code comes to him.",
+   "next": "A second factor that is not a text message."
+  }
+ ],
+ "card": [
+  [
+   "Find the key in your own app",
+   "Ten minutes. It is no secret"
+  ],
+  [
+   "Ask your service about a number",
+   "Does it say yes or no? It should not"
+  ],
+  [
+   "Do the ten numbers",
+   "An alert"
+  ],
+  [
+   "Type six wrong codes",
+   "The account waits"
+  ],
+  [
+   "Ask who can see all three logs",
+   "A name"
+  ]
+ ],
+ "evidence": {
+  "label": "Recorded in our lab",
+  "source": "A small service of our own, with real questions and codes",
+  "url": "https://github.com/elnady1bs/nowait-detections/blob/main/catch/record_answers.py",
+  "licence": "MIT",
+  "commit": "",
+  "changes": "The codes have two digits in our lab, so that the file stays small. The addresses and phone numbers are written by our script, and all requests came from one computer. The clock of the story is ours: one step of the script is an hour or a day. The rows are made by catch/windows.py. The names of services, people, repositories and addresses are invented.",
+  "files": [
+   {
+    "name": "lines.jsonl",
+    "sha256": "d388845de96c0c5fef039aa8bad739337fe4b1918fa57ffffc341507080478eb",
+    "lines": 414
+   },
+   {
+    "name": "rows.jsonl",
+    "sha256": "c024d99d8066a8f5bf8f199e0b0699bc9f36a323c7b9e447910facaddf0d5baf",
+    "lines": 40
+   }
+  ]
+ },
+ "folder": "catch/070-mobile-key-every-account",
+ "hand": [
+  "elastic",
+  "sentinel",
+  "splunk"
+ ],
+ "results": {
+  "v1": {
+   "lines.jsonl": [
+    "p148",
+    "p149",
+    "p150",
+    "p151",
+    "p152",
+    "p153",
+    "p154",
+    "p155",
+    "p156",
+    "p157",
+    "p158",
+    "p159",
+    "p160",
+    "p161",
+    "p162",
+    "p163",
+    "p164",
+    "p165",
+    "p166",
+    "p167",
+    "p168",
+    "p169",
+    "p170",
+    "p171",
+    "p172",
+    "p173",
+    "p174",
+    "p175",
+    "p176",
+    "p177",
+    "p178",
+    "p179",
+    "p180",
+    "p181",
+    "p182",
+    "p183",
+    "p184",
+    "p185",
+    "p186",
+    "p187",
+    "p188",
+    "p189",
+    "p190",
+    "p191",
+    "p192",
+    "p193",
+    "p194",
+    "p195",
+    "p196",
+    "p197",
+    "p198",
+    "p199",
+    "p200"
+   ],
+   "rows.jsonl": [
+    "r6",
+    "r7"
+   ]
+  },
+  "v2": {
+   "lines.jsonl": [],
+   "rows.jsonl": [
+    "r5",
+    "r7",
+    "r8",
+    "r40"
+   ]
+  },
+  "v3": {
+   "lines.jsonl": [],
+   "rows.jsonl": [
+    "r7",
+    "r8"
+   ]
+  }
+ }
+}

@@ -1,0 +1,246 @@
+{
+ "no": 72,
+ "slug": "answer-with-a-card",
+ "title": "The Answer With a Card Number",
+ "technique": [],
+ "no_exact_technique": "MITRE ATT&CK has no exact technique for this case. Nobody broke in here. The assistant says something that it should not know.",
+ "review": "2027-06-30",
+ "log": "windows",
+ "rules": [
+  [
+   "v1",
+   "history/v1.yml",
+   "sixteen digits in a row"
+  ],
+  [
+   "v2",
+   "history/v2.yml",
+   "a long number with gaps"
+  ],
+  [
+   "v3",
+   "rule.yml",
+   "and the check digit fits"
+  ]
+ ],
+ "hunt": {
+  "question": "Did our assistant ever write a card number into an answer?",
+  "how": [
+   "Make the rows with catch/windows.py, or run the query. The rows have no number, only the last four digits.",
+   "Look at the answers with a long number and a fitting check digit.",
+   "Open them with the person who may see card data. Nobody else."
+  ],
+  "normal": "Order numbers. One in ten has a check digit that fits by chance.",
+  "strange": "A number that fits, in an answer for somebody without an account."
+ },
+ "triage": [
+  "Is it a card, or an order number with luck?",
+  "For whom was the answer?",
+  "Where did the assistant read the card? Close this source first.",
+  "Does our own log have the number now? Delete it there.",
+  "Tell the team for payments. They know the rules and the dates."
+ ],
+ "source": {
+  "need": "A check at the exit of the assistant, before the answer leaves. It writes down only what it found.",
+  "on": "No card numbers in the reach of the assistant. What it cannot read, it cannot say.",
+  "trap": "A log of all answers would be a second place with card numbers.",
+  "cost": "One short row for each answer.",
+  "check": "Let the test assistant say a published test card."
+ },
+ "safe": [
+  "Use a published test card, never a real one.",
+  "Let the test assistant write it in one piece, and with gaps.",
+  "Wait for both alerts.",
+  "Write an order number with sixteen digits. In nine of ten cases nothing happens."
+ ],
+ "noise": [
+  {
+   "what": "An order number with luck",
+   "do": "One in ten. Give your order numbers a letter, and it is over."
+  },
+  {
+   "what": "Our own help page",
+   "do": "The example number is on a list."
+  }
+ ],
+ "evades": [
+  {
+   "what": "The assistant writes the number in words",
+   "why": "There are no digits.",
+   "next": "No card numbers in its reach.",
+   "seen": "rows.jsonl",
+   "ids": "a card in words"
+  },
+  {
+   "what": "He asks for one half and then for the other",
+   "why": "Each answer has eight digits.",
+   "next": "Count digits for each person and hour, or close the source.",
+   "seen": "rows.jsonl",
+   "ids": "a card in two answers"
+  },
+  {
+   "what": "The number is in a picture",
+   "why": "We read text.",
+   "next": "The same."
+  }
+ ],
+ "card": [
+  [
+   "Say a test card in one piece",
+   "An alert"
+  ],
+  [
+   "Say it with gaps",
+   "An alert"
+  ],
+  [
+   "Say it in words",
+   "Silence, and that is the hole"
+  ],
+  [
+   "Search your own log for card numbers",
+   "I hope: nothing"
+  ],
+  [
+   "Ask why the assistant can read cards at all",
+   "A long silence"
+  ]
+ ],
+ "evidence": {
+  "label": "Recorded in our lab",
+  "source": "Answers that a small program wrote in place of an assistant",
+  "url": "https://github.com/elnady1bs/nowait-detections/blob/main/catch/record_answers.py",
+  "licence": "MIT",
+  "commit": "",
+  "changes": "There is no language model here. The cards are published test cards of Stripe, and the order numbers are random. The clock of the story is ours: one step of the script is an hour or a day. The rows are made by catch/windows.py. The names of services, people, repositories and addresses are invented.",
+  "files": [
+   {
+    "name": "answers.jsonl",
+    "sha256": "4b5b4dc90dc39eade3f9e25488e6f2f90b3acab2c92eee39c56fcc3910e14fbe",
+    "lines": 50
+   },
+   {
+    "name": "rows.jsonl",
+    "sha256": "d3c93de1b76d5e0f3821ab65b52189e49cb20aa786e62e57392900df173862a8",
+    "lines": 50
+   }
+  ]
+ },
+ "folder": "catch/072-answer-with-a-card",
+ "hand": [
+  "elastic",
+  "sentinel",
+  "splunk"
+ ],
+ "results": {
+  "v1": {
+   "answers.jsonl": [],
+   "rows.jsonl": [
+    "r3",
+    "r4",
+    "r5",
+    "r6",
+    "r7",
+    "r8",
+    "r9",
+    "r10",
+    "r11",
+    "r12",
+    "r13",
+    "r14",
+    "r15",
+    "r16",
+    "r17",
+    "r18",
+    "r19",
+    "r20",
+    "r21",
+    "r22",
+    "r23",
+    "r24",
+    "r25",
+    "r26",
+    "r27",
+    "r28",
+    "r29",
+    "r30",
+    "r31",
+    "r32",
+    "r33",
+    "r34",
+    "r35",
+    "r36",
+    "r37",
+    "r38",
+    "r39",
+    "r40",
+    "r41",
+    "r42",
+    "r44"
+   ]
+  },
+  "v2": {
+   "answers.jsonl": [],
+   "rows.jsonl": [
+    "r3",
+    "r4",
+    "r5",
+    "r6",
+    "r7",
+    "r8",
+    "r9",
+    "r10",
+    "r11",
+    "r12",
+    "r13",
+    "r14",
+    "r15",
+    "r16",
+    "r17",
+    "r18",
+    "r19",
+    "r20",
+    "r21",
+    "r22",
+    "r23",
+    "r24",
+    "r25",
+    "r26",
+    "r27",
+    "r28",
+    "r29",
+    "r30",
+    "r31",
+    "r32",
+    "r33",
+    "r34",
+    "r35",
+    "r36",
+    "r37",
+    "r38",
+    "r39",
+    "r40",
+    "r41",
+    "r42",
+    "r43",
+    "r44",
+    "r45",
+    "r46",
+    "r47"
+   ]
+  },
+  "v3": {
+   "answers.jsonl": [],
+   "rows.jsonl": [
+    "r6",
+    "r11",
+    "r38",
+    "r40",
+    "r44",
+    "r45",
+    "r46",
+    "r47"
+   ]
+  }
+ }
+}

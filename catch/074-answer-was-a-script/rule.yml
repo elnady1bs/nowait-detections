@@ -1,0 +1,21 @@
+title: The browser stopped something in an answer
+id: 9d3dc4e1-6d68-58d9-ae4d-08540ae7d853
+status: experimental
+description: The browser knows what it wanted to run. When answers are written as text, nothing is left to report. The rows are made by catch/windows.py.
+references:
+- https://genai.owasp.org/llmrisk/llm052025-improper-output-handling/
+author: No, Wait.
+date: '2026-12-30'
+logsource:
+  product: nowait
+  service: windows
+detection:
+  report:
+    reports_of_the_browser|gte: 1
+  condition: report
+falsepositives:
+- An old page of your own that the policy does not like. Repair the page.
+level: medium
+tags:
+- attack.execution
+- attack.t1059.007

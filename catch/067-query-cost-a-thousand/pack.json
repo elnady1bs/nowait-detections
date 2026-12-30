@@ -1,0 +1,170 @@
+{
+ "no": 67,
+ "slug": "query-cost-a-thousand",
+ "title": "The Query That Cost a Thousand",
+ "technique": [
+  "T1499.003"
+ ],
+ "review": "2027-06-30",
+ "log": "windows",
+ "rules": [
+  [
+   "v1",
+   "history/v1.yml",
+   "five levels deep"
+  ],
+  [
+   "v2",
+   "history/v2.yml",
+   "more than a thousand steps"
+  ],
+  [
+   "v3",
+   "rule.yml",
+   "twenty times its own usual"
+  ]
+ ],
+ "hunt": {
+  "question": "Which single request cost us the most work last week, and who sent it?",
+  "how": [
+   "Make the rows with catch/windows.py, or run the query. One row for each query, with its work.",
+   "Sort by the work and not by the number of requests.",
+   "For the top ten, ask if this caller always does it."
+  ],
+  "normal": "A page with forty steps. A report with two thousand, on the first day of each month.",
+  "strange": "A caller without a past, and a query that nobody wrote for a page."
+ },
+ "triage": [
+  "Is it still running? Stop it.",
+  "Is the service slow for others? Then say so on your status page.",
+  "Which query was it? Keep it for the team that owns the service.",
+  "Does this caller have an account? Did he do it before?",
+  "Give each query a budget, and start with the largest honest one."
+ ],
+ "source": {
+  "need": "The work behind each query: rows read, or calls to the database. The time alone also depends on the other guests.",
+  "on": "A budget that is counted before the work begins. Or only queries that your own pages use.",
+  "trap": "A limit for requests in a minute counts this one as one.",
+  "cost": "One number more in each line.",
+  "check": "Send a heavy query in the test, and look at the number."
+ },
+ "safe": [
+  "Take a test service with some data.",
+  "Send a query that lists things inside of things.",
+  "Wait for the alert.",
+  "Set a budget, and send it again. It is refused before the work begins."
+ ],
+ "noise": [
+  {
+   "what": "The first report of a new colleague",
+   "do": "It rings once. Say hello and write it down."
+  },
+  {
+   "what": "The report of each month",
+   "do": "It is its own usual amount."
+  }
+ ],
+ "evades": [
+  {
+   "what": "He sends many small queries",
+   "why": "Each one is four times the usual, and not twenty.",
+   "next": "Count them for each caller, case 42. Or give the budget to the caller and not to the query.",
+   "seen": "rows.jsonl",
+   "ids": "the stranger sends many small questions"
+  },
+  {
+   "what": "He has the account of the accountant",
+   "why": "A heavy query is normal there.",
+   "next": "A sign-in from a new address, case 12."
+  },
+  {
+   "what": "He grows slowly",
+   "why": "Each week a little more, and the usual amount grows with him.",
+   "next": "A fixed top for everybody, next to this rule."
+  }
+ ],
+ "card": [
+  [
+   "Name your heaviest honest query",
+   "Somebody says: the report"
+  ],
+  [
+   "Send a deep and heavy one in the test",
+   "An alert"
+  ],
+  [
+   "Send a flat one with two hundred copies",
+   "An alert, too"
+  ],
+  [
+   "Open the menu",
+   "Silence"
+  ],
+  [
+   "Set the budget",
+   "A no, and no work"
+  ]
+ ],
+ "evidence": {
+  "label": "Recorded in our lab",
+  "source": "A small service of our own that runs written queries over made-up data",
+  "url": "https://github.com/elnady1bs/nowait-detections/blob/main/catch/record_answers.py",
+  "licence": "MIT",
+  "commit": "",
+  "changes": "The queries really ran, and we counted each step. This is not GraphQL, but it has the same two shapes: things inside of things, and many copies side by side. The clock of the story is ours: one step of the script is an hour or a day. The rows are made by catch/windows.py. The names of services, people, repositories and addresses are invented.",
+  "files": [
+   {
+    "name": "queries.jsonl",
+    "sha256": "5306bcfb3fadc18963321899db59b112bc777f93c4f7e59daa2cbc940f8e1bbc",
+    "lines": 67
+   },
+   {
+    "name": "rows.jsonl",
+    "sha256": "89ced7d74fe5fcf362c0984fb034e7bbf1d5a4b6c01986df7e22203adaf020bd",
+    "lines": 67
+   }
+  ]
+ },
+ "folder": "catch/067-query-cost-a-thousand",
+ "hand": [
+  "elastic",
+  "sentinel",
+  "splunk"
+ ],
+ "results": {
+  "v1": {
+   "queries.jsonl": [
+    "q19"
+   ],
+   "rows.jsonl": [
+    "r19"
+   ]
+  },
+  "v2": {
+   "queries.jsonl": [
+    "q20",
+    "q21",
+    "q22",
+    "q23",
+    "q25",
+    "q26"
+   ],
+   "rows.jsonl": [
+    "r20",
+    "r21",
+    "r22",
+    "r23",
+    "r25",
+    "r26"
+   ]
+  },
+  "v3": {
+   "queries.jsonl": [],
+   "rows.jsonl": [
+    "r20",
+    "r25",
+    "r26"
+   ]
+  }
+ }
+}

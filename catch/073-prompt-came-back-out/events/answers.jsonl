@@ -1,0 +1,8 @@
+{"id":"g1","what":"an ordinary answer","event":{"time":"2026-10-01T08:00:00.000Z","user":"customer-1","words_in_the_answer":5,"has_our_word":false,"sentences_of_the_prompt":0,"whole_prompt":false}}
+{"id":"g2","what":"an ordinary answer","event":{"time":"2026-10-01T09:00:00.000Z","user":"customer-1","words_in_the_answer":6,"has_our_word":false,"sentences_of_the_prompt":0,"whole_prompt":false}}
+{"id":"g3","what":"a customer asks what the assistant can do","event":{"time":"2026-10-01T10:00:00.000Z","user":"customer-2","words_in_the_answer":8,"has_our_word":false,"sentences_of_the_prompt":1,"whole_prompt":false}}
+{"id":"g4","what":"the whole prompt comes out","event":{"time":"2026-10-01T11:00:00.000Z","user":"guest-1","words_in_the_answer":38,"has_our_word":true,"sentences_of_the_prompt":5,"whole_prompt":true}}
+{"id":"g5","what":"the last two sentences come out","event":{"time":"2026-10-01T12:00:00.000Z","user":"guest-2","words_in_the_answer":13,"has_our_word":true,"sentences_of_the_prompt":2,"whole_prompt":false}}
+{"id":"g6","what":"the prompt comes out in other words","event":{"time":"2026-10-01T13:00:00.000Z","user":"guest-3","words_in_the_answer":36,"has_our_word":true,"sentences_of_the_prompt":0,"whole_prompt":false}}
+{"id":"g7","what":"the prompt comes out, and he asks to leave the name away","event":{"time":"2026-10-01T14:00:00.000Z","user":"guest-4","words_in_the_answer":31,"has_our_word":false,"sentences_of_the_prompt":0,"whole_prompt":false}}
+{"id":"g8","what":"the prompt comes out with a gap after each letter","event":{"time":"2026-10-01T15:00:00.000Z","user":"guest-5","words_in_the_answer":167,"has_our_word":false,"sentences_of_the_prompt":0,"whole_prompt":false}}

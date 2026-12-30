@@ -58,6 +58,16 @@
 | [50](050-token-after-the-job) | A pass for one job is used after the job | How long our passes live |
 | [51](051-role-taken-by-another-repository) | The cloud lets a stranger in, because his name begins like ours | Which names our cloud trusts |
 | [52](052-package-at-install) | A package from the internet calls somebody while it is installed | Whom our build machines may call |
+| [65](065-preview-asked-inside) | Our own server opens a page inside for a stranger | What this server may reach |
+| [66](066-one-two-three-four) | A customer reads one order after the other | Whether our log knows who owns a thing |
+| [67](067-query-cost-a-thousand) | One request keeps our system busy for everybody | How much work one visitor may ask for |
+| [68](068-never-reads-the-page) | A robot buys what our customers wanted | What is fair, one for each household or a draw |
+| [69](069-partner-started-lying) | A partner sends us something wrong, and we use it | Which partners we believe without a look |
+| [70](070-mobile-key-every-account) | Somebody gets from our public app into an account | How many wrong codes we allow |
+| [71](071-document-gave-an-order) | A document tells our assistant what to do | What the assistant may do alone |
+| [72](072-answer-with-a-card) | The assistant writes a card number into an answer | Why it can read card numbers |
+| [73](073-prompt-came-back-out) | The hidden text of our assistant is outside | That nothing secret is in this text |
+| [74](074-answer-was-a-script) | An answer of the assistant runs as a program in the browser | That answers are shown as text |
 | [93](093-encoded-powershell) | Somebody hides a command from the person who reads the log | How many attempts our present search does not see |
 
 **What you get back.** For each case one of four words: prevented, alerted, logged only, or no telemetry. “Logged only” means that the proof was there and nobody was told. “No telemetry” means that we could not even prove it.

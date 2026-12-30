@@ -1,0 +1,21 @@
+title: The whole prompt stands in one answer
+id: c0d44a7f-0007-573f-8f82-feba30ba56c9
+status: experimental
+description: We wanted to be sure. It misses each part and each other wording.
+references:
+- https://genai.owasp.org/llmrisk/llm072025-system-prompt-leakage/
+author: No, Wait.
+date: '2026-12-30'
+logsource:
+  product: nowait
+  service: assistant
+detection:
+  all:
+    whole_prompt: true
+  condition: all
+falsepositives:
+- Nothing that we know. Nobody else has a reason to write this word.
+level: medium
+tags:
+- attack.collection
+- attack.t1699

@@ -64,6 +64,16 @@ Each case of the series on the site has a folder in [`catch/`](catch): one quest
 | [50. The Pipeline Token Used After the Job](catch/050-token-after-the-job) | Which tokens of our pipeline still open something after their job is over? | The runner, and the log of the called service |
 | [51. The Cloud Role Taken by Another Repository](catch/051-role-taken-by-another-repository) | Which repositories and branches really took our role for production in the last month? | The cloud, when it gives out a role |
 | [52. The Package That Ran at Install](catch/052-package-at-install) | Whom do our build machines call while they install packages? | Connections of a build machine, from a sensor |
+| [65. The Preview That Asked an Inside Address](catch/065-preview-asked-inside) | Did a service that opens links for strangers ever connect to an address inside our network? | The preview service, with both addresses |
+| [66. One, Two, Three, Four](catch/066-one-two-three-four) | Does our log say who owns the thing that somebody reads? | A service with numbers. The result is that no rule is worth it |
+| [67. The Query That Cost a Thousand](catch/067-query-cost-a-thousand) | Which single request cost us the most work last week, and who sent it? | Queries, with the work behind each one |
+| [68. The Buyer Who Never Reads the Page](catch/068-never-reads-the-page) | Which orders were paid without a product page and without a basket? | Steps in a shop |
+| [69. The Partner Who Started Lying](catch/069-partner-started-lying) | What do we do with an answer from a partner that is not what we asked for? | Answers of a partner |
+| [70. From a Mobile App Key to Every Account](catch/070-mobile-key-every-account) | How many phone numbers did one address ask about without signing in? | Three logs of an app, with address and phone |
+| [71. The Document That Gave an Order](catch/071-document-gave-an-order) | What can our assistant do after it has read a document of a stranger? | Documents before the assistant. The result is that no rule is worth it |
+| [72. The Answer With a Card Number](catch/072-answer-with-a-card) | Did our assistant ever write a card number into an answer? | The exit of the assistant |
+| [73. The Prompt That Came Back Out](catch/073-prompt-came-back-out) | Is there something in our prompt that nobody may read? | The exit of the assistant |
+| [74. The Answer That Was Really a Script](catch/074-answer-was-a-script) | Where does our page show an answer of the assistant as a piece of the page and not as text? | Reports of the browser |
 | [93. The Flag Had Thirty Spellings](catch/093-encoded-powershell) | Which accounts start PowerShell with a coded command? | Process starts |
 
 ```sh

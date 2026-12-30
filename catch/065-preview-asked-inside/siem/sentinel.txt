@@ -1,0 +1,6 @@
+// Written by hand. The names of the table and the fields depend on you. Not run in Sentinel.
+PreviewService_CL
+| where ipv4_is_private(ConnectedAddress) or ConnectedAddress startswith "127." or ConnectedAddress startswith "169.254."
+| where Host !in ("shop.example")
+| project TimeGenerated, User, Host, SentOnBy, CheckedAddress, ConnectedAddress
+// For IPv6 write the ranges by hand: fc, fd, fe80: and ::1.

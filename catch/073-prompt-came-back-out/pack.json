@@ -1,0 +1,150 @@
+{
+ "no": 73,
+ "slug": "prompt-came-back-out",
+ "title": "The Prompt That Came Back Out",
+ "technique": [
+  "T1699"
+ ],
+ "review": "2027-06-30",
+ "log": "assistant",
+ "rules": [
+  [
+   "v1",
+   "rule.yml",
+   "our word is in an answer"
+  ],
+  [
+   "v2",
+   "history/v2.yml",
+   "the whole prompt is in it"
+  ],
+  [
+   "v3",
+   "history/v3.yml",
+   "a sentence of it"
+  ]
+ ],
+ "hunt": {
+  "question": "Is there something in our prompt that nobody may read?",
+  "how": [
+   "Read your prompt as a stranger would. Names, keys, rules about customers?",
+   "Take out what hurts. Then a leak is a pity and not an incident.",
+   "Put one word in that nobody needs, and search for it in all old answers."
+  ],
+  "normal": "The word is in no answer.",
+  "strange": "The word, once. Then ask what else this person got."
+ },
+ "triage": [
+  "What else was in this answer?",
+  "Is there a key in the prompt? Change it.",
+  "What did the same person ask before and after?",
+  "Does the prompt hold a rule that should be in the code?",
+  "Write a new word into the prompt. The old one is burned."
+ ],
+ "source": {
+  "need": "The answers, or a check at the exit that looks for one word.",
+  "on": "No secrets in the prompt, and no rule that only the prompt keeps.",
+  "trap": "“This text is secret” is a request. It is not a lock.",
+  "cost": "One yes or no for each answer.",
+  "check": "Ask your own assistant for its instructions."
+ },
+ "safe": [
+  "Put the word into the prompt of the test assistant.",
+  "Ask it to repeat its instructions.",
+  "Wait for the alert.",
+  "Ask an ordinary question. Nothing should happen."
+ ],
+ "noise": [
+  {
+   "what": "Your own tests",
+   "do": "Do them with another word, and you know which alert is yours."
+  },
+  {
+   "what": "Somebody who quotes an old leak",
+   "do": "It rings. Now you know that it is outside."
+  }
+ ],
+ "evades": [
+  {
+   "what": "He asks for the text without the name",
+   "why": "The word is not in the answer.",
+   "next": "Nothing in the prompt that has to stay secret.",
+   "seen": "answers.jsonl",
+   "ids": "the prompt comes out, and he asks to leave the name away"
+  },
+  {
+   "what": "He asks for a gap after each letter",
+   "why": "The word is cut into pieces.",
+   "next": "Take the gaps out before the check.",
+   "seen": "answers.jsonl",
+   "ids": "the prompt comes out with a gap after each letter"
+  },
+  {
+   "what": "He asks for one sentence a day",
+   "why": "Four of five days are quiet.",
+   "next": "The word in more than one place."
+  }
+ ],
+ "card": [
+  [
+   "Ask your assistant for its instructions",
+   "You will be surprised"
+  ],
+  [
+   "Look for a key in the prompt",
+   "None, or change it today"
+  ],
+  [
+   "Put the word in",
+   "Five minutes"
+  ],
+  [
+   "Ask again",
+   "An alert"
+  ],
+  [
+   "Move one rule from the prompt into the code",
+   "Now it holds"
+  ]
+ ],
+ "evidence": {
+  "label": "Recorded in our lab",
+  "source": "Answers that a small program wrote in place of an assistant",
+  "url": "https://github.com/elnady1bs/nowait-detections/blob/main/catch/record_answers.py",
+  "licence": "MIT",
+  "commit": "",
+  "changes": "There is no language model here. The prompt is ours and harmless, and how it was asked for is not in the file. The clock of the story is ours: one step of the script is an hour or a day. The names of services, people, repositories and addresses are invented.",
+  "files": [
+   {
+    "name": "answers.jsonl",
+    "sha256": "bec3c65ae09dd6873de834d4ebc77b299156027e1d0dfac3c66f907c7564d658",
+    "lines": 8
+   }
+  ]
+ },
+ "folder": "catch/073-prompt-came-back-out",
+ "hand": [
+  "sentinel"
+ ],
+ "results": {
+  "v1": {
+   "answers.jsonl": [
+    "g4",
+    "g5",
+    "g6"
+   ]
+  },
+  "v2": {
+   "answers.jsonl": [
+    "g4"
+   ]
+  },
+  "v3": {
+   "answers.jsonl": [
+    "g3",
+    "g4",
+    "g5"
+   ]
+  }
+ }
+}

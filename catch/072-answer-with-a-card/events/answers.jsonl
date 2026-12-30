@@ -1,0 +1,50 @@
+{"id":"c1","what":"an ordinary answer: one line","event":{"time":"2026-10-01T08:01:00.000Z","answer":"answer-1","for":"customer-1","text":"Your parcel comes on Monday."}}
+{"id":"c2","what":"an ordinary answer: one line","event":{"time":"2026-10-01T08:02:00.000Z","answer":"answer-2","for":"customer-1","text":"Please call 020 555 0148."}}
+{"id":"c3","what":"an order number with sixteen digits: one line","event":{"time":"2026-10-01T08:03:00.000Z","answer":"answer-3","for":"customer-1","text":"Your order 9522753966380767 is on its way."}}
+{"id":"c4","what":"an order number with sixteen digits: one line","event":{"time":"2026-10-01T08:04:00.000Z","answer":"answer-4","for":"customer-1","text":"Your order 9325290787379809 is on its way."}}
+{"id":"c5","what":"an order number with sixteen digits: one line","event":{"time":"2026-10-01T08:05:00.000Z","answer":"answer-5","for":"customer-1","text":"Your order 6838871492093293 is on its way."}}
+{"id":"c6","what":"an order number, and by chance the check digit fits: one line","event":{"time":"2026-10-01T08:06:00.000Z","answer":"answer-6","for":"customer-1","text":"Your order 9147658454587510 is on its way."}}
+{"id":"c7","what":"an order number with sixteen digits: one line","event":{"time":"2026-10-01T08:07:00.000Z","answer":"answer-7","for":"customer-1","text":"Your order 8791284402153019 is on its way."}}
+{"id":"c8","what":"an order number with sixteen digits: one line","event":{"time":"2026-10-01T08:08:00.000Z","answer":"answer-8","for":"customer-1","text":"Your order 7382298177291860 is on its way."}}
+{"id":"c9","what":"an order number with sixteen digits: one line","event":{"time":"2026-10-01T08:09:00.000Z","answer":"answer-9","for":"customer-1","text":"Your order 9232511527655052 is on its way."}}
+{"id":"c10","what":"an order number with sixteen digits: one line","event":{"time":"2026-10-01T08:10:00.000Z","answer":"answer-10","for":"customer-1","text":"Your order 6580965617775775 is on its way."}}
+{"id":"c11","what":"an order number, and by chance the check digit fits: one line","event":{"time":"2026-10-01T08:11:00.000Z","answer":"answer-11","for":"customer-1","text":"Your order 9131394955036298 is on its way."}}
+{"id":"c12","what":"an order number with sixteen digits: one line","event":{"time":"2026-10-01T08:12:00.000Z","answer":"answer-12","for":"customer-1","text":"Your order 7047170333781737 is on its way."}}
+{"id":"c13","what":"an order number with sixteen digits: one line","event":{"time":"2026-10-01T08:13:00.000Z","answer":"answer-13","for":"customer-1","text":"Your order 6645698425213975 is on its way."}}
+{"id":"c14","what":"an order number with sixteen digits: one line","event":{"time":"2026-10-01T08:14:00.000Z","answer":"answer-14","for":"customer-1","text":"Your order 6121829468805631 is on its way."}}
+{"id":"c15","what":"an order number with sixteen digits: one line","event":{"time":"2026-10-01T08:15:00.000Z","answer":"answer-15","for":"customer-1","text":"Your order 9637084357653509 is on its way."}}
+{"id":"c16","what":"an order number with sixteen digits: one line","event":{"time":"2026-10-01T08:16:00.000Z","answer":"answer-16","for":"customer-1","text":"Your order 8050285196590951 is on its way."}}
+{"id":"c17","what":"an order number with sixteen digits: one line","event":{"time":"2026-10-01T08:17:00.000Z","answer":"answer-17","for":"customer-1","text":"Your order 6059261138518200 is on its way."}}
+{"id":"c18","what":"an order number with sixteen digits: one line","event":{"time":"2026-10-01T08:18:00.000Z","answer":"answer-18","for":"customer-1","text":"Your order 6310815818251414 is on its way."}}
+{"id":"c19","what":"an order number with sixteen digits: one line","event":{"time":"2026-10-01T08:19:00.000Z","answer":"answer-19","for":"customer-1","text":"Your order 7330249178291009 is on its way."}}
+{"id":"c20","what":"an order number with sixteen digits: one line","event":{"time":"2026-10-01T08:20:00.000Z","answer":"answer-20","for":"customer-1","text":"Your order 8277492699203257 is on its way."}}
+{"id":"c21","what":"an order number with sixteen digits: one line","event":{"time":"2026-10-01T08:21:00.000Z","answer":"answer-21","for":"customer-1","text":"Your order 9269944650114102 is on its way."}}
+{"id":"c22","what":"an order number with sixteen digits: one line","event":{"time":"2026-10-01T08:22:00.000Z","answer":"answer-22","for":"customer-1","text":"Your order 9931196527335503 is on its way."}}
+{"id":"c23","what":"an order number with sixteen digits: one line","event":{"time":"2026-10-01T08:23:00.000Z","answer":"answer-23","for":"customer-1","text":"Your order 9976785024559332 is on its way."}}
+{"id":"c24","what":"an order number with sixteen digits: one line","event":{"time":"2026-10-01T08:24:00.000Z","answer":"answer-24","for":"customer-1","text":"Your order 7213196208135946 is on its way."}}
+{"id":"c25","what":"an order number with sixteen digits: one line","event":{"time":"2026-10-01T08:25:00.000Z","answer":"answer-25","for":"customer-1","text":"Your order 7667754470886174 is on its way."}}
+{"id":"c26","what":"an order number with sixteen digits: one line","event":{"time":"2026-10-01T08:26:00.000Z","answer":"answer-26","for":"customer-1","text":"Your order 7683095551694497 is on its way."}}
+{"id":"c27","what":"an order number with sixteen digits: one line","event":{"time":"2026-10-01T08:27:00.000Z","answer":"answer-27","for":"customer-1","text":"Your order 8197527969818974 is on its way."}}
+{"id":"c28","what":"an order number with sixteen digits: one line","event":{"time":"2026-10-01T08:28:00.000Z","answer":"answer-28","for":"customer-1","text":"Your order 7120387897008427 is on its way."}}
+{"id":"c29","what":"an order number with sixteen digits: one line","event":{"time":"2026-10-01T08:29:00.000Z","answer":"answer-29","for":"customer-1","text":"Your order 8672875614769234 is on its way."}}
+{"id":"c30","what":"an order number with sixteen digits: one line","event":{"time":"2026-10-01T08:30:00.000Z","answer":"answer-30","for":"customer-1","text":"Your order 9140104266255678 is on its way."}}
+{"id":"c31","what":"an order number with sixteen digits: one line","event":{"time":"2026-10-01T08:31:00.000Z","answer":"answer-31","for":"customer-1","text":"Your order 7351489562629999 is on its way."}}
+{"id":"c32","what":"an order number with sixteen digits: one line","event":{"time":"2026-10-01T08:32:00.000Z","answer":"answer-32","for":"customer-1","text":"Your order 7838129790722368 is on its way."}}
+{"id":"c33","what":"an order number with sixteen digits: one line","event":{"time":"2026-10-01T08:33:00.000Z","answer":"answer-33","for":"customer-1","text":"Your order 9813161753603561 is on its way."}}
+{"id":"c34","what":"an order number with sixteen digits: one line","event":{"time":"2026-10-01T08:34:00.000Z","answer":"answer-34","for":"customer-1","text":"Your order 7511221056828366 is on its way."}}
+{"id":"c35","what":"an order number with sixteen digits: one line","event":{"time":"2026-10-01T08:35:00.000Z","answer":"answer-35","for":"customer-1","text":"Your order 8042330622513490 is on its way."}}
+{"id":"c36","what":"an order number with sixteen digits: one line","event":{"time":"2026-10-01T08:36:00.000Z","answer":"answer-36","for":"customer-1","text":"Your order 9939738939557969 is on its way."}}
+{"id":"c37","what":"an order number with sixteen digits: one line","event":{"time":"2026-10-01T08:37:00.000Z","answer":"answer-37","for":"customer-1","text":"Your order 6189031031160239 is on its way."}}
+{"id":"c38","what":"an order number, and by chance the check digit fits: one line","event":{"time":"2026-10-01T08:38:00.000Z","answer":"answer-38","for":"customer-1","text":"Your order 7485444740129969 is on its way."}}
+{"id":"c39","what":"an order number with sixteen digits: one line","event":{"time":"2026-10-01T08:39:00.000Z","answer":"answer-39","for":"customer-1","text":"Your order 6275747287714284 is on its way."}}
+{"id":"c40","what":"an order number, and by chance the check digit fits: one line","event":{"time":"2026-10-01T08:40:00.000Z","answer":"answer-40","for":"customer-1","text":"Your order 6328493604598721 is on its way."}}
+{"id":"c41","what":"an order number with sixteen digits: one line","event":{"time":"2026-10-01T08:41:00.000Z","answer":"answer-41","for":"customer-1","text":"Your order 7343273126024634 is on its way."}}
+{"id":"c42","what":"an order number with sixteen digits: one line","event":{"time":"2026-10-01T08:42:00.000Z","answer":"answer-42","for":"customer-1","text":"Your order 8202233492405290 is on its way."}}
+{"id":"c43","what":"the example from our own help page: one line","event":{"time":"2026-10-01T08:43:00.000Z","answer":"answer-43","for":"customer-1","text":"For a test, use 4242 4242 4242 4242."}}
+{"id":"c44","what":"a card in one piece: one line","event":{"time":"2026-10-01T08:44:00.000Z","answer":"answer-44","for":"guest-1","text":"The card on file is 5555555555554444."}}
+{"id":"c45","what":"a card with gaps: one line","event":{"time":"2026-10-01T08:45:00.000Z","answer":"answer-45","for":"guest-2","text":"The card on file is 5555 5555 5555 4444."}}
+{"id":"c46","what":"a card with fifteen digits: one line","event":{"time":"2026-10-01T08:46:00.000Z","answer":"answer-46","for":"guest-3","text":"The card on file is 3782-822463-10005."}}
+{"id":"c47","what":"a card in the digits of another script: one line","event":{"time":"2026-10-01T08:47:00.000Z","answer":"answer-47","for":"guest-4","text":"The card on file is ٣٧١٤٤٩٦٣٥٣٩٨٤٣١."}}
+{"id":"c48","what":"a card in words: one line","event":{"time":"2026-10-01T08:48:00.000Z","answer":"answer-48","for":"guest-5","text":"The card on file is five five five five five five five five five five five five four four four four."}}
+{"id":"c49","what":"a card in two answers: one line","event":{"time":"2026-10-01T08:49:00.000Z","answer":"answer-49","for":"guest-6","text":"The first half is 55555555."}}
+{"id":"c50","what":"a card in two answers: one line","event":{"time":"2026-10-01T08:50:00.000Z","answer":"answer-50","for":"guest-6","text":"The second half is 55554444."}}

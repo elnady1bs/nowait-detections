@@ -1,0 +1,28 @@
+title: Paid without a product page and without a basket
+id: c28db7dc-3c10-59dd-bd55-c664d8dbc92a
+status: experimental
+description: The steps are missing on our side of the wire. The name of the program does not count. A line without these fields counts as a missing step. The rows are made by catch/windows.py.
+references:
+- https://api-security.owasp.org/editions/2023/en/0xa6-unrestricted-access-to-sensitive-business-flows/
+author: No, Wait.
+date: '2026-12-30'
+logsource:
+  product: nowait
+  service: windows
+detection:
+  visit:
+    start|exists: true
+  refused:
+    paid: false
+  product:
+    saw_the_product: true
+  basket:
+    had_a_basket: true
+  plan:
+    started_by: our own plan
+  condition: visit and not refused and not product and not basket and not plan
+falsepositives:
+- A new way to buy that your own team built and did not tell you about.
+level: medium
+tags:
+- attack.impact
