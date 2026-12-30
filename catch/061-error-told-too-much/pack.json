@@ -49,7 +49,7 @@
   "check": "Ask your own service for something that breaks, from outside."
  },
  "safe": [
-  "Take a test service with debug on.",
+  "Take a test service with debug on. The file before_the_release.py in this folder is the same search as a test for the pipeline.",
   "Ask for a page that breaks.",
   "Wait for the alert, and turn debug off.",
   "Ask again. You get a number, and no alert."
@@ -101,8 +101,8 @@
    "No alert any more"
   ],
   [
-   "Move the search into the test before a release",
-   "The rule retires"
+   "Run before_the_release.py from this folder against the test service",
+   "It stops with debug on, and passes with debug off"
   ]
  ],
  "evidence": {
@@ -115,7 +115,7 @@
   "files": [
    {
     "name": "answers.jsonl",
-    "sha256": "db1c47d41785655a4892d4a1443665a832c1273f8b0651c7c88a57929abf038e",
+    "sha256": "99575c4229d6dfd7a9da53048512a3ed7356590d51b5cc7f8954a436c3248bfc",
     "lines": 8
    }
   ]

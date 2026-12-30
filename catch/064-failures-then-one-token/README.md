@@ -16,6 +16,6 @@ Which accounts were tried from many addresses, and did one of them open?
 | [card.md](card.md) | An exercise for one hour |
 | [history/](history) | The versions that failed |
 
-Evidence: recorded in our lab. Real checks of real password hashes. The passwords are random, except the one that fits, which we invented. The addresses are written by our script: all tries came from one computer. The clock of the story is ours: one step of the script is an hour or a day. The rows are made by catch/windows.py. The names of services, people, repositories and addresses are invented. Licence: MIT.
+Evidence: recorded in our lab. Real checks of real password hashes. The passwords are random, except the one that fits, which we invented. The addresses are written by our script: all tries came from one computer. The check blocks an address for the rest of the hour after ten failures. The clock of the story is ours: one step of the script is an hour or a day. The rows are made by catch/windows.py. The names of services, people, repositories and addresses are invented. Licence: MIT.
 
 The story is on [No, Wait.](https://nowaitsec.com/catch/failures-then-one-token/)

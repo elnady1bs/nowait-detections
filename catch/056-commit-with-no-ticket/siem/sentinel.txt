@@ -2,5 +2,6 @@
 GitOpsSync_CL
 | where coalesce(Applied, true) == true
 | join kind=leftanti (PullRequests_CL | where State == "approved" | project Commit) on Commit
-| where not(Author == "version-robot" and ChangedLines matches regex @"^(image: [^;]+;? ?)+$")
+| mv-apply Line = todynamic(ChangedLines) to typeof(string) on (extend Image = extract(@"^image:\s*(\S+?)(:[\w][\w.-]*)?$", 1, Line) | summarize Names = dcount(Image), Other = countif(isempty(Image)))
+| where not(Author == "version-robot" and Names == 1 and Other == 0)
 | project TimeGenerated, Author, Commit, Files

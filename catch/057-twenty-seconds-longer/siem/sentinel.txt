@@ -1,0 +1,5 @@
+// Written by hand, because the rule reads rows that catch/windows.py makes. The names of the tables and fields depend on you. Not run in Sentinel.
+let Known = dynamic(["registry.example"]);
+BuildConnections_CL
+| where coalesce(Address, "no address in the log") !in (Known)
+| summarize First = min(TimeGenerated), Steps = make_set(Step) by Project, Build, Address

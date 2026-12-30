@@ -1,5 +1,5 @@
 title: A build took seven percent longer
-id: 1cfe5c28-bccf-5ff5-8cbb-cecbe986f399
+id: 1754660b-53e7-57d0-960a-9c2808d07eb3
 status: experimental
 description: New tests and a new compiler do that, too. The rows are made by catch/windows.py.
 references:
@@ -14,8 +14,8 @@ detection:
     longer_by_percent|gte: 7
   condition: long
 falsepositives:
-- Every change of the project. That is why we do not ship it.
-level: low
+- A test that calls a new service. Put the address on the list of this project.
+level: high
 tags:
 - attack.execution
 - attack.t1677

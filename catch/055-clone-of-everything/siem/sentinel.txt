@@ -1,6 +1,6 @@
 // Written by hand, because the rule reads rows that catch/windows.py makes. The names of the tables and fields depend on you. Not run in Sentinel.
 let Days = GitHubAudit_CL | where TimeGenerated > ago(30d) and Action == "git.clone" | summarize Repos = dcount(Repo) by Actor, Day = startofday(TimeGenerated);
-let Usual = toscalar(Days | summarize percentile(Repos, 50));
+let Usual = toscalar(Days | where Day < startofday(now()) | summarize percentile(Repos, 50));
 Days
 | where Day == startofday(now()) and Repos >= 5 * Usual
 | where Actor !in ("backup")

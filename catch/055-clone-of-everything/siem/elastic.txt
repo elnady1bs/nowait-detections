@@ -2,5 +2,5 @@
 FROM logs-github.audit-*
 | WHERE event.action == "git.clone" AND @timestamp > NOW() - 1 day
 | STATS repositories = COUNT_DISTINCT(github.repo) BY user.name
-| WHERE repositories >= 15 AND user.name != "backup"
-// The usual number of everybody is written here as 3, so the limit is 15. Take your own.
+| WHERE repositories >= 13 AND user.name != "backup"
+// The usual number of everybody is written here as 2.5, so the limit is 13. Take your own.

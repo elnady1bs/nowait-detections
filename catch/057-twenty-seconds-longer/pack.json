@@ -1,0 +1,228 @@
+{
+ "no": 57,
+ "slug": "twenty-seconds-longer",
+ "title": "The Build That Took Twenty Seconds Longer",
+ "technique": [
+  "T1677"
+ ],
+ "review": "2027-06-30",
+ "log": "windows",
+ "rules": [
+  [
+   "v1",
+   "history/v1.yml",
+   "half as long again"
+  ],
+  [
+   "v2",
+   "history/v2.yml",
+   "seven percent longer"
+  ],
+  [
+   "v3",
+   "rule.yml",
+   "calls somebody else, in any step"
+  ]
+ ],
+ "hunt": {
+  "question": "Whom did our builds call last week, in every step and not only while they install?",
+  "how": [
+   "Make the rows with catch/windows.py, or run the query. One row for each build, next to the ten before it.",
+   "List the addresses that each build called, in all of its steps.",
+   "Cross out the ones that the build needs. Explain the rest.",
+   "Look at the times of the same builds. You will not find the same ones."
+  ],
+  "normal": "The same few addresses for each project. The times go up and down each day.",
+  "strange": "One address that only one build called."
+ },
+ "triage": [
+  "Which address is it, and who owns it?",
+  "In which step was it called?",
+  "What changed between this build and the last one?",
+  "Which secrets did the build have? Change them.",
+  "Did the build make a product? Hold it back."
+ ],
+ "source": {
+  "need": "The addresses that a build calls, from a sensor or a proxy, for all of its steps.",
+  "on": "A build that may call only the addresses on a list. Then a hidden step has nobody to talk to.",
+  "trap": "The tests of some projects call many addresses. Each project needs its own list. The field that has to arrive is the list of called addresses. The time of the build does not replace it.",
+  "cost": "A sensor on the build machines. The times cost nothing, and they did not help.",
+  "check": "Call a test address in the test step of a test project, and find it."
+ },
+ "safe": [
+  "Take a test project and build it ten times.",
+  "Add a step that calls an address of your own.",
+  "Wait for the alert, and look at the time of this build.",
+  "Write twenty new tests, and look at the time again. The alert stays quiet."
+ ],
+ "noise": [
+  {
+   "what": "Tests that call a new service",
+   "do": "The address goes on the list of this project, with an owner."
+  },
+  {
+   "what": "An empty cache, new tests, a new compiler",
+   "do": "They take longer, and this rule does not ask for the time."
+  }
+ ],
+ "evades": [
+  {
+   "what": "He sends nothing from the build and puts something into the product",
+   "why": "No address, and no time that you can see.",
+   "next": "Compare the product with a second build on another machine."
+  },
+  {
+   "what": "He uses an address that is on the list",
+   "why": "The registry is allowed.",
+   "next": "Case 43: what was sent, and how much."
+  },
+  {
+   "what": "He waits until the product runs",
+   "why": "The build is clean.",
+   "next": "The exit of the production, case 43."
+  }
+ ],
+ "card": [
+  [
+   "Guess how much your builds change in time",
+   "Then look. It is more"
+  ],
+  [
+   "Call a test address in the test step",
+   "An alert"
+  ],
+  [
+   "Write new tests that take longer",
+   "Silence"
+  ],
+  [
+   "Empty the cache",
+   "Silence"
+  ],
+  [
+   "Read the list of addresses aloud",
+   "Somebody asks why one of them is there"
+  ]
+ ],
+ "evidence": {
+  "label": "Recorded in our lab",
+  "source": "Twenty-one real builds of a program that only calculates, recorded two times",
+  "url": "https://github.com/elnady1bs/nowait-detections/blob/main/catch/record_builds_and_apis.py",
+  "licence": "MIT",
+  "commit": "",
+  "changes": "One millisecond plays the part of one second. In the first recording we counted the work of the processor and took the best of five runs. In the second one we took the clock on the wall while other programs used the computer, as a platform would measure it. It is the second of two such runs, and in the first one no ordinary build was longer than seven percent. The addresses are written down by our script and were not called. The clock of the story is ours: one step of the script is an hour or a day. The rows are made by catch/windows.py. The names of services, people, repositories and addresses are invented.",
+  "files": [
+   {
+    "name": "builds.jsonl",
+    "sha256": "72239d3189248c4dd795e2f6980c249cab6416d7084491197a84a0c341d685a6",
+    "lines": 21
+   },
+   {
+    "name": "rows.jsonl",
+    "sha256": "6976acc2a1cfa481fca405399251fa38b8ac438e399a216b00029d4a096f6d60",
+    "lines": 21
+   },
+   {
+    "name": "busy.jsonl",
+    "sha256": "f1caef8678890d5b9786b127aa5c18a694acc3769afc6268dcff14136e0b00ff",
+    "lines": 21
+   },
+   {
+    "name": "busy-rows.jsonl",
+    "sha256": "dcea6ecfad10e3a632c5d2895cfe5487c9f35908434b2aef49b6c700ab25f813",
+    "lines": 21
+   }
+  ]
+ },
+ "folder": "catch/057-twenty-seconds-longer",
+ "hand": [
+  "elastic",
+  "sentinel",
+  "splunk"
+ ],
+ "results": {
+  "v1": {
+   "builds.jsonl": [],
+   "rows.jsonl": [
+    "r13"
+   ],
+   "busy.jsonl": [],
+   "busy-rows.jsonl": [
+    "q13"
+   ]
+  },
+  "v2": {
+   "builds.jsonl": [],
+   "rows.jsonl": [
+    "r13",
+    "r15",
+    "r17",
+    "r19"
+   ],
+   "busy.jsonl": [],
+   "busy-rows.jsonl": [
+    "q6",
+    "q13",
+    "q15",
+    "q17",
+    "q19"
+   ]
+  },
+  "v3": {
+   "builds.jsonl": [
+    "b1",
+    "b2",
+    "b3",
+    "b4",
+    "b5",
+    "b6",
+    "b7",
+    "b8",
+    "b9",
+    "b10",
+    "b11",
+    "b12",
+    "b13",
+    "b14",
+    "b15",
+    "b16",
+    "b17",
+    "b18",
+    "b19",
+    "b20",
+    "b21"
+   ],
+   "rows.jsonl": [
+    "r17",
+    "r20"
+   ],
+   "busy.jsonl": [
+    "z1",
+    "z2",
+    "z3",
+    "z4",
+    "z5",
+    "z6",
+    "z7",
+    "z8",
+    "z9",
+    "z10",
+    "z11",
+    "z12",
+    "z13",
+    "z14",
+    "z15",
+    "z16",
+    "z17",
+    "z18",
+    "z19",
+    "z20",
+    "z21"
+   ],
+   "busy-rows.jsonl": [
+    "q17",
+    "q20"
+   ]
+  }
+ }
+}

@@ -325,21 +325,28 @@ def ends(events):
 
 
 def cloners(events):
-    """How many different repositories one person copied on a day. A new colleague has no usual day, so the middle of everybody stands next to his own."""
+    """How many different repositories one person copied on a day. A new colleague has no usual day, so the middle of everybody stands next to his own. Both are from the days before, and never from the day itself."""
     by = defaultdict(lambda: defaultdict(list))
     for e in events: by[e["person"]][e["time"][:10]].append(e)
-    everybody = statistics.median(len({e["repository"] for e in l}) for per in by.values() for l in per.values())
+    days = defaultdict(list)
+    for per in by.values():
+        for d, l in per.items(): days[d].append(len({e["repository"] for e in l}))
     for w, per in by.items():
         for d in sorted(per):
-            past = [len({e["repository"] for e in per[x]}) for x in sorted(per) if x < d]; l = per[d]; n = len({e["repository"] for e in l}); own = statistics.median(past) if past else None
-            yield w, l, {"day": d, "person": w, "days_in_the_company": l[0]["days_in_the_company"], "clones": len(l), "different_repositories": n, "days_we_know": len(past), "its_own_usual": own, "times_its_own_usual": round(n / own, 1) if own else None, "usual_of_everybody": everybody, "times_the_usual_of_everybody": round(n / everybody, 1)}
+            past = [len({e["repository"] for e in per[x]}) for x in sorted(per) if x < d]; l = per[d]; n = len({e["repository"] for e in l}); own = statistics.median(past) if past else None; all_past = [x for y, v in days.items() if y < d for x in v]; everybody = statistics.median(all_past) if all_past else None
+            yield w, l, {"day": d, "person": w, "days_in_the_company": l[0]["days_in_the_company"], "clones": len(l), "different_repositories": n, "days_we_know": len(past), "its_own_usual": own, "times_its_own_usual": round(n / own, 1) if own else None, "usual_of_everybody": everybody, "times_the_usual_of_everybody": round(n / everybody, 1) if everybody else None}
+
+
+def same_image(line):
+    """The image without its version: image: shop/web:1.1 gives shop/web. Another name or another registry is not a new version."""
+    m = re.fullmatch(r"image:\s*(\S+?)(?::[\w][\w.-]*)?(?:@sha256:[0-9a-f]+)?", line); return m and m[1]
 
 
 def syncs(events):
     """What the cluster took from the repository, and if a second person had said yes to exactly this commit."""
     ev = list(events); yes = {e["commit"]: e for e in ev if e["log"] == "review"}
     for e in ev:
-        if e["log"] == "sync": y = yes.get(e["commit"]); yield e["author"], [e], {**{k: e[k] for k in ("time", "commit", "author", "files", "changed_lines", "applied")}, "has_a_review": y is not None, "ticket": y and y["ticket"], "changes_only_a_version": all(l.startswith("image:") for l in e["changed_lines"])}
+        if e["log"] == "sync": y = yes.get(e["commit"]); yield e["author"], [e], {**{k: e[k] for k in ("time", "commit", "author", "files", "changed_lines", "applied")}, "has_a_review": y is not None, "ticket": y and y["ticket"], "changes_only_a_version": len({same_image(l) for l in e["changed_lines"]}) == 1 and None not in {same_image(l) for l in e["changed_lines"]}}
 
 
 def durations(events, registry="registry.example"):
@@ -362,7 +369,7 @@ def accounts(events):
     for w, l in groups(events, lambda e: e["account"], lambda e: e["time"], 3600):
         bad = [e for e in l if e["result"] == "failure"]; first = l.index(bad[0]) if bad else len(l); one = defaultdict(int)
         for e in bad: one[e["address"]] += 1
-        yield w, l, {"account": w, "start": l[0]["time"], "logins": len(l), "failures": len(bad), "addresses_that_failed": len(one), "most_failures_from_one_address": max(one.values(), default=0), "success_after_failures": sum(e["result"] == "success" for e in l[first:]), "success_from_a_new_address": sum(e["result"] == "success" and not e["address_is_known"] for e in l)}
+        yield w, l, {"account": w, "start": l[0]["time"], "logins": len(l), "failures": len(bad), "addresses_that_failed": len(one), "most_failures_from_one_address": max(one.values(), default=0), "success_after_failures": sum(e["result"] == "success" for e in l[first:]), "new_address_gets_in_after_five": sum(e["result"] == "success" and not e.get("address_is_known") and len({b["address"] for b in l[:i] if b["result"] == "failure"}) >= 5 for i, e in enumerate(l))}
 
 
 KINDS = {"cloners": cloners, "syncs": syncs, "durations": durations, "releases": releases, "accounts": accounts, "exits": exits, "stories": stories, "refs": refs, "prints": prints, "gaps": gaps, "ends": ends, "strangers": strangers, "nodes": nodes, "audiences": audiences, "pairs": pairs, "knocks": knocks, "messages": messages, "retries": retries, "jobs": jobs, "tokens": tokens, "rights": rights, "calls": calls, "pushes": pushes, "sessions": sessions, "runs": runs, "travel": travel, "downloads": downloads, "chain": chain, "people": people, "locks": locks}

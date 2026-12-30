@@ -1,0 +1,25 @@
+title: A build that calls somebody else, in any step
+id: 01906925-fed5-58b3-9789-b8c256ffe8b6
+status: experimental
+description: The question of case 52, asked for the whole build and not only for the install step. The time is not in it. A build without the list of addresses counts as one that calls somebody. The rows
+  are made by catch/windows.py.
+references:
+- https://attack.mitre.org/techniques/T1677/
+author: No, Wait.
+date: '2026-12-30'
+logsource:
+  product: nowait
+  service: windows
+detection:
+  build:
+    build|exists: true
+    seconds|exists: true
+  home:
+    calls_somebody_else: false
+  condition: build and not home
+falsepositives:
+- A test that calls a new service. Put the address on the list of this project.
+level: high
+tags:
+- attack.execution
+- attack.t1677

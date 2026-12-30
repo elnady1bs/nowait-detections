@@ -100,14 +100,14 @@ KINDS = {  # what each version says about each kind of event. 1: it speaks
     "052": {"npm asks the registry": "000", "a package starts a script while it is installed": "010", "a package fetches its program from its maker": "010", "the stranger’s package calls home while it is installed": "011", "the stranger’s package waits for the tests": "000"},
     "053": {"the runner itself": "010", "the cache for builds": "010", "a program of this job": "000", "the stranger starts a program and leaves it there": "100", "the stranger starts a program with the name of the cache": "000", "a guest from an earlier job": "111", "a guest with the name of the cache": "011", "a new machine for each job: only the runner": "010", "a line in the settings of the shell starts the guest again": "000"},
     "055": {"an ordinary day: one line": "000", "the backup of all repositories: one line": "000", "a new colleague gets his computer: one line": "000", "a script asks for one repository again and again: one line": "000", "the stranger with an old account takes everything: one line": "000", "the stranger with a new account takes everything: one line": "000", "the stranger takes three each day: one line": "000", "an ordinary day": "000", "the stranger with an old account takes everything": "011", "the backup of all repositories": "100", "a new colleague gets his computer": "000", "a script asks for one repository again and again": "100", "the stranger with a new account takes everything": "001", "the stranger takes three each day": "000"},
-    "056": {"a change with a review: one line (review)": "000", "a change with a review: one line (sync)": "001", "the robot raises a version: one line (sync)": "001", "a change that does not work: one line (review)": "000", "a change that does not work: one line (sync)": "100", "a repair at night, without a review: one line (sync)": "001", "the stranger gives himself rights: one line (sync)": "001", "the stranger uses the key of the robot: one line (sync)": "001", "the stranger uses the key of the robot, and changes a version only: one line (sync)": "001", "a change with a review": "000", "the robot raises a version": "010", "a change that does not work": "100", "a repair at night, without a review": "011", "the stranger gives himself rights": "011", "the stranger uses the key of the robot": "011", "the stranger uses the key of the robot, and changes a version only": "010"},
-    "057": {"an ordinary build: one line": "000", "the cache was empty: one line": "000", "twenty more tests: one line": "000", "the stranger adds a step of ten percent: one line": "000", "a new compiler, and it is slower: one line": "000", "the stranger adds a step of three percent: one line": "000", "an ordinary build": "000", "the cache was empty": "110", "twenty more tests": "010", "the stranger adds a step of ten percent": "011", "a new compiler, and it is slower": "010", "the stranger adds a step of three percent": "000"},
+    "056": {"a change with a review: one line (review)": "000", "a change with a review: one line (sync)": "001", "the robot raises a version: one line (sync)": "001", "a change that does not work: one line (review)": "000", "a change that does not work: one line (sync)": "100", "a repair at night, without a review: one line (sync)": "001", "the stranger gives himself rights: one line (sync)": "001", "the stranger uses the key of the robot: one line (sync)": "001", "the stranger uses the key of the robot, and changes a version only: one line (sync)": "001", "the stranger uses the key of the robot, and takes the image from another place: one line (sync)": "001", "a change with a review": "000", "the robot raises a version": "010", "a change that does not work": "100", "a repair at night, without a review": "011", "the stranger gives himself rights": "011", "the stranger uses the key of the robot": "011", "the stranger uses the key of the robot, and changes a version only": "010", "the stranger uses the key of the robot, and takes the image from another place": "011"},
+    "057": {"an ordinary build: one line": "001", "the cache was empty: one line": "001", "twenty more tests: one line": "001", "the stranger adds a step of ten percent: one line": "001", "a new compiler, and it is slower: one line": "001", "the stranger adds a step of three percent: one line": "001", "busy computer: an ordinary build": "000", "busy computer: an ordinary build, and it took as long as a thief": "010", "busy computer: the cache was empty": "110", "busy computer: twenty more tests": "010", "busy computer: the stranger adds a step of ten percent": "011", "busy computer: a new compiler, and it is slower": "010", "busy computer: the stranger adds a step of three percent": "001", "an ordinary build": "000", "the cache was empty": "110", "twenty more tests": "010", "the stranger adds a step of ten percent": "011", "a new compiler, and it is slower": "010", "the stranger adds a step of three percent": "001"},
     "058": {"the first release: one line (registry)": "100", "the first release: one line (source)": "000", "the first release: one line (build)": "000", "the first release: one line (deploy)": "000", "an ordinary release: one line (registry)": "000", "an ordinary release: one line (source)": "000", "an ordinary release: one line (build)": "000", "an ordinary release: one line (deploy)": "000", "a release from a hotel: one line (registry)": "100", "a release from a hotel: one line (source)": "000", "a release from a hotel: one line (build)": "000", "a release from a hotel: one line (deploy)": "000", "a release by hand, as in the old days: one line (registry)": "010", "a release by hand, as in the old days: one line (source)": "000", "a release by hand, as in the old days: one line (build)": "000", "a release by hand, as in the old days: one line (deploy)": "000", "the stranger publishes with the account of the maintainer: one line (registry)": "110", "the stranger publishes with the account of the maintainer: one line (build)": "000", "the stranger publishes with the account of the maintainer: one line (deploy)": "000", "the stranger publishes from the computer of the maintainer: one line (registry)": "010", "the stranger publishes from the computer of the maintainer: one line (build)": "000", "the stranger publishes from the computer of the maintainer: one line (deploy)": "000", "the same release, and our build waits three days: one line (registry)": "010", "the same release, and our build waits three days: one line (build)": "000", "the stranger owns the source, too: one line (registry)": "000", "the stranger owns the source, too: one line (source)": "000", "the stranger owns the source, too: one line (build)": "000", "the stranger owns the source, too: one line (deploy)": "000", "the first release": "100", "an ordinary release": "000", "a release from a hotel": "100", "a release by hand, as in the old days": "010", "the stranger publishes with the account of the maintainer": "111", "the stranger publishes from the computer of the maintainer": "011", "the same release, and our build waits three days": "010", "the stranger owns the source, too": "000"},
     "059": {"a customer reads his own order": "010", "a customer reads his own order again": "000", "a customer mistypes a number": "100", "the family shares an order": "010", "the support helps a customer": "000", "a customer reads the order of a neighbor": "011", "a customer reads the same one again": "001", "refused: this route asks for the owner": "100", "the stranger has an account of the support": "000"},
     "061": {"an error without details": "100", "the help page explains the word": "010", "a developer looks at an error, from inside": "110", "a stranger gets the inside of the program": "111", "a stranger gets it, and the code says 200": "011", "the same error, and debug is off": "100", "the answer tells who is a customer": "000"},
     "062": {"the app of today": "000", "a health check": "000", "a partner who moves in March": "010", "refused: a very old address": "100", "a stranger uses the old version": "011", "a stranger finds the test from last summer": "001", "a stranger uses the door of the partner": "011", "a page that nobody put on the list": "001", "a stranger in the new version, with a stolen login": "000"},
     "063": {"a customer changes his phone": "000", "a customer changes his name": "100", "a customer changes his language": "000", "a new app sends a new field": "011", "a new app sends a new field, again": "001", "a stranger makes himself an administrator": "111", "a stranger gives himself money": "011", "the next stranger does the same": "101", "refused: this route is strict": "100", "a stranger writes into a field that is allowed": "000"},
-    "064": {"an ordinary login: one line": "000", "somebody forgot his password: one line": "000", "an old phone tries the old password: one line": "000", "many addresses, and then a token: one line": "000", "many addresses, and no token: one line": "000", "one password for twenty accounts: one line": "000", "one password for twenty accounts, and here it fits: one line": "000", "somebody travels and mistypes: one line": "000", "an ordinary login": "000", "somebody forgot his password": "000", "an old phone tries the old password": "110", "many addresses, and then a token": "011", "many addresses, and no token": "010", "somebody travels and mistypes": "000", "one password for twenty accounts": "000", "one password for twenty accounts, and here it fits": "000"}}
+    "064": {"an ordinary login: one line": "000", "somebody forgot his password: one line": "000", "an old phone tries the old password: one line": "000", "many addresses, and then a token: one line": "000", "many addresses, and no token: one line": "000", "one password for twenty accounts: one line": "000", "one password for twenty accounts, and here it fits: one line": "000", "somebody travels and mistypes: one line": "000", "many addresses, no token for them, and the owner works: one line": "000", "many addresses, a token, and they go on: one line": "000", "an ordinary login": "000", "somebody forgot his password": "000", "an old phone tries the old password": "110", "many addresses, and then a token": "011", "many addresses, and no token": "010", "somebody travels and mistypes": "000", "many addresses, no token for them, and the owner works": "010", "many addresses, a token, and they go on": "011", "one password for twenty accounts": "000", "one password for twenty accounts, and here it fits": "000"}}
 
 
 @pytest.mark.parametrize("n", KINDS)
@@ -202,8 +202,16 @@ def test_a_star_alone_is_never_a_value():
         for f in [d / "rule.yml", *sorted((d / "history").glob("*.yml"))]: assert "*" not in values(yaml.safe_load(f.read_text())["detection"]), f
 
 
+# One line for each release, so that two writers do not change the same line.
+LAB_CASES = [
+    *range(23, 43),
+    *range(43, 53),
+    53, *range(55, 60), *range(61, 65),
+]
+
+
 def test_no_secret_of_the_test_cluster_is_in_the_evidence():
-    for n in (*range(23, 54), *range(55, 60), *range(61, 65)):
+    for n in LAB_CASES:
         for f in (P[f"{n:03d}"] / "events").iterdir():
             text = f.read_text(); assert not re.search(r"eyJ[A-Za-z0-9_-]{10}|FAKE|PRIVATE KEY|Bearer ", text), f
 
@@ -298,3 +306,44 @@ def test_a_missing_field_never_hides_an_attack(n, fields):
     assert seen
     for e in seen:
         for k in fields: assert k in e and reader.fires(r, {x: v for x, v in e.items() if x != k}), k
+
+
+def test_a_robot_may_raise_a_version_and_nothing_else():
+    import windows
+    line = lambda *l: [{"log": "sync", "time": "2026-10-01T09:00:00Z", "commit": "c", "author": "version-robot", "files": ["shop/web.yml"], "changed_lines": list(l), "applied": True}]
+    ok = lambda *l: next(windows.syncs(line(*l)))[2]["changes_only_a_version"]
+    assert ok("image: shop/web:1.0", "image: shop/web:1.1") and ok("image: here.example:5000/shop/web:1.0", "image: here.example:5000/shop/web:1.1@sha256:" + "a" * 64)
+    assert not ok("image: shop/web:1.1", "image: evil.example/other:1.1") and not ok("image: shop/web:1.1", "image: evil.example/shop/web:1.1") and not ok("image: shop/web:1.0", "image: shop/web:1.1", "may: everything") and not ok()
+
+
+def test_the_owner_who_works_during_an_attack_is_not_the_thief():
+    import windows
+    t = lambda i, a, r, known=False: {"time": f"2026-10-02T09:00:{i:02d}Z", "account": "u", "address": a, "address_is_known": known, "result": r}
+    bad = [t(i, f"198.51.100.{i}", "failure") for i in range(24)]; own = lambda i: t(i, "203.0.113.1", "success", True); r = rule(P["064"])
+    row = lambda l: next(windows.accounts(l))[2]
+    assert not reader.fires(r, row([bad[0], own(1), *bad[1:]])) and not reader.fires(r, row([*bad, own(30)])) and not reader.fires(r, row([*bad[:4], t(5, "192.0.2.1", "success"), *bad[6:]]))
+    assert reader.fires(r, row([*bad[:8], t(9, "192.0.2.1", "success"), *bad[10:]])) and reader.fires(r, row([*bad, {k: v for k, v in t(40, "192.0.2.1", "success").items() if k != "address_is_known"}]))
+
+
+def test_the_usual_day_never_contains_the_day_that_is_judged():
+    import windows
+    e = lambda d, w, n: [{"time": f"2026-10-{d:02d}T09:00:00Z", "person": w, "repository": f"r{i}", "days_in_the_company": 9} for i in range(n)]
+    r = {(x["day"][-2:], x["person"]): x for _, _, x in windows.cloners([*e(1, "a", 2), *e(1, "b", 2), *e(2, "a", 2), *e(2, "b", 30), *e(2, "c", 30)])}
+    assert r["01", "a"]["usual_of_everybody"] is None and r["02", "b"]["usual_of_everybody"] == 2 and r["02", "b"]["times_the_usual_of_everybody"] == 15
+
+
+def test_the_search_of_case_61_works_before_a_release():
+    import http.server, threading
+    sys.path.insert(0, str(P["061"])); import before_the_release as b
+    def serve(debug):
+        class H(http.server.BaseHTTPRequestHandler):
+            def do_GET(self): t = (b'<pre>File "/srv/shop/price.py", line 12' if debug and self.path != "/help" else b"Something went wrong. Number 4711."); self.send_response(200 if self.path == "/table" else 500); self.send_header("Content-Length", str(len(t))); self.end_headers(); self.wfile.write(t)
+            def log_message(self, *a): pass
+        s = http.server.HTTPServer(("127.0.0.1", 0), H); threading.Thread(target=s.serve_forever, daemon=True).start(); return s, f"http://127.0.0.1:{s.server_port}"
+    s, u = serve(True); assert [x[:2] for x in b.look(u, ["/price?amount=ten", "/table", "/help"])] == [("/price?amount=ten", 500), ("/table", 200)]; s.shutdown()
+    s, u = serve(False); assert b.look(u, ["/price?amount=ten", "/table"]) == []; s.shutdown()
+
+
+def test_the_waiting_time_of_case_58_comes_from_the_age():
+    e = [x["event"] for x in ev(P["058"], "lines.jsonl")]; born = {x["digest"]: x["time"] for x in e if x["log"] == "registry"}
+    for b in (x for x in e if x["log"] == "build" and x.get("held_back")): assert b["time"][:10] == born[b["held_back"][0]][:10] and b["waits_days"] == 3

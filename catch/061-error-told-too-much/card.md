@@ -8,6 +8,6 @@ Date:            Tester:            Analyst:
 | Do the same in the test service with debug on | An alert | | |
 | Open the help page | Silence | | |
 | Turn debug off | No alert any more | | |
-| Move the search into the test before a release | The rule retires | | |
+| Run before_the_release.py from this folder against the test service | It stops with debug on, and passes with debug off | | |
 
 The one thing that we change this week, and who does it:

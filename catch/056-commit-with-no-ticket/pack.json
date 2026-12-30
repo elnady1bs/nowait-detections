@@ -61,7 +61,7 @@
   },
   {
    "what": "The robot for versions",
-   "do": "Quiet, as long as it changes only a version."
+   "do": "Quiet, as long as it changes only the version. Another name or another registry rings."
   }
  ],
  "evades": [
@@ -115,13 +115,13 @@
   "files": [
    {
     "name": "lines.jsonl",
-    "sha256": "4c13ab3fe56ce9e8ba831a845f9d6db1e22050b2987eb50422d1df3230834880",
-    "lines": 12
+    "sha256": "eac06615d7438808c8e14373335c7eca099582eb0929f1e8faf4ea566ac81044",
+    "lines": 13
    },
    {
     "name": "rows.jsonl",
-    "sha256": "bcdb6f2b98f78f46471d86541335a4b6b34e145c813da78a38c23024be7796ea",
-    "lines": 9
+    "sha256": "2f9529b5b8165fc2e7466d837fdea42a6d1e12372dea66b8f411bec08dbb7580",
+    "lines": 10
    }
   ]
  },
@@ -148,7 +148,8 @@
     "r6",
     "r7",
     "r8",
-    "r9"
+    "r9",
+    "r10"
    ]
   },
   "v3": {
@@ -160,12 +161,14 @@
     "g9",
     "g10",
     "g11",
-    "g12"
+    "g12",
+    "g13"
    ],
    "rows.jsonl": [
     "r6",
     "r7",
-    "r8"
+    "r8",
+    "r10"
    ]
   }
  }

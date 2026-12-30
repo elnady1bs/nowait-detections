@@ -21,7 +21,7 @@
   [
    "v3",
    "rule.yml",
-   "five addresses, and then a success"
+   "five addresses, and then a new one gets in"
   ]
  ],
  "hunt": {
@@ -29,20 +29,20 @@
   "how": [
    "Make the rows with catch/windows.py, or run the query. One row for each account and hour.",
    "Sort by the number of different addresses that failed.",
-   "For each account with a success after that, call the person."
+   "For each account where a new address got in after that, call the person."
   ],
   "normal": "Three failures and a success from the same place. A phone with an old password.",
   "strange": "Twenty addresses, one try each, and then somebody is in."
  },
  "triage": [
-  "Was the success from one of the new addresses? Close this session.",
+  "Close the session of the new address. The one of the owner can stay.",
   "Did the second factor hold?",
   "What did the session do? Look at rules for mail and at new keys.",
   "Change the password, with the person on the phone.",
   "Which other accounts did these addresses try?"
  ],
  "source": {
-  "need": "Each login with account, address and result, also the failed ones.",
+  "need": "Each login with account, address and result, also the failed ones. The field that has to arrive is the address of the visitor: behind a proxy it is often the one of the proxy.",
   "on": "A second factor. Then the right password is not enough.",
   "trap": "A limit for each address is easy to go around. Each address came one time.",
   "cost": "Failed logins are many when somebody tries. Count them, and keep the counts.",
@@ -51,7 +51,7 @@
  "safe": [
   "Take a test account and five addresses, for example phones without the office network.",
   "Mistype the password once from each.",
-  "Log in, and wait for the alert.",
+  "Log in from a sixth one, and wait for the alert.",
   "Mistype it ten times from one place. Nothing should happen."
  ],
  "noise": [
@@ -62,6 +62,10 @@
   {
    "what": "Somebody who travels",
    "do": "Three addresses are below our five."
+  },
+  {
+   "what": "The owner, who works while somebody tries his account",
+   "do": "He comes from his usual address, so the rule is quiet. A new phone on that day rings once."
   }
  ],
  "evades": [
@@ -89,8 +93,12 @@
    "Silence. Your phone does it, too"
   ],
   [
-   "Fail from five places and log in",
+   "Fail from five places and log in from a new one",
    "An alert"
+  ],
+  [
+   "The same, and log in from your usual place",
+   "Silence"
   ],
   [
    "Try one password for five test accounts",
@@ -111,17 +119,17 @@
   "url": "https://github.com/elnady1bs/nowait-detections/blob/main/catch/record_builds_and_apis.py",
   "licence": "MIT",
   "commit": "",
-  "changes": "The passwords are random, except the one that fits, which we invented. The addresses are written by our script: all tries came from one computer. The clock of the story is ours: one step of the script is an hour or a day. The rows are made by catch/windows.py. The names of services, people, repositories and addresses are invented.",
+  "changes": "The passwords are random, except the one that fits, which we invented. The addresses are written by our script: all tries came from one computer. The check blocks an address for the rest of the hour after ten failures. The clock of the story is ours: one step of the script is an hour or a day. The rows are made by catch/windows.py. The names of services, people, repositories and addresses are invented.",
   "files": [
    {
     "name": "logins.jsonl",
-    "sha256": "4141384abf95e28092ba65092c4f6a9765075e9527b8d6b61997a41e554dcd07",
-    "lines": 149
+    "sha256": "54c542ac6396c3e02c3927b3d0133e2c6ba2a1baa83583e9a848442bc74c15e9",
+    "lines": 201
    },
    {
     "name": "rows.jsonl",
-    "sha256": "3bc604f95e3508352fba51ec99c048681c83c64ee8e40de80290c626f88fe373",
-    "lines": 56
+    "sha256": "72b4303220bd9a55b95ce9b12521c092c90712a7cef79f93c73bfbaaef16473f",
+    "lines": 60
    }
   ]
  },
@@ -143,13 +151,16 @@
    "rows.jsonl": [
     "r10",
     "r12",
-    "r14"
+    "r14",
+    "r18",
+    "r20"
    ]
   },
   "v3": {
    "logins.jsonl": [],
    "rows.jsonl": [
-    "r12"
+    "r12",
+    "r20"
    ]
   }
  }

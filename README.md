@@ -67,7 +67,7 @@ Each case of the series on the site has a folder in [`catch/`](catch): one quest
 | [53. The Runner That Kept a Guest](catch/053-runner-kept-a-guest) | What is running on our build machines before a job begins? | Programs on a build machine, from a sensor or a script |
 | [55. The Clone of Everything](catch/055-clone-of-everything) | Who copied more different repositories this week than a normal person needs? | Clones, from the audit log of the code platform |
 | [56. The GitOps Commit With No Ticket](catch/056-commit-with-no-ticket) | Which changes did our cluster take last week that no second person had seen? | The controller that follows a repository, and the reviews |
-| [57. The Build That Took Two Minutes Longer](catch/057-two-minutes-longer) | How much do the times of our builds change on a week when nothing happened? | Times of builds. The result is that no rule is worth it |
+| [57. The Build That Took Twenty Seconds Longer](catch/057-twenty-seconds-longer) | Whom did our builds call last week, in every step and not only while they install? | Addresses that a build calls, and its times. The times did not help |
 | [58. From One Maintainer to Production](catch/058-maintainer-to-production) | Which versions that we built with do not exist in the source of their own project? | The registry, the source, the build and production |
 | [59. The Customer Who Read Their Neighbors](catch/059-read-their-neighbors) | Did any customer get something that belongs to another customer? | The log of a service, with the owner of each thing |
 | [61. The Error That Told Too Much](catch/061-error-told-too-much) | Did a stranger ever get a page with the names of our files and the numbers of our lines? | Answers of a service, only their shape |
