@@ -1,6 +1,6 @@
 # The log: The Answer With a Card Number
 
-**You need:** A check at the exit of the assistant, before the answer leaves. It writes down only what it found.
+**You need:** A check at the exit of the assistant, before the answer leaves. It writes down only what it found. The field that has to arrive is `long_numbers`.
 
 **Switch on:** No card numbers in the reach of the assistant. What it cannot read, it cannot say.
 

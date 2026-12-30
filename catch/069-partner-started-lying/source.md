@@ -1,6 +1,6 @@
 # The log: The Partner Who Started Lying
 
-**You need:** The answers of the partner, or at least their fields, their length and the address that answered.
+**You need:** The answers of the partner, or at least their fields, their length and the address that answered. The field that has to arrive is `body`, or a yes or no from your own contract.
 
 **Switch on:** Your own contract as code, before anybody uses the answer. And no following when a partner sends you to somebody else.
 

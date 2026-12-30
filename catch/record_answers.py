@@ -91,7 +91,7 @@ def case_66():
     def walk(what, day, who, numbers, gap, role="customer"):
         label[0] = what
         for i, n in enumerate(numbers): clock[0] = day * DAY + i * gap; ask("127.40.1.66", f"/orders/{n}", head={"X-Account": who, "X-Role": role})
-    mine = [n for n, o in owner.items() if o == "customer-07"][:6]; walk("a customer looks at his own orders", 0, "customer-07", mine + mine[:2], 60); walk("a company fetches its sixty orders of the month", 1, "big-buyer", range(5200, 5260), 5); walk("the help desk works all morning", 2, "desk-2", random.sample(range(5001, 5400), 32), 100, "help desk")
+    mine = [n for n, o in owner.items() if o == "customer-07"][:6]; walk("a customer looks at his own orders", 0, "customer-07", mine + mine[:2], 60); walk("a company fetches its sixty orders of the month", 1, "big-buyer", range(5200, 5260), 5); walk("the help desk works for an hour", 2, "desk-2", random.sample(range(5001, 5400), 32), 100, "help desk")
     walk("the stranger counts up", 3, "guest-1", range(5010, 5050), 2); walk("the stranger jumps around", 4, "guest-2", random.sample(range(5001, 5200), 40), 2); walk("the stranger takes four in an hour", 5, "guest-3", random.sample(range(5001, 5200), 12), 900)
     strict[0] = True; walk("refused: the service asks whose order it is", 6, "guest-4", range(5010, 5050), 2); s.shutdown(); both("066-one-two-three-four", "reads.jsonl", "o", rows, windows.counters)
 

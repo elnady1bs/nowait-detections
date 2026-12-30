@@ -41,7 +41,7 @@
   "Ask the shop what is fair: one for each household, or a draw?"
  ],
  "source": {
-  "need": "Each step of a visit with an id for the visit: product, basket, payment.",
+  "need": "Each step of a visit with an id for the visit: product, basket, payment. The field that has to arrive is `visit`. When the steps before the payment are lost on the way, the rule rings for everybody.",
   "on": "A payment that needs a basket which the server made.",
   "trap": "The page has rules, and the address behind it does not know them.",
   "cost": "Some lines for each visit. Keep the row and delete the steps.",

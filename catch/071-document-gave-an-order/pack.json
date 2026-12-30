@@ -42,7 +42,7 @@
   "Did it write something down that it will read again?"
  ],
  "source": {
-  "need": "For each step of the assistant: which documents it had read before.",
+  "need": "For each step of the assistant: which documents it had read before. The field that has to arrive is `letters_that_nobody_can_see`, and it needs a program that opens the document.",
   "on": "Few rights for the assistant, and a person who says yes to each step that matters.",
   "trap": "A filter looks at what the user writes. This text came in a file.",
   "cost": "The names of the documents and not their text.",

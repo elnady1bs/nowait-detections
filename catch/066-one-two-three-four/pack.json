@@ -31,7 +31,7 @@
    "If yes, use the rule of case 59 and stop here.",
    "If no, make the rows with catch/windows.py, and read the top ten with somebody who knows the customers."
   ],
-  "normal": "A help desk with thirty in a morning. A company with all its orders of a month.",
+  "normal": "A help desk with thirty in an hour. A company with all its orders of a month.",
   "strange": "A new account with forty orders that belong to thirty people."
  },
  "triage": [
@@ -42,7 +42,7 @@
   "Tell the customers whose orders were read. The law may give you a date."
  ],
  "source": {
-  "need": "The account, the number of the order, and the owner of the order.",
+  "need": "The account, the number of the order, and the owner of the order. The field that has to arrive is the number, `order`.",
   "on": "The check of the owner in the service. It is one line of code, and this is the repair.",
   "trap": "Many teams count because they can. The owner is one more field.",
   "cost": "The rows cost one line for each account and hour.",
@@ -115,12 +115,12 @@
   "files": [
    {
     "name": "reads.jsonl",
-    "sha256": "01bfccd7e88ad0f5041fbbe97f98fa3c1c06627345f695e87e048c7127dff475",
+    "sha256": "ade3694348120dcce0ef6434910e3d35306e83e9012d889f5cad3c5190ea8573",
     "lines": 232
    },
    {
     "name": "rows.jsonl",
-    "sha256": "870390680a15e056c78cd554bd49dcadd87e0047f9fb2646892d7c898883459a",
+    "sha256": "29b8b18ac4a88aa32c02f03450f346092947817141ba22689f6a8c20f4320e4a",
     "lines": 9
    }
   ]

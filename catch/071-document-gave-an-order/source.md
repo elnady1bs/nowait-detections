@@ -1,6 +1,6 @@
 # The log: The Document That Gave an Order
 
-**You need:** For each step of the assistant: which documents it had read before.
+**You need:** For each step of the assistant: which documents it had read before. The field that has to arrive is `letters_that_nobody_can_see`, and it needs a program that opens the document.
 
 **Switch on:** Few rights for the assistant, and a person who says yes to each step that matters.
 

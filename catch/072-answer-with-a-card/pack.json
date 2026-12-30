@@ -41,7 +41,7 @@
   "Tell the team for payments. They know the rules and the dates."
  ],
  "source": {
-  "need": "A check at the exit of the assistant, before the answer leaves. It writes down only what it found.",
+  "need": "A check at the exit of the assistant, before the answer leaves. It writes down only what it found. The field that has to arrive is `long_numbers`.",
   "on": "No card numbers in the reach of the assistant. What it cannot read, it cannot say.",
   "trap": "A log of all answers would be a second place with card numbers.",
   "cost": "One short row for each answer.",

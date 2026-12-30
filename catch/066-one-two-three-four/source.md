@@ -1,6 +1,6 @@
 # The log: One, Two, Three, Four
 
-**You need:** The account, the number of the order, and the owner of the order.
+**You need:** The account, the number of the order, and the owner of the order. The field that has to arrive is the number, `order`.
 
 **Switch on:** The check of the owner in the service. It is one line of code, and this is the repair.
 

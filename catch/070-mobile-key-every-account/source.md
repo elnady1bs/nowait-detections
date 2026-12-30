@@ -1,6 +1,6 @@
 # The log: From a Mobile App Key to Every Account
 
-**You need:** Three logs with the same two fields, address and phone: the question if an account exists, the codes, and the sign-in.
+**You need:** Three logs with the same two fields, address and phone: the question if an account exists, the codes, and the sign-in. The fields that have to arrive are `phone` and `result`.
 
 **Switch on:** The same answer for each number, and five wrong codes as the limit.
 

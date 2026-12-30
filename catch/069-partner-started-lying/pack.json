@@ -41,7 +41,7 @@
   "Clean what we already saved."
  ],
  "source": {
-  "need": "The answers of the partner, or at least their fields, their length and the address that answered.",
+  "need": "The answers of the partner, or at least their fields, their length and the address that answered. The field that has to arrive is `body`, or a yes or no from your own contract.",
   "on": "Your own contract as code, before anybody uses the answer. And no following when a partner sends you to somebody else.",
   "trap": "The partner is on the list of friends, so nobody looks at his mail.",
   "cost": "Keep the shape and not the values. Answers can have personal data in them.",

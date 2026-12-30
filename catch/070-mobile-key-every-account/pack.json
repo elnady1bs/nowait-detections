@@ -42,7 +42,7 @@
   "Set a limit for wrong codes today. It is one line."
  ],
  "source": {
-  "need": "Three logs with the same two fields, address and phone: the question if an account exists, the codes, and the sign-in.",
+  "need": "Three logs with the same two fields, address and phone: the question if an account exists, the codes, and the sign-in. The fields that have to arrive are `phone` and `result`.",
   "on": "The same answer for each number, and five wrong codes as the limit.",
   "trap": "The key is real in each line, and it says nothing.",
   "cost": "One row for each address and hour.",

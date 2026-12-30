@@ -42,7 +42,7 @@
   "Write a new word into the prompt. The old one is burned."
  ],
  "source": {
-  "need": "The answers, or a check at the exit that looks for one word.",
+  "need": "The answers, or a check at the exit that looks for one word. The field that has to arrive is `has_our_word`.",
   "on": "No secrets in the prompt, and no rule that only the prompt keeps.",
   "trap": "“This text is secret” is a request. It is not a lock.",
   "cost": "One yes or no for each answer.",

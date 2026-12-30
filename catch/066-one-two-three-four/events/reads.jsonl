@@ -66,38 +66,38 @@
 {"id":"o66","what":"a company fetches its sixty orders of the month: one line","event":{"time":"2026-10-02T08:04:45.000Z","account":"big-buyer","role":"customer","order":5257,"owner":"big-buyer","status":200}}
 {"id":"o67","what":"a company fetches its sixty orders of the month: one line","event":{"time":"2026-10-02T08:04:50.000Z","account":"big-buyer","role":"customer","order":5258,"owner":"big-buyer","status":200}}
 {"id":"o68","what":"a company fetches its sixty orders of the month: one line","event":{"time":"2026-10-02T08:04:55.000Z","account":"big-buyer","role":"customer","order":5259,"owner":"big-buyer","status":200}}
-{"id":"o69","what":"the help desk works all morning: one line","event":{"time":"2026-10-03T08:00:00.000Z","account":"desk-2","role":"help desk","order":5295,"owner":"customer-35","status":200}}
-{"id":"o70","what":"the help desk works all morning: one line","event":{"time":"2026-10-03T08:01:40.000Z","account":"desk-2","role":"help desk","order":5005,"owner":"customer-29","status":200}}
-{"id":"o71","what":"the help desk works all morning: one line","event":{"time":"2026-10-03T08:03:20.000Z","account":"desk-2","role":"help desk","order":5200,"owner":"big-buyer","status":200}}
-{"id":"o72","what":"the help desk works all morning: one line","event":{"time":"2026-10-03T08:05:00.000Z","account":"desk-2","role":"help desk","order":5340,"owner":"customer-30","status":200}}
-{"id":"o73","what":"the help desk works all morning: one line","event":{"time":"2026-10-03T08:06:40.000Z","account":"desk-2","role":"help desk","order":5041,"owner":"customer-23","status":200}}
-{"id":"o74","what":"the help desk works all morning: one line","event":{"time":"2026-10-03T08:08:20.000Z","account":"desk-2","role":"help desk","order":5147,"owner":"customer-22","status":200}}
-{"id":"o75","what":"the help desk works all morning: one line","event":{"time":"2026-10-03T08:10:00.000Z","account":"desk-2","role":"help desk","order":5349,"owner":"customer-33","status":200}}
-{"id":"o76","what":"the help desk works all morning: one line","event":{"time":"2026-10-03T08:11:40.000Z","account":"desk-2","role":"help desk","order":5066,"owner":"customer-01","status":200}}
-{"id":"o77","what":"the help desk works all morning: one line","event":{"time":"2026-10-03T08:13:20.000Z","account":"desk-2","role":"help desk","order":5241,"owner":"big-buyer","status":200}}
-{"id":"o78","what":"the help desk works all morning: one line","event":{"time":"2026-10-03T08:15:00.000Z","account":"desk-2","role":"help desk","order":5157,"owner":"customer-36","status":200}}
-{"id":"o79","what":"the help desk works all morning: one line","event":{"time":"2026-10-03T08:16:40.000Z","account":"desk-2","role":"help desk","order":5169,"owner":"customer-26","status":200}}
-{"id":"o80","what":"the help desk works all morning: one line","event":{"time":"2026-10-03T08:18:20.000Z","account":"desk-2","role":"help desk","order":5197,"owner":"customer-27","status":200}}
-{"id":"o81","what":"the help desk works all morning: one line","event":{"time":"2026-10-03T08:20:00.000Z","account":"desk-2","role":"help desk","order":5282,"owner":"customer-20","status":200}}
-{"id":"o82","what":"the help desk works all morning: one line","event":{"time":"2026-10-03T08:21:40.000Z","account":"desk-2","role":"help desk","order":5016,"owner":"customer-24","status":200}}
-{"id":"o83","what":"the help desk works all morning: one line","event":{"time":"2026-10-03T08:23:20.000Z","account":"desk-2","role":"help desk","order":5043,"owner":"customer-05","status":200}}
-{"id":"o84","what":"the help desk works all morning: one line","event":{"time":"2026-10-03T08:25:00.000Z","account":"desk-2","role":"help desk","order":5092,"owner":"customer-36","status":200}}
-{"id":"o85","what":"the help desk works all morning: one line","event":{"time":"2026-10-03T08:26:40.000Z","account":"desk-2","role":"help desk","order":5216,"owner":"big-buyer","status":200}}
-{"id":"o86","what":"the help desk works all morning: one line","event":{"time":"2026-10-03T08:28:20.000Z","account":"desk-2","role":"help desk","order":5306,"owner":"customer-02","status":200}}
-{"id":"o87","what":"the help desk works all morning: one line","event":{"time":"2026-10-03T08:30:00.000Z","account":"desk-2","role":"help desk","order":5279,"owner":"customer-19","status":200}}
-{"id":"o88","what":"the help desk works all morning: one line","event":{"time":"2026-10-03T08:31:40.000Z","account":"desk-2","role":"help desk","order":5247,"owner":"big-buyer","status":200}}
-{"id":"o89","what":"the help desk works all morning: one line","event":{"time":"2026-10-03T08:33:20.000Z","account":"desk-2","role":"help desk","order":5298,"owner":"customer-07","status":200}}
-{"id":"o90","what":"the help desk works all morning: one line","event":{"time":"2026-10-03T08:35:00.000Z","account":"desk-2","role":"help desk","order":5337,"owner":"customer-32","status":200}}
-{"id":"o91","what":"the help desk works all morning: one line","event":{"time":"2026-10-03T08:36:40.000Z","account":"desk-2","role":"help desk","order":5224,"owner":"big-buyer","status":200}}
-{"id":"o92","what":"the help desk works all morning: one line","event":{"time":"2026-10-03T08:38:20.000Z","account":"desk-2","role":"help desk","order":5311,"owner":"customer-08","status":200}}
-{"id":"o93","what":"the help desk works all morning: one line","event":{"time":"2026-10-03T08:40:00.000Z","account":"desk-2","role":"help desk","order":5194,"owner":"customer-29","status":200}}
-{"id":"o94","what":"the help desk works all morning: one line","event":{"time":"2026-10-03T08:41:40.000Z","account":"desk-2","role":"help desk","order":5171,"owner":"customer-05","status":200}}
-{"id":"o95","what":"the help desk works all morning: one line","event":{"time":"2026-10-03T08:43:20.000Z","account":"desk-2","role":"help desk","order":5191,"owner":"customer-35","status":200}}
-{"id":"o96","what":"the help desk works all morning: one line","event":{"time":"2026-10-03T08:45:00.000Z","account":"desk-2","role":"help desk","order":5024,"owner":"customer-25","status":200}}
-{"id":"o97","what":"the help desk works all morning: one line","event":{"time":"2026-10-03T08:46:40.000Z","account":"desk-2","role":"help desk","order":5389,"owner":"customer-38","status":200}}
-{"id":"o98","what":"the help desk works all morning: one line","event":{"time":"2026-10-03T08:48:20.000Z","account":"desk-2","role":"help desk","order":5132,"owner":"customer-08","status":200}}
-{"id":"o99","what":"the help desk works all morning: one line","event":{"time":"2026-10-03T08:50:00.000Z","account":"desk-2","role":"help desk","order":5324,"owner":"customer-20","status":200}}
-{"id":"o100","what":"the help desk works all morning: one line","event":{"time":"2026-10-03T08:51:40.000Z","account":"desk-2","role":"help desk","order":5127,"owner":"customer-10","status":200}}
+{"id":"o69","what":"the help desk works for an hour: one line","event":{"time":"2026-10-03T08:00:00.000Z","account":"desk-2","role":"help desk","order":5295,"owner":"customer-35","status":200}}
+{"id":"o70","what":"the help desk works for an hour: one line","event":{"time":"2026-10-03T08:01:40.000Z","account":"desk-2","role":"help desk","order":5005,"owner":"customer-29","status":200}}
+{"id":"o71","what":"the help desk works for an hour: one line","event":{"time":"2026-10-03T08:03:20.000Z","account":"desk-2","role":"help desk","order":5200,"owner":"big-buyer","status":200}}
+{"id":"o72","what":"the help desk works for an hour: one line","event":{"time":"2026-10-03T08:05:00.000Z","account":"desk-2","role":"help desk","order":5340,"owner":"customer-30","status":200}}
+{"id":"o73","what":"the help desk works for an hour: one line","event":{"time":"2026-10-03T08:06:40.000Z","account":"desk-2","role":"help desk","order":5041,"owner":"customer-23","status":200}}
+{"id":"o74","what":"the help desk works for an hour: one line","event":{"time":"2026-10-03T08:08:20.000Z","account":"desk-2","role":"help desk","order":5147,"owner":"customer-22","status":200}}
+{"id":"o75","what":"the help desk works for an hour: one line","event":{"time":"2026-10-03T08:10:00.000Z","account":"desk-2","role":"help desk","order":5349,"owner":"customer-33","status":200}}
+{"id":"o76","what":"the help desk works for an hour: one line","event":{"time":"2026-10-03T08:11:40.000Z","account":"desk-2","role":"help desk","order":5066,"owner":"customer-01","status":200}}
+{"id":"o77","what":"the help desk works for an hour: one line","event":{"time":"2026-10-03T08:13:20.000Z","account":"desk-2","role":"help desk","order":5241,"owner":"big-buyer","status":200}}
+{"id":"o78","what":"the help desk works for an hour: one line","event":{"time":"2026-10-03T08:15:00.000Z","account":"desk-2","role":"help desk","order":5157,"owner":"customer-36","status":200}}
+{"id":"o79","what":"the help desk works for an hour: one line","event":{"time":"2026-10-03T08:16:40.000Z","account":"desk-2","role":"help desk","order":5169,"owner":"customer-26","status":200}}
+{"id":"o80","what":"the help desk works for an hour: one line","event":{"time":"2026-10-03T08:18:20.000Z","account":"desk-2","role":"help desk","order":5197,"owner":"customer-27","status":200}}
+{"id":"o81","what":"the help desk works for an hour: one line","event":{"time":"2026-10-03T08:20:00.000Z","account":"desk-2","role":"help desk","order":5282,"owner":"customer-20","status":200}}
+{"id":"o82","what":"the help desk works for an hour: one line","event":{"time":"2026-10-03T08:21:40.000Z","account":"desk-2","role":"help desk","order":5016,"owner":"customer-24","status":200}}
+{"id":"o83","what":"the help desk works for an hour: one line","event":{"time":"2026-10-03T08:23:20.000Z","account":"desk-2","role":"help desk","order":5043,"owner":"customer-05","status":200}}
+{"id":"o84","what":"the help desk works for an hour: one line","event":{"time":"2026-10-03T08:25:00.000Z","account":"desk-2","role":"help desk","order":5092,"owner":"customer-36","status":200}}
+{"id":"o85","what":"the help desk works for an hour: one line","event":{"time":"2026-10-03T08:26:40.000Z","account":"desk-2","role":"help desk","order":5216,"owner":"big-buyer","status":200}}
+{"id":"o86","what":"the help desk works for an hour: one line","event":{"time":"2026-10-03T08:28:20.000Z","account":"desk-2","role":"help desk","order":5306,"owner":"customer-02","status":200}}
+{"id":"o87","what":"the help desk works for an hour: one line","event":{"time":"2026-10-03T08:30:00.000Z","account":"desk-2","role":"help desk","order":5279,"owner":"customer-19","status":200}}
+{"id":"o88","what":"the help desk works for an hour: one line","event":{"time":"2026-10-03T08:31:40.000Z","account":"desk-2","role":"help desk","order":5247,"owner":"big-buyer","status":200}}
+{"id":"o89","what":"the help desk works for an hour: one line","event":{"time":"2026-10-03T08:33:20.000Z","account":"desk-2","role":"help desk","order":5298,"owner":"customer-07","status":200}}
+{"id":"o90","what":"the help desk works for an hour: one line","event":{"time":"2026-10-03T08:35:00.000Z","account":"desk-2","role":"help desk","order":5337,"owner":"customer-32","status":200}}
+{"id":"o91","what":"the help desk works for an hour: one line","event":{"time":"2026-10-03T08:36:40.000Z","account":"desk-2","role":"help desk","order":5224,"owner":"big-buyer","status":200}}
+{"id":"o92","what":"the help desk works for an hour: one line","event":{"time":"2026-10-03T08:38:20.000Z","account":"desk-2","role":"help desk","order":5311,"owner":"customer-08","status":200}}
+{"id":"o93","what":"the help desk works for an hour: one line","event":{"time":"2026-10-03T08:40:00.000Z","account":"desk-2","role":"help desk","order":5194,"owner":"customer-29","status":200}}
+{"id":"o94","what":"the help desk works for an hour: one line","event":{"time":"2026-10-03T08:41:40.000Z","account":"desk-2","role":"help desk","order":5171,"owner":"customer-05","status":200}}
+{"id":"o95","what":"the help desk works for an hour: one line","event":{"time":"2026-10-03T08:43:20.000Z","account":"desk-2","role":"help desk","order":5191,"owner":"customer-35","status":200}}
+{"id":"o96","what":"the help desk works for an hour: one line","event":{"time":"2026-10-03T08:45:00.000Z","account":"desk-2","role":"help desk","order":5024,"owner":"customer-25","status":200}}
+{"id":"o97","what":"the help desk works for an hour: one line","event":{"time":"2026-10-03T08:46:40.000Z","account":"desk-2","role":"help desk","order":5389,"owner":"customer-38","status":200}}
+{"id":"o98","what":"the help desk works for an hour: one line","event":{"time":"2026-10-03T08:48:20.000Z","account":"desk-2","role":"help desk","order":5132,"owner":"customer-08","status":200}}
+{"id":"o99","what":"the help desk works for an hour: one line","event":{"time":"2026-10-03T08:50:00.000Z","account":"desk-2","role":"help desk","order":5324,"owner":"customer-20","status":200}}
+{"id":"o100","what":"the help desk works for an hour: one line","event":{"time":"2026-10-03T08:51:40.000Z","account":"desk-2","role":"help desk","order":5127,"owner":"customer-10","status":200}}
 {"id":"o101","what":"the stranger counts up: one line","event":{"time":"2026-10-04T08:00:00.000Z","account":"guest-1","role":"customer","order":5010,"owner":"customer-32","status":200}}
 {"id":"o102","what":"the stranger counts up: one line","event":{"time":"2026-10-04T08:00:02.000Z","account":"guest-1","role":"customer","order":5011,"owner":"customer-12","status":200}}
 {"id":"o103","what":"the stranger counts up: one line","event":{"time":"2026-10-04T08:00:04.000Z","account":"guest-1","role":"customer","order":5012,"owner":"customer-30","status":200}}

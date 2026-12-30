@@ -1,6 +1,6 @@
 # The log: The Buyer Who Never Reads the Page
 
-**You need:** Each step of a visit with an id for the visit: product, basket, payment.
+**You need:** Each step of a visit with an id for the visit: product, basket, payment. The field that has to arrive is `visit`. When the steps before the payment are lost on the way, the rule rings for everybody.
 
 **Switch on:** A payment that needs a basket which the server made.
 

@@ -31,7 +31,7 @@
    "Sort by the work and not by the number of requests.",
    "For the top ten, ask if this caller always does it."
   ],
-  "normal": "A page with forty steps. A report with two thousand, on the first day of each month.",
+  "normal": "A page with forty steps. A report with two thousand, once a month.",
   "strange": "A caller without a past, and a query that nobody wrote for a page."
  },
  "triage": [
@@ -42,7 +42,7 @@
   "Give each query a budget, and start with the largest honest one."
  ],
  "source": {
-  "need": "The work behind each query: rows read, or calls to the database. The time alone also depends on the other guests.",
+  "need": "The work behind each query: rows read, or calls to the database. The time alone also depends on the other guests. The field that has to arrive is `work`. The first query of a new log has nothing to compare with, so begin with some honest days.",
   "on": "A budget that is counted before the work begins. Or only queries that your own pages use.",
   "trap": "A limit for requests in a minute counts this one as one.",
   "cost": "One number more in each line.",

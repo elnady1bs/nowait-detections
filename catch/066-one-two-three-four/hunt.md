@@ -6,7 +6,7 @@
 2. If yes, use the rule of case 59 and stop here.
 3. If no, make the rows with catch/windows.py, and read the top ten with somebody who knows the customers.
 
-**Normal:** A help desk with thirty in a morning. A company with all its orders of a month.
+**Normal:** A help desk with thirty in an hour. A company with all its orders of a month.
 
 **Strange:** A new account with forty orders that belong to thirty people.
 

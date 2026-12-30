@@ -6,7 +6,7 @@
 2. Sort by the work and not by the number of requests.
 3. For the top ten, ask if this caller always does it.
 
-**Normal:** A page with forty steps. A report with two thousand, on the first day of each month.
+**Normal:** A page with forty steps. A report with two thousand, once a month.
 
 **Strange:** A caller without a past, and a query that nobody wrote for a page.
 
