@@ -107,7 +107,7 @@
   "url": "https://github.com/elnady1bs/nowait-detections/blob/main/catch/record_builds_and_apis.py",
   "licence": "MIT",
   "commit": "",
-  "changes": "One millisecond of work of the processor plays the part of one second. We counted the work of the processor and not the clock on the wall, because this computer had other work. The addresses are written down by our script and were not called. The clock of the story is ours: one step of the script is an hour or a day. The rows are made by catch/windows.py. The names of services, people, repositories and addresses are invented.",
+  "changes": "One millisecond of work of the processor plays the part of one second. We counted the work of the processor and not the clock on the wall, because this computer had other work. When we recorded again while it was busy, ordinary builds moved by twenty percent and more, so a new recording gives other numbers. The addresses are written down by our script and were not called. The clock of the story is ours: one step of the script is an hour or a day. The rows are made by catch/windows.py. The names of services, people, repositories and addresses are invented.",
   "files": [
    {
     "name": "builds.jsonl",
