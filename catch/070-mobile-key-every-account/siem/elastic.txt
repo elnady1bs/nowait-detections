@@ -1,0 +1,7 @@
+// Written by hand in ES|QL, because the rule reads rows that catch/windows.py makes. The names of the fields depend on your logs. Not run in Elastic.
+FROM logs-app.identity-*
+| EVAL asked = CASE(log == "accounts", 1, 0), wrong = CASE(result == "wrong", 1, 0), opened = CASE(result == "opened", 1, 0)
+| STATS asked = SUM(asked), wrong = SUM(wrong), opened = SUM(opened) BY source.ip, phone, hour = DATE_TRUNC(1 hour, @timestamp)
+| EVAL one_left = CASE(asked > 0 AND opened == 0, 1, 0), one_late = CASE(opened > 0 AND wrong >= 5, 1, 0)
+| STATS left = SUM(one_left), late = SUM(one_late) BY source.ip, hour
+| WHERE left >= 10 AND late >= 1

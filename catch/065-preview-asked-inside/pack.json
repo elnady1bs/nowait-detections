@@ -1,0 +1,146 @@
+{
+ "no": 65,
+ "slug": "preview-asked-inside",
+ "title": "The Preview That Asked an Inside Address",
+ "technique": [
+  "T1190"
+ ],
+ "review": "2027-06-30",
+ "log": "service",
+ "rules": [
+  [
+   "v1",
+   "history/v1.yml",
+   "an inside address in the link"
+  ],
+  [
+   "v2",
+   "history/v2.yml",
+   "the address changed"
+  ],
+  [
+   "v3",
+   "rule.yml",
+   "connected to the inside"
+  ]
+ ],
+ "hunt": {
+  "question": "Did a service that opens links for strangers ever connect to an address inside our network?",
+  "how": [
+   "Take the log of the service, or the flows that leave it.",
+   "Keep the lines where the address of the connection is an inside address.",
+   "For each one, look at the name in the link. Is it a page of ours?"
+  ],
+  "normal": "Links to pages outside. One or two pages of ours that have an inside address.",
+  "strange": "A name that nobody knows, and behind it an address of our own network."
+ },
+ "triage": [
+  "Which inside page was it, and what did it answer?",
+  "Did the answer go back to the person who gave us the link?",
+  "Which other links did the same account give us?",
+  "If the page had keys, change them.",
+  "Close the way from this service to the inside at the network."
+ ],
+ "source": {
+  "need": "For each link two addresses: the one that was checked and the one that was really connected. The field that has to arrive is `address_that_was_connected`. Without it the rule is silent, so count the lines that do not have it.",
+  "on": "A client that connects to the address that was checked, and that does not follow a page that sends it on.",
+  "trap": "Most services write the name only. The name is the one part that the stranger chose.",
+  "cost": "One line for each link.",
+  "check": "Give the service a link to a test page inside, under an outside name, and look for the line."
+ },
+ "safe": [
+  "Take a test service and a test page inside.",
+  "Give a test name two addresses, one outside and one inside.",
+  "Send the link some times, and wait for the alert.",
+  "Let the service keep the first address. The alert should stop."
+ ],
+ "noise": [
+  {
+   "what": "A page of ours with an inside address",
+   "do": "Its name is on the list in the rule."
+  },
+  {
+   "what": "A large site with many addresses",
+   "do": "The rule does not compare the two addresses."
+  }
+ ],
+ "evades": [
+  {
+   "what": "He uses a door with an outside address that trusts us",
+   "why": "The connection really goes outside.",
+   "next": "Doors that let somebody in because of our own address: close them, or ask for a login.",
+   "seen": "links.jsonl",
+   "ids": "a door of ours that trusts our own outside address"
+  },
+  {
+   "what": "The service works through a proxy",
+   "why": "Our service sees only the address of the proxy.",
+   "next": "The same rule for the log of the proxy."
+  },
+  {
+   "what": "The inside page has an address that is not on our list",
+   "why": "We know the usual ranges and not yours. One that is easy to forget is 100.64.0.0/10, the shared range of providers and some clouds.",
+   "next": "Write your own ranges into the rule."
+  }
+ ],
+ "card": [
+  [
+   "Name the services that open links for others",
+   "Two or three. Mail and chat are among them"
+  ],
+  [
+   "Send a link to an inside address",
+   "It is refused"
+  ],
+  [
+   "Send a name that has two answers",
+   "An alert"
+  ],
+  [
+   "Send a link to a large site",
+   "Silence"
+  ],
+  [
+   "Close the inside at the network for this service",
+   "The alert becomes a test"
+  ]
+ ],
+ "evidence": {
+  "label": "Recorded in our lab",
+  "source": "A small name server and a small preview service of our own, with real questions and connections",
+  "url": "https://github.com/elnady1bs/nowait-detections/blob/main/catch/record_answers.py",
+  "licence": "MIT",
+  "commit": "",
+  "changes": "The name server gives another answer to the second question. We write documentation addresses and pod addresses in place of the loopback addresses of the lab. This clock is real. The names of services, people, repositories and addresses are invented.",
+  "files": [
+   {
+    "name": "links.jsonl",
+    "sha256": "355a75f963f0ac3da5b5a254236b189a501174ded004d025f0e5bf5ebb3e783d",
+    "lines": 10
+   }
+  ]
+ },
+ "folder": "catch/065-preview-asked-inside",
+ "hand": [
+  "sentinel"
+ ],
+ "results": {
+  "v1": {
+   "links.jsonl": [
+    "w5"
+   ]
+  },
+  "v2": {
+   "links.jsonl": [
+    "w3",
+    "w6"
+   ]
+  },
+  "v3": {
+   "links.jsonl": [
+    "w6",
+    "w8"
+   ]
+  }
+ }
+}

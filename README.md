@@ -74,6 +74,16 @@ Each case of the series on the site has a folder in [`catch/`](catch): one quest
 | [62. The Old Version Still Has Visitors](catch/062-old-version-has-visitors) | Which routes of ours answered last month, and are not in our own list? | Routes at the gateway, and a list of them |
 | [63. The Field Nobody Sends](catch/063-field-nobody-sends) | Which fields did our service accept last month that are not in its own contract? | Names of the fields in messages |
 | [64. Many Failures, Then One Token](catch/064-failures-then-one-token) | Which accounts were tried from many addresses, and did one of them open? | Logins, also the failed ones |
+| [65. The Preview That Asked an Inside Address](catch/065-preview-asked-inside) | Did a service that opens links for strangers ever connect to an address inside our network? | The preview service, with both addresses |
+| [66. One, Two, Three, Four](catch/066-one-two-three-four) | Does our log say who owns the thing that somebody reads? | A service with numbers. The result is that no rule is worth it |
+| [67. The Query That Cost a Thousand](catch/067-query-cost-a-thousand) | Which single request cost us the most work last week, and who sent it? | Queries, with the work behind each one |
+| [68. The Buyer Who Never Reads the Page](catch/068-never-reads-the-page) | Which orders were paid without a product page and without a basket? | Steps in a shop |
+| [69. The Partner Who Started Lying](catch/069-partner-started-lying) | What do we do with an answer from a partner that is not what we asked for? | Answers of a partner |
+| [70. From a Mobile App Key to Every Account](catch/070-mobile-key-every-account) | How many phone numbers did one address ask about without signing in? | Three logs of an app, with address and phone |
+| [71. The Document That Gave an Order](catch/071-document-gave-an-order) | What can our assistant do after it has read a document of a stranger? | Documents before the assistant. The result is that no rule is worth it |
+| [72. The Answer With a Card Number](catch/072-answer-with-a-card) | Did our assistant ever write a card number into an answer? | The exit of the assistant |
+| [73. The Prompt That Came Back Out](catch/073-prompt-came-back-out) | Is there something in our prompt that nobody may read? | The exit of the assistant |
+| [74. The Answer That Was Really a Script](catch/074-answer-was-a-script) | Where does our page show an answer of the assistant as a piece of the page and not as text? | Reports of the browser |
 | [86. The Memory Written on Monday](catch/086-memory-from-monday) | What does our agent remember, and who wrote each sentence of it? | The memory of an agent, with the origin of each sentence |
 | [89. One Wrong Answer, Forty Actions](catch/089-one-answer-forty-actions) | Which single answer of our agent moved the most money last month? | Actions of an agent, with the first answer behind them |
 | [90. The Agent That Worked While We Slept](catch/090-agent-after-hours) | What did our agents do last week when they had no task? | The board of tasks, and the calls of the tools |

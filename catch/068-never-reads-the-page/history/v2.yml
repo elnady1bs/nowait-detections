@@ -1,0 +1,22 @@
+title: Paid, and the pictures were never loaded
+id: 8b79f2ce-627a-5d71-8ccf-abaffaa38c8d
+status: experimental
+description: Some people do not look at pictures, and our own app does not load them. The rows are made by catch/windows.py.
+references:
+- https://api-security.owasp.org/editions/2023/en/0xa6-unrestricted-access-to-sensitive-business-flows/
+author: No, Wait.
+date: '2026-12-30'
+logsource:
+  product: nowait
+  service: windows
+detection:
+  paid:
+    start|exists: true
+  pictures:
+    loaded_the_pictures: true
+  condition: paid and not pictures
+falsepositives:
+- A new way to buy that your own team built and did not tell you about.
+level: medium
+tags:
+- attack.impact

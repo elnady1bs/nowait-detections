@@ -1,0 +1,21 @@
+title: A query with five levels or more
+id: 8a53813e-8988-5c86-8514-ca46dd6675a7
+status: experimental
+description: A menu can be deep and small, and a flat query can be huge. The rows are made by catch/windows.py.
+references:
+- https://api-security.owasp.org/editions/2023/en/0xa4-unrestricted-resource-consumption/
+author: No, Wait.
+date: '2026-12-30'
+logsource:
+  product: nowait
+  service: windows
+detection:
+  deep:
+    levels|gte: 5
+  condition: deep
+falsepositives:
+- The first heavy report of somebody new. Ask once.
+level: medium
+tags:
+- attack.impact
+- attack.t1499.003

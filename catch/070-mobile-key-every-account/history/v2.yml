@@ -1,0 +1,21 @@
+title: Twenty phone numbers from one address in an hour
+id: b4a4d988-f036-5dc1-895c-890f3b863052
+status: experimental
+description: A mobile network puts a whole town behind one address. The rows are made by catch/windows.py.
+references:
+- https://api-security.owasp.org/editions/2023/en/0xa2-broken-authentication/
+author: No, Wait.
+date: '2026-12-30'
+logsource:
+  product: nowait
+  service: windows
+detection:
+  many:
+    numbers_asked|gte: 20
+  condition: many
+falsepositives:
+- A test of your own that opens an account after many wrong codes.
+level: high
+tags:
+- attack.credential-access
+- attack.t1110

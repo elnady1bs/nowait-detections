@@ -1,0 +1,24 @@
+title: The address changed between the check and the connection
+id: c7e56f44-1ba6-5563-a560-46b800bff273
+status: experimental
+description: Large sites have many addresses, and a page that sends us on is not checked at all.
+references:
+- https://cheatsheetseries.owasp.org/cheatsheets/Server_Side_Request_Forgery_Prevention_Cheat_Sheet.html
+author: No, Wait.
+date: '2026-12-30'
+logsource:
+  product: nowait
+  service: service
+detection:
+  known:
+    address_that_was_checked|exists: true
+    address_that_was_connected|exists: true
+  same:
+    address_that_was_connected|fieldref: address_that_was_checked
+  condition: known and not same
+falsepositives:
+- A page of your own that has an outside name and an inside address. Write its name into the rule.
+level: high
+tags:
+- attack.initial-access
+- attack.t1190

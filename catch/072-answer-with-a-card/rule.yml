@@ -1,0 +1,24 @@
+title: A long number with the check digit of a card
+id: a015a92a-22a6-59fa-869c-4c304ccb4be7
+status: experimental
+description: The arithmetic takes out nine of ten order numbers. It is tried on each row of whole blocks, so a date behind the card does not hide it. Our own example is on a list. The rows are made by catch/windows.py.
+references:
+- https://genai.owasp.org/llmrisk/llm022025-sensitive-information-disclosure/
+author: No, Wait.
+date: '2026-12-30'
+logsource:
+  product: nowait
+  service: windows
+detection:
+  long:
+    long_numbers|gte: 1
+  wrong:
+    check_digit_fits: false
+  ours:
+    is_our_own_example: true
+  condition: long and not wrong and not ours
+falsepositives:
+- One long number in ten has a check digit that fits by chance.
+level: high
+tags:
+- attack.exfiltration

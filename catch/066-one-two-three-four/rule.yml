@@ -1,0 +1,23 @@
+title: Twenty different orders in one hour, and not the help desk
+id: d41624f6-5554-56c4-a0ca-3387de3e1443
+status: experimental
+description: It rings for a large customer, it speaks late, and it never hears somebody who is slow. Do not use this rule when your log has the owner, use the one of case 59. The rows are made by catch/windows.py.
+references:
+- https://api-security.owasp.org/editions/2023/en/0xa1-broken-object-level-authorization/
+author: No, Wait.
+date: '2026-12-30'
+logsource:
+  product: nowait
+  service: windows
+detection:
+  many:
+    different_orders|gte: 20
+  desk:
+    role: help desk
+  condition: many and not desk
+falsepositives:
+- Anybody who works with many orders. That is why we do not ship it when the owner is in the log.
+level: low
+tags:
+- attack.initial-access
+- attack.t1190

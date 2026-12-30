@@ -1,0 +1,5 @@
+// Written by hand, because the rule reads rows that catch/windows.py makes. The names of the tables and fields depend on you. Not run in Sentinel.
+ShopSteps_CL
+| summarize Product = countif(Step == "product"), Basket = countif(Step == "basket"), Paid = countif(Step == "pay" and Status < 400), StartedBy = take_any(StartedBy), Account = take_any(Account) by Visit
+| where Paid > 0 and Product == 0 and Basket == 0
+| where coalesce(StartedBy, "") != "our own plan"

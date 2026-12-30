@@ -1,0 +1,6 @@
+`comment("Written by hand. The rule reads rows that catch/windows.py makes. Not run in Splunk.")`
+sourcetype="app:identity"
+| bin _time span=1h
+| stats count(eval(log="accounts")) AS asked count(eval(result="wrong")) AS wrong count(eval(result="opened")) AS opened BY _time address phone
+| stats count(eval(asked>0 AND opened=0)) AS left count(eval(opened>0 AND wrong>=5)) AS late BY _time address
+| where left>=10 AND late>=1

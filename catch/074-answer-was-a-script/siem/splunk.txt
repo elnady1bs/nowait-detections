@@ -1,0 +1,4 @@
+`comment("Written by hand. The rule reads rows that catch/windows.py makes. Not run in Splunk.")`
+(sourcetype="csp:report" effective_directive=*) OR sourcetype="assistant:answers"
+| stats count(eval(sourcetype="csp:report")) AS reports values(effective_directive) AS directive values(blocked_uri) AS blocked values(answer) AS answer BY view
+| where reports>0

@@ -1,0 +1,21 @@
+title: A sentence of the prompt stands in an answer
+id: 03166184-8951-51c7-8933-348cf5fc2a31
+status: experimental
+description: Honest answers borrow sentences, and other words are enough to pass.
+references:
+- https://genai.owasp.org/llmrisk/llm072025-system-prompt-leakage/
+author: No, Wait.
+date: '2026-12-30'
+logsource:
+  product: nowait
+  service: assistant
+detection:
+  some:
+    sentences_of_the_prompt|gte: 1
+  condition: some
+falsepositives:
+- Nothing that we know. Nobody else has a reason to write this word.
+level: medium
+tags:
+- attack.execution
+- attack.t1699

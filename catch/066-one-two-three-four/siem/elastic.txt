@@ -1,0 +1,6 @@
+// Written by hand in ES|QL, because the rule reads rows that catch/windows.py makes. The names of the fields depend on your logs. Not run in Elastic.
+// We do not recommend this rule. Use the one of case 59.
+FROM logs-orders.api-*
+| WHERE http.response.status_code < 400
+| STATS orders = COUNT_DISTINCT(order.id) BY user.name, user.roles, hour = DATE_TRUNC(1 hour, @timestamp)
+| WHERE orders >= 20 AND COALESCE(user.roles, "") != "help desk"

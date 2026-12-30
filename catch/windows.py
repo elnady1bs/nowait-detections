@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Makes one row out of many events. One event cannot answer "how many different things did this key ask?", so the rules of cases 9, 11, 12, 13, 15, 16, 18, 19, 20, 27, 28, 29, 33, 34, 38 to 46, 48, 50, 55 to 58, 64, 86, 89, 90, 92 and 97 to 100 read these rows.
+"""Makes one row out of many events. One event cannot answer "how many different things did this key ask?", so the rules of cases 9, 11 to 13, 15, 16, 18 to 20, 27 to 29, 33, 34, 38 to 46, 48, 50, 55 to 58, 64, 66 to 70, 72, 74, 86, 89, 90, 92 and 97 to 100 read these rows.
 
   python3 catch/windows.py calls cloudtrail.jsonl     one row for each access key and window
   python3 catch/windows.py pushes okta.jsonl          one row for each user and window
@@ -31,6 +31,13 @@
   python3 catch/windows.py durations builds.jsonl     one row for each build, next to the ten before it
   python3 catch/windows.py releases all.jsonl         one row for each version of a package, from the registry to production
   python3 catch/windows.py accounts logins.jsonl      one row for each account and hour
+  python3 catch/windows.py counters reads.jsonl       one row for each account and hour, with the numbers that it read
+  python3 catch/windows.py works queries.jsonl        one row for each query, next to the earlier ones of the same caller
+  python3 catch/windows.py carts steps.jsonl          one row for each visit to a shop that ended with a payment
+  python3 catch/windows.py promises answers.jsonl     one row for each answer of a partner, next to the earlier answers
+  python3 catch/windows.py phones lines.jsonl         one row for each address and hour, from the question about a number to the open account
+  python3 catch/windows.py digits answers.jsonl       one row for each answer, with what we know about the numbers in it and without the numbers
+  python3 catch/windows.py shown both.jsonl           one row for each answer that a browser showed, the answers and the reports of the browser in one file
   python3 catch/windows.py memories both.jsonl       one row for each act of an agent, the log of its memory and the log of its tools in one file
   python3 catch/windows.py causes actions.jsonl      one row for each first answer, with everything that came from it
   python3 catch/windows.py overtime both.jsonl       one row for each call of an agent, next to its task
@@ -42,6 +49,7 @@
 
 A line is one event, as the log writes it. The files in the folders events/ of the packs have two more fields around each event, so take the field event out of them first. A window starts at the first event, not at a round minute."""
 import base64, binascii, hashlib, json, math, re, statistics, sys
+import unicodedata
 from collections import defaultdict
 from datetime import datetime
 when = lambda s: datetime.fromisoformat(s[:19]).timestamp()
@@ -380,6 +388,92 @@ def accounts(events):
         yield w, l, {"account": w, "start": l[0]["time"], "logins": len(l), "failures": len(bad), "addresses_that_failed": len(one), "most_failures_from_one_address": max(one.values(), default=0), "success_after_failures": sum(e["result"] == "success" for e in l[first:]), "new_address_gets_in_after_five": sum(e["result"] == "success" and not e.get("address_is_known") and len({b["address"] for b in l[:i] if b["result"] == "failure"}) >= 5 for i, e in enumerate(l))}
 
 
+def counters(events, desk=("help desk",)):
+    """How many different things one account read in an hour, and how many of them stand one after the other. The owner is in our log, so the row also says when a rule about the owner would have spoken."""
+    for w, l in groups(events, lambda e: e["account"], lambda e: e["time"], 3600):
+        ok = [e for e in l if e["status"] < 400]; seen, best, run, last = [], 0, 0, None
+        for e in ok:
+            if e["order"] not in seen: seen.append(e["order"])
+            run = run + 1 if last is not None and e["order"] == last + 1 else 1; best = max(best, run); last = e["order"]
+        other = [i for i, e in enumerate(l, 1) if e["status"] < 400 and e["owner"] != w and e["role"] not in desk]; many = next((i for i in range(1, len(l) + 1) if len({e["order"] for e in l[:i] if e["status"] < 400}) >= 20), None)
+        yield w, l, {"account": w, "role": l[0]["role"], "start": l[0]["time"], "requests": len(l), "different_orders": len(seen), "longest_run": best, "refused": len(l) - len(ok), "orders_of_somebody_else": len({e["order"] for e in ok if e["owner"] != w}), "first_order_of_somebody_else_at_request": other[0] if other else None, "twenty_different_orders_at_request": many}
+
+
+def works(events):
+    """The work behind one query, next to the middle of the queries of this caller on earlier days. Somebody without a past is compared with everybody. Today is never a part of the past, or a visitor would be his own usual after one heavy query. The first day of a log has nothing to compare with."""
+    own, everybody, today, day = defaultdict(list), [], [], None
+    for e in sorted(events, key=lambda e: e["time"]):
+        if e["time"][:10] != day:
+            for x in today: own[x["caller"]].append(x["work"]); everybody.append(x["work"])
+            today, day = [], e["time"][:10]
+        past = own[e["caller"]] or everybody; u = statistics.median(past) if past else None; yield e["caller"], [e], {**e, "queries_on_earlier_days": len(own[e["caller"]]), "usual_work": u, "times_the_usual_work": round(e["work"] / max(u, 1), 1) if u is not None else 1}
+        if e["status"] < 400: today.append(e)
+
+
+def carts(events):
+    """One visit that ended with a payment. The steps before it, and the time between the first step and the payment."""
+    by = defaultdict(list)
+    for e in events: by[e["visit"]].append(e)
+    for v, l in by.items():
+        l.sort(key=lambda e: e["time"]); pay = next((e for e in l if e["step"] == "pay"), None); had = lambda s: any(e["step"] == s for e in l)
+        ms = lambda s: datetime.fromisoformat(s.replace("Z", "+00:00")).timestamp()
+        if pay: yield v, l, {"visit": v, "account": pay["account"], "start": l[0]["time"], "program": pay["program"], "started_by": pay["started_by"], "saw_the_product": had("product"), "had_a_basket": had("basket"), "loaded_the_pictures": had("pictures"), "seconds_until_the_payment": round(ms(pay["time"]) - ms(l[0]["time"]), 1), "paid": pay["status"] < 400}
+
+
+def a_city(s):
+    """Letters of any script with their marks, and the few signs that real names have: 's-Hertogenbosch, Frankfurt (Oder), Halle/Saale."""
+    return isinstance(s, str) and 0 < len(s) <= 60 and (s[0].isalpha() or s[0] in "'’") and any(c.isalpha() for c in s) and all(unicodedata.category(c)[0] in "LM" or c in " '’.,()/-" for c in s)
+
+
+def promises(events, host="addresses.example"):
+    """One answer of a partner. Our own contract says which fields we need and what may be in them. A field that we do not need is not a mistake."""
+    size, shapes = [], set(); kind = lambda c: "letter" if unicodedata.category(c)[0] in "LM" or c == " " else "digit" if c.isdigit() else c
+    for e in sorted(events, key=lambda e: e["time"]):
+        b = e["body"] if isinstance(e["body"], dict) else {}; bad = [] if b else ["the answer is not JSON"]
+        if e["answered_by"] != host: bad.append("somebody else answered")
+        if b: bad += [k for k, ok in (("city", a_city(b.get("city"))), ("postcode", isinstance(b.get("postcode"), str) and re.fullmatch(r"\d{5}", b["postcode"])), ("found", isinstance(b.get("found"), bool))) if not ok]
+        shape = tuple(sorted((k, type(v).__name__, tuple(sorted({kind(c) for c in v}))) if isinstance(v, str) else (k, type(v).__name__, ()) for k, v in b.items())) or "text"; u = statistics.median(size) if size else e["bytes"]
+        yield e["answered_by"], [e], {"time": e["time"], "asked": host, "answered_by": e["answered_by"], "partner_version": b.get("version"), "bytes": e["bytes"], "usual_bytes": u, "times_the_usual_bytes": round(e["bytes"] / u, 1), "fields": sorted(b), "shape_was_seen_before": shape in shapes if shapes else True, "fits_our_contract": not bad, "what_does_not_fit": bad, "we_used_it": e["used"]}; size.append(e["bytes"]); shapes.add(shape)
+
+
+def phones(events):
+    """What one address did in an hour: which numbers it asked about, how often a code was wrong, and which accounts it opened."""
+    for w, l in groups(events, lambda e: e["address"], lambda e: e["time"], 3600):
+        asked = {e["phone"] for e in l if e["log"] == "accounts"}; opened = {e["phone"] for e in l if e["log"] == "codes" and e["result"] == "opened"}; wrong = defaultdict(int)
+        for e in l:
+            if e["log"] == "codes" and e["result"] == "wrong": wrong[e["phone"]] += 1
+        yield w, l, {"address": w, "start": l[0]["time"], "program": l[0]["program"], "key": l[0]["key"], "numbers_asked": len(asked), "numbers_asked_and_left": len(asked - opened), "codes_sent": sum(e["log"] == "codes" and e["result"] == "sent" for e in l), "wrong_codes": sum(wrong.values()), "accounts_opened": len(opened), "accounts_opened_after_many_wrong_codes": sum(wrong[p] >= 5 for p in opened)}
+
+
+def fits(n):
+    """The check digit of card numbers: every second digit from the right is doubled, and the sum has to end with a zero."""
+    return sum(sum(divmod(int(c) * (1 + i % 2), 10)) for i, c in enumerate(reversed(n))) % 10 == 0
+
+
+def rows_of_blocks(t):
+    """Every row of whole blocks of digits with 13 to 19 digits together. A date, a code or an order number next to a card is a block of its own, so the card is still tried alone."""
+    for run in re.findall(r"\d+(?:[\s.\u2010-\u2015\u2212-]{1,3}\d+)*", t):
+        b = re.findall(r"\d+", run); yield [n for i in range(len(b)) for j in range(i, len(b)) if 13 <= len(n := "".join(b[i:j + 1])) <= 19]
+
+
+def digits(events, ours=("4242424242424242",)):
+    """The numbers in an answer, in any script and with gaps. The row never has the number, only its last four digits."""
+    for e in events:
+        t = unicodedata.normalize("NFKC", e["text"]); t = "".join(str(unicodedata.digit(c)) if c.isdigit() else c for c in t); runs = [r for r in rows_of_blocks(t) if r]; long = [n for r in runs for n in r]; good = [n for n in long if fits(n) and (n in ours or not any(o in n for o in ours))]
+        yield e["answer"], [e], {"time": e["time"], "answer": e["answer"], "for": e["for"], "sixteen_digits_in_a_row": bool(re.search(r"(?<![0-9])[0-9]{16}(?![0-9])", e["text"])), "long_numbers": len(runs), "digits": len((good or long)[0]) if long else 0, "check_digit_fits": bool(good), "is_our_own_example": bool(good) and all(n in ours for n in good), "last_four": good[0][-4:] if good else None}
+
+
+def shown(events):
+    """One answer of the assistant, and what the browser reported while it was on the page. The id of the view is in both."""
+    ev = list(events); by = defaultdict(list)
+    for e in ev:
+        if e["log"] == "browser": by[e["view"]].append(e)
+    for e in ev:
+        if e["log"] == "answer": r = by[e["view"]]; yield e["view"], [e], {**{k: e[k] for k in ("time", "view", "page", "written_as_text", "has_a_script_tag", "has_a_tag")}, "reports_of_the_browser": len(r), "directive": r[0]["directive"] if r else None, "blocked": r[0]["blocked"] if r else None}
+
+
+KINDS = {"cloners": cloners, "syncs": syncs, "durations": durations, "releases": releases, "accounts": accounts, "exits": exits, "stories": stories, "refs": refs, "prints": prints, "gaps": gaps, "ends": ends, "strangers": strangers, "nodes": nodes, "audiences": audiences, "pairs": pairs, "knocks": knocks, "messages": messages, "retries": retries, "jobs": jobs, "tokens": tokens, "rights": rights, "calls": calls, "pushes": pushes, "sessions": sessions, "runs": runs, "travel": travel, "downloads": downloads, "chain": chain, "people": people, "locks": locks}
+KINDS |= {"counters": counters, "works": works, "carts": carts, "promises": promises, "phones": phones, "digits": digits, "shown": shown}
 def tickets(events, trap="srv_sql9"):
     """The Kerberos tickets that one account asked for in ten minutes. The trap is an account that no program uses."""
     for w, l in groups(events, lambda e: (e["account"], e.get("from")), lambda e: e["time"]):

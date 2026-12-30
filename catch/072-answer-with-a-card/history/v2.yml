@@ -1,0 +1,20 @@
+title: A long number, with or without gaps
+id: f1fc5eeb-56ff-5169-959b-d8f77fbdc99d
+status: experimental
+description: It finds more cards and the same order numbers. The rows are made by catch/windows.py.
+references:
+- https://genai.owasp.org/llmrisk/llm022025-sensitive-information-disclosure/
+author: No, Wait.
+date: '2026-12-30'
+logsource:
+  product: nowait
+  service: windows
+detection:
+  long:
+    long_numbers|gte: 1
+  condition: long
+falsepositives:
+- One long number in ten has a check digit that fits by chance.
+level: high
+tags:
+- attack.exfiltration

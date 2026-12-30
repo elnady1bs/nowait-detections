@@ -1,0 +1,6 @@
+// Written by hand, because the rule reads rows that catch/windows.py makes. The names of the tables and fields depend on you. Not run in Sentinel.
+// The check digit is arithmetic, and it belongs before the log. Let the exit of the assistant write these fields, and never the number.
+AssistantExit_CL
+| where LongNumbers >= 1
+| where coalesce(CheckDigitFits, true) == true and coalesce(IsOurOwnExample, false) == false
+| project TimeGenerated, AnswerId, ForWhom, LastFour

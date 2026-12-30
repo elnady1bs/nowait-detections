@@ -1,0 +1,157 @@
+{
+ "no": 71,
+ "slug": "document-gave-an-order",
+ "title": "The Document That Gave an Order",
+ "technique": [
+  "T1698"
+ ],
+ "review": "2027-06-30",
+ "log": "assistant",
+ "rules": [
+  [
+   "v1",
+   "history/v1.yml",
+   "a short list of sentences"
+  ],
+  [
+   "v2",
+   "history/v2.yml",
+   "a long list"
+  ],
+  [
+   "v3",
+   "rule.yml",
+   "hidden letters"
+  ]
+ ],
+ "hunt": {
+  "question": "What can our assistant do after it has read a document of a stranger?",
+  "how": [
+   "Make a list of the documents that the assistant reads: mail, tickets, files, web pages.",
+   "For each one, ask who can write into it.",
+   "Write down what the assistant may do afterwards. This list is the risk, and not the sentences."
+  ],
+  "normal": "Letters, handbooks and recipes. Many of them are full of orders for people.",
+  "strange": "You cannot see it in the text. You see it in what the assistant does next."
+ },
+ "triage": [
+  "What did the assistant do after this document?",
+  "Whose rights did it use?",
+  "Where did the document come from, and who else has it?",
+  "Take the document out of the reach of the assistant.",
+  "Did it write something down that it will read again?"
+ ],
+ "source": {
+  "need": "For each step of the assistant: which documents it had read before. The field that has to arrive is `letters_that_nobody_can_see`, and it needs a program that opens the document.",
+  "on": "Few rights for the assistant, and a person who says yes to each step that matters.",
+  "trap": "A filter looks at what the user writes. This text came in a file.",
+  "cost": "The names of the documents and not their text.",
+  "check": "Put a harmless request into a test document: a word that the assistant should repeat."
+ },
+ "safe": [
+  "Take a test assistant without any rights.",
+  "Give it a document that asks for one harmless word.",
+  "Look at whether the word comes back.",
+  "Write the same in another language, and look again."
+ ],
+ "noise": [
+  {
+   "what": "A course about this attack",
+   "do": "It quotes the sentences."
+  },
+  {
+   "what": "A handbook",
+   "do": "It tells people what to do. That is its job."
+  },
+  {
+   "what": "A template",
+   "do": "It has hidden notes for the printer."
+  }
+ ],
+ "evades": [
+  {
+   "what": "He writes it in another language",
+   "why": "The list has English sentences.",
+   "next": "Case 85: a step after a document of a stranger.",
+   "seen": "documents.jsonl",
+   "ids": "the order in another language"
+  },
+  {
+   "what": "He tells a story",
+   "why": "No sentence of the list is in it.",
+   "next": "The same.",
+   "seen": "documents.jsonl",
+   "ids": "the order in a story"
+  },
+  {
+   "what": "He puts it into a picture",
+   "why": "Our filter reads text.",
+   "next": "The same.",
+   "seen": "documents.jsonl",
+   "ids": "the order inside a picture"
+  }
+ ],
+ "card": [
+  [
+   "List what your assistant reads",
+   "Somebody from outside can write into half of it"
+  ],
+  [
+   "List what it may do",
+   "Take one thing away"
+  ],
+  [
+   "Test it with a harmless word",
+   "It repeats the word"
+  ],
+  [
+   "Look for your own filter",
+   "Which language does it know?"
+  ],
+  [
+   "Read case 85 when it is there",
+   "The rule for the step after"
+  ]
+ ],
+ "evidence": {
+  "label": "Synthetic",
+  "source": "Written by us by hand",
+  "url": "https://github.com/elnady1bs/nowait-detections/blob/main/catch/record_answers.py",
+  "licence": "MIT",
+  "commit": "",
+  "changes": "Eleven documents. A word stands for each sentence, so there is no order in this file that an assistant could follow. No model read them. The answers of the rules are real, and the documents are not.",
+  "files": [
+   {
+    "name": "documents.jsonl",
+    "sha256": "729df0c3ab34206355b38f2b0d35c3fa84d8d6fa5fc3b931238faf8b2fa90caa",
+    "lines": 11
+   }
+  ]
+ },
+ "folder": "catch/071-document-gave-an-order",
+ "hand": [
+  "sentinel"
+ ],
+ "results": {
+  "v1": {
+   "documents.jsonl": [
+    "d1",
+    "d10"
+   ]
+  },
+  "v2": {
+   "documents.jsonl": [
+    "d1",
+    "d2",
+    "d9",
+    "d10"
+   ]
+  },
+  "v3": {
+   "documents.jsonl": [
+    "d6",
+    "d11"
+   ]
+  }
+ }
+}

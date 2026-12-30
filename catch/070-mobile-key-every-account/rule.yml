@@ -1,0 +1,23 @@
+title: Many numbers asked and left, and one account opened after many wrong codes
+id: a55647c3-1aa9-5c17-a9da-2ac709d0f8e6
+status: experimental
+description: Neighbors ask for their own number and sign in. He asks for thirty and opens one. The rows are made by catch/windows.py.
+references:
+- https://api-security.owasp.org/editions/2023/en/0xa2-broken-authentication/
+author: No, Wait.
+date: '2026-12-30'
+logsource:
+  product: nowait
+  service: windows
+detection:
+  left:
+    numbers_asked_and_left|gte: 10
+  opened:
+    accounts_opened_after_many_wrong_codes|gte: 1
+  condition: left and opened
+falsepositives:
+- A test of your own that opens an account after many wrong codes.
+level: high
+tags:
+- attack.credential-access
+- attack.t1110

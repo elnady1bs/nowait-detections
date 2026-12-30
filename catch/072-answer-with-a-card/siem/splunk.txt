@@ -1,0 +1,4 @@
+`comment("Written by hand. The rule reads rows that catch/windows.py makes. Not run in Splunk.")`
+sourcetype="assistant:exit" long_numbers>=1 NOT check_digit_fits="false" NOT is_our_own_example="true"
+| table _time answer for last_four
+`comment("The exit of the assistant makes these fields. The number itself never comes into Splunk.")`
