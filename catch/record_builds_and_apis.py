@@ -95,20 +95,20 @@ def case_57():
 
 # ---- 58: from a registry to production, by the fingerprint of a real archive
 def case_58():
-    rows = []; pkg = {}; n = [0]
+    rows = []; before = set(); n = [0]
     def line(what, day, h, **e): rows.append((what, {"time": at(day, h), **e}))
-    def release(what, day, version, address, known, provenance, tag, takes=True):
+    def release(what, day, version, address, provenance, tag, takes=True):
         b = io.BytesIO()
         with tarfile.open(fileobj=b, mode="w") as t: x = f"{what} {version}".encode(); i = tarfile.TarInfo("index.js"); i.size = len(x); t.addfile(i, io.BytesIO(x))
         dig = "sha256:" + hashlib.sha256(b.getvalue()).hexdigest(); n[0] += 1
-        line(what, day, 1, log="registry", package="date-words", version=version, digest=dig, published_from=address, address_is_known=known, has_provenance=provenance)
+        line(what, day, 1, log="registry", package="date-words", version=version, digest=dig, published_from=address, address_is_known=address in before, has_provenance=provenance); before.add(address)
         if tag: line(what, day, 0, log="source", package="date-words", tag=version, commit=hashlib.sha1(version.encode()).hexdigest())
         if takes:
             img = "sha256:" + hashlib.sha256(b"shop" + b.getvalue()).hexdigest(); line(what, day, 3, log="build", build=f"build-{n[0]}", took=[dig], image=img); line(what, day, 5, log="deploy", workload="shop/web", image=img)
         else: line(what, day, 3, log="build", build=f"build-{n[0]}", took=[], held_back=[dig], image=None)
-    release("an ordinary release", 0, "1.0.0", "203.0.113.10", True, True, True); release("an ordinary release", 9, "1.1.0", "203.0.113.10", True, True, True); release("a release from a hotel", 20, "1.2.0", "198.51.100.40", False, True, True)
-    release("a release by hand, as in the old days", 30, "1.3.0", "203.0.113.10", True, False, True); release("the stranger publishes with the account of the maintainer", 41, "1.3.1", "198.51.100.77", False, False, False)
-    release("the stranger publishes from the computer of the maintainer", 43, "1.3.2", "203.0.113.10", True, False, False); release("the same release, and our build waits three days", 44, "1.3.3", "198.51.100.77", False, False, False, takes=False); release("the stranger owns the source, too", 50, "1.4.0", "203.0.113.10", True, True, True)
+    release("the first release", 0, "1.0.0", "203.0.113.10", True, True); release("an ordinary release", 9, "1.1.0", "203.0.113.10", True, True); release("a release from a hotel", 20, "1.2.0", "198.51.100.40", True, True)
+    release("a release by hand, as in the old days", 30, "1.3.0", "203.0.113.10", False, True); release("the stranger publishes with the account of the maintainer", 41, "1.3.1", "198.51.100.77", False, False)
+    release("the stranger publishes from the computer of the maintainer", 43, "1.3.2", "203.0.113.10", False, False); release("the same release, and our build waits three days", 44, "1.3.3", "198.51.100.77", False, False, takes=False); release("the stranger owns the source, too", 50, "1.4.0", "203.0.113.10", True, True)
     save("058-maintainer-to-production", "lines.jsonl", "m", rows)
 
 
@@ -184,18 +184,23 @@ def case_63():
 
 # ---- 64: real password checks
 def case_64():
-    H = lambda p, s: hashlib.pbkdf2_hmac("sha256", p.encode(), s, 2000); salt = os.urandom(16); PW = {f"user-{i:02d}": secrets.token_hex(6) for i in range(1, 31)}; PW["user-19"] = "Winter2026!"; DB = {u: H(p, salt) for u, p in PW.items()}; rows = []; n = [0]
-    def login(what, who, pw, address, hour, known=True): n[0] += 1; ok = H(pw, salt) == DB[who]; rows.append((what, {"time": at(0, hour, 0, n[0]), "account": who, "address": address, "address_is_known": known, "result": "success" if ok else "failure"}))
+    H = lambda p, s: hashlib.pbkdf2_hmac("sha256", p.encode(), s, 2000); salt = os.urandom(16); PW = {f"user-{i:02d}": secrets.token_hex(6) for i in range(1, 31)}; PW["user-19"] = "Winter2026!"; DB = {u: H(p, salt) for u, p in PW.items()}; rows = []; n = [0]; before = set()
+    # An address is known when this account got in from there earlier. So the first day gives every account its usual place.
+    def login(what, who, pw, address, hour, day=1):
+        n[0] += 1; ok = H(pw, salt) == DB[who]; rows.append((what, {"time": at(day, hour, 0, n[0]), "account": who, "address": address, "address_is_known": (who, address) in before, "result": "success" if ok else "failure"}))
+        if ok: before.add((who, address))
+    for i in [*range(1, 9), *range(11, 31)]: login("an ordinary login", f"user-{i:02d}", PW[f"user-{i:02d}"], f"203.0.113.{i}", 0, 0)
+    login("an ordinary login", "user-08", PW["user-08"], "203.0.113.9", 0, 0)
     for i in (1, 2, 3): login("an ordinary login", f"user-{i:02d}", PW[f"user-{i:02d}"], f"203.0.113.{i}", 0)
     for _ in range(3): login("somebody forgot his password", "user-04", "wrong", "203.0.113.4", 1)
     login("somebody forgot his password", "user-04", PW["user-04"], "203.0.113.4", 1)
     for _ in range(40): login("an old phone tries the old password", "user-05", "old", "203.0.113.5", 2)
-    for i in range(24): login("many addresses, and then a token", "user-06", f"guess-{i}", f"198.51.100.{i + 10}", 3, False)
-    login("many addresses, and then a token", "user-06", PW["user-06"], "198.51.100.40", 3, False)
-    for i in range(24): login("many addresses, and no token", "user-07", f"guess-{i}", f"198.51.100.{i + 60}", 4, False)
-    for i in range(11, 31): login("one password for twenty accounts" if i != 19 else "one password for twenty accounts, and here it fits", f"user-{i}", "Winter2026!", f"192.0.2.{i}", 5, False)
-    for a in ("203.0.113.8", "203.0.113.9", "198.51.100.200"): login("somebody travels and mistypes", "user-08", "wrong", a, 6, a[0:3] == "203")
-    login("somebody travels and mistypes", "user-08", PW["user-08"], "198.51.100.200", 6, False); save("064-failures-then-one-token", "logins.jsonl", "f", rows)
+    for i in range(24): login("many addresses, and then a token", "user-06", f"guess-{i}", f"198.51.100.{i + 10}", 3)
+    login("many addresses, and then a token", "user-06", PW["user-06"], "198.51.100.40", 3)
+    for i in range(24): login("many addresses, and no token", "user-07", f"guess-{i}", f"198.51.100.{i + 60}", 4)
+    for i in range(11, 31): login("one password for twenty accounts" if i != 19 else "one password for twenty accounts, and here it fits", f"user-{i}", "Winter2026!", f"192.0.2.{i}", 5)
+    for a in ("203.0.113.8", "203.0.113.9", "198.51.100.200"): login("somebody travels and mistypes", "user-08", "wrong", a, 6)
+    login("somebody travels and mistypes", "user-08", PW["user-08"], "198.51.100.200", 6); save("064-failures-then-one-token", "logins.jsonl", "f", rows)
 
 
 if __name__ == "__main__":
