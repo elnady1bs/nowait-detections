@@ -21,14 +21,14 @@
   [
    "v3",
    "rule.yml",
-   "no full id of a commit"
+   "the commit is not fixed"
   ]
  ],
  "hunt": {
   "question": "Which of our workflows use an action by its name, and would take whatever this name means tomorrow?",
   "how": [
    "Search all workflow files for the word uses.",
-   "Every line without 40 letters and numbers behind the @ goes on the list.",
+   "Every line without 40 letters and numbers behind the @, and without an entry in a lockfile, goes on the list.",
    "Sort by the secrets that this workflow has. Begin at the top."
   ],
   "normal": "A short list that gets shorter each week.",
@@ -43,7 +43,7 @@
  ],
  "source": {
   "need": "The log of each run with the name of the action and the commit behind it.",
-  "on": "The setting that allows only actions with a full commit id. GitHub has it for a repository and for an organization.",
+  "on": "A lockfile for the workflows, or the full commit id in each line. GitHub has a setting that demands the one or the other.",
   "trap": "The page of the action shows a version, for example v4. It does not show that v4 was another commit an hour ago.",
   "cost": "Pinned ids get old. A bot has to propose new ones, and a person has to read them.",
   "check": "Move a tag in a test repository of your own, run the workflow twice, and compare the two commits."
@@ -62,6 +62,10 @@
   {
    "what": "The rule rings for our own workflows",
    "do": "It is meant to. It is a list of work with an end."
+  },
+  {
+   "what": "A workflow with a lockfile",
+   "do": "The name v4 stays in the file, and the locked commit runs. Your log has to know the lockfile, or this workflow is on the list for no reason."
   }
  ],
  "evades": [
@@ -95,11 +99,11 @@
    "Nothing changed"
   ],
   [
-   "Pin the ten workflows with the most secrets",
+   "Lock the ten workflows with the most secrets",
    "An afternoon"
   ],
   [
-   "Turn on the setting that refuses names",
+   "Turn on the setting that demands a lockfile or a full id",
    "The rule has nothing to do any more"
   ]
  ],
@@ -109,17 +113,17 @@
   "url": "https://github.com/elnady1bs/nowait-detections/blob/main/catch/record_delivery.py",
   "licence": "MIT",
   "commit": "",
-  "changes": "The action is a text file, and nothing runs it. There is no GitHub here: a small platform of our own keeps the rules and writes the log, so the names of the fields are ours. The clock of the story is ours: one step of the script is an hour or a day. The rows are made by catch/windows.py. The names of services, people, repositories and addresses are invented.",
+  "changes": "The action is a text file, and nothing runs it. The lockfile is played: our script gives this run the commit that was locked. There is no GitHub here: a small platform of our own keeps the rules and writes the log, so the names of the fields are ours. The clock of the story is ours: one step of the script is an hour or a day. The rows are made by catch/windows.py. The names of services, people, repositories and addresses are invented.",
   "files": [
    {
     "name": "runs.jsonl",
-    "sha256": "33e8406c90e870b2857923fbdea7d4639c48dacfd9fb92e9653d68f7f1807f19",
-    "lines": 13
+    "sha256": "a0be8975cb5d2ef83d79d4fa18fe383404bc1f8e73331a9de121c4c5e0a74cbd",
+    "lines": 14
    },
    {
     "name": "rows.jsonl",
-    "sha256": "e17143f4a81f1dfbeccc72f6f95a38479544bfb02437fa90ac238a6adbe22fe1",
-    "lines": 13
+    "sha256": "f06c3c41be666eba2608867792ae749de2b54746f63e6b231defea597aed46fa",
+    "lines": 14
    }
   ]
  },

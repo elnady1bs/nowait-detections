@@ -14,7 +14,7 @@ detection:
     same_name_other_commit: true
   condition: moved
 falsepositives:
-- None. Every hit is a workflow that somebody has to change once.
+- 'A lockfile that your log does not know. GitHub has them since October 2026: the workflow keeps the name v4 and still runs the locked commit.'
 level: low
 tags:
 - attack.initial-access

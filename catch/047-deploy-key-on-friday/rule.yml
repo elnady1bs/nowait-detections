@@ -1,7 +1,7 @@
 title: A new deploy key that may write
 id: 37c2513e-ec77-5a84-820d-1b830bda95d0
 status: experimental
-description: One event. It is rare, and nobody does it by mistake.
+description: 'One event. It is rare, and nobody does it by mistake. The names are from our own small platform: at GitHub the event is public_key.create, so change the query before you use it.'
 references:
 - https://docs.github.com/en/authentication/connecting-to-github-with-ssh/managing-deploy-keys
 author: No, Wait.
