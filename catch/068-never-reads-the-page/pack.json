@@ -1,0 +1,180 @@
+{
+ "no": 68,
+ "slug": "never-reads-the-page",
+ "title": "The Buyer Who Never Reads the Page",
+ "technique": [],
+ "no_exact_technique": "MITRE ATT&CK has no exact technique for this case. A robot that buys breaks no lock and steals no account. OWASP describes it as API6, and ATT&CK does not.",
+ "review": "2027-06-30",
+ "log": "windows",
+ "rules": [
+  [
+   "v1",
+   "history/v1.yml",
+   "faster than ten seconds"
+  ],
+  [
+   "v2",
+   "history/v2.yml",
+   "without the pictures"
+  ],
+  [
+   "v3",
+   "rule.yml",
+   "without the steps before it"
+  ]
+ ],
+ "hunt": {
+  "question": "Which orders were paid without a product page and without a basket?",
+  "how": [
+   "Make the rows with catch/windows.py, or run the query. One row for each visit with a payment.",
+   "Keep the rows without a product page and without a basket.",
+   "Look at what they bought. Is it always the same thing?"
+  ],
+  "normal": "None, or orders that your own plan makes each month.",
+  "strange": "New accounts, one thing, the same hour."
+ },
+ "triage": [
+  "Is it one thing, and is it rare?",
+  "How many accounts paid like this today?",
+  "Hold these orders for a short time. Nobody is charged for that.",
+  "Do the accounts share an address, a card or a phone?",
+  "Ask the shop what is fair: one for each household, or a draw?"
+ ],
+ "source": {
+  "need": "Each step of a visit with an id for the visit: product, basket, payment. The field that has to arrive is `visit`. When the steps before the payment are lost on the way, the rule rings for everybody.",
+  "on": "A payment that needs a basket which the server made.",
+  "trap": "The page has rules, and the address behind it does not know them.",
+  "cost": "Some lines for each visit. Keep the row and delete the steps.",
+  "check": "Pay in the test without a basket, and find the row."
+ },
+ "safe": [
+  "Take the test shop.",
+  "Send only the payment, without the steps before it.",
+  "Wait for the alert.",
+  "Buy with the keyboard and a screen reader. Nothing should happen."
+ ],
+ "noise": [
+  {
+   "what": "A plan that buys each month",
+   "do": "Our own server starts it, and the server writes that down."
+  },
+  {
+   "what": "Somebody who comes back to a full basket",
+   "do": "The basket is one of the two steps, and one is enough."
+  }
+ ],
+ "evades": [
+  {
+   "what": "A robot with good manners",
+   "why": "It opens the page, fills the basket and waits a minute.",
+   "next": "What it buys and where it goes: one address for many accounts. And a limit for each household.",
+   "seen": "rows.jsonl",
+   "ids": "a robot with good manners"
+  },
+  {
+   "what": "A robot asks for a basket and pays",
+   "why": "A basket is one of the two steps, and one is enough. The repair with the basket lets him through as well.",
+   "next": "Look for a visit with a basket, no page and no pictures, and count how many there are for one thing. One alone can be an honest customer.",
+   "seen": "rows.jsonl",
+   "ids": "a robot asks for a basket and pays"
+  },
+  {
+   "what": "People who are paid to buy",
+   "why": "They are people.",
+   "next": "The same limit."
+  },
+  {
+   "what": "He uses an old app of ours",
+   "why": "The old app has other steps.",
+   "next": "Close old versions, case 62."
+  }
+ ],
+ "card": [
+  [
+   "Buy something fast, with a saved card",
+   "Silence"
+  ],
+  [
+   "Buy with a screen reader",
+   "Silence"
+  ],
+  [
+   "Send only the payment",
+   "An alert"
+  ],
+  [
+   "Say that you are the app",
+   "The same alert"
+  ],
+  [
+   "Decide what happens with such orders",
+   "A person decides, and not the rule"
+  ]
+ ],
+ "evidence": {
+  "label": "Recorded in our lab",
+  "source": "A small shop of our own, with real requests",
+  "url": "https://github.com/elnady1bs/nowait-detections/blob/main/catch/record_answers.py",
+  "licence": "MIT",
+  "commit": "",
+  "changes": "A program played all visitors, also the honest ones. The clock of the story is ours: one step of the script is an hour or a day. The rows are made by catch/windows.py. The names of services, people, repositories and addresses are invented.",
+  "files": [
+   {
+    "name": "steps.jsonl",
+    "sha256": "5b69838085cbd8501813fcdaae1157f446e1dfa4999863acc2fc4b16b664101d",
+    "lines": 35
+   },
+   {
+    "name": "rows.jsonl",
+    "sha256": "7557b26dfc2cd1d0d378ffa13d431a29d1e8f8ca667d7bd622f8a0154d6a170f",
+    "lines": 15
+   }
+  ]
+ },
+ "folder": "catch/068-never-reads-the-page",
+ "hand": [
+  "elastic",
+  "sentinel",
+  "splunk"
+ ],
+ "results": {
+  "v1": {
+   "steps.jsonl": [],
+   "rows.jsonl": [
+    "r3",
+    "r7",
+    "r8",
+    "r9",
+    "r10",
+    "r12",
+    "r14",
+    "r15"
+   ]
+  },
+  "v2": {
+   "steps.jsonl": [],
+   "rows.jsonl": [
+    "r4",
+    "r6",
+    "r7",
+    "r8",
+    "r9",
+    "r10",
+    "r11",
+    "r12",
+    "r14",
+    "r15"
+   ]
+  },
+  "v3": {
+   "steps.jsonl": [],
+   "rows.jsonl": [
+    "r8",
+    "r9",
+    "r10",
+    "r11",
+    "r12"
+   ]
+  }
+ }
+}

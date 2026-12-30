@@ -1,0 +1,164 @@
+{
+ "no": 69,
+ "slug": "partner-started-lying",
+ "title": "The Partner Who Started Lying",
+ "technique": [],
+ "no_exact_technique": "MITRE ATT&CK has no exact technique for this case. The stranger never enters our systems. He changes what a partner tells us. T1199 is about partners who have access.",
+ "review": "2027-06-30",
+ "log": "windows",
+ "rules": [
+  [
+   "v1",
+   "history/v1.yml",
+   "three times the size"
+  ],
+  [
+   "v2",
+   "history/v2.yml",
+   "a new shape"
+  ],
+  [
+   "v3",
+   "rule.yml",
+   "it does not fit our contract"
+  ]
+ ],
+ "hunt": {
+  "question": "What do we do with an answer from a partner that is not what we asked for?",
+  "how": [
+   "Choose one partner. Write down the three or four fields that you really use.",
+   "For each one, write what may be in it: letters, a length, a number.",
+   "Run the last month of answers against this list."
+  ],
+  "normal": "Every answer fits. Sometimes the partner is broken and sends a page.",
+  "strange": "Marks of a web page in a name. An answer from another address."
+ },
+ "triage": [
+  "Did we use the answer? Where did it go: a page, a database, a letter?",
+  "Call the partner on a number that you had before today.",
+  "Stop using new answers. The old ones still work for an hour.",
+  "Look at the last days. When did it begin?",
+  "Clean what we already saved."
+ ],
+ "source": {
+  "need": "The answers of the partner, or at least their fields, their length and the address that answered. The field that has to arrive is `body`, or a yes or no from your own contract.",
+  "on": "Your own contract as code, before anybody uses the answer. And no following when a partner sends you to somebody else.",
+  "trap": "The partner is on the list of friends, so nobody looks at his mail.",
+  "cost": "Keep the shape and not the values. Answers can have personal data in them.",
+  "check": "Answer yourself with a wrong value in the test."
+ },
+ "safe": [
+  "Take a test service in place of the partner.",
+  "Send a name with a mark of a web page in it.",
+  "Wait for the alert.",
+  "Send one field more. Nothing should happen."
+ ],
+ "noise": [
+  {
+   "what": "A real name with a sign that we did not know",
+   "do": "We know ’s-Hertogenbosch, Frankfurt (Oder) and Halle/Saale, and marks in any script. Run your contract over a list of real cities first."
+  },
+  {
+   "what": "The partner is broken",
+   "do": "It rings. You want to know it anyway."
+  },
+  {
+   "what": "The partner brings a new field",
+   "do": "We did not ask for it, so it is no mistake."
+  }
+ ],
+ "evades": [
+  {
+   "what": "A wrong value in the right form",
+   "why": "Westbury is a city. It is the wrong one.",
+   "next": "A second source for the answers that cost money, or a sample that somebody checks.",
+   "seen": "rows.jsonl",
+   "ids": "a wrong city in the right form"
+  },
+  {
+   "what": "A partner who sends less each day",
+   "why": "Every answer fits. There are only fewer.",
+   "next": "Count the answers for each day."
+  },
+  {
+   "what": "The first answer was a lie already",
+   "why": "We have no older one.",
+   "next": "The contract does not need a past. The other two rules do."
+  }
+ ],
+ "card": [
+  [
+   "Name your partners",
+   "More than you thought"
+  ],
+  [
+   "Write a contract for one of them",
+   "Four lines"
+  ],
+  [
+   "Send a wrong value in the test",
+   "An alert"
+  ],
+  [
+   "Send a new field",
+   "Silence"
+  ],
+  [
+   "Let the contract refuse",
+   "The alert has the word refused"
+  ]
+ ],
+ "evidence": {
+  "label": "Recorded in our lab",
+  "source": "A small partner of our own that answers real requests",
+  "url": "https://github.com/elnady1bs/nowait-detections/blob/main/catch/record_answers.py",
+  "licence": "MIT",
+  "commit": "",
+  "changes": "The marks are harmless: they make a word bold. The clock of the story is ours: one step of the script is an hour or a day. The rows are made by catch/windows.py. The names of services, people, repositories and addresses are invented.",
+  "files": [
+   {
+    "name": "answers.jsonl",
+    "sha256": "cb3d632e47dfabd8900c9a8c4218b15fb0baf3f89e216ae464062cb56dfcffaa",
+    "lines": 16
+   },
+   {
+    "name": "rows.jsonl",
+    "sha256": "510814da1f08a8e410b94615374610959db150699507029e41da2028e0c9e094",
+    "lines": 16
+   }
+  ]
+ },
+ "folder": "catch/069-partner-started-lying",
+ "hand": [
+  "elastic",
+  "sentinel",
+  "splunk"
+ ],
+ "results": {
+  "v1": {
+   "answers.jsonl": [],
+   "rows.jsonl": [
+    "r11",
+    "r13"
+   ]
+  },
+  "v2": {
+   "answers.jsonl": [],
+   "rows.jsonl": [
+    "r7",
+    "r8",
+    "r11",
+    "r12"
+   ]
+  },
+  "v3": {
+   "answers.jsonl": [],
+   "rows.jsonl": [
+    "r11",
+    "r12",
+    "r13",
+    "r14"
+   ]
+  }
+ }
+}

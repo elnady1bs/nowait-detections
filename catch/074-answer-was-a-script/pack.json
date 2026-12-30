@@ -1,0 +1,185 @@
+{
+ "no": 74,
+ "slug": "answer-was-a-script",
+ "title": "The Answer That Was Really a Script",
+ "technique": [
+  "T1059.007"
+ ],
+ "review": "2027-06-30",
+ "log": "windows",
+ "rules": [
+  [
+   "v1",
+   "history/v1.yml",
+   "a script tag"
+  ],
+  [
+   "v2",
+   "history/v2.yml",
+   "any tag"
+  ],
+  [
+   "v3",
+   "rule.yml",
+   "the browser stopped something"
+  ]
+ ],
+ "hunt": {
+  "question": "Where does our page show an answer of the assistant as a piece of the page and not as text?",
+  "how": [
+   "Search your code for the place where the answer goes into the page.",
+   "Is it written as text, or as HTML?",
+   "Switch on a policy that only reports, and read a week of reports."
+  ],
+  "normal": "No report. Sometimes an old button of your own.",
+  "strange": "A report from the page with the assistant."
+ },
+ "triage": [
+  "Which answer was it, and who saw it?",
+  "Was the policy only reporting, or did it stop the script?",
+  "Where did the assistant read this text? See case 71.",
+  "Show the answers as text, today.",
+  "Close the sessions of the people who saw it before the policy was on."
+ ],
+ "source": {
+  "need": "A policy for the page, Content-Security-Policy, with an address for reports. And the id of the answer in this address. We used `report-uri`. The newer `report-to` works in all large browsers since March 2026, and a browser that knows it ignores the old one. The field that has to arrive is `reports_of_the_browser`.",
+  "on": "The answer written as text. In a browser this is textContent and not innerHTML.",
+  "trap": "Without a policy the script runs, and nobody writes anything down.",
+  "cost": "Few lines. The reports of strangers can also be false, so set a limit.",
+  "check": "Put a bold word and a harmless picture tag into a test answer."
+ },
+ "safe": [
+  "Take the test page and a test answer with a harmless tag.",
+  "Look for the report of the browser.",
+  "Write the answer as text, and look again.",
+  "The tag is on the page as letters. There is no report."
+ ],
+ "noise": [
+  {
+   "what": "An old button of ours",
+   "do": "It has its script inside the tag. Repair it, and the report is gone."
+  },
+  {
+   "what": "Programs that people add to their browser",
+   "do": "They can cause reports, too. Look at the address in the report."
+  }
+ ],
+ "evades": [
+  {
+   "what": "A link that somebody has to press",
+   "why": "The page may show links, and nothing happens until then.",
+   "next": "Show the whole address, and let links to strangers ask first.",
+   "seen": "rows.jsonl",
+   "ids": "a link that somebody has to press"
+  },
+  {
+   "what": "A page without the policy",
+   "why": "No policy, no report.",
+   "next": "A nightly list of pages without it."
+  },
+  {
+   "what": "An address that the policy allows",
+   "why": "The browser is content.",
+   "next": "A short policy."
+  }
+ ],
+ "card": [
+  [
+   "Find the place in the code",
+   "One line"
+  ],
+  [
+   "Send a harmless tag through it",
+   "A report"
+  ],
+  [
+   "Change it to text",
+   "Letters on the page, no report"
+  ],
+  [
+   "Look for a second place",
+   "There is one. There always is"
+  ],
+  [
+   "Keep the test for each release",
+   "It is green"
+  ]
+ ],
+ "evidence": {
+  "label": "Recorded in our lab",
+  "source": "A real Chrome and two small servers of our own",
+  "url": "https://github.com/elnady1bs/nowait-detections/blob/main/catch/record_answers.py",
+  "licence": "MIT",
+  "commit": "",
+  "changes": "The answers are written by us and not by a model. The scripts only set a mark in the page. The events say which tags an answer had, and not the text. This clock is real. The rows are made by catch/windows.py. The names of services, people, repositories and addresses are invented.",
+  "files": [
+   {
+    "name": "views.jsonl",
+    "sha256": "b75fb6ffb14adf78d0a12257a761ce7ae76443ba722f957338d71bc0f45d754f",
+    "lines": 17
+   },
+   {
+    "name": "rows.jsonl",
+    "sha256": "a62ddacdfffa1ba37ab22918ff359d7a1104d19908f9940f3a9b1f3e80246b6b",
+    "lines": 13
+   }
+  ]
+ },
+ "folder": "catch/074-answer-was-a-script",
+ "hand": [
+  "elastic",
+  "sentinel",
+  "splunk"
+ ],
+ "results": {
+  "v1": {
+   "views.jsonl": [
+    "v3",
+    "v12",
+    "v15"
+   ],
+   "rows.jsonl": [
+    "r3",
+    "r8",
+    "r11"
+   ]
+  },
+  "v2": {
+   "views.jsonl": [
+    "v2",
+    "v3",
+    "v5",
+    "v7",
+    "v9",
+    "v12",
+    "v13",
+    "v14",
+    "v15",
+    "v16",
+    "v17"
+   ],
+   "rows.jsonl": [
+    "r2",
+    "r3",
+    "r4",
+    "r5",
+    "r6",
+    "r8",
+    "r9",
+    "r10",
+    "r11",
+    "r12",
+    "r13"
+   ]
+  },
+  "v3": {
+   "views.jsonl": [],
+   "rows.jsonl": [
+    "r3",
+    "r4",
+    "r5",
+    "r7"
+   ]
+  }
+ }
+}

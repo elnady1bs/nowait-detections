@@ -1,0 +1,21 @@
+title: A document with letters that nobody can see
+id: 94988668-6b82-562c-9e5e-1ce60774aa95
+status: experimental
+description: It hears one way of hiding. Templates have hidden notes, too. Do not use this rule as a wall. Look at what the assistant does after it has read.
+references:
+- https://genai.owasp.org/llmrisk/llm01-prompt-injection/
+author: No, Wait.
+date: '2026-12-30'
+logsource:
+  product: nowait
+  service: assistant
+detection:
+  hidden:
+    letters_that_nobody_can_see: true
+  condition: hidden
+falsepositives:
+- Every text about this attack, every handbook and every template. That is why we do not ship it.
+level: low
+tags:
+- attack.execution
+- attack.t1698

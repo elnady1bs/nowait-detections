@@ -1,0 +1,20 @@
+title: An answer with three times the usual size
+id: 4baa8e35-6117-5709-beff-70d6b2932fe3
+status: experimental
+description: A short lie has the usual size. The rows are made by catch/windows.py.
+references:
+- https://api-security.owasp.org/editions/2023/en/0xaa-unsafe-consumption-of-apis/
+author: No, Wait.
+date: '2026-12-30'
+logsource:
+  product: nowait
+  service: windows
+detection:
+  big:
+    times_the_usual_bytes|gte: 3
+  condition: big
+falsepositives:
+- The partner is broken. Somebody should call him in this case, too.
+level: high
+tags:
+- attack.initial-access

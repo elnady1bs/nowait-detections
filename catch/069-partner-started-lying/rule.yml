@@ -1,0 +1,24 @@
+title: We used an answer that does not fit our own contract
+id: 227bd9a1-8874-541c-b884-2031a5fbe1e2
+status: experimental
+description: The contract has only what we need. New fields are allowed. An answer that nobody compared counts as a mistake. The rows are made by catch/windows.py.
+references:
+- https://api-security.owasp.org/editions/2023/en/0xaa-unsafe-consumption-of-apis/
+author: No, Wait.
+date: '2026-12-30'
+logsource:
+  product: nowait
+  service: windows
+detection:
+  any:
+    asked|exists: true
+  fits:
+    fits_our_contract: true
+  refused:
+    we_used_it: false
+  condition: any and not fits and not refused
+falsepositives:
+- The partner is broken. Somebody should call him in this case, too.
+level: high
+tags:
+- attack.initial-access

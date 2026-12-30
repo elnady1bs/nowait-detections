@@ -1,0 +1,1 @@
+Not available. The contract is code, and it belongs before the use of the answer. Let your service write one field, fits_our_contract, and search with KQL for: NOT fits_our_contract:true AND NOT we_used_it:false.

@@ -1,0 +1,5 @@
+// Written by hand in ES|QL, because the rule reads rows that catch/windows.py makes. The names of the fields depend on your logs. Not run in Elastic.
+FROM logs-shop.steps-*
+| EVAL product = CASE(step == "product", 1, 0), basket = CASE(step == "basket", 1, 0), paid = CASE(step == "pay" AND status < 400, 1, 0), plan = CASE(started_by == "our own plan", 1, 0)
+| STATS product = SUM(product), basket = SUM(basket), paid = SUM(paid), plan = SUM(plan) BY visit
+| WHERE paid > 0 AND product == 0 AND basket == 0 AND plan == 0

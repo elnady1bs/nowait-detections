@@ -1,0 +1,42 @@
+title: Somebody gives us a link to an inside address
+id: 85091e61-608b-585e-af44-f438a2fe646b
+status: experimental
+description: The service refuses this one already.
+references:
+- https://cheatsheetseries.owasp.org/cheatsheets/Server_Side_Request_Forgery_Prevention_Cheat_Sheet.html
+author: No, Wait.
+date: '2026-12-30'
+logsource:
+  product: nowait
+  service: service
+detection:
+  link:
+    host|startswith:
+    - 0.0.0.0
+    - '10.'
+    - '127.'
+    - 169.254.
+    - 192.168.
+    - 172.16.
+    - 172.17.
+    - 172.18.
+    - 172.19.
+    - 172.20.
+    - 172.21.
+    - 172.22.
+    - 172.23.
+    - 172.24.
+    - 172.25.
+    - 172.26.
+    - 172.27.
+    - 172.28.
+    - 172.29.
+    - 172.30.
+    - 172.31.
+  condition: link
+falsepositives:
+- A page of your own that has an outside name and an inside address. Write its name into the rule.
+level: high
+tags:
+- attack.initial-access
+- attack.t1190

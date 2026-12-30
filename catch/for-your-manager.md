@@ -68,6 +68,16 @@
 | [62](062-old-version-has-visitors) | An old version is still open, and somebody uses it | Which old doors we have, and when they close |
 | [63](063-field-nobody-sends) | A visitor sends one field more and becomes an administrator | Whether our programs refuse what they do not know |
 | [64](064-failures-then-one-token) | Many try one account, and then somebody gets in | Who has no second factor |
+| [65](065-preview-asked-inside) | Our own server opens a page inside for a stranger | What this server may reach |
+| [66](066-one-two-three-four) | A customer reads one order after the other | Whether our log knows who owns a thing |
+| [67](067-query-cost-a-thousand) | One request keeps our system busy for everybody | How much work one visitor may ask for |
+| [68](068-never-reads-the-page) | A robot buys what our customers wanted | What is fair, one for each household or a draw |
+| [69](069-partner-started-lying) | A partner sends us something wrong, and we use it | Which partners we believe without a look |
+| [70](070-mobile-key-every-account) | Somebody gets from our public app into an account | How many wrong codes we allow |
+| [71](071-document-gave-an-order) | A document tells our assistant what to do | What the assistant may do alone |
+| [72](072-answer-with-a-card) | The assistant writes a card number into an answer | Why it can read card numbers |
+| [73](073-prompt-came-back-out) | The hidden text of our assistant is outside | That nothing secret is in this text |
+| [74](074-answer-was-a-script) | An answer of the assistant runs as a program in the browser | That answers are shown as text |
 | [75](075-key-bought-the-night) | A stranger pays for his own work with our key | Who may call a model, and from where |
 | [76](076-search-crossed-two-customers) | Our assistant finds a page of one customer for another one | Whether two customers can meet in our search |
 | [77](077-page-edited-before-learning) | Somebody changes a page, and our assistant repeats it the next day | How long a wrong answer would live |
