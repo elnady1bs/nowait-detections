@@ -1,0 +1,156 @@
+{
+ "no": 64,
+ "slug": "failures-then-one-token",
+ "title": "Many Failures, Then One Token",
+ "technique": [
+  "T1110.001"
+ ],
+ "review": "2027-06-30",
+ "log": "windows",
+ "rules": [
+  [
+   "v1",
+   "history/v1.yml",
+   "ten from one address"
+  ],
+  [
+   "v2",
+   "history/v2.yml",
+   "ten for one account"
+  ],
+  [
+   "v3",
+   "rule.yml",
+   "five addresses, and then a success"
+  ]
+ ],
+ "hunt": {
+  "question": "Which accounts were tried from many addresses, and did one of them open?",
+  "how": [
+   "Make the rows with catch/windows.py, or run the query. One row for each account and hour.",
+   "Sort by the number of different addresses that failed.",
+   "For each account with a success after that, call the person."
+  ],
+  "normal": "Three failures and a success from the same place. A phone with an old password.",
+  "strange": "Twenty addresses, one try each, and then somebody is in."
+ },
+ "triage": [
+  "Was the success from one of the new addresses? Close this session.",
+  "Did the second factor hold?",
+  "What did the session do? Look at rules for mail and at new keys.",
+  "Change the password, with the person on the phone.",
+  "Which other accounts did these addresses try?"
+ ],
+ "source": {
+  "need": "Each login with account, address and result, also the failed ones.",
+  "on": "A second factor. Then the right password is not enough.",
+  "trap": "A limit for each address is easy to go around. Each address came one time.",
+  "cost": "Failed logins are many when somebody tries. Count them, and keep the counts.",
+  "check": "Fail with a test account from two networks, and look at the row."
+ },
+ "safe": [
+  "Take a test account and five addresses, for example phones without the office network.",
+  "Mistype the password once from each.",
+  "Log in, and wait for the alert.",
+  "Mistype it ten times from one place. Nothing should happen."
+ ],
+ "noise": [
+  {
+   "what": "An old phone",
+   "do": "One address, all night. The rule is quiet, and the person needs help."
+  },
+  {
+   "what": "Somebody who travels",
+   "do": "Three addresses are below our five."
+  }
+ ],
+ "evades": [
+  {
+   "what": "He tries one password for many accounts",
+   "why": "Each account has one failure at most, and the one that opens has none.",
+   "next": "Turn the table: count the accounts for each hour, and how many failed once.",
+   "seen": "rows.jsonl",
+   "ids": "one password for twenty accounts, and here it fits"
+  },
+  {
+   "what": "He waits an hour between two tries",
+   "why": "No row has five.",
+   "next": "The same count for a day."
+  },
+  {
+   "what": "He has the right password already",
+   "why": "No failure at all.",
+   "next": "A login from a new address, case 12."
+  }
+ ],
+ "card": [
+  [
+   "Fail from one place ten times",
+   "Silence. Your phone does it, too"
+  ],
+  [
+   "Fail from five places and log in",
+   "An alert"
+  ],
+  [
+   "Try one password for five test accounts",
+   "Silence, and that is the hole"
+  ],
+  [
+   "Count the accounts for each hour",
+   "You see it now"
+  ],
+  [
+   "Ask who has no second factor",
+   "A list"
+  ]
+ ],
+ "evidence": {
+  "label": "Recorded in our lab",
+  "source": "Real checks of real password hashes",
+  "url": "https://github.com/elnady1bs/nowait-detections/blob/main/catch/record_builds_and_apis.py",
+  "licence": "MIT",
+  "commit": "",
+  "changes": "The passwords are random, except the one that fits, which we invented. The addresses are written by our script: all tries came from one computer. The clock of the story is ours: one step of the script is an hour or a day. The rows are made by catch/windows.py. The names of services, people, repositories and addresses are invented.",
+  "files": [
+   {
+    "name": "logins.jsonl",
+    "sha256": "f7c1cd371b7479aa7178dc2adfa59ca8c235e4f22563fdc246b546cbcfcae915",
+    "lines": 120
+   },
+   {
+    "name": "rows.jsonl",
+    "sha256": "50ef7a1b1ab97338bdf1103d1948227109d06873455cf829147f7b3739aa9833",
+    "lines": 28
+   }
+  ]
+ },
+ "folder": "catch/064-failures-then-one-token",
+ "hand": [
+  "elastic",
+  "sentinel",
+  "splunk"
+ ],
+ "results": {
+  "v1": {
+   "logins.jsonl": [],
+   "rows.jsonl": [
+    "r5"
+   ]
+  },
+  "v2": {
+   "logins.jsonl": [],
+   "rows.jsonl": [
+    "r5",
+    "r6",
+    "r7"
+   ]
+  },
+  "v3": {
+   "logins.jsonl": [],
+   "rows.jsonl": [
+    "r6"
+   ]
+  }
+ }
+}

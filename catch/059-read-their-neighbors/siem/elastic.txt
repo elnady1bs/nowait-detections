@@ -1,0 +1,1 @@
+(status:200 AND role:customer AND owner_is_the_user:false) AND (NOT shared_with_the_user:true)

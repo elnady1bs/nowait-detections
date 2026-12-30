@@ -3,7 +3,7 @@ id: 96fd5c7e-ac83-5208-9276-51318caac512
 status: experimental
 description: Most errors tell nothing, and some errors say 200.
 references:
-- https://owasp.org/API-Security/editions/2023/en/0xa8-security-misconfiguration/
+- https://api-security.owasp.org/editions/2023/en/0xa8-security-misconfiguration/
 author: No, Wait.
 date: '2026-12-30'
 logsource:

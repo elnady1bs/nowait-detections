@@ -3,7 +3,7 @@ id: 66d109b5-2b99-5790-bed1-025eee1f8071
 status: experimental
 description: The shape of an error, and not a word. When debug is off everywhere, this rule can go into the test before the release.
 references:
-- https://owasp.org/API-Security/editions/2023/en/0xa8-security-misconfiguration/
+- https://api-security.owasp.org/editions/2023/en/0xa8-security-misconfiguration/
 author: No, Wait.
 date: '2026-12-30'
 logsource:

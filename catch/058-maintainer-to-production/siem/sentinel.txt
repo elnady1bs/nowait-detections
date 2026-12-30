@@ -1,0 +1,6 @@
+// Written by hand, because the rule reads rows that catch/windows.py makes. The names of the tables and fields depend on you. Not run in Sentinel.
+PackageReleases_CL
+| join kind=leftanti (SourceTags_CL | project Package, Version = Tag) on Package, Version
+| join kind=inner (BuildInputs_CL | project Digest, Build, Image) on Digest
+| join kind=leftouter (Deployments_CL | project Image, Workload) on Image
+| project TimeGenerated, Package, Version, Build, Workload

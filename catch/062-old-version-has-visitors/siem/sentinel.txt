@@ -1,0 +1,7 @@
+// Written by hand. The names of the table and the fields depend on you. Not run in Sentinel.
+let List = datatable(Route: string, OnlyFor: string) ["/v2/orders", "", "/v2/users", "", "/health", "", "/v1/orders", "partner-north"];
+GatewayLog_CL
+| where Status == 200
+| join kind=leftouter List on Route
+| where isempty(Route1) or (isnotempty(OnlyFor) and OnlyFor != Caller)
+| summarize Calls = count(), Callers = make_set(Caller) by Route

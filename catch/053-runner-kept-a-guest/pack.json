@@ -1,0 +1,150 @@
+{
+ "no": 53,
+ "slug": "runner-kept-a-guest",
+ "title": "The Runner That Kept a Guest",
+ "technique": [],
+ "no_exact_technique": "MITRE ATT&CK has no exact technique for this case. The guest is an ordinary program that nobody stopped. The techniques for staying on a computer are about services, tasks and changed system files.",
+ "review": "2027-06-30",
+ "log": "runtime",
+ "rules": [
+  [
+   "v1",
+   "history/v1.yml",
+   "an unknown name"
+  ],
+  [
+   "v2",
+   "history/v2.yml",
+   "older than the job"
+  ],
+  [
+   "v3",
+   "rule.yml",
+   "older, and not started by us"
+  ]
+ ],
+ "hunt": {
+  "question": "What is running on our build machines before a job begins?",
+  "how": [
+   "Take one build machine and stop giving it jobs for a minute.",
+   "List everything that still runs, with the whole path and the time when it began.",
+   "Cross out what you started yourself. The rest came with a job."
+  ],
+  "normal": "The runner itself. A cache, if you have one.",
+  "strange": "A program in a folder for temporary files. The name of the cache with another path."
+ },
+ "triage": [
+  "Take the machine out of service. Do not give it the next job.",
+  "Which job started this program? Look at the time.",
+  "Which jobs ran after it? All their secrets are known now.",
+  "Keep a copy of the disk, then build a new machine.",
+  "Who wrote the change that this first job ran?"
+ ],
+ "source": {
+  "need": "A sensor or a small script that lists programs when a job begins: path, start time, and which job it belongs to.",
+  "on": "A new machine for each job. GitHub calls this an ephemeral runner, and its own hosted machines work like this.",
+  "trap": "Many runners stop the programs of a job when it ends. A program that takes itself out of the group stays.",
+  "cost": "A list with ten lines for each job.",
+  "check": "Leave a harmless program behind in a test job, and look for it in the next one."
+ },
+ "safe": [
+  "Take a test runner.",
+  "Start a program that only sleeps, and let the job end.",
+  "Start a second job and wait for the alert.",
+  "Stop the program and build the machine again."
+ ],
+ "noise": [
+  {
+   "what": "A cache or a helper of your own",
+   "do": "Write down its whole path. The name alone is not enough."
+  }
+ ],
+ "evades": [
+  {
+   "what": "He writes a line into the settings of the shell",
+   "why": "Each new job starts his program again. It is as young as the job.",
+   "next": "Nothing on the disk may survive a job.",
+   "seen": "processes.jsonl",
+   "ids": "a line in the settings of the shell starts the guest again"
+  },
+  {
+   "what": "He changes a tool that every job uses",
+   "why": "No extra program is running.",
+   "next": "Compare the tools with their fingerprints, or take a new machine."
+  },
+  {
+   "what": "He is quick, and leaves",
+   "why": "Only the job in which he came has him.",
+   "next": "Case 52, whom the job calls."
+  }
+ ],
+ "card": [
+  [
+   "List the programs on an idle runner",
+   "You can explain each line"
+  ],
+  [
+   "Leave a sleeping program behind",
+   "An alert when the next job begins"
+  ],
+  [
+   "Give it the name of your cache",
+   "The same alert"
+  ],
+  [
+   "Run a normal job",
+   "Silence"
+  ],
+  [
+   "Ask how old your build machines are",
+   "Months. That is the finding"
+  ]
+ ],
+ "evidence": {
+  "label": "Recorded in our lab",
+  "source": "Real processes on one Linux computer, with a small runner of our own",
+  "url": "https://github.com/elnady1bs/nowait-detections/blob/main/catch/record_builds_and_apis.py",
+  "licence": "MIT",
+  "commit": "",
+  "changes": "All programs are copies of sleep with other names. They do nothing. The path begins with /runner in the log, and it was a temporary folder. This clock is real. The names of services, people, repositories and addresses are invented.",
+  "files": [
+   {
+    "name": "processes.jsonl",
+    "sha256": "07b849ae6d5e380bd9a65b2fa0f64005788dd68cb45dc8daba732dd870744784",
+    "lines": 18
+   }
+  ]
+ },
+ "folder": "catch/053-runner-kept-a-guest",
+ "hand": [
+  "sentinel"
+ ],
+ "results": {
+  "v1": {
+   "processes.jsonl": [
+    "p7",
+    "p11"
+   ]
+  },
+  "v2": {
+   "processes.jsonl": [
+    "p1",
+    "p2",
+    "p4",
+    "p5",
+    "p9",
+    "p10",
+    "p11",
+    "p12",
+    "p15",
+    "p17"
+   ]
+  },
+  "v3": {
+   "processes.jsonl": [
+    "p11",
+    "p12"
+   ]
+  }
+ }
+}

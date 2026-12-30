@@ -1,0 +1,166 @@
+{
+ "no": 55,
+ "slug": "clone-of-everything",
+ "title": "The Clone of Everything",
+ "technique": [
+  "T1213.003"
+ ],
+ "review": "2027-06-30",
+ "log": "windows",
+ "rules": [
+  [
+   "v1",
+   "history/v1.yml",
+   "thirty copies"
+  ],
+  [
+   "v2",
+   "history/v2.yml",
+   "ten times his own usual"
+  ],
+  [
+   "v3",
+   "rule.yml",
+   "five times the usual of everybody"
+  ]
+ ],
+ "hunt": {
+  "question": "Who copied more different repositories this week than a normal person needs?",
+  "how": [
+   "Make the rows with catch/windows.py, or run the query. One row for each person and day.",
+   "Count different repositories, and not copies.",
+   "Leave out the robots that you know. Look at the top three."
+  ],
+  "normal": "Two or three a day. Eight on the first day of a new colleague.",
+  "strange": "Twenty different ones in an hour. Repositories of a team that he never worked with."
+ },
+ "triage": [
+  "Call the person. Is he at his computer?",
+  "Which repositories were it? Are there secrets in them?",
+  "From which address, and with which key?",
+  "Close the session and the keys of this account.",
+  "Change the secrets that you find in the copied code."
+ ],
+ "source": {
+  "need": "The log of each clone with person and repository. Large platforms have it, and often only in the more expensive plan.",
+  "on": "Rights for each team, so that nobody can read everything.",
+  "trap": "At GitHub these events are kept for a short time only. Send them to your own store.",
+  "cost": "One line for each clone. Robots make most of them.",
+  "check": "Clone a test repository, and find the line."
+ },
+ "safe": [
+  "Make ten small test repositories.",
+  "Copy all of them with a test account.",
+  "Wait for the alert, with a limit that fits your test.",
+  "Copy one of them forty times. Nothing should happen."
+ ],
+ "noise": [
+  {
+   "what": "A backup",
+   "do": "A list of robots with an owner. A new robot rings once."
+  },
+  {
+   "what": "A new colleague",
+   "do": "Eight repositories are fine. The team is the measure, and not his own past."
+  }
+ ],
+ "evades": [
+  {
+   "what": "He takes three each day",
+   "why": "Three is what everybody takes.",
+   "next": "Count for a month, and compare with the work of his team.",
+   "seen": "rows.jsonl",
+   "ids": "the stranger takes three each day"
+  },
+  {
+   "what": "He uses the key of the backup",
+   "why": "The robot is on the list.",
+   "next": "The robot comes from one address. Everything else is a stranger, case 8."
+  },
+  {
+   "what": "He reads the code in the browser",
+   "why": "Nothing is copied.",
+   "next": "The log of the pages, if you have it."
+  }
+ ],
+ "card": [
+  [
+   "Ask who may read all repositories",
+   "Nearly everybody"
+  ],
+  [
+   "Copy ten test repositories",
+   "An alert"
+  ],
+  [
+   "Copy one of them forty times",
+   "Silence"
+  ],
+  [
+   "Look at the first day of the last new colleague",
+   "You know now what is normal"
+  ],
+  [
+   "Search the code for secrets",
+   "A list for this week"
+  ]
+ ],
+ "evidence": {
+  "label": "Recorded in our lab",
+  "source": "Real clones of thirty small git repositories",
+  "url": "https://github.com/elnady1bs/nowait-detections/blob/main/catch/record_builds_and_apis.py",
+  "licence": "MIT",
+  "commit": "",
+  "changes": "The repositories have one file each. There is no GitHub here: a small platform of our own keeps the rules and writes the log, so the names of the fields are ours. The clock of the story is ours: one step of the script is an hour or a day. The rows are made by catch/windows.py. The names of services, people, repositories and addresses are invented.",
+  "files": [
+   {
+    "name": "clones.jsonl",
+    "sha256": "4e3499624f85fc2b546753763689d27a96f8fe12469e28934368a07385a36a63",
+    "lines": 534
+   },
+   {
+    "name": "rows.jsonl",
+    "sha256": "06c947e5e8379b711e75310f5ed390f059c6ac0bef19b70fe8293a550872c113",
+    "lines": 63
+   }
+  ]
+ },
+ "folder": "catch/055-clone-of-everything",
+ "hand": [
+  "elastic",
+  "sentinel",
+  "splunk"
+ ],
+ "results": {
+  "v1": {
+   "clones.jsonl": [],
+   "rows.jsonl": [
+    "r45",
+    "r46",
+    "r47",
+    "r48",
+    "r49",
+    "r50",
+    "r51",
+    "r52",
+    "r53",
+    "r54",
+    "r55",
+    "r57"
+   ]
+  },
+  "v2": {
+   "clones.jsonl": [],
+   "rows.jsonl": [
+    "r33"
+   ]
+  },
+  "v3": {
+   "clones.jsonl": [],
+   "rows.jsonl": [
+    "r33",
+    "r58"
+   ]
+  }
+ }
+}

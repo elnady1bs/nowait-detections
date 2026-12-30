@@ -58,6 +58,16 @@
 | [50](050-token-after-the-job) | A pass for one job is used after the job | How long our passes live |
 | [51](051-role-taken-by-another-repository) | The cloud lets a stranger in, because his name begins like ours | Which names our cloud trusts |
 | [52](052-package-at-install) | A package from the internet calls somebody while it is installed | Whom our build machines may call |
+| [53](053-runner-kept-a-guest) | A program of an old job still runs on our build machine | How old our build machines are |
+| [55](055-clone-of-everything) | One person copies all our programs in one day | Who may read everything |
+| [56](056-commit-with-no-ticket) | Our systems take a change that no second person saw | What may change them without a review |
+| [57](057-two-minutes-longer) | A hidden step makes a build a little longer | Nothing. The time does not show it, and we wrote down why |
+| [58](058-maintainer-to-production) | A bad version of a package travels into our product | How fast we can say which product has it |
+| [59](059-read-their-neighbors) | A customer reads the order of another customer | Whether our log knows who owns a thing |
+| [61](061-error-told-too-much) | An error page explains our program to a stranger | Whether test settings are off in production |
+| [62](062-old-version-has-visitors) | An old version is still open, and somebody uses it | Which old doors we have, and when they close |
+| [63](063-field-nobody-sends) | A visitor sends one field more and becomes an administrator | Whether our programs refuse what they do not know |
+| [64](064-failures-then-one-token) | Many try one account, and then somebody gets in | Who has no second factor |
 | [93](093-encoded-powershell) | Somebody hides a command from the person who reads the log | How many attempts our present search does not see |
 
 **What you get back.** For each case one of four words: prevented, alerted, logged only, or no telemetry. “Logged only” means that the proof was there and nobody was told. “No telemetry” means that we could not even prove it.

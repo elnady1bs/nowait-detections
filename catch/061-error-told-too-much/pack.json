@@ -1,0 +1,152 @@
+{
+ "no": 61,
+ "slug": "error-told-too-much",
+ "title": "The Error That Told Too Much",
+ "technique": [
+  "T1592.002"
+ ],
+ "review": "2027-06-30",
+ "log": "service",
+ "rules": [
+  [
+   "v1",
+   "history/v1.yml",
+   "an error"
+  ],
+  [
+   "v2",
+   "history/v2.yml",
+   "the word of an error"
+  ],
+  [
+   "v3",
+   "rule.yml",
+   "a file and a line, to somebody outside"
+  ]
+ ],
+ "hunt": {
+  "question": "Did a stranger ever get a page with the names of our files and the numbers of our lines?",
+  "how": [
+   "Take one day of answers from the service or from the proxy before it.",
+   "Search for the shape: the word File, a path, the word line and a number.",
+   "For each hit, look if the caller was outside."
+  ],
+  "normal": "Short errors with a number. A help page that explains errors.",
+  "strange": "A path on our server. The name of a library with its version."
+ },
+ "triage": [
+  "Turn off debug, now. It is one setting.",
+  "What did the page show? Paths, versions, a piece of code, a key?",
+  "If there was a key, change it.",
+  "What did the same caller try after that?",
+  "Which other services have the same setting?"
+ ],
+ "source": {
+  "need": "A look at the answers, and not only at their codes. A proxy can search for the shape and write one word into the log.",
+  "on": "Debug off in production, and one page for all errors with a number that leads to the real text in your own log.",
+  "trap": "A page can say 200 and be full of errors.",
+  "cost": "Do not keep the answers. Keep only: had the shape, yes or no.",
+  "check": "Ask your own service for something that breaks, from outside."
+ },
+ "safe": [
+  "Take a test service with debug on.",
+  "Ask for a page that breaks.",
+  "Wait for the alert, and turn debug off.",
+  "Ask again. You get a number, and no alert."
+ ],
+ "noise": [
+  {
+   "what": "A colleague who looks at an error in the test",
+   "do": "He is inside, so the rule is quiet."
+  },
+  {
+   "what": "A page that explains the word",
+   "do": "The word alone is not the shape."
+  }
+ ],
+ "evades": [
+  {
+   "what": "The answer tells something in good English",
+   "why": "“There is no user with this name” has no file and no line.",
+   "next": "One sentence for all failed logins.",
+   "seen": "answers.jsonl",
+   "ids": "the answer tells who is a customer"
+  },
+  {
+   "what": "Another language writes its errors in another shape",
+   "why": "We search for the one of Python.",
+   "next": "One shape for each language that you use."
+  },
+  {
+   "what": "The error goes into a file that everybody can load",
+   "why": "No answer has it.",
+   "next": "A search for such files from outside."
+  }
+ ],
+ "card": [
+  [
+   "Break something on your own page, from outside",
+   "A number, I hope"
+  ],
+  [
+   "Do the same in the test service with debug on",
+   "An alert"
+  ],
+  [
+   "Open the help page",
+   "Silence"
+  ],
+  [
+   "Turn debug off",
+   "No alert any more"
+  ],
+  [
+   "Move the search into the test before a release",
+   "The rule retires"
+  ]
+ ],
+ "evidence": {
+  "label": "Recorded in our lab",
+  "source": "A small service of our own, with real requests and answers",
+  "url": "https://github.com/elnady1bs/nowait-detections/blob/main/catch/record_builds_and_apis.py",
+  "licence": "MIT",
+  "commit": "",
+  "changes": "The errors are real errors of Python. We changed one path in them, and the log has only the first words of each answer. The clock of the story is ours: one step of the script is an hour or a day. The names of services, people, repositories and addresses are invented.",
+  "files": [
+   {
+    "name": "answers.jsonl",
+    "sha256": "db1c47d41785655a4892d4a1443665a832c1273f8b0651c7c88a57929abf038e",
+    "lines": 8
+   }
+  ]
+ },
+ "folder": "catch/061-error-told-too-much",
+ "hand": [
+  "sentinel"
+ ],
+ "results": {
+  "v1": {
+   "answers.jsonl": [
+    "w1",
+    "w2",
+    "w4",
+    "w5",
+    "w7"
+   ]
+  },
+  "v2": {
+   "answers.jsonl": [
+    "w3",
+    "w4",
+    "w5",
+    "w6"
+   ]
+  },
+  "v3": {
+   "answers.jsonl": [
+    "w5",
+    "w6"
+   ]
+  }
+ }
+}

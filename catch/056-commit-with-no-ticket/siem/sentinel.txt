@@ -1,0 +1,6 @@
+// Written by hand, because the rule reads rows that catch/windows.py makes. The names of the tables and fields depend on you. Not run in Sentinel.
+GitOpsSync_CL
+| where Applied == true
+| join kind=leftanti (PullRequests_CL | where State == "approved" | project Commit) on Commit
+| where not(Author == "version-robot" and ChangedLines matches regex @"^(image: [^;]+;? ?)+$")
+| project TimeGenerated, Author, Commit, Files

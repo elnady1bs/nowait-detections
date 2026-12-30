@@ -1,0 +1,1 @@
+older_than_this_job:true AND (NOT (path:(\/runner\/runner OR \/runner\/build\-cache)))

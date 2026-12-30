@@ -1,0 +1,5 @@
+// Written by hand in ES|QL, because the rule reads rows that catch/windows.py makes. The names of the fields depend on your logs. Not run in Elastic.
+FROM logs-service.logins-*
+| EVAL hour = DATE_TRUNC(1 hour, @timestamp), bad = CASE(result == "failure", address, null), bad_at = CASE(result == "failure", @timestamp, null), good_at = CASE(result == "success", @timestamp, null)
+| STATS addresses = COUNT_DISTINCT(bad), last_failure = MAX(bad_at), last_success = MAX(good_at) BY hour, account
+| WHERE addresses >= 5 AND last_success > last_failure

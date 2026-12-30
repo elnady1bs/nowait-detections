@@ -1,0 +1,5 @@
+`comment("Written by hand. The rule reads rows that catch/windows.py makes. Not run in Splunk.")`
+sourcetype="service:logins"
+| bin _time span=1h AS hour
+| stats dc(eval(if(result="failure", address, null()))) AS addresses max(eval(if(result="failure", _time, null()))) AS last_failure max(eval(if(result="success", _time, null()))) AS last_success BY hour account
+| where addresses>=5 AND last_success>last_failure

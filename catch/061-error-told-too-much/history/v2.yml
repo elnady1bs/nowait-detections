@@ -3,7 +3,7 @@ id: 3183928f-8bb6-5a84-8830-f0528971abd8
 status: experimental
 description: A help page explains the word. A colleague sees it in the test.
 references:
-- https://owasp.org/API-Security/editions/2023/en/0xa8-security-misconfiguration/
+- https://api-security.owasp.org/editions/2023/en/0xa8-security-misconfiguration/
 author: No, Wait.
 date: '2026-12-30'
 logsource:

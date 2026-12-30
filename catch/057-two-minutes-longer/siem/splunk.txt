@@ -1,0 +1,6 @@
+`comment("Written by hand. The rule reads rows that catch/windows.py makes. Not run in Splunk.")`
+sourcetype="pipeline:builds"
+| sort 0 _time
+| streamstats window=10 current=f median(seconds) AS usual BY project
+| where seconds>=1.07*usual
+`comment("We do not recommend this rule. Use the one of case 52.")`

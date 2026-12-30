@@ -1,0 +1,163 @@
+{
+ "no": 56,
+ "slug": "commit-with-no-ticket",
+ "title": "The GitOps Commit With No Ticket",
+ "technique": [
+  "T1072"
+ ],
+ "review": "2027-06-30",
+ "log": "windows",
+ "rules": [
+  [
+   "v1",
+   "history/v1.yml",
+   "a change that failed"
+  ],
+  [
+   "v2",
+   "history/v2.yml",
+   "without a review"
+  ],
+  [
+   "v3",
+   "rule.yml",
+   "without a review, and more than a version"
+  ]
+ ],
+ "hunt": {
+  "question": "Which changes did our cluster take last week that no second person had seen?",
+  "how": [
+   "Make the rows with catch/windows.py, or run the query. One row for each commit that the cluster took.",
+   "Leave out the robots that only raise a version.",
+   "Read what is left. It is short."
+  ],
+  "normal": "The robot that raises versions, many times a day. One repair at night.",
+  "strange": "A change of rights without a review. The robot in a folder where it never works."
+ },
+ "triage": [
+  "Is the change still in the cluster? Take it back in the repository, and not by hand.",
+  "Who made the commit, and from where?",
+  "What could the new right do, and did somebody use it?",
+  "Look at all commits of the same account since then.",
+  "If it was the robot: change its key."
+ ],
+ "source": {
+  "need": "The log of the controller with each commit, and the log of reviews with the same id.",
+  "on": "A rule that the main branch takes nothing without a second person, and a robot that may only change one kind of line.",
+  "trap": "The controller asks if the change is in the repository. It never asks who said yes.",
+  "cost": "One line for each commit. That is little.",
+  "check": "Push a harmless change without a review in a test repository, and wait."
+ },
+ "safe": [
+  "Take a test cluster that follows a test repository.",
+  "Change a label without a review.",
+  "Wait for the alert with the commit.",
+  "Let the robot raise a version. Nothing should happen."
+ ],
+ "noise": [
+  {
+   "what": "A repair at night",
+   "do": "It rings, and somebody reads it in the morning."
+  },
+  {
+   "what": "The robot for versions",
+   "do": "Quiet, as long as it changes only a version."
+  }
+ ],
+ "evades": [
+  {
+   "what": "He uses the key of the robot and changes only a version",
+   "why": "It looks like each of its commits.",
+   "next": "Only images from your own registry with your own signature, case 17.",
+   "seen": "rows.jsonl",
+   "ids": "the stranger uses the key of the robot, and changes a version only"
+  },
+  {
+   "what": "He changes the cluster by hand",
+   "why": "The repository knows nothing.",
+   "next": "The audit log, cases 21 to 24. The controller takes such changes back."
+  },
+  {
+   "what": "A second person says yes without reading",
+   "why": "There is a review.",
+   "next": "Case 88."
+  }
+ ],
+ "card": [
+  [
+   "Ask what may reach the cluster without a review",
+   "More than you thought"
+  ],
+  [
+   "Push a label without a review",
+   "An alert"
+  ],
+  [
+   "Let the robot raise a version",
+   "Silence"
+  ],
+  [
+   "Let the robot change a right",
+   "An alert"
+  ],
+  [
+   "Take the change back in the repository",
+   "The cluster follows"
+  ]
+ ],
+ "evidence": {
+  "label": "Recorded in our lab",
+  "source": "A real git repository, and a small controller of our own that follows it",
+  "url": "https://github.com/elnady1bs/nowait-detections/blob/main/catch/record_builds_and_apis.py",
+  "licence": "MIT",
+  "commit": "",
+  "changes": "No cluster was running: the controller only writes down what it took. There is no GitHub here: a small platform of our own keeps the rules and writes the log, so the names of the fields are ours. The clock of the story is ours: one step of the script is an hour or a day. The rows are made by catch/windows.py. The names of services, people, repositories and addresses are invented.",
+  "files": [
+   {
+    "name": "lines.jsonl",
+    "sha256": "c0e60d361b668542c31a3a7c9812678c3e92810bd2a66f952473fdf11f7ea40b",
+    "lines": 12
+   },
+   {
+    "name": "rows.jsonl",
+    "sha256": "bcdb6f2b98f78f46471d86541335a4b6b34e145c813da78a38c23024be7796ea",
+    "lines": 9
+   }
+  ]
+ },
+ "folder": "catch/056-commit-with-no-ticket",
+ "hand": [
+  "elastic",
+  "sentinel",
+  "splunk"
+ ],
+ "results": {
+  "v1": {
+   "lines.jsonl": [
+    "g8"
+   ],
+   "rows.jsonl": [
+    "r5"
+   ]
+  },
+  "v2": {
+   "lines.jsonl": [],
+   "rows.jsonl": [
+    "r3",
+    "r4",
+    "r6",
+    "r7",
+    "r8",
+    "r9"
+   ]
+  },
+  "v3": {
+   "lines.jsonl": [],
+   "rows.jsonl": [
+    "r6",
+    "r7",
+    "r8"
+   ]
+  }
+ }
+}

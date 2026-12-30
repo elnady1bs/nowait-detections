@@ -1,0 +1,5 @@
+// Written by hand. The names of the table and the fields depend on you. Not run in Sentinel.
+RunnerProcesses_CL
+| where ProcessBegan < JobBegan
+| where Path !in ("/runner/runner", "/runner/build-cache")
+| project Job, Path, ProcessBegan
