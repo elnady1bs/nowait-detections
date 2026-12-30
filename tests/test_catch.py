@@ -245,3 +245,13 @@ def test_nobody_types_who_made_a_key_before():
     for e in ev(P["047"], "audit.jsonl"):
         x = e["event"]
         if x["action"].endswith(".create"): assert x["actor_added_a_key_before"] == (x["actor"] in seen), e["id"]; seen.add(x["actor"])
+
+
+def test_a_missing_field_does_not_empty_the_list_of_case_45():
+    r = rule(P["045"]); seen = 0
+    for e in (e["event"] for e in ev(P["045"], "rows.jsonl")):
+        less = {k: v for k, v in e.items() if k != "commit_is_in_a_lockfile"}
+        assert reader.fires(r, less) == (not e["full_id_of_a_commit"]); seen += reader.fires(r, less)
+        assert not reader.fires(r, {**e, "commit_is_in_a_lockfile": True})
+    assert seen >= 10
+    for f, words in (("splunk", 'NOT commit_is_locked="true"'), ("sentinel", "coalesce(CommitIsLocked, false)"), ("elastic", "COALESCE(commit_is_locked, false)")): assert words in (P["045"] / "siem" / f"{f}.txt").read_text()
