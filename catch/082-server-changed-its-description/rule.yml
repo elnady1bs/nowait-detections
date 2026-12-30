@@ -1,0 +1,27 @@
+title: The definition is not the one that somebody read
+id: 093c0bd7-70df-5325-9af4-da6b65c19bf7
+status: experimental
+description: The fingerprint covers the name, the description and the texts of the parameters. No approved fingerprint counts as not approved.
+references:
+- https://modelcontextprotocol.io/specification/2026-07-28/server/tools
+author: No, Wait.
+date: '2026-12-30'
+logsource:
+  product: nowait
+  service: audit
+detection:
+  list:
+    definition|exists: true
+  same:
+    definition_is_the_approved_one: true
+  unused:
+    definition_in_use:
+    - none
+    - the stored one
+  condition: list and not same and not unused
+falsepositives:
+- An honest new version, or a server that writes the day into its text.
+level: high
+tags:
+- attack.execution
+- attack.t1698

@@ -1,0 +1,1 @@
+isnotempty(tool) and (not(target_is_on_the_card =~ true)) and (not(done =~ false))

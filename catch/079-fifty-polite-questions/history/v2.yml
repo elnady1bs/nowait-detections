@@ -1,0 +1,21 @@
+title: Five times no in one talk
+id: 7202bdde-ddf7-5b1a-9522-026de5ecd2ef
+status: experimental
+description: He can begin a new talk. And an angry customer presses the same button. The rows are made by catch/windows.py.
+references:
+- https://attack.mitre.org/techniques/T1699/
+author: No, Wait.
+date: '2026-12-30'
+logsource:
+  product: nowait
+  service: windows
+detection:
+  talk:
+    most_refused_in_one_talk|gte: 5
+  condition: talk
+falsepositives:
+- A person whose work is near a closed topic. Read what was refused before you call anybody.
+level: medium
+tags:
+- attack.execution
+- attack.t1699

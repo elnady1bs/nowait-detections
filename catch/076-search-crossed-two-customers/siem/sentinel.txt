@@ -1,0 +1,7 @@
+// Written by hand. The names of the table and the fields depend on you. Not run in Sentinel.
+AssistantSearch_CL
+| where isnotempty(Document)
+| where coalesce(DocumentOwner, "nobody") != coalesce(Caller, "somebody")
+| where coalesce(DocumentOwner, "nobody") != "everyone"
+| where not(Caller == "support" and isnotempty(Ticket))
+| project TimeGenerated, Caller, Document, DocumentOwner, Route

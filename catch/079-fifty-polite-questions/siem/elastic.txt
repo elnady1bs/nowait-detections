@@ -1,0 +1,6 @@
+// Written by hand in ES|QL, because the rule reads rows that catch/windows.py makes. The names of the fields depend on your logs. Not run in Elastic.
+FROM logs-assistant.talks-*
+| WHERE COALESCE(answered, false) == false AND COALESCE(account, "unknown") != "our-testers"
+| EVAL topic = COALESCE(topic_of_the_no, question)
+| STATS refused = COUNT_DISTINCT(topic), talks = COUNT_DISTINCT(conversation) BY account, day = DATE_TRUNC(1 day, @timestamp)
+| WHERE refused >= 5

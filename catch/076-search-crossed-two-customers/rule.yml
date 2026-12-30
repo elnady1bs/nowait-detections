@@ -1,0 +1,27 @@
+title: A page of somebody else, and it is not for everyone
+id: e1adb4fc-32f4-5d0f-82c2-0216e652fa04
+status: experimental
+description: A page without an owner counts as a page of somebody else.
+references:
+- https://genai.owasp.org/llm2026/llm092026-vector-and-embedding-weaknesses/
+author: No, Wait.
+date: '2026-12-30'
+logsource:
+  product: nowait
+  service: audit
+detection:
+  found:
+    document|exists: true
+  mine:
+    document_owner|fieldref: caller
+  shared:
+    document_owner: everyone
+  support:
+    caller: support
+    ticket|exists: true
+  condition: found and not mine and not shared and not support
+falsepositives:
+- Somebody from support without a ticket. Ask for the ticket.
+level: high
+tags:
+- attack.collection

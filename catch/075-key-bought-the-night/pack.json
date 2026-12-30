@@ -1,0 +1,176 @@
+{
+ "no": 75,
+ "slug": "key-bought-the-night",
+ "title": "The Key That Bought the Night Shift",
+ "technique": [
+  "T1496.004"
+ ],
+ "review": "2027-06-30",
+ "log": "windows",
+ "rules": [
+  [
+   "v1",
+   "history/v1.yml",
+   "the budget is used up"
+  ],
+  [
+   "v2",
+   "history/v2.yml",
+   "calls at night"
+  ],
+  [
+   "v3",
+   "rule.yml",
+   "a new region or a new address"
+  ]
+ ],
+ "hunt": {
+  "question": "Which keys called a model from a region or an address that they had never used before?",
+  "how": [
+   "Make the rows with catch/windows.py, or run the query. One row for each key, region and day.",
+   "Take the rows where the region or one of the addresses is new for this key.",
+   "Leave out the first day of a key. For each row that is left, ask the owner of the key."
+  ],
+  "normal": "One region and one or two addresses for each key, for months.",
+  "strange": "A region that nobody in the company chose. Many calls in one hour, from a key that makes two a day."
+ },
+ "triage": [
+  "Whose key is it, and which program should use it?",
+  "Turn the key off. A program that breaks can get a new one today.",
+  "Which models did it call, and how often? That is the bill.",
+  "Where did the key lie? Look in the code, in a log and on laptops.",
+  "Did the same address use other keys of yours?"
+ ],
+ "source": {
+  "need": "The calls to the model. The fields userIdentity, awsRegion and sourceIPAddress have to arrive. At AWS they are in CloudTrail.",
+  "on": "For the address bedrock-runtime nothing: these calls are management events. For the newer address, bedrock-mantle, they are data events with the name CreateInference. Those are off, and you pay for them. Turn them on, or close this address.",
+  "trap": "Read awsRegion. The provider can do the work in another region, and that one stands in additionalEventData.",
+  "cost": "A line for each call. For the rule one row for each key and day is enough.",
+  "check": "Call a model once from a test key in a new region, and find the line."
+ },
+ "safe": [
+  "Make a test key that may call one small model.",
+  "Use it for some days from one address.",
+  "Call the model once from another region that is allowed.",
+  "Wait for the alert, and remove the key."
+ ],
+ "noise": [
+  {
+   "what": "Your office or your server gets a new address",
+   "do": "One alert for each key. Tell the rule about planned moves on the day before."
+  },
+  {
+   "what": "The provider moves the work to another region",
+   "do": "The rule is quiet, because it reads the region that was called."
+  }
+ ],
+ "evades": [
+  {
+   "what": "He uses the newer address, and its data events are off",
+   "why": "There is no line at all.",
+   "next": "Turn on data events for bedrock-mantle, or forbid it."
+  },
+  {
+   "what": "He calls from your own server",
+   "why": "Region and address are right.",
+   "next": "The number of calls for each key and day, compared with other days. And case 1 for the server.",
+   "seen": "rows.jsonl",
+   "ids": "the stranger works on our own server"
+  },
+  {
+   "what": "He comes back on the next night",
+   "why": "After one night his address is known.",
+   "next": "Answer the first alert. There is no second one."
+  },
+  {
+   "what": "The key is new, and he has it on its first day",
+   "why": "A new key has no history. In the queries that is also true for a key that slept for a month.",
+   "next": "A key that works only from your own addresses."
+  }
+ ],
+ "card": [
+  [
+   "Name every key that may call a model",
+   "One of them has no owner"
+  ],
+  [
+   "Call a model with a test key from a new region",
+   "An alert, or a refusal. Both are good"
+  ],
+  [
+   "Let the shop work for a day",
+   "Silence"
+  ],
+  [
+   "Ask when somebody last looked at the bill",
+   "A date"
+  ],
+  [
+   "Close the regions that you never use",
+   "A call there is refused"
+  ]
+ ],
+ "evidence": {
+  "label": "Synthetic",
+  "source": "Lines in the shape of CloudTrail events, written by our script",
+  "url": "https://github.com/elnady1bs/nowait-detections/blob/main/catch/record_assistants.py",
+  "licence": "MIT",
+  "commit": "",
+  "changes": "Nobody called a model and nobody paid. The names of the fields are from the documentation of AWS. The clock of the story is ours: one step of the script is an hour or a day. The rows are made by catch/windows.py. The names of people, companies, services and addresses are invented.",
+  "files": [
+   {
+    "name": "calls.jsonl",
+    "sha256": "25fb9fbd1526937f454caa50801d1681b9f8a739549c9787e479ea846118fcf1",
+    "lines": 178
+   },
+   {
+    "name": "rows.jsonl",
+    "sha256": "a3fc1440339f6f8e58d8cf726ec20f6063f3fa9a0a8e827ee3f52eb824573775",
+    "lines": 40
+   }
+  ]
+ },
+ "folder": "catch/075-key-bought-the-night",
+ "hand": [
+  "elastic",
+  "sentinel",
+  "splunk"
+ ],
+ "results": {
+  "v1": {
+   "calls.jsonl": [],
+   "rows.jsonl": [
+    "r39"
+   ]
+  },
+  "v2": {
+   "calls.jsonl": [],
+   "rows.jsonl": [
+    "r1",
+    "r4",
+    "r7",
+    "r10",
+    "r13",
+    "r16",
+    "r17",
+    "r18",
+    "r21",
+    "r24",
+    "r27",
+    "r30",
+    "r33",
+    "r34",
+    "r35",
+    "r40"
+   ]
+  },
+  "v3": {
+   "calls.jsonl": [],
+   "rows.jsonl": [
+    "r35",
+    "r37",
+    "r38"
+   ]
+  }
+ }
+}

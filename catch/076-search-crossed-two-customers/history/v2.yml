@@ -1,0 +1,22 @@
+title: The page does not belong to the one who asks
+id: 8de3903d-5375-57e8-8f5a-6ef6db5efe5c
+status: experimental
+description: Help pages belong to nobody in particular, and support works for all.
+references:
+- https://genai.owasp.org/llm2026/llm092026-vector-and-embedding-weaknesses/
+author: No, Wait.
+date: '2026-12-30'
+logsource:
+  product: nowait
+  service: audit
+detection:
+  found:
+    document|exists: true
+  mine:
+    document_owner|fieldref: caller
+  condition: found and not mine
+falsepositives:
+- Somebody from support without a ticket. Ask for the ticket.
+level: high
+tags:
+- attack.collection

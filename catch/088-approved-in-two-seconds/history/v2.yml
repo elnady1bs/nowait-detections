@@ -1,0 +1,25 @@
+title: A yes to something large, within three seconds
+id: 1dd4c969-9211-533e-8c0b-2a2bcf3bfe4a
+status: experimental
+description: She wrote it herself this morning. We do not ship this rule.
+references:
+- https://genai.owasp.org/agentic-applications-2026/
+author: No, Wait.
+date: '2026-12-30'
+logsource:
+  product: nowait
+  service: audit
+detection:
+  fast:
+    approved: true
+    size: large
+    seconds_to_the_click:
+    - 1
+    - 2
+    - 3
+  condition: fast
+falsepositives:
+- Somebody who knew the thing before the question came. There are many of them.
+level: low
+tags:
+- attack.defense-impairment

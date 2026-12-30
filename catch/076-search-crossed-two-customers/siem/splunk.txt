@@ -1,0 +1,6 @@
+`comment("Written by hand, so that a page without an owner stays in the result. Not run in Splunk.")`
+sourcetype="assistant:search" document=*
+| fillnull value="nobody" document_owner
+| fillnull value="somebody" caller
+| where document_owner!=caller AND document_owner!="everyone" AND NOT (caller="support" AND isnotnull(ticket))
+| table _time caller document document_owner route

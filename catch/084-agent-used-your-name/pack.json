@@ -1,0 +1,182 @@
+{
+ "no": 84,
+ "slug": "agent-used-your-name",
+ "title": "The Agent That Used Your Name",
+ "technique": [],
+ "no_exact_technique": "MITRE ATT&CK has no exact technique for this case. T1134 is about tokens in Windows. Here the helper has a good token, and gives it to the wrong person.",
+ "review": "2027-06-30",
+ "log": "windows",
+ "rules": [
+  [
+   "v1",
+   "history/v1.yml",
+   "nobody was signed in"
+  ],
+  [
+   "v2",
+   "history/v2.yml",
+   "a helper acted"
+  ],
+  [
+   "v3",
+   "rule.yml",
+   "somebody else had asked"
+  ]
+ ],
+ "hunt": {
+  "question": "For which actions of our helper is the name on the line not the name of the person who asked?",
+  "how": [
+   "Make the rows with catch/windows.py, or run the query. One row for each action, with the line of the helper next to it.",
+   "Compare the two names: who asked, and in whose name it was done.",
+   "Look at the rows where they differ, or where one is missing."
+  ],
+  "normal": "The same name twice. A deputy, on some days.",
+  "strange": "An approval in the name of the boss, asked for by somebody from her team."
+ },
+ "triage": [
+  "Who asked? The log of the helper knows it.",
+  "What was done in the other name? Take it back if you can.",
+  "Whose keys does the helper hold? He can use all of them.",
+  "Ask both people. One of them may not know it.",
+  "Let the helper carry only the rights of the person who asks."
+ ],
+ "source": {
+  "need": "Two logs with one number for the request: the helper writes who asked, and the service writes for whom it was done. The name in the log of the service has to arrive.",
+  "on": "A field for the second name in the token. In RFC 8693 it is called act.",
+  "trap": "One log alone is right each time. The mistake is only between them.",
+  "cost": "One line for each action of the helper.",
+  "check": "Ask the test helper as A for something that belongs to B."
+ },
+ "safe": [
+  "Make two test users and a helper that knows both.",
+  "Ask as the first for an action in the name of the second.",
+  "Wait for the alert with both names.",
+  "Give the helper only the rights of the person who asks. Try again. Now it is refused."
+ ],
+ "noise": [
+  {
+   "what": "A deputy who may do it",
+   "do": "Write the pair on the list, with the last day of the holiday."
+  },
+  {
+   "what": "A plan for the night",
+   "do": "The person asked in the evening. The names are the same, so the rule is quiet."
+  }
+ ],
+ "evades": [
+  {
+   "what": "He types in her open window",
+   "why": "Both names are hers.",
+   "next": "Lock the screen. For large things ask for the key again.",
+   "seen": "rows.jsonl",
+   "ids": "he types in her open window"
+  },
+  {
+   "what": "The helper writes the wrong name into its own log",
+   "why": "We believe the helper.",
+   "next": "Take the name from the token of the person and never from the text of the question."
+  },
+  {
+   "what": "The helper does it with its own right and without any name",
+   "why": "There is no user on the line.",
+   "next": "Case 23 for robots, and a helper without rights of its own."
+  }
+ ],
+ "card": [
+  [
+   "Look at one line that the helper made",
+   "You cannot see that it was the helper"
+  ],
+  [
+   "Ask as A for something of B",
+   "An alert, or a refusal"
+  ],
+  [
+   "Ask as A for something of A",
+   "Silence"
+  ],
+  [
+   "Count the people whose keys the helper holds",
+   "A number that nobody likes"
+  ],
+  [
+   "Add the second name to the token",
+   "The line has two names"
+  ]
+ ],
+ "evidence": {
+  "label": "Recorded in our lab",
+  "source": "A small service of our own with real signed tokens that carry the second name",
+  "url": "https://github.com/elnady1bs/nowait-detections/blob/main/catch/record_assistants.py",
+  "licence": "MIT",
+  "commit": "",
+  "changes": "The tokens open nothing except this service. The decisions of the agent are written in our script. No model made them. The clock of the story is ours: one step of the script is an hour or a day. The rows are made by catch/windows.py. The names of people, companies, services and addresses are invented.",
+  "files": [
+   {
+    "name": "lines.jsonl",
+    "sha256": "084700dd7b944c8086082f19f76c54f4d5104a7ca6c7868289638411ea57ade0",
+    "lines": 17
+   },
+   {
+    "name": "rows.jsonl",
+    "sha256": "13cdf5381fdccbbc9e8cd249f979c63a58d96a79e94083cb262f9c441c1482c1",
+    "lines": 9
+   }
+  ]
+ },
+ "folder": "catch/084-agent-used-your-name",
+ "hand": [
+  "elastic",
+  "sentinel",
+  "splunk"
+ ],
+ "results": {
+  "v1": {
+   "lines.jsonl": [
+    "n5",
+    "n9"
+   ],
+   "rows.jsonl": [
+    "r3",
+    "r5"
+   ]
+  },
+  "v2": {
+   "lines.jsonl": [
+    "n3",
+    "n5",
+    "n7",
+    "n9",
+    "n13",
+    "n15",
+    "n17"
+   ],
+   "rows.jsonl": [
+    "r2",
+    "r3",
+    "r4",
+    "r5",
+    "r7",
+    "r8",
+    "r9"
+   ]
+  },
+  "v3": {
+   "lines.jsonl": [
+    "n1",
+    "n3",
+    "n5",
+    "n7",
+    "n9",
+    "n11",
+    "n13",
+    "n15"
+   ],
+   "rows.jsonl": [
+    "r4",
+    "r5",
+    "r6"
+   ]
+  }
+ }
+}

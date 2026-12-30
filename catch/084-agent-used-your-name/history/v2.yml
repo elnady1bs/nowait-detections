@@ -1,0 +1,20 @@
+title: A helper acted for somebody
+id: b9a6c235-0d92-5713-9e44-2250c9340a0f
+status: experimental
+description: That is what a helper is for. And one line does not say it. The rows are made by catch/windows.py.
+references:
+- https://www.rfc-editor.org/rfc/rfc8693.html
+author: No, Wait.
+date: '2026-12-30'
+logsource:
+  product: nowait
+  service: windows
+detection:
+  helper:
+    acting_for_the_user|exists: true
+  condition: helper
+falsepositives:
+- A deputy who may ask for somebody. Write the pair on the list, with an end date.
+level: high
+tags:
+- attack.privilege-escalation

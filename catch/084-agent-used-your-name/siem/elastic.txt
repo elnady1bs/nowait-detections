@@ -1,0 +1,6 @@
+// Written by hand in ES|QL, because the rule reads rows that catch/windows.py makes. The names of the fields depend on your logs. Not run in Elastic.
+FROM logs-service.log-*, logs-helper.log-*
+| STATS user = MAX(user), asked_by = MAX(asked_by), helper = MAX(acting_for_the_user), status = MAX(status), action = MAX(action) BY request
+| WHERE user IS NOT NULL AND (helper IS NOT NULL OR asked_by IS NOT NULL) AND COALESCE(status, 200) != 403
+| WHERE COALESCE(asked_by, "nobody knows") != user AND NOT (user == "nadia" AND COALESCE(asked_by, "") == "lina")
+// It does not know the address of the helper. A line without both names is lost here, and windows.py finds it.

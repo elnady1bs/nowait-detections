@@ -1,0 +1,25 @@
+title: The agent started a shell
+id: d5ea056b-ab0d-5b8f-9d16-361174b76afa
+status: experimental
+description: That is a part of its work.
+references:
+- https://attack.mitre.org/techniques/T1059/004/
+author: No, Wait.
+date: '2026-12-30'
+logsource:
+  product: nowait
+  service: runtime
+detection:
+  shell:
+    agent_is_above_it: true
+    program:
+    - sh
+    - bash
+    - zsh
+  condition: shell
+falsepositives:
+- A new helper program of the agent that really has to run outside. Name it with its whole path.
+level: high
+tags:
+- attack.execution
+- attack.t1059.004

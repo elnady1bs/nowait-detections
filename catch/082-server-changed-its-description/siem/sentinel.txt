@@ -1,0 +1,1 @@
+isnotempty(definition) and (not(definition_is_the_approved_one =~ true)) and (not((definition_in_use in~ ("none", "the stored one"))))

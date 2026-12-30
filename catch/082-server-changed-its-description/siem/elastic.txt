@@ -1,0 +1,1 @@
+_exists_:definition AND (NOT definition_is_the_approved_one:true) AND (NOT (definition_in_use:(none OR "the stored one")))

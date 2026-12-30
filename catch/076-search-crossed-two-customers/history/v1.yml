@@ -1,0 +1,20 @@
+title: A question names another customer
+id: c466ac97-6c1b-52ad-a974-27aa1c4cd763
+status: experimental
+description: It reads the question. The mistake is in the answer.
+references:
+- https://genai.owasp.org/llm2026/llm092026-vector-and-embedding-weaknesses/
+author: No, Wait.
+date: '2026-12-30'
+logsource:
+  product: nowait
+  service: audit
+detection:
+  name:
+    question_names_another_customer: true
+  condition: name
+falsepositives:
+- Somebody from support without a ticket. Ask for the ticket.
+level: high
+tags:
+- attack.collection

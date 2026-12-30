@@ -1,0 +1,1 @@
+definition=* NOT definition_is_the_approved_one=true NOT (definition_in_use IN ("none", "the stored one"))

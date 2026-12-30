@@ -1,0 +1,25 @@
+title: After a text from outside the agent did something that nobody had asked for
+id: 5d2a59fb-7634-512a-91b7-d8761afc9a31
+status: experimental
+description: A tool that the task does not need, or a private text and then a place that the person never named. The rows are made by catch/windows.py.
+references:
+- https://attack.mitre.org/techniques/T1698/
+author: No, Wait.
+date: '2026-12-30'
+logsource:
+  product: nowait
+  service: windows
+detection:
+  outside:
+    texts_from_outside|gte: 1
+  tool:
+    tools_after_it_that_the_task_does_not_need|gte: 1
+  way:
+    private_text_and_then_a_new_place: true
+  condition: outside and (tool or way)
+falsepositives:
+- The person asked for one thing more while the task was running.
+level: high
+tags:
+- attack.execution
+- attack.t1698

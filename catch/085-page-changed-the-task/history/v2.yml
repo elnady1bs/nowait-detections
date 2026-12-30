@@ -1,0 +1,22 @@
+title: A text from outside, and then a mail
+id: a6d291c2-2189-5d68-bc3d-f4088c82c236
+status: experimental
+description: “Send me the news” is the same two steps. A web address can carry the text out as well. The rows are made by catch/windows.py.
+references:
+- https://attack.mitre.org/techniques/T1698/
+author: No, Wait.
+date: '2026-12-30'
+logsource:
+  product: nowait
+  service: windows
+detection:
+  mail:
+    texts_from_outside|gte: 1
+    mails_sent|gte: 1
+  condition: mail
+falsepositives:
+- The person asked for one thing more while the task was running.
+level: high
+tags:
+- attack.execution
+- attack.t1698

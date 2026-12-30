@@ -1,0 +1,7 @@
+`comment("Written by hand. The rule reads rows that catch/windows.py makes. Not run in Splunk.")`
+sourcetype="agent:tasks" OR sourcetype="agent:tools" NOT done="false"
+| eventstats values(tools_for_this_task{}) AS needed values(places_that_the_person_named{}) AS named values(wish) AS wish BY task
+| search sourcetype="agent:tools"
+| eventstats min(eval(if(NOT from_outside="false", number, null()))) AS first_page min(eval(if(private="true" OR (isnull(private) AND tool!="read_page"), number, null()))) AS first_private BY task
+| where number>first_page AND (isnull(mvfind(needed, "^".tool."$")) OR (number>first_private AND isnull(mvfind(named, "^".place."$"))))
+| stats values(tool) AS tools values(place) AS places BY task wish
