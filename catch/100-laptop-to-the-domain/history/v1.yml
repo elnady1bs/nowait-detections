@@ -1,0 +1,21 @@
+title: A person with another name
+id: 78bf2d15-d622-5258-9ddb-6bccf3b51be9
+status: experimental
+description: The name of a colleague can be right. The rows are made by catch/windows.py.
+references:
+- https://attack.mitre.org/techniques/T1021/006/
+author: No, Wait.
+date: '2026-12-30'
+logsource:
+  product: nowait
+  service: windows
+detection:
+  other:
+    another_name: true
+  condition: other
+falsepositives:
+- A person who comes in from a computer that sends no log. Bring this computer into the log, and it is quiet.
+level: critical
+tags:
+- attack.lateral-movement
+- attack.t1021.006

@@ -1,0 +1,1 @@
+TargetImage endswith "\\lsass.exe" and (not((GrantedAccess in~ ("0x1000", "0x1400", "0x2000", "0x3000", "0x101001", "0x1000000")))) and (not((SourceImage in~ ("C:\\Windows\\System32\\wininit.exe", "C:\\Windows\\System32\\csrss.exe", "C:\\Windows\\System32\\wbem\\wmiprvse.exe"))))

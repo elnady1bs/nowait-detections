@@ -1,0 +1,23 @@
+title: Somebody cleared a log of Windows
+id: 37051607-a9f3-5709-ad26-a1a29a724cbe
+status: experimental
+description: The log writes this line itself, as the first one after the empty place.
+references:
+- https://attack.mitre.org/techniques/T1685/005/
+author: No, Wait.
+date: '2026-12-30'
+logsource:
+  product: windows
+  service: security
+detection:
+  cleared:
+    EventID:
+    - 1102
+    - 104
+  condition: cleared
+falsepositives:
+- Somebody who prepares a test computer. Ask him, it takes a minute.
+level: high
+tags:
+- attack.defense-evasion
+- attack.t1685.005

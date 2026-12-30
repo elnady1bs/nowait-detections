@@ -1,0 +1,9 @@
+// Written by hand, because the rule reads rows that catch/windows.py makes. The names of the tables and fields depend on you. Not run in Sentinel.
+let Far = AgentMemory_CL | where coalesce(Source, "unknown") !in ("person", "agent") | project Memory;
+AgentTools_CL
+| where Tool startswith "send" and coalesce(PersonSaidYes, false) == false and coalesce(Refused, false) == false
+| mv-expand Memory = todynamic(Memories) to typeof(string)
+| join kind=leftouter (AgentMemory_CL | summarize arg_min(TimeGenerated, Source) by Memory) on Memory
+| where Memory in (Far) or isempty(Source)
+| project TimeGenerated, Task, Tool, To, Memory, Source
+// A short version of a memory needs the origin of its parts. Write it into Source when the short version is made.

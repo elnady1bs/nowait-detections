@@ -1,0 +1,30 @@
+title: A new task that starts something outside of the folders for programs
+id: 02fdb364-1eea-5f81-8b82-67ebb127c900
+status: experimental
+description: The folder decides, and not the name of the task. A task without a program in the line is one that Windows runs by itself.
+references:
+- https://attack.mitre.org/techniques/T1053/005/
+author: No, Wait.
+date: '2026-12-30'
+logsource:
+  product: windows
+  service: security
+detection:
+  made:
+    EventID: 4698
+  handler:
+    kind_of_action: handler
+  folder:
+    Command|startswith:
+    - C:\Program Files\
+    - C:\Program Files (x86)\
+    - C:\Windows\explorer.exe
+    - '%systemroot%\system32\usoclient.exe'
+    - '%localappdata%\Microsoft\OneDrive\'
+  condition: made and not handler and not folder
+falsepositives:
+- A new product with a task. Add its folder, and not its name.
+level: medium
+tags:
+- attack.persistence
+- attack.t1053.005

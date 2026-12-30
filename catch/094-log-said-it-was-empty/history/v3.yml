@@ -1,0 +1,25 @@
+title: Somebody cleared a log, and he is not the administrator
+id: 961eab91-4e9c-5b17-9cbf-dc358f329277
+status: experimental
+description: An attacker who can do this is an administrator.
+references:
+- https://attack.mitre.org/techniques/T1685/005/
+author: No, Wait.
+date: '2026-12-30'
+logsource:
+  product: windows
+  service: security
+detection:
+  cleared:
+    EventID:
+    - 1102
+    - 104
+  admin:
+    SubjectUserName: Administrator
+  condition: cleared and not admin
+falsepositives:
+- Somebody who prepares a test computer. Ask him, it takes a minute.
+level: high
+tags:
+- attack.defense-evasion
+- attack.t1685.005

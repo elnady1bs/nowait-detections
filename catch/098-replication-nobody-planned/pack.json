@@ -1,0 +1,194 @@
+{
+ "no": 98,
+ "slug": "replication-nobody-planned",
+ "title": "The Replication Nobody Scheduled",
+ "technique": [
+  "T1003.006"
+ ],
+ "review": "2027-06-30",
+ "log": "windows",
+ "rules": [
+  [
+   "v1",
+   "history/v1.yml",
+   "anybody asks"
+  ],
+  [
+   "v2",
+   "history/v2.yml",
+   "a person asks"
+  ],
+  [
+   "v3",
+   "rule.yml",
+   "the secrets, and not from a controller"
+  ]
+ ],
+ "hunt": {
+  "question": "From which addresses did somebody ask for a copy of our directory?",
+  "how": [
+   "Take event 4662 with one of the two rights for replication.",
+   "Find the logon with the same number. It has the address.",
+   "Compare the addresses with the list of your domain controllers."
+  ],
+  "normal": "Domain controllers. The server that copies passwords to the cloud, if you have one.",
+  "strange": "An address of a laptop. The name of a domain controller, and the wrong address."
+ },
+ "triage": [
+  "Take the computer with this address off the network.",
+  "The passwords of all accounts are known now. Plan for that, and not for one account.",
+  "Change the key of the domain two times, with a day between.",
+  "Who gave this account the right to copy?",
+  "Is there a new administrator, a new trust, a new certificate?"
+ ],
+ "source": {
+  "need": "Event 4662 on the domain controllers, and event 4624 with the same logon. The address is the field that has to arrive.",
+  "on": "A rule for the audit on the top of the domain. Without it event 4662 is silent.",
+  "trap": "The name can be the right one. In one recording it is the account of the domain controller itself.",
+  "cost": "Event 4662 is large. Keep only the lines with the two rights.",
+  "check": "Ask for the replication of one test account in a test domain."
+ },
+ "safe": [
+  "Take a test domain, and nothing else.",
+  "Ask for a copy of one test account from a computer that is no controller.",
+  "Wait for the alert with the address.",
+  "Let two controllers copy from each other. Nothing should happen."
+ ],
+ "noise": [
+  {
+   "what": "The server that copies passwords to the cloud",
+   "do": "Its address goes on the list, with an owner. It is as important as a domain controller."
+  },
+  {
+   "what": "A new domain controller",
+   "do": "On the list before it starts."
+  }
+ ],
+ "evades": [
+  {
+   "what": "He sits on a domain controller",
+   "why": "The address is right.",
+   "next": "Then he does not need this trick. Case 96 on this computer."
+  },
+  {
+   "what": "He takes the file of the directory",
+   "why": "No replication at all.",
+   "next": "A copy of the disk on a domain controller, a new service there, case 99."
+  },
+  {
+   "what": "He uses the server for the cloud",
+   "why": "It is on the list.",
+   "next": "An alert for each logon on this server."
+  }
+ ],
+ "card": [
+  [
+   "Write the addresses of your controllers down",
+   "Somebody forgets one"
+  ],
+  [
+   "Look for event 4662 with these rights",
+   "Nothing. Then the audit is off"
+  ],
+  [
+   "Ask for a copy from a test computer",
+   "An alert"
+  ],
+  [
+   "Let the controllers copy",
+   "Silence"
+  ],
+  [
+   "Count who has the right to copy",
+   "More than you want"
+  ]
+ ],
+ "evidence": {
+  "label": "Public dataset",
+  "source": "splunk/attack_data at 5950536 (Apache 2.0): T1003.006, two folders. OTRF/Security-Datasets at d9d40ef (MIT): two recordings, and both days of the APT29 evaluation",
+  "url": "https://github.com/OTRF/Security-Datasets/tree/d9d40ef123d2c87d5d3df28c96bcab4f0faccc87/datasets",
+  "licence": "Apache 2.0 and MIT",
+  "commit": "d9d40ef123d2c87d5d3df28c96bcab4f0faccc87",
+  "changes": "Cut out by catch/cut_windows_sets.py, which keeps only the fields that the rules and the page read. We translated the ids of the two rights into words. The list of controllers has one address. The rows are made by catch/windows.py.",
+  "files": [
+   {
+    "name": "copies.jsonl",
+    "sha256": "a6073dc57659e4c54fb2585c87b99769efbadc8f10d127e85f9561357b83df30",
+    "lines": 57
+   },
+   {
+    "name": "rows.jsonl",
+    "sha256": "5459eaa9d6811570efe104f1ae8eed077ce2220e9e09e3885b5a034494f39473",
+    "lines": 5
+   }
+  ]
+ },
+ "folder": "catch/098-replication-nobody-planned",
+ "hand": [
+  "elastic",
+  "sentinel",
+  "splunk"
+ ],
+ "results": {
+  "v1": {
+   "copies.jsonl": [
+    "c1",
+    "c3",
+    "c4",
+    "c12",
+    "c13",
+    "c14",
+    "c19",
+    "c20",
+    "c21",
+    "c23",
+    "c24",
+    "c25",
+    "c30"
+   ],
+   "rows.jsonl": [
+    "r1",
+    "r2",
+    "r3",
+    "r4",
+    "r5"
+   ]
+  },
+  "v2": {
+   "copies.jsonl": [
+    "c1",
+    "c3",
+    "c4",
+    "c12",
+    "c13",
+    "c14",
+    "c19",
+    "c20",
+    "c21",
+    "c23",
+    "c24",
+    "c25",
+    "c30"
+   ],
+   "rows.jsonl": [
+    "r1",
+    "r3",
+    "r4"
+   ]
+  },
+  "v3": {
+   "copies.jsonl": [
+    "c1",
+    "c12",
+    "c21",
+    "c25"
+   ],
+   "rows.jsonl": [
+    "r1",
+    "r2",
+    "r3",
+    "r4"
+   ]
+  }
+ }
+}

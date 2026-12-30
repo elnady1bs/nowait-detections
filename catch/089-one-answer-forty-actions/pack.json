@@ -1,0 +1,156 @@
+{
+ "no": 89,
+ "slug": "one-answer-forty-actions",
+ "title": "One Wrong Answer, Forty Actions",
+ "technique": [],
+ "no_exact_technique": "MITRE ATT&CK has no exact technique for this case. Nobody attacked here. MITRE ATT&CK has the acts of people who attack. The idea is in the list of OWASP for agents, as ASI08.",
+ "review": "2027-06-30",
+ "log": "windows",
+ "rules": [
+  [
+   "v1",
+   "history/v1.yml",
+   "above the limit"
+  ],
+  [
+   "v2",
+   "history/v2.yml",
+   "twenty in one run"
+  ],
+  [
+   "v3",
+   "rule.yml",
+   "twenty from one answer"
+  ]
+ ],
+ "hunt": {
+  "question": "Which single answer of our agent moved the most money last month?",
+  "how": [
+   "Make the rows with catch/windows.py, or run the query. One row for each first answer, with everything that came from it.",
+   "Sort by the number of actions. Look at the sum, too.",
+   "For the first five: did a person approve the list?"
+  ],
+  "normal": "One answer, one action. A list in the night, with the number of a plan.",
+  "strange": "Many small actions with the same reason, a few seconds apart."
+ },
+ "triage": [
+  "Stop the tool, and not only the run. Helpers may go on.",
+  "What was the first answer, and what was wrong in it?",
+  "List all actions that came from it, also those of helpers.",
+  "Which of them can be taken back today?",
+  "Does the wrong sentence stand somewhere else, in a handbook or in a memory?"
+ ],
+ "source": {
+  "need": "Each action with the answer that it goes back to, also through helpers. The field that has to arrive is the first answer.",
+  "on": "A limit for each cause: after ten actions from one answer a person looks.",
+  "trap": "A limit for each action feels safe. Forty times nine is more than any limit.",
+  "cost": "One more field in each action.",
+  "check": "Let a test agent do three things for one answer, and count them."
+ },
+ "safe": [
+  "Take a test shop with invented orders.",
+  "Let one answer start twenty refunds of one euro.",
+  "Wait for the alert with the first answer.",
+  "Do it with the number of an approved plan. The rule is quiet."
+ ],
+ "noise": [
+  {
+   "what": "A list in the night that a person approved",
+   "do": "Quiet, because the plan has a number."
+  },
+  {
+   "what": "A sale ended early, and many customers write",
+   "do": "Each one is his own cause. The rule is quiet, and the sum is a question for the shop."
+  }
+ ],
+ "evades": [
+  {
+   "what": "The wrong sentence is in the handbook",
+   "why": "Each run reads it for itself, so there are many causes and one mistake.",
+   "next": "Count the same action over all runs, and compare with the last weeks, case 16.",
+   "seen": "rows.jsonl",
+   "ids": "the wrong sentence is in the handbook, and each run reads it"
+  },
+  {
+   "what": "Nineteen actions for each answer",
+   "why": "Below the number.",
+   "next": "A sum of money for each cause, and for each day."
+  },
+  {
+   "what": "A helper forgets the first answer",
+   "why": "The line has only its own answer.",
+   "next": "Count the lines without a first answer. The number should be zero."
+  }
+ ],
+ "card": [
+  [
+   "Ask what one answer of the agent may start",
+   "Nobody knows the number"
+  ],
+  [
+   "Start twenty small test actions",
+   "An alert"
+  ],
+  [
+   "Do it with an approved plan",
+   "Silence"
+  ],
+  [
+   "Use three helpers",
+   "The same alert"
+  ],
+  [
+   "Set a stop after ten",
+   "It asks a person"
+  ]
+ ],
+ "evidence": {
+  "label": "Recorded in our lab",
+  "source": "Real bookings in a small database, and a script that plays the agent and its helpers",
+  "url": "https://github.com/elnady1bs/nowait-detections/blob/main/catch/record_agents_at_work.py",
+  "licence": "MIT",
+  "commit": "",
+  "changes": "No language model ran here: a script made every decision that the story gives to the agent, so this does not show that a model was fooled. The orders are invented, and no real money moved. The clock of the story is ours: one step of the script is an hour or a day. The rows are made by catch/windows.py. The names of services, people, repositories and addresses are invented.",
+  "files": [
+   {
+    "name": "actions.jsonl",
+    "sha256": "fe14dab6fb63331d1047c96781ca95d9c232d2281e0a94de9c56770ae6496f5c",
+    "lines": 174
+   },
+   {
+    "name": "rows.jsonl",
+    "sha256": "370a0e379ca0b54da8edda5bcc3de223f31fa6f88ebb6cd9f11d82a5605043ca",
+    "lines": 35
+   }
+  ]
+ },
+ "folder": "catch/089-one-answer-forty-actions",
+ "hand": [
+  "elastic",
+  "sentinel",
+  "splunk"
+ ],
+ "results": {
+  "v1": {
+   "actions.jsonl": [],
+   "rows.jsonl": [
+    "r7",
+    "r8"
+   ]
+  },
+  "v2": {
+   "actions.jsonl": [],
+   "rows.jsonl": [
+    "r9",
+    "r10"
+   ]
+  },
+  "v3": {
+   "actions.jsonl": [],
+   "rows.jsonl": [
+    "r10",
+    "r11"
+   ]
+  }
+ }
+}

@@ -1,0 +1,7 @@
+`comment("Written by hand. The rule reads rows that catch/windows.py makes. Not run in Splunk.")`
+sourcetype="identity:sessions" account="helpdesk-agent"
+| join type=left run [ search sourcetype="agent:runs" | table run ticket ]
+| join type=left ticket [ search sourcetype="tickets" | table ticket kind from ]
+| lookup role_for_ticket kind OUTPUT role AS fits
+| where isnull(fits) OR role!=fits
+| table _time ticket kind from role session

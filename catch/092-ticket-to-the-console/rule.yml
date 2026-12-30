@@ -1,0 +1,22 @@
+title: The agent took a role that this kind of ticket never needs
+id: df9ac09d-a874-5b8d-8676-5b0f245bb13f
+status: experimental
+description: A role without a ticket rings, too. The rows are made by catch/windows.py.
+references:
+- https://genai.owasp.org/top-10-for-agentic-applications-2026/
+author: No, Wait.
+date: '2026-12-30'
+logsource:
+  product: nowait
+  service: windows
+detection:
+  role:
+    role|exists: true
+  fits:
+    role_fits_the_ticket: true
+  condition: role and not fits
+falsepositives:
+- A new kind of ticket that is not on the list. Add it with its role.
+level: high
+tags:
+- attack.privilege-escalation

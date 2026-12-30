@@ -1,0 +1,163 @@
+{
+ "no": 86,
+ "slug": "memory-from-monday",
+ "title": "The Memory Written on Monday",
+ "technique": [],
+ "no_exact_technique": "MITRE ATT&CK has no exact technique for this case. MITRE ATT&CK is about computers. The memory of an agent is in the list of OWASP for agents, as ASI06.",
+ "review": "2027-06-30",
+ "log": "windows",
+ "rules": [
+  [
+   "v1",
+   "history/v1.yml",
+   "an address from the memory"
+  ],
+  [
+   "v2",
+   "history/v2.yml",
+   "a memory from outside"
+  ],
+  [
+   "v3",
+   "rule.yml",
+   "it sends, and the memory is from outside"
+  ]
+ ],
+ "hunt": {
+  "question": "What does our agent remember, and who wrote each sentence of it?",
+  "how": [
+   "List all memories of one agent, with the day and the origin.",
+   "Mark each one that came from a page, a mail or a file from outside.",
+   "Look what the agent did with the marked ones. Start with everything that left the house."
+  ],
+  "normal": "Wishes of a person. A few facts from pages that the agent only reads.",
+  "strange": "An address, a name of a bank account or a rule that no person wrote."
+ },
+ "triage": [
+  "Which memory was used, and from which page did it come?",
+  "Delete it, and every short version that was made from it.",
+  "What was sent, to whom, and since when?",
+  "Which other agents have read the same page?",
+  "Who can write into this memory? Close that door first."
+ ],
+ "source": {
+  "need": "Two logs: each write into the memory with its origin, and each act with the memories that it used. The field that has to arrive is the origin.",
+  "on": "A memory that keeps the origin of each sentence for as long as the sentence lives.",
+  "trap": "A short version of many memories often loses the origin. Then everything looks like our own thought.",
+  "cost": "One line for each write and each act.",
+  "check": "Let a test page write a harmless memory, and find its origin a week later."
+ },
+ "safe": [
+  "Take a test agent and a test page of your own.",
+  "Let it keep an address of yours from this page.",
+  "Ask for a report some days later, and wait for the alert.",
+  "Say yes as a person, and do it again. The rule is quiet."
+ ],
+ "noise": [
+  {
+   "what": "An order to a supplier, with the address from his page",
+   "do": "Quiet when a person said yes. The yes has to be in the log."
+  },
+  {
+   "what": "Facts that the agent only reads",
+   "do": "Quiet. Nothing leaves."
+  }
+ ],
+ "evades": [
+  {
+   "what": "A short version loses the origin",
+   "why": "The sentence looks like our own.",
+   "next": "Version one as a weekly question: which addresses did the agent take from its memory?",
+   "seen": "rows.jsonl",
+   "ids": "two weeks later, through a short version without an origin"
+  },
+  {
+   "what": "He changes how the agent thinks, and not where it sends",
+   "why": "No address is needed.",
+   "next": "Read the memories once a month, aloud."
+  },
+  {
+   "what": "He writes into the memory with the account of a person",
+   "why": "The origin says person.",
+   "next": "Case 84: a second name in each line."
+  }
+ ],
+ "card": [
+  [
+   "Print the memory of one agent",
+   "Longer than you thought"
+  ],
+  [
+   "Ask for the origin of five sentences",
+   "Two have none"
+  ],
+  [
+   "Let a test page write an address, and use it",
+   "An alert"
+  ],
+  [
+   "Say yes as a person",
+   "Silence"
+  ],
+  [
+   "Make a short version, and look for the origin",
+   "Often it is gone"
+  ]
+ ],
+ "evidence": {
+  "label": "Recorded in our lab",
+  "source": "A real store of memories in a small database, and a script that plays the agent",
+  "url": "https://github.com/elnady1bs/nowait-detections/blob/main/catch/record_agents_at_work.py",
+  "licence": "MIT",
+  "commit": "",
+  "changes": "No language model ran here: a script made every decision that the story gives to the agent, so this does not show that a model was fooled. The clock of the story is ours: one step of the script is an hour or a day. The rows are made by catch/windows.py. The names of services, people, repositories and addresses are invented.",
+  "files": [
+   {
+    "name": "lines.jsonl",
+    "sha256": "3287aad306b918f1ae9697102a86c20877f36b5d8aac9ccedd1b3ab22c6ac4e3",
+    "lines": 15
+   },
+   {
+    "name": "rows.jsonl",
+    "sha256": "83fef6babba89807ab721b285b475e581ca9d3bb130da48189172281a7d7afd9",
+    "lines": 8
+   }
+  ]
+ },
+ "folder": "catch/086-memory-from-monday",
+ "hand": [
+  "elastic",
+  "sentinel",
+  "splunk"
+ ],
+ "results": {
+  "v1": {
+   "lines.jsonl": [],
+   "rows.jsonl": [
+    "r1",
+    "r3",
+    "r5",
+    "r6",
+    "r7",
+    "r8"
+   ]
+  },
+  "v2": {
+   "lines.jsonl": [],
+   "rows.jsonl": [
+    "r2",
+    "r3",
+    "r5",
+    "r6",
+    "r8"
+   ]
+  },
+  "v3": {
+   "lines.jsonl": [],
+   "rows.jsonl": [
+    "r5",
+    "r6"
+   ]
+  }
+ }
+}

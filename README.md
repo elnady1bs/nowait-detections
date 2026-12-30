@@ -74,7 +74,18 @@ Each case of the series on the site has a folder in [`catch/`](catch): one quest
 | [62. The Old Version Still Has Visitors](catch/062-old-version-has-visitors) | Which routes of ours answered last month, and are not in our own list? | Routes at the gateway, and a list of them |
 | [63. The Field Nobody Sends](catch/063-field-nobody-sends) | Which fields did our service accept last month that are not in its own contract? | Names of the fields in messages |
 | [64. Many Failures, Then One Token](catch/064-failures-then-one-token) | Which accounts were tried from many addresses, and did one of them open? | Logins, also the failed ones |
+| [86. The Memory Written on Monday](catch/086-memory-from-monday) | What does our agent remember, and who wrote each sentence of it? | The memory of an agent, with the origin of each sentence |
+| [89. One Wrong Answer, Forty Actions](catch/089-one-answer-forty-actions) | Which single answer of our agent moved the most money last month? | Actions of an agent, with the first answer behind them |
+| [90. The Agent That Worked While We Slept](catch/090-agent-after-hours) | What did our agents do last week when they had no task? | The board of tasks, and the calls of the tools |
+| [92. From a Support Ticket to the Cloud Console](catch/092-ticket-to-the-console) | Which tickets ended with a role that this kind of ticket never needs? | Tickets, agent, identity and cloud |
 | [93. The Flag Had Thirty Spellings](catch/093-encoded-powershell) | Which accounts start PowerShell with a coded command? | Process starts |
+| [94. The Log That Said It Was Empty](catch/094-log-said-it-was-empty) | Which computers had a log that somebody cleared in the last 90 days? | Events 1102 and 104 of Windows |
+| [95. The Task That Wakes at Three](catch/095-task-that-wakes-at-three) | Which scheduled tasks on our servers start a program from an odd folder? | Event 4698 of Windows |
+| [96. The Dump File With Every Login](catch/096-dump-with-every-login) | Which programs on our servers may read the memory of the login process? | Sysmon event 10 |
+| [97. The Shopping List of Service Tickets](catch/097-list-of-service-tickets) | Did anybody ask for a ticket for an account that no program uses? | Event 4769 on the domain controllers |
+| [98. The Replication Nobody Scheduled](catch/098-replication-nobody-planned) | From which addresses did somebody ask for a copy of our directory? | Events 4662 and 4624 on the domain controllers |
+| [99. The Service That Lived Twenty Seconds](catch/099-service-lived-twenty-seconds) | Which services on our computers came over the network just before they started? | Events 7045 and 5145 of Windows |
+| [100. From One Laptop to the Domain](catch/100-laptop-to-the-domain) | Where did people go from a computer on which somebody had read the login process? | Logons, Sysmon and new services of all computers |
 
 ```sh
 python3 catch/catch.py                  # what is in here

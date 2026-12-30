@@ -1,0 +1,1 @@
+EventID=4698 NOT kind_of_action="handler" NOT (Command IN ("C:\\Program Files\\*", "C:\\Program Files (x86)\\*", "C:\\Windows\\explorer.exe*", "%systemroot%\\system32\\usoclient.exe*", "%localappdata%\\Microsoft\\OneDrive\\*"))

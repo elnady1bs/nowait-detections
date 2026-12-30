@@ -1,0 +1,21 @@
+title: A new scheduled task
+id: e1806af9-11fb-5df5-ae6e-445e938cf689
+status: experimental
+description: Every product makes some.
+references:
+- https://attack.mitre.org/techniques/T1053/005/
+author: No, Wait.
+date: '2026-12-30'
+logsource:
+  product: windows
+  service: security
+detection:
+  made:
+    EventID: 4698
+  condition: made
+falsepositives:
+- A new product with a task. Add its folder, and not its name.
+level: medium
+tags:
+- attack.persistence
+- attack.t1053.005

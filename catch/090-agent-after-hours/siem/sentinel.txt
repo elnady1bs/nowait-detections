@@ -1,0 +1,7 @@
+// Written by hand, because the rule reads rows that catch/windows.py makes. The names of the tables and fields depend on you. Not run in Sentinel.
+let Board = AgentTasks_CL | summarize Opened = minif(TimeGenerated, State == "open"), Closed = maxif(TimeGenerated, State == "closed") by Task;
+AgentTools_CL
+| join kind=leftouter Board on Task
+| where isnull(Opened) or (isnotnull(Closed) and TimeGenerated > Closed)
+| where not(Tool in ("delete_own_temp_file", "close_session") and TimeGenerated <= Closed + 2m)
+| project TimeGenerated, Agent, Task, Tool, Closed

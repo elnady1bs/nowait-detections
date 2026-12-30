@@ -1,0 +1,21 @@
+title: Tickets for ten different services in ten minutes
+id: 770964ba-3631-5f2a-9deb-a6e8ae4ec234
+status: experimental
+description: A patient thief stays below each number. The rows are made by catch/windows.py.
+references:
+- https://attack.mitre.org/techniques/T1558/003/
+author: No, Wait.
+date: '2026-12-30'
+logsource:
+  product: nowait
+  service: windows
+detection:
+  many:
+    different_services|gte: 10
+  condition: many
+falsepositives:
+- An inventory tool that asks for a ticket for every name. Allow its account and its address.
+level: high
+tags:
+- attack.credential-access
+- attack.t1558.003

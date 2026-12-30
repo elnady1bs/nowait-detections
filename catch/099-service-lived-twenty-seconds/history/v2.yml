@@ -1,0 +1,28 @@
+title: A service whose program is in an odd folder
+id: e377fe02-5710-5026-a1b5-fa120ec5a1d9
+status: experimental
+description: The one that came over the network is in the folder of Windows. The rows are made by catch/windows.py.
+references:
+- https://attack.mitre.org/techniques/T1569/002/
+author: No, Wait.
+date: '2026-12-30'
+logsource:
+  product: nowait
+  service: windows
+detection:
+  new:
+    service|exists: true
+  folder:
+    program|contains:
+    - Program Files
+    - \Windows Defender\
+    - system32\
+    - '%systemroot%'
+    - C:\Windows\
+  condition: new and not folder
+falsepositives:
+- An administrator with the same tool. Give the team one computer for this work, and allow its address.
+level: high
+tags:
+- attack.execution
+- attack.t1569.002

@@ -1,0 +1,6 @@
+// Written by hand in ES|QL, because the rule reads rows that catch/windows.py makes. The names of the fields depend on your logs. Not run in Elastic.
+FROM logs-system.security-*
+| WHERE (event.code == "4662" AND winlog.event_data.Properties LIKE "*1131f6ad-9c07-11d1-f79f-00c04fc2dcd2*") OR event.code == "4624"
+| EVAL logon = CASE(event.code == "4662", winlog.event_data.SubjectLogonId, winlog.event_data.TargetLogonId), is_copy = CASE(event.code == "4662", 1, 0)
+| STATS copies = SUM(is_copy), address = MAX(winlog.event_data.IpAddress) BY host.name, logon
+| WHERE copies > 0 AND NOT COALESCE(address, "not in the log") IN ("10.0.0.4", "-", "::1")

@@ -1,0 +1,161 @@
+{
+ "no": 100,
+ "slug": "laptop-to-the-domain",
+ "title": "From One Laptop to the Domain",
+ "technique": [
+  "T1021.006"
+ ],
+ "review": "2027-06-30",
+ "log": "windows",
+ "rules": [
+  [
+   "v1",
+   "history/v1.yml",
+   "another name"
+  ],
+  [
+   "v2",
+   "history/v2.yml",
+   "a program from far away"
+  ],
+  [
+   "v3",
+   "rule.yml",
+   "he goes on from a computer with stolen passwords"
+  ]
+ ],
+ "hunt": {
+  "question": "Where did people go from a computer on which somebody had read the login process?",
+  "how": [
+   "Start with each hit of case 96.",
+   "For this computer: who logged on somewhere else from there, and with which name?",
+   "Do the same for the next computer. Stop when nobody goes on."
+  ],
+  "normal": "Nobody goes on, because there was no hit.",
+  "strange": "The name of an administrator, from the laptop of somebody else."
+ },
+ "triage": [
+  "Take the first computer off the network, then the second one.",
+  "Write the chain on paper: computer, name, time.",
+  "Was a domain controller on it? Then all passwords are known.",
+  "Which accounts were made on the way? Look at the last computer first.",
+  "Who has to be told tonight?"
+ ],
+ "source": {
+  "need": "Four logs from all computers: logons (4624 and 4648), Sysmon events 1, 3 and 10, and new services. A computer that sends nothing breaks the chain.",
+  "on": "No administrator of the domain works on a laptop. Then there is nothing to take.",
+  "trap": "Remote control of PowerShell often leaves the address empty. The other computer has the line that says where he came from.",
+  "cost": "You have most of it after the cases before this one.",
+  "check": "Log on from one test computer to another, and draw the way from the logs only."
+ },
+ "safe": [
+  "Take three test computers and invented accounts.",
+  "Make a dump on the first one, and log on to the second one with another name.",
+  "Wait for the alert with both computers.",
+  "Log on without the dump. Nothing should happen."
+ ],
+ "noise": [
+  {
+   "what": "Somebody who comes in from a computer without a log",
+   "do": "Bring this computer into the log. Until then it rings."
+  },
+  {
+   "what": "An administrator after a false alert of case 96",
+   "do": "Close the first alert, and the second one goes with it."
+  }
+ ],
+ "evades": [
+  {
+   "what": "He never reads the login process",
+   "why": "He asks the user for the password, or finds it in a file.",
+   "next": "Version one: another name on the same computer."
+  },
+  {
+   "what": "He waits until next month",
+   "why": "The log of the first step is gone.",
+   "next": "Keep the hits of case 96 for a year. They are few."
+  },
+  {
+   "what": "He starts on a computer that sends no log",
+   "why": "Nobody sees the first step.",
+   "next": "Count the computers that are silent."
+  }
+ ],
+ "card": [
+  [
+   "Draw the way of one administrator on one day",
+   "More arrows than you like"
+  ],
+  [
+   "Make a dump on a test computer and go on",
+   "An alert with two names"
+  ],
+  [
+   "Go on without a dump",
+   "Silence"
+  ],
+  [
+   "Ask where your administrators of the domain log on",
+   "On laptops, sometimes"
+  ],
+  [
+   "Do all of this again in half a year",
+   "The first alert comes sooner"
+  ]
+ ],
+ "evidence": {
+  "label": "Public dataset",
+  "source": "OTRF/Security-Datasets at d9d40ef (MIT): both days of the APT29 evaluation, four computers",
+  "url": "https://github.com/OTRF/Security-Datasets/tree/d9d40ef123d2c87d5d3df28c96bcab4f0faccc87/datasets",
+  "licence": "MIT",
+  "commit": "d9d40ef123d2c87d5d3df28c96bcab4f0faccc87",
+  "changes": "Cut out by catch/cut_windows_sets.py, which keeps only the fields that the rules and the page read. This is a public exercise with an invented company. We left out the arguments of programs. The rows are made by catch/windows.py, and it knows which address belongs to which computer. A sentence of ours says what each step is.",
+  "files": [
+   {
+    "name": "two-days.jsonl",
+    "sha256": "07d0142843d510b232c17e010a7657747415d9793309249bf23927bded617c48",
+    "lines": 129
+   },
+   {
+    "name": "rows.jsonl",
+    "sha256": "5b3725c8b6f6a1708482fd16423a52d2a95933d83b8f5ca11910188319c0e31a",
+    "lines": 9
+   }
+  ]
+ },
+ "folder": "catch/100-laptop-to-the-domain",
+ "hand": [
+  "elastic",
+  "sentinel",
+  "splunk"
+ ],
+ "results": {
+  "v1": {
+   "two-days.jsonl": [],
+   "rows.jsonl": [
+    "r6",
+    "r8"
+   ]
+  },
+  "v2": {
+   "two-days.jsonl": [],
+   "rows.jsonl": [
+    "r6",
+    "r9"
+   ]
+  },
+  "v3": {
+   "two-days.jsonl": [],
+   "rows.jsonl": [
+    "r2",
+    "r3",
+    "r4",
+    "r5",
+    "r6",
+    "r7",
+    "r8",
+    "r9"
+   ]
+  }
+ }
+}

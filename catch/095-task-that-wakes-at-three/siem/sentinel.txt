@@ -1,0 +1,1 @@
+EventID == 4698 and (not(kind_of_action =~ "handler")) and (not((Command startswith "C:\\Program Files\\" or Command startswith "C:\\Program Files (x86)\\" or Command startswith "C:\\Windows\\explorer.exe" or Command startswith "%systemroot%\\system32\\usoclient.exe" or Command startswith "%localappdata%\\Microsoft\\OneDrive\\")))

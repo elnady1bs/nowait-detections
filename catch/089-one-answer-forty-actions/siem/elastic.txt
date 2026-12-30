@@ -1,0 +1,5 @@
+// Written by hand in ES|QL, because the rule reads rows that catch/windows.py makes. The names of the fields depend on your logs. Not run in Elastic.
+FROM logs-agent.actions-*
+| EVAL first = COALESCE(first_answer, CONCAT("no first answer, run ", run)), day = DATE_TRUNC(1 day, @timestamp)
+| STATS actions = COUNT(*), runs = COUNT_DISTINCT(run), euro = SUM(euro), with_plan = COUNT(approved_plan) BY day, first
+| WHERE actions >= 20 AND with_plan < actions

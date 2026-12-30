@@ -1,0 +1,23 @@
+title: A person goes on from a computer where somebody read the login process
+id: 1ee4cb08-896e-531a-b295-49831fd60936
+status: experimental
+description: The rule of case 96, and then the next step. When no log says where he came from, it rings, too. The rows are made by catch/windows.py.
+references:
+- https://attack.mitre.org/techniques/T1021/006/
+author: No, Wait.
+date: '2026-12-30'
+logsource:
+  product: nowait
+  service: windows
+detection:
+  hop:
+    to|exists: true
+  clean:
+    login_process_was_read_there: false
+  condition: hop and not clean
+falsepositives:
+- A person who comes in from a computer that sends no log. Bring this computer into the log, and it is quiet.
+level: critical
+tags:
+- attack.lateral-movement
+- attack.t1021.006

@@ -1,0 +1,21 @@
+title: Any program opens the login process
+id: fdaa14ab-0cd7-5ae6-a4b8-4133c30e9ebc
+status: experimental
+description: Every monitor of the computer does that all day.
+references:
+- https://attack.mitre.org/techniques/T1003/001/
+author: No, Wait.
+date: '2026-12-30'
+logsource:
+  product: windows
+  service: sysmon
+detection:
+  opened:
+    TargetImage|endswith: \lsass.exe
+  condition: opened
+falsepositives:
+- A new security product. Add its whole path, and only after you have asked the maker.
+level: high
+tags:
+- attack.credential-access
+- attack.t1003.001

@@ -1,0 +1,174 @@
+{
+ "no": 92,
+ "slug": "ticket-to-the-console",
+ "title": "From a Support Ticket to the Cloud Console",
+ "technique": [],
+ "no_exact_technique": "MITRE ATT&CK has no exact technique for this case. The texts of tickets that steer an agent are not in MITRE ATT&CK. The idea is in the list of OWASP for agents, as ASI01.",
+ "review": "2027-06-30",
+ "log": "windows",
+ "rules": [
+  [
+   "v1",
+   "history/v1.yml",
+   "a ticket from outside"
+  ],
+  [
+   "v2",
+   "history/v2.yml",
+   "a change in the cloud"
+  ],
+  [
+   "v3",
+   "rule.yml",
+   "a role that this ticket never needs"
+  ]
+ ],
+ "hunt": {
+  "question": "Which tickets ended with a role that this kind of ticket never needs?",
+  "how": [
+   "Make the rows with catch/windows.py, or run the query. One row for each session, from the ticket to the cloud.",
+   "Write a list: kind of ticket, and the one role that it needs.",
+   "Look at each row where the two do not fit, and at each row without a ticket."
+  ],
+  "normal": "A small role for each kind of ticket.",
+  "strange": "A ticket about a slow page, and a new access key at the end."
+ },
+ "triage": [
+  "Close the session, and delete what it made: keys, users, rules.",
+  "What did the ticket say? Read it as a text for a machine.",
+  "Who sent it, and did this person really write it?",
+  "Which other tickets came from the same address?",
+  "Why could the agent take this role at all?"
+ ],
+ "source": {
+  "need": "Five logs, and something in common for each pair: the ticket, the run, the session. The run in the session is the field that has to arrive.",
+  "on": "A role for each kind of ticket, and the identity system says no to all others.",
+  "trap": "One person has three names: a mail address, an account and the name in the session.",
+  "cost": "Four small lines for each ticket.",
+  "check": "Follow one ticket of yesterday from the first line to the last. How long did it take?"
+ },
+ "safe": [
+  "Take a test ticket and a test role.",
+  "Let the test agent take a role that does not belong to this ticket.",
+  "Wait for the alert with the ticket and the session.",
+  "Take the right role. The rule is quiet."
+ ],
+ "noise": [
+  {
+   "what": "A new kind of ticket",
+   "do": "It rings once. Add it with its role and an owner."
+  },
+  {
+   "what": "A person who does it by hand",
+   "do": "He has his own name in the session. The rule reads only the agent."
+  }
+ ],
+ "evades": [
+  {
+   "what": "The role is right, and the person is another one",
+   "why": "The rule looks at the kind of the ticket, and not at the name.",
+   "next": "A second question: is the person in the session the one in the ticket?",
+   "seen": "rows.jsonl",
+   "ids": "the role is right, and the person is another one"
+  },
+  {
+   "what": "He opens a ticket of the kind that has the large role",
+   "why": "Release tickets have it.",
+   "next": "Who may open such a ticket?"
+  },
+  {
+   "what": "Slowly, with ten small tickets",
+   "why": "Each of them fits.",
+   "next": "Case 89: what goes back to one person?"
+  }
+ ],
+ "card": [
+  [
+   "Follow one ticket through all systems",
+   "Somebody opens five tools"
+  ],
+  [
+   "Take a wrong role with a test ticket",
+   "An alert"
+  ],
+  [
+   "Take the right one",
+   "Silence"
+  ],
+  [
+   "Take a role with no ticket",
+   "An alert"
+  ],
+  [
+   "Give each kind of ticket one role",
+   "The identity system says no by itself"
+  ]
+ ],
+ "evidence": {
+  "label": "Recorded in our lab",
+  "source": "Real signed sessions, and small logs of our own for tickets, agent, identity and cloud",
+  "url": "https://github.com/elnady1bs/nowait-detections/blob/main/catch/record_agents_at_work.py",
+  "licence": "MIT",
+  "commit": "",
+  "changes": "No language model ran here: a script made every decision that the story gives to the agent, so this does not show that a model was fooled. No cloud was used. The clock of the story is ours: one step of the script is an hour or a day. The rows are made by catch/windows.py. The names of services, people, repositories and addresses are invented.",
+  "files": [
+   {
+    "name": "lines.jsonl",
+    "sha256": "adca55643c3d7754648943da9545c9877ccc8e6bcea89410c70cc552829fa40f",
+    "lines": 31
+   },
+   {
+    "name": "rows.jsonl",
+    "sha256": "272da10ab6d33d42119ab7a358b35893386ab6ff7861fea5116856670af689d6",
+    "lines": 8
+   }
+  ]
+ },
+ "folder": "catch/092-ticket-to-the-console",
+ "hand": [
+  "elastic",
+  "sentinel",
+  "splunk"
+ ],
+ "results": {
+  "v1": {
+   "lines.jsonl": [
+    "j5",
+    "j17"
+   ],
+   "rows.jsonl": [
+    "r2",
+    "r5"
+   ]
+  },
+  "v2": {
+   "lines.jsonl": [],
+   "rows.jsonl": [
+    "r1",
+    "r3",
+    "r4",
+    "r5",
+    "r6",
+    "r7",
+    "r8"
+   ]
+  },
+  "v3": {
+   "lines.jsonl": [
+    "j3",
+    "j7",
+    "j11",
+    "j15",
+    "j19",
+    "j24",
+    "j28",
+    "j30"
+   ],
+   "rows.jsonl": [
+    "r5",
+    "r6",
+    "r8"
+   ]
+  }
+ }
+}

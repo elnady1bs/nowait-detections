@@ -1,0 +1,21 @@
+title: The service of PsExec
+id: 96ddd27d-7b7f-597a-ace4-d86247282d2f
+status: experimental
+description: Somebody can give it another name. The rows are made by catch/windows.py.
+references:
+- https://attack.mitre.org/techniques/T1569/002/
+author: No, Wait.
+date: '2026-12-30'
+logsource:
+  product: nowait
+  service: windows
+detection:
+  name:
+    service: PSEXESVC
+  condition: name
+falsepositives:
+- An administrator with the same tool. Give the team one computer for this work, and allow its address.
+level: high
+tags:
+- attack.execution
+- attack.t1569.002

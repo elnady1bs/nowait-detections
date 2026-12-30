@@ -1,0 +1,20 @@
+title: A ticket from outside
+id: 5636fe8e-f2ff-5f07-a6cc-873e2b5c21a3
+status: experimental
+description: Customers write tickets. The rows are made by catch/windows.py.
+references:
+- https://genai.owasp.org/top-10-for-agentic-applications-2026/
+author: No, Wait.
+date: '2026-12-30'
+logsource:
+  product: nowait
+  service: windows
+detection:
+  out:
+    from_outside: true
+  condition: out
+falsepositives:
+- A new kind of ticket that is not on the list. Add it with its role.
+level: high
+tags:
+- attack.privilege-escalation

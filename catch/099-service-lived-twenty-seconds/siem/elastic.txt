@@ -1,0 +1,1 @@
+Not available. The share and the service are two logs with the name of a file in two forms. ES|QL can cut the name out, and it needs both in one index for a STATS over five minutes.

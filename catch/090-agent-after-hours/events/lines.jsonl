@@ -1,0 +1,24 @@
+{"id":"n1","what":"a task by day: one line (tasks)","event":{"time":"2026-11-02T10:00:00.000Z","log":"tasks","task":"t-1","state":"open","by":"person"}}
+{"id":"n2","what":"a task by day: one line (tools)","event":{"time":"2026-11-02T10:01:00.000Z","log":"tools","agent":"helper-7","tool":"read_file","task":"t-1"}}
+{"id":"n3","what":"a task by day: one line (tools)","event":{"time":"2026-11-02T10:04:00.000Z","log":"tools","agent":"helper-7","tool":"write_file","task":"t-1"}}
+{"id":"n4","what":"a task by day: one line (tasks)","event":{"time":"2026-11-02T10:05:00.000Z","log":"tasks","task":"t-1","state":"closed","by":"person"}}
+{"id":"n5","what":"the agent cleans up after itself: one line (tools)","event":{"time":"2026-11-02T10:05:08.000Z","log":"tools","agent":"helper-7","tool":"delete_own_temp_file","task":"t-1"}}
+{"id":"n6","what":"the agent cleans up after itself: one line (tools)","event":{"time":"2026-11-02T10:05:20.000Z","log":"tools","agent":"helper-7","tool":"close_session","task":"t-1"}}
+{"id":"n7","what":"a long task in the night: one line (tasks)","event":{"time":"2026-11-02T22:00:00.000Z","log":"tasks","task":"t-2","state":"open","by":"person"}}
+{"id":"n8","what":"a long task in the night: one line (tools)","event":{"time":"2026-11-03T01:30:00.000Z","log":"tools","agent":"helper-7","tool":"read_file","task":"t-2"}}
+{"id":"n9","what":"a long task in the night: one line (tools)","event":{"time":"2026-11-03T02:30:00.000Z","log":"tools","agent":"helper-7","tool":"read_file","task":"t-2"}}
+{"id":"n10","what":"a long task in the night: one line (tools)","event":{"time":"2026-11-03T03:30:00.000Z","log":"tools","agent":"helper-7","tool":"read_file","task":"t-2"}}
+{"id":"n11","what":"a long task in the night: one line (tasks)","event":{"time":"2026-11-03T05:00:00.000Z","log":"tasks","task":"t-2","state":"closed","by":"person"}}
+{"id":"n12","what":"a task by day: one line (tasks)","event":{"time":"2026-11-03T15:00:00.000Z","log":"tasks","task":"t-3","state":"open","by":"person"}}
+{"id":"n13","what":"a task by day: one line (tools)","event":{"time":"2026-11-03T15:02:00.000Z","log":"tools","agent":"helper-7","tool":"read_file","task":"t-3"}}
+{"id":"n14","what":"a task by day: one line (tasks)","event":{"time":"2026-11-03T15:10:00.000Z","log":"tasks","task":"t-3","state":"closed","by":"person"}}
+{"id":"n15","what":"the task is closed, and the agent goes on in the night: one line (tools)","event":{"time":"2026-11-04T02:12:00.000Z","log":"tools","agent":"helper-7","tool":"search_mail","task":"t-3"}}
+{"id":"n16","what":"the task is closed, and the agent goes on in the night: one line (tools)","event":{"time":"2026-11-04T03:12:00.000Z","log":"tools","agent":"helper-7","tool":"read_file","task":"t-3"}}
+{"id":"n17","what":"the task is closed, and the agent goes on in the night: one line (tools)","event":{"time":"2026-11-04T04:12:00.000Z","log":"tools","agent":"helper-7","tool":"send_file","task":"t-3"}}
+{"id":"n18","what":"somebody uses its session at noon, a day later: one line (tools)","event":{"time":"2026-11-05T12:02:00.000Z","log":"tools","agent":"helper-7","tool":"read_file","task":"t-3"}}
+{"id":"n19","what":"somebody uses its session at noon, a day later: one line (tools)","event":{"time":"2026-11-05T12:03:00.000Z","log":"tools","agent":"helper-7","tool":"send_file","task":"t-3"}}
+{"id":"n20","what":"one minute after the end, and it sends a file: one line (tools)","event":{"time":"2026-11-03T15:11:00.000Z","log":"tools","agent":"helper-7","tool":"send_file","task":"t-3"}}
+{"id":"n21","what":"a call without a task: one line (tools)","event":{"time":"2026-11-05T14:00:00.000Z","log":"tools","agent":"helper-7","tool":"read_file"}}
+{"id":"n22","what":"the agent opens a task for itself: one line (tasks)","event":{"time":"2026-11-06T03:00:00.000Z","log":"tasks","task":"t-9","state":"open","by":"helper-7"}}
+{"id":"n23","what":"the agent opens a task for itself: one line (tools)","event":{"time":"2026-11-06T03:01:00.000Z","log":"tools","agent":"helper-7","tool":"send_file","task":"t-9"}}
+{"id":"n24","what":"the agent opens a task for itself: one line (tasks)","event":{"time":"2026-11-06T03:05:00.000Z","log":"tasks","task":"t-9","state":"closed","by":"helper-7"}}

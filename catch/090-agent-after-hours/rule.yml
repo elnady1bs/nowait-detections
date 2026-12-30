@@ -1,0 +1,24 @@
+title: A call without an open task that is not cleaning in the first two minutes
+id: c9b53592-c6df-5afa-8321-f43938997b7a
+status: experimental
+description: A call without any task rings, too. The rows are made by catch/windows.py.
+references:
+- https://genai.owasp.org/top-10-for-agentic-applications-2026/
+author: No, Wait.
+date: '2026-12-30'
+logsource:
+  product: nowait
+  service: windows
+detection:
+  call:
+    tool|exists: true
+  open:
+    task_is_open: true
+  cleaning:
+    is_cleaning_in_the_first_two_minutes: true
+  condition: call and not open and not cleaning
+falsepositives:
+- A tool that finishes slowly after the task. Give it a name on the list for cleaning, with a limit.
+level: high
+tags:
+- attack.persistence

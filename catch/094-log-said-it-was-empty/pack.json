@@ -1,0 +1,185 @@
+{
+ "no": 94,
+ "slug": "log-said-it-was-empty",
+ "title": "The Log That Said It Was Empty",
+ "technique": [
+  "T1685.005"
+ ],
+ "review": "2027-06-30",
+ "log": "eventlog",
+ "rules": [
+  [
+   "v1",
+   "rule.yml",
+   "a log was cleared"
+  ],
+  [
+   "v2",
+   "history/v2.yml",
+   "the command that clears it"
+  ],
+  [
+   "v3",
+   "history/v3.yml",
+   "cleared, and not by the administrator"
+  ]
+ ],
+ "hunt": {
+  "question": "Which computers had a log that somebody cleared in the last 90 days?",
+  "how": [
+   "Search for event 1102 in the Security log and for event 104 in the System log.",
+   "Put them next to your list of planned work.",
+   "For each one that is left: what does the copy on the collector say about the hour before?"
+  ],
+  "normal": "A test computer that somebody prepares.",
+  "strange": "A domain controller. A server where nobody planned work."
+ },
+ "triage": [
+  "Go to the copy of the log on the collector. The hour before is what he wanted to hide.",
+  "Who was logged on, and from where?",
+  "Is it one computer or many?",
+  "Do not clean anything. Take the computer off the network, and keep it running.",
+  "Were other logs cleared in the same minute?"
+ ],
+ "source": {
+  "need": "Events 1102 and 104, and a collector that gets them within seconds. Without the collector the line is alone on the computer, next to an empty log.",
+  "on": "Forwarding of events for all servers first. Windows has it built in.",
+  "trap": "The clearing is written, and the hour before is gone if it was not sent in time.",
+  "cost": "Two event numbers. Nearly nothing.",
+  "check": "Clear the log of a test computer, and look at the clock until the alert comes."
+ },
+ "safe": [
+  "Take a test computer.",
+  "Clear the System log in the window of the event viewer.",
+  "Wait for the alert, and write down the seconds.",
+  "Look if the collector still has the lines from before."
+ ],
+ "noise": [
+  {
+   "what": "Somebody prepares a test computer",
+   "do": "A name and a day in your calendar."
+  },
+  {
+   "what": "A program that cleans old computers",
+   "do": "It should not do this. Ask its owner why."
+  }
+ ],
+ "evades": [
+  {
+   "what": "He stops the service that writes the log",
+   "why": "Nothing is cleared.",
+   "next": "An alert when a server is silent for ten minutes."
+  },
+  {
+   "what": "He makes the log so small that it fills up in a minute",
+   "why": "The old lines go by themselves.",
+   "next": "The size of the log, as a setting that is checked."
+  },
+  {
+   "what": "He deletes only some lines",
+   "why": "Special tools can do this.",
+   "next": "Compare the numbers of the lines on the computer and on the collector."
+  }
+ ],
+ "card": [
+  [
+   "Clear the log of a test computer",
+   "An alert in less than a minute"
+  ],
+  [
+   "Look for the hour before on the collector",
+   "It is there, or you have work"
+  ],
+  [
+   "Ask who cleared a log this year",
+   "A short list"
+  ],
+  [
+   "Stop the log service on a test computer",
+   "Silence. Write down when somebody notices"
+  ],
+  [
+   "Write the owner of this alert down",
+   "A name"
+  ]
+ ],
+ "evidence": {
+  "label": "Public dataset",
+  "source": "splunk/attack_data at 5950536 (Apache 2.0): T1070.001, three folders. OTRF/Security-Datasets at d9d40ef (MIT): ten recordings that begin with a cleared log",
+  "url": "https://github.com/OTRF/Security-Datasets/tree/d9d40ef123d2c87d5d3df28c96bcab4f0faccc87/datasets",
+  "licence": "Apache 2.0 and MIT",
+  "commit": "d9d40ef123d2c87d5d3df28c96bcab4f0faccc87",
+  "changes": "Cut out by catch/cut_windows_sets.py, which keeps only the fields that the rules and the page read. The lines of the attack tests are from the first one. In the second one the researchers cleared the logs before they started. A sentence of ours says which is which.",
+  "files": [
+   {
+    "name": "cleared.jsonl",
+    "sha256": "224f2279f85d9f3028616815deb378ddc0f9de85136ac6340aa1662bbe6fdacf",
+    "lines": 27
+   }
+  ]
+ },
+ "folder": "catch/094-log-said-it-was-empty",
+ "hand": [],
+ "results": {
+  "v1": {
+   "cleared.jsonl": [
+    "l1",
+    "l2",
+    "l3",
+    "l4",
+    "l5",
+    "l6",
+    "l7",
+    "l11",
+    "l12",
+    "l13",
+    "l14",
+    "l15",
+    "l16",
+    "l17",
+    "l18",
+    "l19",
+    "l20",
+    "l21",
+    "l22",
+    "l23",
+    "l24",
+    "l25",
+    "l26",
+    "l27"
+   ]
+  },
+  "v2": {
+   "cleared.jsonl": [
+    "l8",
+    "l9",
+    "l10"
+   ]
+  },
+  "v3": {
+   "cleared.jsonl": [
+    "l2",
+    "l3",
+    "l4",
+    "l5",
+    "l11",
+    "l12",
+    "l13",
+    "l14",
+    "l15",
+    "l16",
+    "l17",
+    "l18",
+    "l19",
+    "l20",
+    "l21",
+    "l22",
+    "l23",
+    "l24",
+    "l25",
+    "l26",
+    "l27"
+   ]
+  }
+ }
+}

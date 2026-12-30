@@ -1,0 +1,1 @@
+Not available. The first step and the next one are on the same computer, in two logs. ES|QL needs INLINE STATS for this, and we did not write it.

@@ -1,0 +1,5 @@
+`comment("Written by hand. The rule reads rows that catch/windows.py makes. Not run in Splunk.")`
+(EventCode=4662 Properties="*1131f6ad-9c07-11d1-f79f-00c04fc2dcd2*") OR EventCode=4624
+| eval logon=if(EventCode=4662, SubjectLogonId, TargetLogonId)
+| stats count(eval(EventCode=4662)) AS copies values(IpAddress) AS address values(SubjectUserName) AS account BY host logon
+| where copies>0 AND (isnull(address) OR NOT (address="10.0.0.4" OR address="-" OR address="::1"))
