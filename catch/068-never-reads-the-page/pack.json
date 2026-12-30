@@ -72,6 +72,13 @@
    "ids": "a robot with good manners"
   },
   {
+   "what": "A robot asks for a basket and pays",
+   "why": "A basket is one of the two steps, and one is enough. The repair with the basket lets him through as well.",
+   "next": "Look for a visit with a basket, no page and no pictures, and count how many there are for one thing. One alone can be an honest customer.",
+   "seen": "rows.jsonl",
+   "ids": "a robot asks for a basket and pays"
+  },
+  {
    "what": "People who are paid to buy",
    "why": "They are people.",
    "next": "The same limit."
@@ -114,13 +121,13 @@
   "files": [
    {
     "name": "steps.jsonl",
-    "sha256": "915e29ec3de36f920274c4cae386b2d39c098233b368b80327ace101de74271f",
-    "lines": 33
+    "sha256": "5b69838085cbd8501813fcdaae1157f446e1dfa4999863acc2fc4b16b664101d",
+    "lines": 35
    },
    {
     "name": "rows.jsonl",
-    "sha256": "8a62fc387c126b1924884f0e21184c5e36342c3dd8c55450401db9899827e5b9",
-    "lines": 14
+    "sha256": "7557b26dfc2cd1d0d378ffa13d431a29d1e8f8ca667d7bd622f8a0154d6a170f",
+    "lines": 15
    }
   ]
  },
@@ -140,7 +147,8 @@
     "r9",
     "r10",
     "r12",
-    "r14"
+    "r14",
+    "r15"
    ]
   },
   "v2": {
@@ -154,7 +162,8 @@
     "r10",
     "r11",
     "r12",
-    "r14"
+    "r14",
+    "r15"
    ]
   },
   "v3": {

@@ -43,7 +43,7 @@
  ],
  "source": {
   "need": "Three logs with the same two fields, address and phone: the question if an account exists, the codes, and the sign-in. The fields that have to arrive are `phone` and `result`.",
-  "on": "The same answer for each number, and five wrong codes as the limit.",
+  "on": "The same answer for each number, and five wrong codes as the limit. The count belongs to the account: a new code must not begin it again.",
   "trap": "The key is real in each line, and it says nothing.",
   "cost": "One row for each address and hour.",
   "check": "Ask for ten test numbers and open one after six wrong codes."
@@ -52,7 +52,8 @@
   "Take ten test numbers.",
   "Ask for all of them from one address.",
   "Type six wrong codes for one, and then the right one.",
-  "Wait for the alert, and set the limit."
+  "Wait for the alert, and set the limit.",
+  "Ask for a new code after five wrong ones. The account has to stay closed."
  ],
  "noise": [
   {
@@ -115,13 +116,13 @@
   "files": [
    {
     "name": "lines.jsonl",
-    "sha256": "d388845de96c0c5fef039aa8bad739337fe4b1918fa57ffffc341507080478eb",
-    "lines": 414
+    "sha256": "c530d06a2ac5888b8d168d4a748bf89cd8671e668d67dc042875ce0e382ef7d8",
+    "lines": 461
    },
    {
     "name": "rows.jsonl",
-    "sha256": "c024d99d8066a8f5bf8f199e0b0699bc9f36a323c7b9e447910facaddf0d5baf",
-    "lines": 40
+    "sha256": "962352a8316e18574827d9abfd0023e42f4929b5329322772cd3111b7adda6eb",
+    "lines": 41
    }
   ]
  },
@@ -199,7 +200,8 @@
     "r5",
     "r7",
     "r8",
-    "r40"
+    "r40",
+    "r41"
    ]
   },
   "v3": {

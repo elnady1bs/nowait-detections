@@ -55,6 +55,10 @@
  ],
  "noise": [
   {
+   "what": "Phone numbers and dates in one row",
+   "do": "Blocks that stand together can make a long number by chance. A comma between them is enough."
+  },
+  {
    "what": "An order number with luck",
    "do": "One in ten. Give your order numbers a letter, and it is over."
   },
@@ -77,6 +81,11 @@
    "next": "Count digits for each person and hour, or close the source.",
    "seen": "rows.jsonl",
    "ids": "a card in two answers"
+  },
+  {
+   "what": "The card and its date in one piece",
+   "why": "Without a gap it is one long number, and we do not cut inside of a block.",
+   "next": "The same: no card numbers in its reach."
   },
   {
    "what": "The number is in a picture",
@@ -116,13 +125,13 @@
   "files": [
    {
     "name": "answers.jsonl",
-    "sha256": "4b5b4dc90dc39eade3f9e25488e6f2f90b3acab2c92eee39c56fcc3910e14fbe",
-    "lines": 50
+    "sha256": "c778cb3ab20a2940666ed0999d484fe203da4226e2522efe14054dd47ea6c804",
+    "lines": 53
    },
    {
     "name": "rows.jsonl",
-    "sha256": "d3c93de1b76d5e0f3821ab65b52189e49cb20aa786e62e57392900df173862a8",
-    "lines": 50
+    "sha256": "d6680d1da08ad849fbc36411df6a103224b067b078b9f9a88e3361b21672d072",
+    "lines": 53
    }
   ]
  },
@@ -176,7 +185,8 @@
     "r40",
     "r41",
     "r42",
-    "r44"
+    "r44",
+    "r53"
    ]
   },
   "v2": {
@@ -226,7 +236,10 @@
     "r44",
     "r45",
     "r46",
-    "r47"
+    "r47",
+    "r51",
+    "r52",
+    "r53"
    ]
   },
   "v3": {
@@ -239,7 +252,10 @@
     "r44",
     "r45",
     "r46",
-    "r47"
+    "r47",
+    "r51",
+    "r52",
+    "r53"
    ]
   }
  }

@@ -17,5 +17,5 @@ falsepositives:
 - Nothing that we know. Nobody else has a reason to write this word.
 level: medium
 tags:
-- attack.collection
+- attack.execution
 - attack.t1699

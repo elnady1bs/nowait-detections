@@ -1,6 +1,6 @@
 `comment("Written by hand. The rule reads rows that catch/windows.py makes. Not run in Splunk.")`
 sourcetype="query:log" status<400 earliest=-90d
-| sort 0 _time
-| streamstats current=f median(work) AS own BY caller
-| eventstats median(work) AS everybody
-| where work>=20*max(coalesce(own, everybody), 1) AND _time>=relative_time(now(), "-1h")
+| eval past=if(_time<relative_time(now(), "@d"), work, null())
+| eventstats median(past) AS own BY caller
+| eventstats median(past) AS everybody
+| where isnull(past) AND work>=20*max(coalesce(own, everybody, 1), 1)

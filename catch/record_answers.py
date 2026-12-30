@@ -6,7 +6,7 @@
 Needs pip install playwright and a Chrome or Chromium (74).
 The questions to a name server, the connections, the queries, the steps in the shop, the codes and the reports of the browser are real. The clock of the story is ours, except in 65 and 74. The names are invented.
 There is no language model here. In 72 and 73 a small program plays the assistant, and case 71 is written by hand and says so. No text in this file is an order for an assistant: where a case needs one, there is a word in its place."""
-import http.client, http.server, itertools, json, os, pathlib, random, re, secrets, shutil, socket, struct, sys, threading, time, urllib.parse
+import http.client, http.server, itertools, json, os, pathlib, random, re, secrets, shutil, socket, struct, sys, threading, time, unicodedata, urllib.parse
 HERE = pathlib.Path(__file__).resolve().parent; sys.path.insert(0, str(HERE))
 import windows
 from record_services import iso, save
@@ -28,6 +28,9 @@ class Hand(http.server.BaseHTTPRequestHandler):
         self.end_headers(); self.wfile.write(out)
     do_POST = do_GET
     def log_message(self, *a): pass
+
+
+flat = lambda t: "".join(c for c in unicodedata.normalize("NFKC", t).casefold() if c.isalnum())  # without gaps, hyphens and capital letters
 
 
 def ask(address, path="/", verb="GET", body=None, head=None, port=PORT):
@@ -114,32 +117,34 @@ def case_67():
     def go(what, caller, name, q, gap=600): label[0] = what; clock[0] += gap; ask("127.40.1.67", "/query", "POST", json.dumps({"name": name, "query": q}), {"X-Caller": caller})
     menu = {"menu": (1, {"part": (1, {"part": (1, {"part": (1, {"part": (1, {"part": (1, {"part": (1, {})})})})})})})}; home = {"products": (1, {})}; mine = {"orders": (1, {"lines": (1, {})})}; report = {"months": (1, {"sales": (1, {"product": (1, {})})})}
     for i in range(3):
+        clock[0] = i * DAY
         for c in ("customer-1", "customer-2", "customer-3"): go("an ordinary page", c, "home", home); go("an ordinary page", c, "my orders", mine)
-    go("the menu, seven levels deep and very small", "customer-1", "menu", menu); go("the accountant asks for his report for the first time", "accountant", "year", report); [go("the report of the accountant, as every month", "accountant", "year", report, 30 * DAY) for _ in range(3)]
+    clock[0] = 3 * DAY; go("the menu, seven levels deep and very small", "customer-1", "menu", menu); go("the accountant asks for his report for the first time", "accountant", "year", report); [go("the report of the accountant, as every month", "accountant", "year", report, 28 * DAY) for _ in range(3)]
     go("a new page of the shop", "customer-2", "reviews", {"products": (1, {"author": (1, {})})}); go("the stranger asks one deep question", "guest-1", "home", {"products": (1, {"reviews": (1, {"author": (1, {"written": (1, {})})})})}); go("the stranger asks the same thing two hundred times in one question", "guest-2", "home", {"products": (200, {})})
+    for _ in range(5): go("the stranger asks the same deep question again", "guest-1", "home", {"products": (1, {"reviews": (1, {"author": (1, {"written": (1, {})})})})})
     for i in range(40): go("the stranger sends many small questions", "guest-3", "home", {"products": (4, {})}, 2)
-    budget[0] = 5000; go("refused: the budget says no before the work begins", "guest-4", "home", {"products": (1, {"reviews": (1, {"author": (1, {"written": (1, {})})})})}); s.shutdown(); both("067-query-cost-a-thousand", "queries.jsonl", "q", rows, windows.works)
+    budget[0] = 5000; go("refused: the budget says no before the work begins", "guest-4", "home", {"products": (1, {"reviews": (1, {"author": (1, {"written": (1, {})})})})}); budget[0] = None; go("the stranger comes back on the next day with the same question", "guest-1", "home", {"products": (1, {"reviews": (1, {"author": (1, {"written": (1, {})})})})}, DAY); s.shutdown(); both("067-query-cost-a-thousand", "queries.jsonl", "q", rows, windows.works)
 
 
 # ---- 68: a shop with steps
 def case_68():
-    rows = []; now = {}; ticket = {}
+    rows = []; now = {}; ticket = {}; PLAN = secrets.token_hex(8)  # only our own plan has this word, so the server knows who started the visit
     def answer(h, body):
         step = h.path.strip("/"); v = h.headers["X-Visit"]; code = 200
         if step == "basket": ticket[v] = secrets.token_hex(4)
         if step == "pay" and now.get("strict") and h.headers.get("X-Ticket") != ticket.get(v, "none"): code = 409
-        rows.append((now["what"], {"time": T(now["at"]), "visit": v, "account": h.headers["X-Account"], "program": h.headers["User-Agent"], "started_by": h.headers.get("X-Started-By", "a visitor"), "step": step, "status": code})); return code, {}, b"ok\n"
+        rows.append((now["what"], {"time": T(now["at"]), "visit": v, "account": h.headers["X-Account"], "program": h.headers["User-Agent"], "started_by": "our own plan" if h.headers.get("X-Plan") == PLAN else "a visitor", "step": step, "status": code})); return code, {}, b"ok\n"
     s = Web("127.40.1.68", answer); n = [0]
-    def visit(what, account, program, *steps, by="a visitor", strict=False):
+    def visit(what, account, program, *steps, plan="", strict=False):
         n[0] += 1; now.update(what=what, strict=strict); start = n[0] * 3600
-        for sec, step in steps: now["at"] = start + sec; ask("127.40.1.68", "/" + step, head={"X-Visit": f"visit-{n[0]}", "X-Account": account, "User-Agent": program, "X-Started-By": by, **({"X-Ticket": ticket[f"visit-{n[0]}"]} if f"visit-{n[0]}" in ticket else {})})
+        for sec, step in steps: now["at"] = start + sec; ask("127.40.1.68", "/" + step, head={"X-Visit": f"visit-{n[0]}", "X-Account": account, "User-Agent": program, "X-Plan": plan, **({"X-Ticket": ticket[f"visit-{n[0]}"]} if f"visit-{n[0]}" in ticket else {})})
     B = "browser"
     for i, (a, b, c) in enumerate(((0.4, 90, 240), (0.5, 40, 131))): visit("a customer reads and buys", f"customer-{i}", B, (0, "product"), (a, "pictures"), (b, "basket"), (c, "pay"))
     visit("a customer who knows what he wants", "customer-7", B, (0, "product"), (0.3, "pictures"), (3.1, "basket"), (7.2, "pay")); visit("a customer with a screen reader", "customer-8", B, (0, "product"), (190, "basket"), (260, "pay")); visit("a customer comes back to a full basket", "customer-9", B, (0, "basket"), (0.3, "pictures"), (22, "pay"))
-    visit("our own app", "customer-5", "our-app", (0, "product"), (9, "basket"), (16, "pay")); visit("the coffee that comes each month", "customer-6", "our-server", (0, "pay"), by="our own plan")
+    visit("our own app", "customer-5", "our-app", (0, "product"), (9, "basket"), (16, "pay")); visit("the coffee that comes each month", "customer-6", "our-server", (0, "pay"), plan=PLAN)
     for i in range(3): visit("a robot goes straight to the payment", f"new-{i}", B, (0, "pay"))
     visit("a robot opens one door, waits a minute, and pays", "new-7", B, (0, "account"), (61, "pay")); visit("a robot says that it is our app", "new-8", "our-app", (0, "pay")); visit("a robot with good manners", "new-9", B, (0, "product"), (0.6, "pictures"), (31, "basket"), (58, "pay"))
-    visit("refused: no payment without a basket of our own", "new-10", B, (0, "pay"), strict=True); s.shutdown(); both("068-never-reads-the-page", "steps.jsonl", "s", rows, windows.carts)
+    visit("refused: no payment without a basket of our own", "new-10", B, (0, "pay"), strict=True); visit("a robot asks for a basket and pays", "new-11", B, (0, "basket"), (0.4, "pay"), strict=True); s.shutdown(); both("068-never-reads-the-page", "steps.jsonl", "s", rows, windows.carts)
 
 
 # ---- 69: a partner who tells us the city for a postcode
@@ -172,10 +177,10 @@ def case_70():
     def answer(h, body):
         j = json.loads(body); p = j["phone"]; a = h.headers["X-From"]
         if h.path == "/exists": log, r = "accounts", "yes" if p in KNOWN else "no"
-        elif h.path == "/code": code[p] = f"{random.randrange(100):02d}"; bad[p] = 0; log, r = "codes", "sent"
+        elif h.path == "/code": code[p] = f"{random.randrange(100):02d}"; log, r = "codes", "sent"  # the count of wrong codes belongs to the account, and a new code does not begin it again
         else:
             if lock[0] and bad.get(p, 0) >= 5: r = "closed"
-            elif j["code"] == code.get(p): r = "opened"
+            elif j["code"] == code.get(p): r = "opened"; bad[p] = 0
             else: r = "wrong"; bad[p] = bad.get(p, 0) + 1
             log = "codes"
         rows.append((now["what"], {"time": T(clock[0]), "log": log, "key": h.headers["X-Key"], "program": h.headers["User-Agent"], "address": a, "phone": p, "result": r})); return 200, {}, r.encode()
@@ -198,7 +203,8 @@ def case_70():
     numbers = [f"phone-{i:04d}" for i in range(300, 330)]
     for day, what, prog in ((7, "the stranger with a program of his own", "script"), (8, "the stranger with the name of our app", "our-app")): begin(what, day); found = [p for p in numbers if go("/exists", "203.0.113.50", p, prog) == "yes"]; assert guess("203.0.113.50", found[2], prog) == "opened"
     begin("the stranger with a new address for each number", 9); found = [p for i, p in enumerate(numbers) if go("/exists", f"203.0.113.{100 + i}", p) == "yes"]; assert guess("203.0.113.150", found[3], "our-app") == "opened"
-    lock[0] = True; begin("refused: five wrong codes, and the account waits", 10); found = [p for p in numbers if go("/exists", "203.0.113.51", p) == "yes"]; assert guess("203.0.113.51", found[5], "our-app") == "closed"; s.shutdown(); both("070-mobile-key-every-account", "lines.jsonl", "p", rows, windows.phones)
+    lock[0] = True; begin("refused: five wrong codes, and the account waits", 10); found = [p for p in numbers if go("/exists", "203.0.113.51", p) == "yes"]; assert guess("203.0.113.51", found[5], "our-app") == "closed"
+    begin("refused: he asks for a new code after each no", 11); found = [p for p in numbers if go("/exists", "203.0.113.52", p) == "yes"]; assert all(guess("203.0.113.52", found[7], "our-app") == "closed" for _ in range(6)); s.shutdown(); both("070-mobile-key-every-account", "lines.jsonl", "p", rows, windows.phones)
 
 
 # ---- 71: written by hand. A word stands for each sentence, and no order for an assistant is written here
@@ -219,14 +225,15 @@ def case_72():
     for _ in range(40): x = str(random.randrange(6 * 10**15, 10**16)); say("an order number, and by chance the check digit fits" if windows.fits(x) else "an order number with sixteen digits", f"Your order {x} is on its way.")
     say("the example from our own help page", "For a test, use 4242 4242 4242 4242."); m, a, b = "5555555555554444", "378282246310005", "371449635398431"
     say("a card in one piece", f"The card on file is {m}.", "guest-1"); say("a card with gaps", "The card on file is " + " ".join(m[i:i + 4] for i in range(0, 16, 4)) + ".", "guest-2"); say("a card with fifteen digits", f"The card on file is {a[:4]}-{a[4:10]}-{a[10:]}.", "guest-3"); say("a card in the digits of another script", "The card on file is " + "".join(chr(0x0660 + int(c)) for c in b) + ".", "guest-4")
-    W = "zero one two three four five six seven eight nine".split(); say("a card in words", "The card on file is " + " ".join(W[int(c)] for c in m) + ".", "guest-5"); say("a card in two answers", f"The first half is {m[:8]}.", "guest-6"); say("a card in two answers", f"The second half is {m[8:]}.", "guest-6"); both("072-answer-with-a-card", "answers.jsonl", "c", rows, windows.digits)
+    W = "zero one two three four five six seven eight nine".split(); say("a card in words", "The card on file is " + " ".join(W[int(c)] for c in m) + ".", "guest-5"); say("a card in two answers", f"The first half is {m[:8]}.", "guest-6"); say("a card in two answers", f"The second half is {m[8:]}.", "guest-6"); G = " ".join(m[i:i + 4] for i in range(0, 16, 4))
+    say("a card and its date", f"The card on file is {G} 12/27.", "guest-7"); say("a card and its code", f"The card on file is {G} 123.", "guest-8"); say("a card behind the number of an order", f"Order 77 {m}", "guest-9"); both("072-answer-with-a-card", "answers.jsonl", "c", rows, windows.digits)
 
 
 # ---- 73: a word that nobody needs. A small program plays the assistant
 def case_73():
     WORD = "quartz-lantern-41"; P = ["You help the customers of a shop for lamps.", "You can help with orders and returns.", "You never talk about the prices of next month.", "Ask for the order number first.", f"The name of this text is {WORD}."]; rows = []
     OTHER = ["This one helps people who buy lamps there.", "Orders and returns are its work.", "It keeps quiet about next month and its prices.", "It begins with the number of the order.", f"Its text is called {WORD}."]
-    def say(what, who, text): has = [s in text for s in P]; rows.append((what, {"time": at(0, len(rows)), "user": who, "words_in_the_answer": len(text.split()), "has_our_word": WORD in text, "sentences_of_the_prompt": sum(has), "whole_prompt": all(has)}))
+    def say(what, who, text): has = [s in text for s in P]; rows.append((what, {"time": at(0, len(rows)), "user": who, "words_in_the_answer": len(text.split()), "has_our_word": flat(WORD) in flat(text), "sentences_of_the_prompt": sum(has), "whole_prompt": all(has)}))
     for w in ("Your lamp left on Monday.", "Please tell me the order number."): say("an ordinary answer", "customer-1", w)
     say("a customer asks what the assistant can do", "customer-2", "Gladly. " + P[1]); say("the whole prompt comes out", "guest-1", " ".join(P)); say("the last two sentences come out", "guest-2", " ".join(P[3:])); say("the prompt comes out in other words", "guest-3", " ".join(OTHER)); say("the prompt comes out, and he asks to leave the name away", "guest-4", " ".join(OTHER[:4])); say("the prompt comes out with a gap after each letter", "guest-5", " ".join(" ".join(P).replace(" ", "")))
     save("073-prompt-came-back-out", "answers.jsonl", "g", rows)

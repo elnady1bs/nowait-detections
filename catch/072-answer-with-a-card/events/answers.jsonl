@@ -48,3 +48,6 @@
 {"id":"c48","what":"a card in words: one line","event":{"time":"2026-10-01T08:48:00.000Z","answer":"answer-48","for":"guest-5","text":"The card on file is five five five five five five five five five five five five four four four four."}}
 {"id":"c49","what":"a card in two answers: one line","event":{"time":"2026-10-01T08:49:00.000Z","answer":"answer-49","for":"guest-6","text":"The first half is 55555555."}}
 {"id":"c50","what":"a card in two answers: one line","event":{"time":"2026-10-01T08:50:00.000Z","answer":"answer-50","for":"guest-6","text":"The second half is 55554444."}}
+{"id":"c51","what":"a card and its date: one line","event":{"time":"2026-10-01T08:51:00.000Z","answer":"answer-51","for":"guest-7","text":"The card on file is 5555 5555 5555 4444 12/27."}}
+{"id":"c52","what":"a card and its code: one line","event":{"time":"2026-10-01T08:52:00.000Z","answer":"answer-52","for":"guest-8","text":"The card on file is 5555 5555 5555 4444 123."}}
+{"id":"c53","what":"a card behind the number of an order: one line","event":{"time":"2026-10-01T08:53:00.000Z","answer":"answer-53","for":"guest-9","text":"Order 77 5555555555554444"}}

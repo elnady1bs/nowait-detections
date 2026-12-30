@@ -4,5 +4,5 @@ PartnerAnswers_CL
 | where coalesce(Used, true) == true
 | extend B = parse_json(Body)
 | extend City = tostring(B.city), Postcode = tostring(B.postcode)
-| where AnsweredBy != "addresses.example" or not(City matches regex @"^\p{L}[\p{L} '’.\-]{0,59}$") or not(Postcode matches regex @"^\d{5}$") or isnull(tobool(B.found))
+| where AnsweredBy != "addresses.example" or not(City matches regex @"^['’\p{L}][\p{L}\p{M} '’.,()/\-]{0,59}$") or not(Postcode matches regex @"^\d{5}$") or isnull(tobool(B.found))
 | project TimeGenerated, AnsweredBy, City = substring(City, 0, 40), Postcode

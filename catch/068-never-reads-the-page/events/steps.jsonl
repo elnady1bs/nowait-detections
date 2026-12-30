@@ -31,3 +31,5 @@
 {"id":"s31","what":"a robot with good manners: one line","event":{"time":"2026-10-01T21:00:31.000Z","visit":"visit-13","account":"new-9","program":"browser","started_by":"a visitor","step":"basket","status":200}}
 {"id":"s32","what":"a robot with good manners: one line","event":{"time":"2026-10-01T21:00:58.000Z","visit":"visit-13","account":"new-9","program":"browser","started_by":"a visitor","step":"pay","status":200}}
 {"id":"s33","what":"refused: no payment without a basket of our own: one line","event":{"time":"2026-10-01T22:00:00.000Z","visit":"visit-14","account":"new-10","program":"browser","started_by":"a visitor","step":"pay","status":409}}
+{"id":"s34","what":"a robot asks for a basket and pays: one line","event":{"time":"2026-10-01T23:00:00.000Z","visit":"visit-15","account":"new-11","program":"browser","started_by":"a visitor","step":"basket","status":200}}
+{"id":"s35","what":"a robot asks for a basket and pays: one line","event":{"time":"2026-10-01T23:00:00.400Z","visit":"visit-15","account":"new-11","program":"browser","started_by":"a visitor","step":"pay","status":200}}

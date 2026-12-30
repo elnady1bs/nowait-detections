@@ -55,6 +55,10 @@
  ],
  "noise": [
   {
+   "what": "A real name with a sign that we did not know",
+   "do": "We know ’s-Hertogenbosch, Frankfurt (Oder) and Halle/Saale, and marks in any script. Run your contract over a list of real cities first."
+  },
+  {
    "what": "The partner is broken",
    "do": "It rings. You want to know it anyway."
   },

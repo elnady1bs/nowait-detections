@@ -42,7 +42,7 @@
   "Give each query a budget, and start with the largest honest one."
  ],
  "source": {
-  "need": "The work behind each query: rows read, or calls to the database. The time alone also depends on the other guests. The field that has to arrive is `work`. The first query of a new log has nothing to compare with, so begin with some honest days.",
+  "need": "The work behind each query: rows read, or calls to the database. The time alone also depends on the other guests. The field that has to arrive is `work`. The first day of a new log has nothing to compare with, so begin with some honest days.",
   "on": "A budget that is counted before the work begins. Or only queries that your own pages use.",
   "trap": "A limit for requests in a minute counts this one as one.",
   "cost": "One number more in each line.",
@@ -52,7 +52,8 @@
   "Take a test service with some data.",
   "Send a query that lists things inside of things.",
   "Wait for the alert.",
-  "Set a budget, and send it again. It is refused before the work begins."
+  "Send it again some minutes later. The alert has to come again.",
+  "Set a budget, and send it once more. It is refused before the work begins."
  ],
  "noise": [
   {
@@ -78,9 +79,16 @@
    "next": "A sign-in from a new address, case 12."
   },
   {
+   "what": "He comes back on the next day",
+   "why": "Yesterday he asked something heavy, so heavy is his usual now.",
+   "next": "Answer the first alert on the same day, and take his queries out of the past. A fixed top for everybody helps, too.",
+   "seen": "rows.jsonl",
+   "ids": "the stranger comes back on the next day with the same question"
+  },
+  {
    "what": "He grows slowly",
    "why": "Each week a little more, and the usual amount grows with him.",
-   "next": "A fixed top for everybody, next to this rule."
+   "next": "The same fixed top."
   }
  ],
  "card": [
@@ -115,13 +123,13 @@
   "files": [
    {
     "name": "queries.jsonl",
-    "sha256": "5306bcfb3fadc18963321899db59b112bc777f93c4f7e59daa2cbc940f8e1bbc",
-    "lines": 67
+    "sha256": "7c9c737b3732d863a94a59bf67a44dc94c08be469ce1350037424c918887b0f6",
+    "lines": 73
    },
    {
     "name": "rows.jsonl",
-    "sha256": "89ced7d74fe5fcf362c0984fb034e7bbf1d5a4b6c01986df7e22203adaf020bd",
-    "lines": 67
+    "sha256": "ec41d1f0666c22ca4ae5c4304a9abbf51830de4b363260a12886a4ca018ddc75",
+    "lines": 73
    }
   ]
  },
@@ -147,7 +155,13 @@
     "q22",
     "q23",
     "q25",
-    "q26"
+    "q26",
+    "q27",
+    "q28",
+    "q29",
+    "q30",
+    "q31",
+    "q73"
    ],
    "rows.jsonl": [
     "r20",
@@ -155,7 +169,13 @@
     "r22",
     "r23",
     "r25",
-    "r26"
+    "r26",
+    "r27",
+    "r28",
+    "r29",
+    "r30",
+    "r31",
+    "r73"
    ]
   },
   "v3": {
@@ -163,7 +183,12 @@
    "rows.jsonl": [
     "r20",
     "r25",
-    "r26"
+    "r26",
+    "r27",
+    "r28",
+    "r29",
+    "r30",
+    "r31"
    ]
   }
  }

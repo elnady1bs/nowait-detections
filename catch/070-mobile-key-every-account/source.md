@@ -2,7 +2,7 @@
 
 **You need:** Three logs with the same two fields, address and phone: the question if an account exists, the codes, and the sign-in. The fields that have to arrive are `phone` and `result`.
 
-**Switch on:** The same answer for each number, and five wrong codes as the limit.
+**Switch on:** The same answer for each number, and five wrong codes as the limit. The count belongs to the account: a new code must not begin it again.
 
 **The trap:** The key is real in each line, and it says nothing.
 

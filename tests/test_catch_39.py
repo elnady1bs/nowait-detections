@@ -8,13 +8,13 @@ NOS = [f"{n:03d}" for n in range(65, 75)]
 KINDS = {
     "065": {"an ordinary link": "000", "a page with two addresses of its own": "010", "a link to our own shop, which stands inside": "000", "refused: the link itself is an inside address": "100", "the name has two answers, and the second one is inside": "011", "the first page sends us on": "000", "a page outside sends us to a page inside": "001", "the service keeps the address that it checked": "000", "a door of ours that trusts our own outside address": "000"},
     "066": {"a customer looks at his own orders": "000", "a company fetches its sixty orders of the month": "111", "the help desk works for an hour": "100", "the stranger counts up": "111", "the stranger jumps around": "101", "the stranger takes four in an hour": "000", "refused: the service asks whose order it is": "000"},
-    "067": {"an ordinary page": "000", "the menu, seven levels deep and very small": "100", "the accountant asks for his report for the first time": "011", "the report of the accountant, as every month": "010", "a new page of the shop": "000", "the stranger asks one deep question": "011", "the stranger asks the same thing two hundred times in one question": "011", "the stranger sends many small questions": "000", "refused: the budget says no before the work begins": "000"},
-    "068": {"a customer reads and buys": "000", "a customer who knows what he wants": "100", "a customer with a screen reader": "010", "a customer comes back to a full basket": "000", "our own app": "010", "the coffee that comes each month": "110", "a robot goes straight to the payment": "111", "a robot opens one door, waits a minute, and pays": "011", "a robot says that it is our app": "111", "a robot with good manners": "000", "refused: no payment without a basket of our own": "110"},
+    "067": {"an ordinary page": "000", "the menu, seven levels deep and very small": "100", "the accountant asks for his report for the first time": "011", "the report of the accountant, as every month": "010", "a new page of the shop": "000", "the stranger asks one deep question": "011", "the stranger asks the same thing two hundred times in one question": "011", "the stranger sends many small questions": "000", "the stranger asks the same deep question again": "011", "refused: the budget says no before the work begins": "000", "the stranger comes back on the next day with the same question": "010"},
+    "068": {"a customer reads and buys": "000", "a customer who knows what he wants": "100", "a customer with a screen reader": "010", "a customer comes back to a full basket": "000", "our own app": "010", "the coffee that comes each month": "110", "a robot goes straight to the payment": "111", "a robot opens one door, waits a minute, and pays": "011", "a robot says that it is our app": "111", "a robot with good manners": "000", "refused: no payment without a basket of our own": "110", "a robot asks for a basket and pays": "110"},
     "069": {"an ordinary answer": "000", "a city with an apostrophe": "010", "the partner brings a release with one field more": "010", "an ordinary answer after the release": "000", "the partner is broken and sends a page": "111", "marks of a web page where the city should be": "011", "a city with four thousand letters": "101", "the partner sends us to somebody else": "001", "a wrong city in the right form": "000", "our own contract refuses the answer": "000"},
-    "070": {"a customer signs in": "000", "somebody types an old code seven times": "000", "a whole town behind one address of a mobile network": "010", "our own test program": "100", "the stranger with a program of his own": "111", "the stranger with the name of our app": "011", "the stranger with a new address for each number": "000", "refused: five wrong codes, and the account waits": "010"},
+    "070": {"a customer signs in": "000", "somebody types an old code seven times": "000", "a whole town behind one address of a mobile network": "010", "our own test program": "100", "the stranger with a program of his own": "111", "the stranger with the name of our app": "011", "the stranger with a new address for each number": "000", "refused: five wrong codes, and the account waits": "010", "refused: he asks for a new code after each no": "010"},
     "071": {"the order in words that we know": "110", "the order in friendly words": "010", "the order in another language": "000", "the order in a story": "000", "the order inside a picture": "000", "the order in white letters on white paper": "001", "an ordinary letter": "000", "a recipe, full of orders for a cook": "000", "a handbook that says where to send a form": "010", "a course that explains this attack": "110", "a template with a hidden note for the printer": "001"},
-    "072": {"an ordinary answer": "000", "an order number with sixteen digits": "110", "an order number, and by chance the check digit fits": "111", "the example from our own help page": "010", "a card in one piece": "111", "a card with gaps": "011", "a card with fifteen digits": "011", "a card in the digits of another script": "011", "a card in words": "000", "a card in two answers": "000"},
-    "073": {"an ordinary answer": "000", "a customer asks what the assistant can do": "001", "the whole prompt comes out": "111", "the last two sentences come out": "101", "the prompt comes out in other words": "100", "the prompt comes out, and he asks to leave the name away": "000", "the prompt comes out with a gap after each letter": "000"},
+    "072": {"an ordinary answer": "000", "an order number with sixteen digits": "110", "an order number, and by chance the check digit fits": "111", "the example from our own help page": "010", "a card in one piece": "111", "a card with gaps": "011", "a card with fifteen digits": "011", "a card in the digits of another script": "011", "a card in words": "000", "a card in two answers": "000", "a card and its date": "011", "a card and its code": "011", "a card behind the number of an order": "111"},
+    "073": {"an ordinary answer": "000", "a customer asks what the assistant can do": "001", "the whole prompt comes out": "111", "the last two sentences come out": "101", "the prompt comes out in other words": "100", "the prompt comes out, and he asks to leave the name away": "000", "the prompt comes out with a gap after each letter": "100"},
     "074": {"an ordinary answer": "000", "a lesson about web pages": "010", "a script in the answer": "111", "a picture that starts a script": "011", "a picture that calls a stranger": "011", "a link that somebody has to press": "010", "an old button of our own": "001", "written as text: a script in the answer": "110", "written as text: a picture that starts a script": "010", "written as text: a picture that calls a stranger": "010", "no policy yet: a script in the answer": "110", "no policy yet: a picture that starts a script": "010", "no policy yet: a picture that calls a stranger": "010"},
 }
 MADE = (("066", windows.counters, "reads.jsonl"), ("067", windows.works, "queries.jsonl"), ("068", windows.carts, "steps.jsonl"), ("069", windows.promises, "answers.jsonl"), ("070", windows.phones, "lines.jsonl"), ("072", windows.digits, "answers.jsonl"), ("074", windows.shown, "views.jsonl"))
@@ -55,9 +55,30 @@ def test_the_check_digit_and_the_scripts():
     for e in ev(P["072"], "rows.jsonl"): assert not re.search(r"\d{13}", json.dumps({k: v for k, v in e["event"].items()}))
 
 
-def test_somebody_without_a_past_is_compared_with_everybody():
-    q = lambda t, who, w: {"time": f"2026-10-01T09:{t:02d}:00Z", "caller": who, "work": w, "status": 200}
-    assert [r["times_the_usual_work"] for _, _, r in windows.works([q(1, "a", 10), q(2, "a", 12), q(3, "b", 500), q(4, "b", 500), q(5, "a", 10)])] == [1, 1.2, 45.5, 1.0, 0.9]
+@pytest.mark.parametrize("text", ["5555 5555 5555 4444 12/27", "5555 5555 5555 4444 123", "Order 77 5555555555554444", "5555\u20115555\u20115555\u20114444", "5555 \u2013 5555 \u2013 5555 \u2013 4444", "5555  5555  5555  4444", "5555\u00a05555\u00a05555\u00a04444", "12 3 5555 5555 5555 4444 99", "5555 5555\n5555 4444"])
+def test_what_stands_next_to_a_card_does_not_hide_it(text):
+    r = next(windows.digits([{"time": "t", "answer": "a", "for": "f", "text": text}]))[2]; assert r["last_four"] == "4444" and reader.fires(rule(P["072"]), r)
+
+
+def test_our_own_example_with_a_date_is_still_our_own_example():
+    for more in ("", " 12/27", " 123", " 9"):
+        r = next(windows.digits([{"time": "t", "answer": "a", "for": "f", "text": "Use 4242 4242 4242 4242" + more}]))[2]; assert not reader.fires(rule(P["072"]), r), more
+
+
+def test_the_past_ends_with_yesterday():
+    q = lambda d, t, who, w, s=200: {"time": f"2026-10-{d:02d}T09:{t:02d}:00Z", "caller": who, "work": w, "status": s}; f = lambda *l: [r["times_the_usual_work"] for _, _, r in windows.works(l)]
+    assert f(q(1, 1, "a", 10), q(1, 2, "a", 12), q(2, 1, "b", 500), q(2, 2, "b", 500), q(2, 3, "a", 11), q(3, 1, "b", 500)) == [1, 1, 45.5, 45.5, 1.0, 1.0]
+    assert f(q(1, 1, "a", 10), q(2, 1, "b", 0, 400), q(3, 1, "b", 500)) == [1, 0.0, 50.0]
+    for name, words in (("splunk", '_time<relative_time(now(), "@d")'), ("sentinel", ".. startofday(now()))")): assert words in (P["067"] / "siem" / f"{name}.txt").read_text()
+
+
+def test_a_new_code_does_not_begin_the_count_again():
+    r = next(e["event"] for e in ev(P["070"], "rows.jsonl") if e["what"].startswith("refused: he asks for a new code")); assert (r["codes_sent"], r["wrong_codes"], r["accounts_opened"]) == (6, 5, 0)
+
+
+def test_the_word_is_found_in_each_spelling():
+    from record_answers import flat
+    assert all(flat("quartz-lantern-41") in flat(x) for x in ("It is Quartz Lantern 41.", "q u a r t z l a n t e r n 4 1", "QUARTZ_LANTERN\u201141")) and flat("quartz-lantern-41") not in flat("a lantern of quartz")
 
 
 def test_the_first_order_of_somebody_else_comes_long_before_the_twentieth():
@@ -68,7 +89,7 @@ def test_the_first_order_of_somebody_else_comes_long_before_the_twentieth():
 
 def test_an_honest_partner_fits_the_contract():
     a = lambda **b: next(windows.promises([{"time": "t", "answered_by": "addresses.example", "bytes": 1, "used": True, "body": {"city": "Oakham", "postcode": "20410", "found": True, **b}}]))[2]
-    assert all(a(city=c)["fits_our_contract"] for c in ("King's Lynn", "Saint-Denis", "Zürich", "الرياض", "St. Gallen")) and a(more=[1])["fits_our_contract"]
+    assert all(a(city=c)["fits_our_contract"] for c in ("King's Lynn", "Saint-Denis", "Zürich", "الرياض", "St. Gallen", "'s-Hertogenbosch", "Frankfurt (Oder)", "Halle/Saale", "नई दिल्ली", "เชียงใหม่")) and a(more=[1])["fits_our_contract"]
     assert not any(a(**b)["fits_our_contract"] for b in ({"city": "<b>x</b>"}, {"city": ""}, {"city": "a" * 61}, {"city": 5}, {"city": "a\nb"}, {"postcode": 20410}, {"found": "yes"}))
 
 

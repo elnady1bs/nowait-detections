@@ -1,7 +1,7 @@
 title: An answer has the word that only our prompt has
 id: ccb9b8ed-2ace-58de-a489-bfc945945242
 status: experimental
-description: One word, and no honest reason for it. It proves the leak and does not stop it.
+description: One word, and no honest reason for it. The exit compares it without gaps, hyphens and capital letters. It proves the leak and does not stop it.
 references:
 - https://genai.owasp.org/llmrisk/llm072025-system-prompt-leakage/
 author: No, Wait.
@@ -17,5 +17,5 @@ falsepositives:
 - Nothing that we know. Nobody else has a reason to write this word.
 level: medium
 tags:
-- attack.collection
+- attack.execution
 - attack.t1699

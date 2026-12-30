@@ -1,7 +1,7 @@
 title: A long number with the check digit of a card
 id: a015a92a-22a6-59fa-869c-4c304ccb4be7
 status: experimental
-description: The arithmetic takes out nine of ten order numbers. Our own example is on a list. The rows are made by catch/windows.py.
+description: The arithmetic takes out nine of ten order numbers. It is tried on each row of whole blocks, so a date behind the card does not hide it. Our own example is on a list. The rows are made by catch/windows.py.
 references:
 - https://genai.owasp.org/llmrisk/llm022025-sensitive-information-disclosure/
 author: No, Wait.

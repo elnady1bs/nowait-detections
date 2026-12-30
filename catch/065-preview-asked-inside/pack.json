@@ -79,7 +79,7 @@
   },
   {
    "what": "The inside page has an address that is not on our list",
-   "why": "We know the usual ranges and not yours.",
+   "why": "We know the usual ranges and not yours. One that is easy to forget is 100.64.0.0/10, the shared range of providers and some clouds.",
    "next": "Write your own ranges into the rule."
   }
  ],
