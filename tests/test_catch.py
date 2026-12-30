@@ -392,3 +392,10 @@ def test_a_log_without_a_field_still_shows_the_attack(n, kind, file, fields):
     r = rule(P[n]); raw = [e["event"] for e in ev(P[n], file)]; key = lambda x: tuple(str(x.get(k)) for k in ("day", "key", "account", "page", "time", "request", "task"))
     make = lambda l: {key(x) for _, _, x in windows.KINDS[kind](l) if reader.fires(r, x)}; before = make(raw); assert before
     for k in fields: assert before <= make([{x: v for x, v in e.items() if x != k} for e in raw]), k
+
+
+def test_case_88_has_two_clicks_that_no_limit_can_tell_apart():
+    """The reason why nothing ships there. If the evidence changes, the page has to change, too."""
+    a, b = (next(e["event"] for e in ev(P["088"], "clicks.jsonl") if e["what"] == w) for w in ("a large thing, on a tired evening", "a large thing that she wrote herself this morning"))
+    assert all(a[k] == b[k] for k in ("person", "size", "seconds_to_the_click", "approved")) and abs(a["usual_seconds"] - b["usual_seconds"]) < 5
+    for v in ("history/v1.yml", "history/v2.yml", "rule.yml"): assert reader.fires(rule(P["088"], v), a) == reader.fires(rule(P["088"], v), b), v
