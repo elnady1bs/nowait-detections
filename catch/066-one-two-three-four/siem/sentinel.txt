@@ -1,0 +1,6 @@
+// Written by hand, because the rule reads rows that catch/windows.py makes. The names of the tables and fields depend on you. Not run in Sentinel.
+// We do not recommend this rule. Use the one of case 59.
+OrdersApi_CL
+| where Status < 400
+| summarize Orders = dcount(OrderId) by Account, Role, bin(TimeGenerated, 1h)
+| where Orders >= 20 and coalesce(Role, "") != "help desk"

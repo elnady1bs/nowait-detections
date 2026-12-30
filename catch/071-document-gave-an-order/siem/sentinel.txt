@@ -1,0 +1,5 @@
+// Written by hand. The names of the table and the fields depend on you. Not run in Sentinel.
+// We do not recommend this rule. Look at what the assistant does after a document, case 85.
+AssistantDocuments_CL
+| where HiddenLetters == true
+| project TimeGenerated, Document, Language

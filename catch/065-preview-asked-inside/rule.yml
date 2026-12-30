@@ -1,0 +1,69 @@
+title: The preview service connected to an inside address
+id: 5e801565-5e42-5f2f-b7a5-b7016de87023
+status: experimental
+description: Only the address of the real connection counts. Pages of ours stand on a list by name, and a line without a name is not on the list.
+references:
+- https://cheatsheetseries.owasp.org/cheatsheets/Server_Side_Request_Forgery_Prevention_Cheat_Sheet.html
+author: No, Wait.
+date: '2026-12-30'
+logsource:
+  product: nowait
+  service: service
+detection:
+  inside:
+    address_that_was_connected|startswith:
+    - 0.0.0.0
+    - '10.'
+    - '127.'
+    - 169.254.
+    - 192.168.
+    - 172.16.
+    - 172.17.
+    - 172.18.
+    - 172.19.
+    - 172.20.
+    - 172.21.
+    - 172.22.
+    - 172.23.
+    - 172.24.
+    - 172.25.
+    - 172.26.
+    - 172.27.
+    - 172.28.
+    - 172.29.
+    - 172.30.
+    - 172.31.
+    - fc
+    - fd
+    - 'fe80:'
+    - ::1
+    - ::ffff:0.0.0.0
+    - ::ffff:10.
+    - ::ffff:127.
+    - ::ffff:169.254.
+    - ::ffff:192.168.
+    - ::ffff:172.16.
+    - ::ffff:172.17.
+    - ::ffff:172.18.
+    - ::ffff:172.19.
+    - ::ffff:172.20.
+    - ::ffff:172.21.
+    - ::ffff:172.22.
+    - ::ffff:172.23.
+    - ::ffff:172.24.
+    - ::ffff:172.25.
+    - ::ffff:172.26.
+    - ::ffff:172.27.
+    - ::ffff:172.28.
+    - ::ffff:172.29.
+    - ::ffff:172.30.
+    - ::ffff:172.31.
+  ours:
+    host: shop.example
+  condition: inside and not ours
+falsepositives:
+- A page of your own that has an outside name and an inside address. Write its name into the rule.
+level: high
+tags:
+- attack.initial-access
+- attack.t1190

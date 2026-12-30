@@ -207,6 +207,7 @@ LAB_CASES = [
     *range(23, 43),
     *range(43, 53),
     53, *range(55, 60), *range(61, 65),
+    *range(65, 75),
 ]
 
 

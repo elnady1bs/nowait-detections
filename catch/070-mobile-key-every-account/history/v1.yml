@@ -1,0 +1,23 @@
+title: The key of the app, and another program
+id: 0c29c2cb-3428-5406-af8c-cde9c87b1fc6
+status: experimental
+description: He can write the name of our app. The rows are made by catch/windows.py.
+references:
+- https://api-security.owasp.org/editions/2023/en/0xa2-broken-authentication/
+author: No, Wait.
+date: '2026-12-30'
+logsource:
+  product: nowait
+  service: windows
+detection:
+  key:
+    key: key-in-the-app
+  app:
+    program: our-app
+  condition: key and not app
+falsepositives:
+- A test of your own that opens an account after many wrong codes.
+level: high
+tags:
+- attack.credential-access
+- attack.t1110

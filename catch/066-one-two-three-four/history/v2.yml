@@ -1,0 +1,21 @@
+title: Ten numbers, one after the other
+id: e154898a-4615-5a6e-9804-9e3523003ee3
+status: experimental
+description: A stranger can jump, and an honest export counts up. The rows are made by catch/windows.py.
+references:
+- https://api-security.owasp.org/editions/2023/en/0xa1-broken-object-level-authorization/
+author: No, Wait.
+date: '2026-12-30'
+logsource:
+  product: nowait
+  service: windows
+detection:
+  run:
+    longest_run|gte: 10
+  condition: run
+falsepositives:
+- Anybody who works with many orders. That is why we do not ship it when the owner is in the log.
+level: low
+tags:
+- attack.initial-access
+- attack.t1190

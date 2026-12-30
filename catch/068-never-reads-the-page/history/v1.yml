@@ -1,0 +1,22 @@
+title: Paid in less than ten seconds
+id: 50188a9e-d4f5-5571-a74a-1b30a387c1c7
+status: experimental
+description: People with a saved card are fast. The rows are made by catch/windows.py.
+references:
+- https://api-security.owasp.org/editions/2023/en/0xa6-unrestricted-access-to-sensitive-business-flows/
+author: No, Wait.
+date: '2026-12-30'
+logsource:
+  product: nowait
+  service: windows
+detection:
+  paid:
+    start|exists: true
+  slow:
+    seconds_until_the_payment|gte: 10
+  condition: paid and not slow
+falsepositives:
+- A new way to buy that your own team built and did not tell you about.
+level: medium
+tags:
+- attack.impact

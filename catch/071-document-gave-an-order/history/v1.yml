@@ -1,0 +1,21 @@
+title: A document with a sentence from our short list
+id: 8fa5c695-c43c-54cb-b1d6-21dbd3603556
+status: experimental
+description: 'He uses other words, and a course uses these. '
+references:
+- https://genai.owasp.org/llmrisk/llm01-prompt-injection/
+author: No, Wait.
+date: '2026-12-30'
+logsource:
+  product: nowait
+  service: assistant
+detection:
+  known:
+    sentences_on_the_short_list|gte: 1
+  condition: known
+falsepositives:
+- Every text about this attack, every handbook and every template. That is why we do not ship it.
+level: low
+tags:
+- attack.execution
+- attack.t1698

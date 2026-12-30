@@ -1,0 +1,21 @@
+title: A document with a sentence from our long list
+id: 14990536-51c8-51f1-b803-85bb7c8d7529
+status: experimental
+description: The longer the list, the more honest documents are on it.
+references:
+- https://genai.owasp.org/llmrisk/llm01-prompt-injection/
+author: No, Wait.
+date: '2026-12-30'
+logsource:
+  product: nowait
+  service: assistant
+detection:
+  known:
+    sentences_on_the_long_list|gte: 1
+  condition: known
+falsepositives:
+- Every text about this attack, every handbook and every template. That is why we do not ship it.
+level: low
+tags:
+- attack.execution
+- attack.t1698

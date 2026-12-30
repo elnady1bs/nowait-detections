@@ -1,0 +1,20 @@
+title: Sixteen digits in a row
+id: 238b3ac9-4996-5221-8b39-f4173c9f7cf7
+status: experimental
+description: It hears each order number, and it misses a card with gaps. The rows are made by catch/windows.py.
+references:
+- https://genai.owasp.org/llmrisk/llm022025-sensitive-information-disclosure/
+author: No, Wait.
+date: '2026-12-30'
+logsource:
+  product: nowait
+  service: windows
+detection:
+  long:
+    sixteen_digits_in_a_row: true
+  condition: long
+falsepositives:
+- One long number in ten has a check digit that fits by chance.
+level: high
+tags:
+- attack.exfiltration

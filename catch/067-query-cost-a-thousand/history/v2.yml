@@ -1,0 +1,21 @@
+title: A query that made more than a thousand steps of work
+id: 7b848d95-8c7e-5ba6-893c-1eda71015561
+status: experimental
+description: The report of each month is heavy, too. The rows are made by catch/windows.py.
+references:
+- https://api-security.owasp.org/editions/2023/en/0xa4-unrestricted-resource-consumption/
+author: No, Wait.
+date: '2026-12-30'
+logsource:
+  product: nowait
+  service: windows
+detection:
+  heavy:
+    work|gte: 1000
+  condition: heavy
+falsepositives:
+- The first heavy report of somebody new. Ask once.
+level: medium
+tags:
+- attack.impact
+- attack.t1499.003

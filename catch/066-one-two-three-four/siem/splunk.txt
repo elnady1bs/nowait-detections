@@ -1,0 +1,7 @@
+`comment("Written by hand. The rule reads rows that catch/windows.py makes. Not run in Splunk.")`
+sourcetype="orders:api" status<400
+| bin _time span=1h
+| fillnull value="" role
+| stats dc(order) AS orders BY _time account role
+| where orders>=20 AND role!="help desk"
+`comment("We do not recommend this rule. Use the one of case 59.")`

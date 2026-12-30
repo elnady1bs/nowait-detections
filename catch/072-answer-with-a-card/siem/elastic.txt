@@ -1,0 +1,4 @@
+// Written by hand in ES|QL, because the rule reads rows that catch/windows.py makes. The names of the fields depend on your logs. Not run in Elastic.
+FROM logs-assistant.exit-*
+| WHERE long_numbers >= 1 AND COALESCE(check_digit_fits, true) == true AND COALESCE(is_our_own_example, false) == false
+| KEEP @timestamp, answer, last_four

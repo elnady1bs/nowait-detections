@@ -1,0 +1,5 @@
+// Written by hand, because the rule reads rows that catch/windows.py makes. The names of the tables and fields depend on you. Not run in Sentinel.
+CspReports_CL
+| where isnotempty(EffectiveDirective)
+| summarize Reports = count(), Directives = make_set(EffectiveDirective), Blocked = make_set(BlockedUri) by View = tostring(parse_url(ReportUri)["Query Parameters"]["view"]), Page = tostring(parse_url(DocumentUri).Path)
+| join kind=leftouter (AssistantAnswers_CL | project View, AnswerId) on View

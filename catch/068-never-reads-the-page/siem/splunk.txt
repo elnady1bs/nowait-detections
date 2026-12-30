@@ -1,0 +1,5 @@
+`comment("Written by hand. The rule reads rows that catch/windows.py makes. Not run in Splunk.")`
+sourcetype="shop:steps"
+| stats count(eval(step="product")) AS product count(eval(step="basket")) AS basket count(eval(step="pay" AND status<400)) AS paid values(started_by) AS started_by values(account) AS account BY visit
+| fillnull value="" started_by
+| where paid>0 AND product=0 AND basket=0 AND started_by!="our own plan"

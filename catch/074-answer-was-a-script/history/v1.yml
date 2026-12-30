@@ -1,0 +1,21 @@
+title: An answer with a script tag
+id: e1b6fe59-2126-58dc-bb2f-addd3d458caf
+status: experimental
+description: A script can start in other ways. The rows are made by catch/windows.py.
+references:
+- https://genai.owasp.org/llmrisk/llm052025-improper-output-handling/
+author: No, Wait.
+date: '2026-12-30'
+logsource:
+  product: nowait
+  service: windows
+detection:
+  tag:
+    has_a_script_tag: true
+  condition: tag
+falsepositives:
+- An old page of your own that the policy does not like. Repair the page.
+level: medium
+tags:
+- attack.execution
+- attack.t1059.007

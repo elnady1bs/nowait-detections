@@ -1,0 +1,7 @@
+`comment("Written by hand. The rule reads rows that catch/windows.py makes. Not run in Splunk.")`
+sourcetype="partner:answers" NOT used="false"
+| spath input=body path=city output=city
+| spath input=body path=postcode output=postcode
+| spath input=body path=found output=found
+| fillnull value="" city postcode found
+| where answered_by!="addresses.example" OR NOT match(city, "^['’\p{L}][\p{L}\p{M} '’.,()/\-]{0,59}$") OR NOT match(postcode, "^\d{5}$") OR NOT match(found, "^(true|false)$")
