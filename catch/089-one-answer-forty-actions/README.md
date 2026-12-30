@@ -18,4 +18,6 @@ Which single answer of our agent moved the most money last month?
 
 Evidence: recorded in our lab. Real bookings in a small database, and a script that plays the agent and its helpers. No language model ran here: a script made every decision that the story gives to the agent, so this does not show that a model was fooled. The orders are invented, and no real money moved. The clock of the story is ours: one step of the script is an hour or a day. The rows are made by catch/windows.py. The names of services, people, repositories and addresses are invented. Licence: MIT.
 
+The rule, its earlier versions, the queries and the texts in this folder are under the [Detection Rule License 1.1](../../LICENSE.Detection.Rules.md). The licence after “Evidence” is only for the log lines.
+
 The story is on [No, Wait.](https://nowaitsec.com/catch/one-answer-forty-actions/)

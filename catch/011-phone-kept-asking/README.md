@@ -18,4 +18,6 @@ Who refused five or more pushes in ten minutes, and did one of them end with yes
 
 Evidence: public dataset. splunk/attack_data, T1621: okta_multiple_failed_mfa_pushes, okta_multiple_failed_mfa_requests and azure_ad_multiple_denied_mfa_requests. We counted the Okta events in windows of ten minutes, with catch/windows.py. The single answers are in answers.jsonl. Names and addresses are replaced. Licence: Apache 2.0, and the texts are in [OTHER-PEOPLES-DATA.md](../../OTHER-PEOPLES-DATA.md).
 
+The rule, its earlier versions, the queries and the texts in this folder are under the [Detection Rule License 1.1](../../LICENSE.Detection.Rules.md). The licence after “Evidence” is only for the log lines.
+
 The story is on [No, Wait.](https://nowaitsec.com/catch/phone-kept-asking/)

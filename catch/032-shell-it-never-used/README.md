@@ -18,4 +18,6 @@ Which of our workloads never started a shell in the last two weeks?
 
 Evidence: recorded in our lab. Real containers on one computer, followed with strace. The image is made of programs of our own computer. A run plays the part of a day. The field for the terminal says what we asked docker for. The names of the workloads are invented. Licence: MIT.
 
+The rule, its earlier versions, the queries and the texts in this folder are under the [Detection Rule License 1.1](../../LICENSE.Detection.Rules.md). The licence after “Evidence” is only for the log lines.
+
 The story is on [No, Wait.](https://nowaitsec.com/catch/shell-it-never-used/)

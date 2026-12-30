@@ -18,4 +18,6 @@ Which answers of our assistant changed after an edit that nobody had checked?
 
 Evidence: recorded in our lab. A small wiki and a small search of our own. The search really read the changed pages. The answer is the page that it found, as a fingerprint. No model wrote anything. The clock of the story is ours: one step of the script is an hour or a day. The rows are made by catch/windows.py. The names of people, companies, services and addresses are invented. Licence: MIT.
 
+The rule, its earlier versions, the queries and the texts in this folder are under the [Detection Rule License 1.1](../../LICENSE.Detection.Rules.md). The licence after “Evidence” is only for the log lines.
+
 The story is on [No, Wait.](https://nowaitsec.com/catch/page-edited-before-learning/)

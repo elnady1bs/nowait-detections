@@ -1,6 +1,6 @@
 # Other people's data in this repository
 
-Some log lines here were recorded by others. They stay under the licence of the people who made them, and our own MIT licence is not for them.
+Some log lines here were recorded by others. They stay under the licence of the people who made them, and neither our MIT licence nor the licence of our rules is for them.
 
 **We changed them.** We cut lines and fields out, and in many cases we replaced names, addresses, account numbers and ids, or made one row out of many lines. A few values were changed for a test. For each case `pack.json` says under `evidence` what we changed.
 

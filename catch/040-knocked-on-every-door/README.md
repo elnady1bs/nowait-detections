@@ -18,4 +18,6 @@ Which workload tried the largest number of different closed doors yesterday?
 
 Evidence: recorded in our lab. Small services of our own on one computer, with real connections. One second of the recording is one minute in the log. The doors are ports of our own computer, and nobody else was asked. The rows are made by catch/windows.py. The names of services, people and images are invented. Licence: MIT.
 
+The rule, its earlier versions, the queries and the texts in this folder are under the [Detection Rule License 1.1](../../LICENSE.Detection.Rules.md). The licence after “Evidence” is only for the log lines.
+
 The story is on [No, Wait.](https://nowaitsec.com/catch/knocked-on-every-door/)

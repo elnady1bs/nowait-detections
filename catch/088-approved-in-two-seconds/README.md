@@ -18,4 +18,6 @@ Which large actions does an agent start after one click, and could somebody know
 
 Evidence: synthetic. Clicks that our script wrote. No person was measured. The times are invented, and the usual time is counted by the script from the earlier clicks. The names of people, companies, services and addresses are invented. Licence: MIT.
 
+The rule, its earlier versions, the queries and the texts in this folder are under the [Detection Rule License 1.1](../../LICENSE.Detection.Rules.md). The licence after “Evidence” is only for the log lines.
+
 The story is on [No, Wait.](https://nowaitsec.com/catch/approved-in-two-seconds/)

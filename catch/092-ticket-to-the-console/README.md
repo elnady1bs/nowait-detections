@@ -18,4 +18,6 @@ Which tickets ended with a role that this kind of ticket never needs?
 
 Evidence: recorded in our lab. Real signed sessions, and small logs of our own for tickets, agent, identity and cloud. No language model ran here: a script made every decision that the story gives to the agent, so this does not show that a model was fooled. No cloud was used. The clock of the story is ours: one step of the script is an hour or a day. The rows are made by catch/windows.py. The names of services, people, repositories and addresses are invented. Licence: MIT.
 
+The rule, its earlier versions, the queries and the texts in this folder are under the [Detection Rule License 1.1](../../LICENSE.Detection.Rules.md). The licence after “Evidence” is only for the log lines.
+
 The story is on [No, Wait.](https://nowaitsec.com/catch/ticket-to-the-console/)

@@ -18,4 +18,6 @@ Which services accept a user token that was not made for them?
 
 Evidence: recorded in our lab. Small services of our own on one computer, with real connections and signed tokens. The log is written by the service that is called, as a proxy next to it would do it. In your mesh the fields have other names. The tokens are real signed tokens with a key that lived for one minute. Only the ledger checks the audience, because we built it like that. The design of the shop is ours. The rows are made by catch/windows.py. The names of services, people and images are invented. Licence: MIT.
 
+The rule, its earlier versions, the queries and the texts in this folder are under the [Detection Rule License 1.1](../../LICENSE.Detection.Rules.md). The licence after “Evidence” is only for the log lines.
+
 The story is on [No, Wait.](https://nowaitsec.com/catch/token-travelled-too-far/)

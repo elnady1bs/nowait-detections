@@ -18,4 +18,6 @@ What went into our main branches while the rule was weaker than usual?
 
 Evidence: recorded in our lab. A real git repository with a hook that asks for a review. The pushes are real, and the hook accepted or refused them. There is no GitHub here: a small platform of our own keeps the rules and writes the log, so the names of the fields are ours. The clock of the story is ours: one step of the script is an hour or a day. The rows are made by catch/windows.py. The names of services, people, repositories and addresses are invented. Licence: MIT.
 
+The rule, its earlier versions, the queries and the texts in this folder are under the [Detection Rule License 1.1](../../LICENSE.Detection.Rules.md). The licence after “Evidence” is only for the log lines.
+
 The story is on [No, Wait.](https://nowaitsec.com/catch/rule-off-for-a-minute/)

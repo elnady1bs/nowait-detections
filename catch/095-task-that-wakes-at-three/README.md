@@ -18,4 +18,6 @@ Which scheduled tasks on our servers start a program from an odd folder?
 
 Evidence: public dataset. splunk/attack_data at 5950536 (Apache 2.0): T1053.005, ten folders. OTRF/Security-Datasets at d9d40ef (MIT): four recordings. Cut out by catch/cut_windows_sets.py, which keeps only the fields that the rules and the page read. We took the program out of the text of the task and counted all of its actions. We left the arguments out, except one of the desktop of Windows. One task of an attack test had the name of a website for adults, and we wrote another name. In two lines the recording ends before the program. A sentence of ours says what each task is. Licence: Apache 2.0 and MIT, and the texts are in [OTHER-PEOPLES-DATA.md](../../OTHER-PEOPLES-DATA.md).
 
+The rule, its earlier versions, the queries and the texts in this folder are under the [Detection Rule License 1.1](../../LICENSE.Detection.Rules.md). The licence after “Evidence” is only for the log lines.
+
 The story is on [No, Wait.](https://nowaitsec.com/catch/task-that-wakes-at-three/)

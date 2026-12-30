@@ -18,4 +18,6 @@ Which accounts start PowerShell with a coded command, and what do the commands s
 
 Evidence: public dataset. splunk/attack_data, T1059.001 and T1027. We kept process starts only, and the fields that the rules read. Very long command lines are cut after 400 characters. Eight more lines are written by us. A real PowerShell 7.4.6 on Linux said which of them it accepts. Licence: Apache 2.0, and the texts are in [OTHER-PEOPLES-DATA.md](../../OTHER-PEOPLES-DATA.md).
 
+The rule, its earlier versions, the queries and the texts in this folder are under the [Detection Rule License 1.1](../../LICENSE.Detection.Rules.md). The licence after “Evidence” is only for the log lines.
+
 The story is on [No, Wait.](https://nowaitsec.com/catch/encoded-powershell/)

@@ -18,4 +18,6 @@ Did anybody lock our files with a key that is not ours?
 
 Evidence: synthetic. Rows from events that we wrote ourselves, and five recorded events from splunk/attack_data. recorded.jsonl is from T1486: s3_file_encryption and aws_kms_key, in splunk/attack_data, commit 5950536c6392, Apache 2.0. It has one locked copy, so the many copies are ours. The rows are made by catch/windows.py. Licence: MIT, and Apache 2.0 for recorded.jsonl, and the texts are in [OTHER-PEOPLES-DATA.md](../../OTHER-PEOPLES-DATA.md).
 
+The rule, its earlier versions, the queries and the texts in this folder are under the [Detection Rule License 1.1](../../LICENSE.Detection.Rules.md). The licence after “Evidence” is only for the log lines.
+
 The story is on [No, Wait.](https://nowaitsec.com/catch/cloud-did-the-work/)

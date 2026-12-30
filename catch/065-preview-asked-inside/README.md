@@ -18,4 +18,6 @@ Did a service that opens links for strangers ever connect to an address inside o
 
 Evidence: recorded in our lab. A small name server and a small preview service of our own, with real questions and connections. The name server gives another answer to the second question. We write documentation addresses and pod addresses in place of the loopback addresses of the lab. This clock is real. The names of services, people, repositories and addresses are invented. Licence: MIT.
 
+The rule, its earlier versions, the queries and the texts in this folder are under the [Detection Rule License 1.1](../../LICENSE.Detection.Rules.md). The licence after “Evidence” is only for the log lines.
+
 The story is on [No, Wait.](https://nowaitsec.com/catch/preview-asked-inside/)

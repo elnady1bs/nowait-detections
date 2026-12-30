@@ -18,4 +18,6 @@ Which tokens of our pods were used from an address that is neither a pod nor a n
 
 Evidence: recorded in our lab. A real Kubernetes API server, v1.38.0, on one machine, without a node and without controllers. Each visitor used its own loopback address, and we wrote a fitting address in its place. People, names and images are invented. The rows are made by catch/windows.py. The ids of the tokens are real, and the tokens died with the test cluster. Licence: MIT.
 
+The rule, its earlier versions, the queries and the texts in this folder are under the [Detection Rule License 1.1](../../LICENSE.Detection.Rules.md). The licence after “Evidence” is only for the log lines.
+
 The story is on [No, Wait.](https://nowaitsec.com/catch/token-outside/)

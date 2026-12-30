@@ -18,4 +18,6 @@ Which of our services sent data to a new address in the last week, and which ent
 
 Evidence: recorded in our lab. A small proxy of our own, with real connections and real bytes. The services and the addresses outside are programs on one computer. The bytes are random and mean nothing. The clock of the story is ours: one step of the script is an hour or a day. The rows are made by catch/windows.py. The names of services, people, repositories and addresses are invented. Licence: MIT.
 
+The rule, its earlier versions, the queries and the texts in this folder are under the [Detection Rule License 1.1](../../LICENSE.Detection.Rules.md). The licence after “Evidence” is only for the log lines.
+
 The story is on [No, Wait.](https://nowaitsec.com/catch/sidecar-saw-the-exit/)

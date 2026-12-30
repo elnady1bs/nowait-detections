@@ -2,7 +2,7 @@
 
 **What this is.** Tested questions for our own logs. Each one asks whether an attack that got past a control left a trace that we would notice.
 
-**What we ask for.** One hour for two people for each case, in a test environment. No product and no licence.
+**What we ask for.** One hour for two people for each case, in a test environment. Nothing to buy.
 
 | Case | In plain words | What we will know after the hour |
 |---|---|---|

@@ -18,4 +18,6 @@ Which keys called a model from a region or an address that they had never used b
 
 Evidence: synthetic. Lines in the shape of CloudTrail events, written by our script. Nobody called a model and nobody paid. The names of the fields are from the documentation of AWS. The clock of the story is ours: one step of the script is an hour or a day. The rows are made by catch/windows.py. The names of people, companies, services and addresses are invented. Licence: MIT.
 
+The rule, its earlier versions, the queries and the texts in this folder are under the [Detection Rule License 1.1](../../LICENSE.Detection.Rules.md). The licence after “Evidence” is only for the log lines.
+
 The story is on [No, Wait.](https://nowaitsec.com/catch/key-bought-the-night/)

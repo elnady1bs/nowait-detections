@@ -18,4 +18,6 @@ Does our log say who owns the thing that somebody reads?
 
 Evidence: recorded in our lab. A small service of our own, with real requests and answers. The orders have only numbers and owners. The clock of the story is ours: one step of the script is an hour or a day. The rows are made by catch/windows.py. The names of services, people, repositories and addresses are invented. Licence: MIT.
 
+The rule, its earlier versions, the queries and the texts in this folder are under the [Detection Rule License 1.1](../../LICENSE.Detection.Rules.md). The licence after “Evidence” is only for the log lines.
+
 The story is on [No, Wait.](https://nowaitsec.com/catch/one-two-three-four/)

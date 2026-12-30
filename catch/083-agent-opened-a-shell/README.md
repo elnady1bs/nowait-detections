@@ -18,4 +18,6 @@ Which programs did our coding agent start outside of its box?
 
 Evidence: recorded in our lab. Real processes on Linux, with bubblewrap as the box. The programs, the boxes and the numbers of their namespaces are real. We looked: our box does not show the home folder, and the other box shows it. The downloads asked only this computer. The decisions of the agent are written in our script. No model made them. The names of people, companies, services and addresses are invented. Licence: MIT.
 
+The rule, its earlier versions, the queries and the texts in this folder are under the [Detection Rule License 1.1](../../LICENSE.Detection.Rules.md). The licence after “Evidence” is only for the log lines.
+
 The story is on [No, Wait.](https://nowaitsec.com/catch/agent-opened-a-shell/)

@@ -18,4 +18,6 @@ Which orders were paid without a product page and without a basket?
 
 Evidence: recorded in our lab. A small shop of our own, with real requests. A program played all visitors, also the honest ones. The clock of the story is ours: one step of the script is an hour or a day. The rows are made by catch/windows.py. The names of services, people, repositories and addresses are invented. Licence: MIT.
 
+The rule, its earlier versions, the queries and the texts in this folder are under the [Detection Rule License 1.1](../../LICENSE.Detection.Rules.md). The licence after “Evidence” is only for the log lines.
+
 The story is on [No, Wait.](https://nowaitsec.com/catch/never-reads-the-page/)

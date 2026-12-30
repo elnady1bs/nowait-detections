@@ -18,4 +18,6 @@ Which keys can write into our repositories without a person, and who made them?
 
 Evidence: recorded in our lab. A small platform of our own with real key pairs. Each key signed a text and the platform checked it. There is no GitHub here: a small platform of our own keeps the rules and writes the log, so the names of the fields are ours. The clock of the story is ours: one step of the script is an hour or a day. The names of services, people, repositories and addresses are invented. Licence: MIT.
 
+The rule, its earlier versions, the queries and the texts in this folder are under the [Detection Rule License 1.1](../../LICENSE.Detection.Rules.md). The licence after “Evidence” is only for the log lines.
+
 The story is on [No, Wait.](https://nowaitsec.com/catch/deploy-key-on-friday/)

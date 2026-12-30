@@ -18,4 +18,6 @@ Which workloads broke the baseline in the last 30 days, and who let them in?
 
 Evidence: recorded in our lab. A real Kubernetes API server, v1.38.0, on one machine and without a node. The same twelve requests, sent four times. No pod ever started, because there is no node. No controller ran, so a Deployment made no pods. Licence: MIT.
 
+The rule, its earlier versions, the queries and the texts in this folder are under the [Detection Rule License 1.1](../../LICENSE.Detection.Rules.md). The licence after “Evidence” is only for the log lines.
+
 The story is on [No, Wait.](https://nowaitsec.com/catch/host-pod/)

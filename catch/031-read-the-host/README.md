@@ -18,4 +18,6 @@ Which containers open files of the host, and in which folders?
 
 Evidence: recorded in our lab. Real containers on one computer, followed with strace. The host in this story is a fake folder, and its files contain only the word FAKE. The container was allowed to see it: this is a mount, not a hole in the kernel. A run plays the part of a day. The names of the workloads are invented. Licence: MIT.
 
+The rule, its earlier versions, the queries and the texts in this folder are under the [Detection Rule License 1.1](../../LICENSE.Detection.Rules.md). The licence after “Evidence” is only for the log lines.
+
 The story is on [No, Wait.](https://nowaitsec.com/catch/read-the-host/)

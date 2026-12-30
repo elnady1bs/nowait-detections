@@ -18,4 +18,6 @@ What is running on our build machines before a job begins?
 
 Evidence: recorded in our lab. Real processes on one Linux computer, with a small runner of our own. All programs are copies of sleep with other names. They do nothing. The path begins with /runner in the log, and it was a temporary folder. This clock is real. The names of services, people, repositories and addresses are invented. Licence: MIT.
 
+The rule, its earlier versions, the queries and the texts in this folder are under the [Detection Rule License 1.1](../../LICENSE.Detection.Rules.md). The licence after “Evidence” is only for the log lines.
+
 The story is on [No, Wait.](https://nowaitsec.com/catch/runner-kept-a-guest/)

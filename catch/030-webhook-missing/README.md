@@ -18,4 +18,6 @@ Was the guard at the door of our cluster away in the last 90 days, and who came 
 
 Evidence: recorded in our lab. A real Kubernetes API server, v1.38.0, on one machine, without a node and without controllers. Each visitor used its own loopback address, and we wrote a fitting address in its place. People, names and images are invented. The guard is a small program of ours that refuses privileged pods. No pod ever started. Licence: MIT.
 
+The rule, its earlier versions, the queries and the texts in this folder are under the [Detection Rule License 1.1](../../LICENSE.Detection.Rules.md). The licence after “Evidence” is only for the log lines.
+
 The story is on [No, Wait.](https://nowaitsec.com/catch/webhook-missing/)

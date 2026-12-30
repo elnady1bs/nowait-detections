@@ -18,4 +18,6 @@ Whom do our build machines call while they install packages?
 
 Evidence: recorded in our lab. A real npm, version 10.9.9, with a small registry of our own, followed with strace. npm 12 would not run these scripts unless you allow them. The five packages are ours. The script of the stranger only says hello to an address on the same computer. The names of services, people, repositories and addresses are invented. Licence: MIT.
 
+The rule, its earlier versions, the queries and the texts in this folder are under the [Detection Rule License 1.1](../../LICENSE.Detection.Rules.md). The licence after “Evidence” is only for the log lines.
+
 The story is on [No, Wait.](https://nowaitsec.com/catch/package-at-install/)
