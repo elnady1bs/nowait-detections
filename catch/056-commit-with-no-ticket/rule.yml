@@ -1,0 +1,25 @@
+title: A change without a review that is more than a version
+id: 64bd4686-6fa7-54bf-882f-3f6193d49eb1
+status: experimental
+description: The robot may change one kind of line. Everything else needs a second person. The rows are made by catch/windows.py.
+references:
+- https://attack.mitre.org/techniques/T1072/
+author: No, Wait.
+date: '2026-12-30'
+logsource:
+  product: nowait
+  service: windows
+detection:
+  alone:
+    has_a_review: false
+    applied: true
+  robot:
+    author: version-robot
+    changes_only_a_version: true
+  condition: alone and not robot
+falsepositives:
+- A repair at night. It has a name, and somebody reads the change in the morning.
+level: high
+tags:
+- attack.execution
+- attack.t1072

@@ -1,0 +1,24 @@
+title: A program that is older than the job, and that we did not start
+id: 530da93e-4950-5b7d-9be9-53c6a993498d
+status: experimental
+description: The whole path decides, and not the name.
+references:
+- https://docs.github.com/en/actions/reference/security/secure-use
+author: No, Wait.
+date: '2026-12-30'
+logsource:
+  product: nowait
+  service: runtime
+detection:
+  old:
+    older_than_this_job: true
+  ours:
+    path:
+    - /runner/runner
+    - /runner/build-cache
+  condition: old and not ours
+falsepositives:
+- A cache or a helper that you started yourself. Write its whole path into the rule.
+level: high
+tags:
+- attack.persistence

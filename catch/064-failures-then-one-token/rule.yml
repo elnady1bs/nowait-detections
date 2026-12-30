@@ -1,0 +1,22 @@
+title: Five addresses failed for one account, and then somebody got in
+id: 18d8b614-f261-5513-a214-b28622e0ea63
+status: experimental
+description: Count the addresses, and wait for the success. The rows are made by catch/windows.py.
+references:
+- https://attack.mitre.org/techniques/T1110/001/
+author: No, Wait.
+date: '2026-12-30'
+logsource:
+  product: nowait
+  service: windows
+detection:
+  crowd:
+    addresses_that_failed|gte: 5
+    success_after_failures|gte: 1
+  condition: crowd
+falsepositives:
+- A person on a train with many addresses, who forgot the password.
+level: high
+tags:
+- attack.credential-access
+- attack.t1110.001

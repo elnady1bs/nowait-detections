@@ -1,0 +1,120 @@
+{"id":"f1","what":"an ordinary login: one line","event":{"time":"2026-10-01T08:00:01.000Z","account":"user-01","address":"203.0.113.1","address_is_known":true,"result":"success"}}
+{"id":"f2","what":"an ordinary login: one line","event":{"time":"2026-10-01T08:00:02.000Z","account":"user-02","address":"203.0.113.2","address_is_known":true,"result":"success"}}
+{"id":"f3","what":"an ordinary login: one line","event":{"time":"2026-10-01T08:00:03.000Z","account":"user-03","address":"203.0.113.3","address_is_known":true,"result":"success"}}
+{"id":"f4","what":"somebody forgot his password: one line","event":{"time":"2026-10-01T09:00:04.000Z","account":"user-04","address":"203.0.113.4","address_is_known":true,"result":"failure"}}
+{"id":"f5","what":"somebody forgot his password: one line","event":{"time":"2026-10-01T09:00:05.000Z","account":"user-04","address":"203.0.113.4","address_is_known":true,"result":"failure"}}
+{"id":"f6","what":"somebody forgot his password: one line","event":{"time":"2026-10-01T09:00:06.000Z","account":"user-04","address":"203.0.113.4","address_is_known":true,"result":"failure"}}
+{"id":"f7","what":"somebody forgot his password: one line","event":{"time":"2026-10-01T09:00:07.000Z","account":"user-04","address":"203.0.113.4","address_is_known":true,"result":"success"}}
+{"id":"f8","what":"an old phone tries the old password: one line","event":{"time":"2026-10-01T10:00:08.000Z","account":"user-05","address":"203.0.113.5","address_is_known":true,"result":"failure"}}
+{"id":"f9","what":"an old phone tries the old password: one line","event":{"time":"2026-10-01T10:00:09.000Z","account":"user-05","address":"203.0.113.5","address_is_known":true,"result":"failure"}}
+{"id":"f10","what":"an old phone tries the old password: one line","event":{"time":"2026-10-01T10:00:10.000Z","account":"user-05","address":"203.0.113.5","address_is_known":true,"result":"failure"}}
+{"id":"f11","what":"an old phone tries the old password: one line","event":{"time":"2026-10-01T10:00:11.000Z","account":"user-05","address":"203.0.113.5","address_is_known":true,"result":"failure"}}
+{"id":"f12","what":"an old phone tries the old password: one line","event":{"time":"2026-10-01T10:00:12.000Z","account":"user-05","address":"203.0.113.5","address_is_known":true,"result":"failure"}}
+{"id":"f13","what":"an old phone tries the old password: one line","event":{"time":"2026-10-01T10:00:13.000Z","account":"user-05","address":"203.0.113.5","address_is_known":true,"result":"failure"}}
+{"id":"f14","what":"an old phone tries the old password: one line","event":{"time":"2026-10-01T10:00:14.000Z","account":"user-05","address":"203.0.113.5","address_is_known":true,"result":"failure"}}
+{"id":"f15","what":"an old phone tries the old password: one line","event":{"time":"2026-10-01T10:00:15.000Z","account":"user-05","address":"203.0.113.5","address_is_known":true,"result":"failure"}}
+{"id":"f16","what":"an old phone tries the old password: one line","event":{"time":"2026-10-01T10:00:16.000Z","account":"user-05","address":"203.0.113.5","address_is_known":true,"result":"failure"}}
+{"id":"f17","what":"an old phone tries the old password: one line","event":{"time":"2026-10-01T10:00:17.000Z","account":"user-05","address":"203.0.113.5","address_is_known":true,"result":"failure"}}
+{"id":"f18","what":"an old phone tries the old password: one line","event":{"time":"2026-10-01T10:00:18.000Z","account":"user-05","address":"203.0.113.5","address_is_known":true,"result":"failure"}}
+{"id":"f19","what":"an old phone tries the old password: one line","event":{"time":"2026-10-01T10:00:19.000Z","account":"user-05","address":"203.0.113.5","address_is_known":true,"result":"failure"}}
+{"id":"f20","what":"an old phone tries the old password: one line","event":{"time":"2026-10-01T10:00:20.000Z","account":"user-05","address":"203.0.113.5","address_is_known":true,"result":"failure"}}
+{"id":"f21","what":"an old phone tries the old password: one line","event":{"time":"2026-10-01T10:00:21.000Z","account":"user-05","address":"203.0.113.5","address_is_known":true,"result":"failure"}}
+{"id":"f22","what":"an old phone tries the old password: one line","event":{"time":"2026-10-01T10:00:22.000Z","account":"user-05","address":"203.0.113.5","address_is_known":true,"result":"failure"}}
+{"id":"f23","what":"an old phone tries the old password: one line","event":{"time":"2026-10-01T10:00:23.000Z","account":"user-05","address":"203.0.113.5","address_is_known":true,"result":"failure"}}
+{"id":"f24","what":"an old phone tries the old password: one line","event":{"time":"2026-10-01T10:00:24.000Z","account":"user-05","address":"203.0.113.5","address_is_known":true,"result":"failure"}}
+{"id":"f25","what":"an old phone tries the old password: one line","event":{"time":"2026-10-01T10:00:25.000Z","account":"user-05","address":"203.0.113.5","address_is_known":true,"result":"failure"}}
+{"id":"f26","what":"an old phone tries the old password: one line","event":{"time":"2026-10-01T10:00:26.000Z","account":"user-05","address":"203.0.113.5","address_is_known":true,"result":"failure"}}
+{"id":"f27","what":"an old phone tries the old password: one line","event":{"time":"2026-10-01T10:00:27.000Z","account":"user-05","address":"203.0.113.5","address_is_known":true,"result":"failure"}}
+{"id":"f28","what":"an old phone tries the old password: one line","event":{"time":"2026-10-01T10:00:28.000Z","account":"user-05","address":"203.0.113.5","address_is_known":true,"result":"failure"}}
+{"id":"f29","what":"an old phone tries the old password: one line","event":{"time":"2026-10-01T10:00:29.000Z","account":"user-05","address":"203.0.113.5","address_is_known":true,"result":"failure"}}
+{"id":"f30","what":"an old phone tries the old password: one line","event":{"time":"2026-10-01T10:00:30.000Z","account":"user-05","address":"203.0.113.5","address_is_known":true,"result":"failure"}}
+{"id":"f31","what":"an old phone tries the old password: one line","event":{"time":"2026-10-01T10:00:31.000Z","account":"user-05","address":"203.0.113.5","address_is_known":true,"result":"failure"}}
+{"id":"f32","what":"an old phone tries the old password: one line","event":{"time":"2026-10-01T10:00:32.000Z","account":"user-05","address":"203.0.113.5","address_is_known":true,"result":"failure"}}
+{"id":"f33","what":"an old phone tries the old password: one line","event":{"time":"2026-10-01T10:00:33.000Z","account":"user-05","address":"203.0.113.5","address_is_known":true,"result":"failure"}}
+{"id":"f34","what":"an old phone tries the old password: one line","event":{"time":"2026-10-01T10:00:34.000Z","account":"user-05","address":"203.0.113.5","address_is_known":true,"result":"failure"}}
+{"id":"f35","what":"an old phone tries the old password: one line","event":{"time":"2026-10-01T10:00:35.000Z","account":"user-05","address":"203.0.113.5","address_is_known":true,"result":"failure"}}
+{"id":"f36","what":"an old phone tries the old password: one line","event":{"time":"2026-10-01T10:00:36.000Z","account":"user-05","address":"203.0.113.5","address_is_known":true,"result":"failure"}}
+{"id":"f37","what":"an old phone tries the old password: one line","event":{"time":"2026-10-01T10:00:37.000Z","account":"user-05","address":"203.0.113.5","address_is_known":true,"result":"failure"}}
+{"id":"f38","what":"an old phone tries the old password: one line","event":{"time":"2026-10-01T10:00:38.000Z","account":"user-05","address":"203.0.113.5","address_is_known":true,"result":"failure"}}
+{"id":"f39","what":"an old phone tries the old password: one line","event":{"time":"2026-10-01T10:00:39.000Z","account":"user-05","address":"203.0.113.5","address_is_known":true,"result":"failure"}}
+{"id":"f40","what":"an old phone tries the old password: one line","event":{"time":"2026-10-01T10:00:40.000Z","account":"user-05","address":"203.0.113.5","address_is_known":true,"result":"failure"}}
+{"id":"f41","what":"an old phone tries the old password: one line","event":{"time":"2026-10-01T10:00:41.000Z","account":"user-05","address":"203.0.113.5","address_is_known":true,"result":"failure"}}
+{"id":"f42","what":"an old phone tries the old password: one line","event":{"time":"2026-10-01T10:00:42.000Z","account":"user-05","address":"203.0.113.5","address_is_known":true,"result":"failure"}}
+{"id":"f43","what":"an old phone tries the old password: one line","event":{"time":"2026-10-01T10:00:43.000Z","account":"user-05","address":"203.0.113.5","address_is_known":true,"result":"failure"}}
+{"id":"f44","what":"an old phone tries the old password: one line","event":{"time":"2026-10-01T10:00:44.000Z","account":"user-05","address":"203.0.113.5","address_is_known":true,"result":"failure"}}
+{"id":"f45","what":"an old phone tries the old password: one line","event":{"time":"2026-10-01T10:00:45.000Z","account":"user-05","address":"203.0.113.5","address_is_known":true,"result":"failure"}}
+{"id":"f46","what":"an old phone tries the old password: one line","event":{"time":"2026-10-01T10:00:46.000Z","account":"user-05","address":"203.0.113.5","address_is_known":true,"result":"failure"}}
+{"id":"f47","what":"an old phone tries the old password: one line","event":{"time":"2026-10-01T10:00:47.000Z","account":"user-05","address":"203.0.113.5","address_is_known":true,"result":"failure"}}
+{"id":"f48","what":"many addresses, and then a token: one line","event":{"time":"2026-10-01T11:00:48.000Z","account":"user-06","address":"198.51.100.10","address_is_known":false,"result":"failure"}}
+{"id":"f49","what":"many addresses, and then a token: one line","event":{"time":"2026-10-01T11:00:49.000Z","account":"user-06","address":"198.51.100.11","address_is_known":false,"result":"failure"}}
+{"id":"f50","what":"many addresses, and then a token: one line","event":{"time":"2026-10-01T11:00:50.000Z","account":"user-06","address":"198.51.100.12","address_is_known":false,"result":"failure"}}
+{"id":"f51","what":"many addresses, and then a token: one line","event":{"time":"2026-10-01T11:00:51.000Z","account":"user-06","address":"198.51.100.13","address_is_known":false,"result":"failure"}}
+{"id":"f52","what":"many addresses, and then a token: one line","event":{"time":"2026-10-01T11:00:52.000Z","account":"user-06","address":"198.51.100.14","address_is_known":false,"result":"failure"}}
+{"id":"f53","what":"many addresses, and then a token: one line","event":{"time":"2026-10-01T11:00:53.000Z","account":"user-06","address":"198.51.100.15","address_is_known":false,"result":"failure"}}
+{"id":"f54","what":"many addresses, and then a token: one line","event":{"time":"2026-10-01T11:00:54.000Z","account":"user-06","address":"198.51.100.16","address_is_known":false,"result":"failure"}}
+{"id":"f55","what":"many addresses, and then a token: one line","event":{"time":"2026-10-01T11:00:55.000Z","account":"user-06","address":"198.51.100.17","address_is_known":false,"result":"failure"}}
+{"id":"f56","what":"many addresses, and then a token: one line","event":{"time":"2026-10-01T11:00:56.000Z","account":"user-06","address":"198.51.100.18","address_is_known":false,"result":"failure"}}
+{"id":"f57","what":"many addresses, and then a token: one line","event":{"time":"2026-10-01T11:00:57.000Z","account":"user-06","address":"198.51.100.19","address_is_known":false,"result":"failure"}}
+{"id":"f58","what":"many addresses, and then a token: one line","event":{"time":"2026-10-01T11:00:58.000Z","account":"user-06","address":"198.51.100.20","address_is_known":false,"result":"failure"}}
+{"id":"f59","what":"many addresses, and then a token: one line","event":{"time":"2026-10-01T11:00:59.000Z","account":"user-06","address":"198.51.100.21","address_is_known":false,"result":"failure"}}
+{"id":"f60","what":"many addresses, and then a token: one line","event":{"time":"2026-10-01T11:01:00.000Z","account":"user-06","address":"198.51.100.22","address_is_known":false,"result":"failure"}}
+{"id":"f61","what":"many addresses, and then a token: one line","event":{"time":"2026-10-01T11:01:01.000Z","account":"user-06","address":"198.51.100.23","address_is_known":false,"result":"failure"}}
+{"id":"f62","what":"many addresses, and then a token: one line","event":{"time":"2026-10-01T11:01:02.000Z","account":"user-06","address":"198.51.100.24","address_is_known":false,"result":"failure"}}
+{"id":"f63","what":"many addresses, and then a token: one line","event":{"time":"2026-10-01T11:01:03.000Z","account":"user-06","address":"198.51.100.25","address_is_known":false,"result":"failure"}}
+{"id":"f64","what":"many addresses, and then a token: one line","event":{"time":"2026-10-01T11:01:04.000Z","account":"user-06","address":"198.51.100.26","address_is_known":false,"result":"failure"}}
+{"id":"f65","what":"many addresses, and then a token: one line","event":{"time":"2026-10-01T11:01:05.000Z","account":"user-06","address":"198.51.100.27","address_is_known":false,"result":"failure"}}
+{"id":"f66","what":"many addresses, and then a token: one line","event":{"time":"2026-10-01T11:01:06.000Z","account":"user-06","address":"198.51.100.28","address_is_known":false,"result":"failure"}}
+{"id":"f67","what":"many addresses, and then a token: one line","event":{"time":"2026-10-01T11:01:07.000Z","account":"user-06","address":"198.51.100.29","address_is_known":false,"result":"failure"}}
+{"id":"f68","what":"many addresses, and then a token: one line","event":{"time":"2026-10-01T11:01:08.000Z","account":"user-06","address":"198.51.100.30","address_is_known":false,"result":"failure"}}
+{"id":"f69","what":"many addresses, and then a token: one line","event":{"time":"2026-10-01T11:01:09.000Z","account":"user-06","address":"198.51.100.31","address_is_known":false,"result":"failure"}}
+{"id":"f70","what":"many addresses, and then a token: one line","event":{"time":"2026-10-01T11:01:10.000Z","account":"user-06","address":"198.51.100.32","address_is_known":false,"result":"failure"}}
+{"id":"f71","what":"many addresses, and then a token: one line","event":{"time":"2026-10-01T11:01:11.000Z","account":"user-06","address":"198.51.100.33","address_is_known":false,"result":"failure"}}
+{"id":"f72","what":"many addresses, and then a token: one line","event":{"time":"2026-10-01T11:01:12.000Z","account":"user-06","address":"198.51.100.40","address_is_known":false,"result":"success"}}
+{"id":"f73","what":"many addresses, and no token: one line","event":{"time":"2026-10-01T12:01:13.000Z","account":"user-07","address":"198.51.100.60","address_is_known":false,"result":"failure"}}
+{"id":"f74","what":"many addresses, and no token: one line","event":{"time":"2026-10-01T12:01:14.000Z","account":"user-07","address":"198.51.100.61","address_is_known":false,"result":"failure"}}
+{"id":"f75","what":"many addresses, and no token: one line","event":{"time":"2026-10-01T12:01:15.000Z","account":"user-07","address":"198.51.100.62","address_is_known":false,"result":"failure"}}
+{"id":"f76","what":"many addresses, and no token: one line","event":{"time":"2026-10-01T12:01:16.000Z","account":"user-07","address":"198.51.100.63","address_is_known":false,"result":"failure"}}
+{"id":"f77","what":"many addresses, and no token: one line","event":{"time":"2026-10-01T12:01:17.000Z","account":"user-07","address":"198.51.100.64","address_is_known":false,"result":"failure"}}
+{"id":"f78","what":"many addresses, and no token: one line","event":{"time":"2026-10-01T12:01:18.000Z","account":"user-07","address":"198.51.100.65","address_is_known":false,"result":"failure"}}
+{"id":"f79","what":"many addresses, and no token: one line","event":{"time":"2026-10-01T12:01:19.000Z","account":"user-07","address":"198.51.100.66","address_is_known":false,"result":"failure"}}
+{"id":"f80","what":"many addresses, and no token: one line","event":{"time":"2026-10-01T12:01:20.000Z","account":"user-07","address":"198.51.100.67","address_is_known":false,"result":"failure"}}
+{"id":"f81","what":"many addresses, and no token: one line","event":{"time":"2026-10-01T12:01:21.000Z","account":"user-07","address":"198.51.100.68","address_is_known":false,"result":"failure"}}
+{"id":"f82","what":"many addresses, and no token: one line","event":{"time":"2026-10-01T12:01:22.000Z","account":"user-07","address":"198.51.100.69","address_is_known":false,"result":"failure"}}
+{"id":"f83","what":"many addresses, and no token: one line","event":{"time":"2026-10-01T12:01:23.000Z","account":"user-07","address":"198.51.100.70","address_is_known":false,"result":"failure"}}
+{"id":"f84","what":"many addresses, and no token: one line","event":{"time":"2026-10-01T12:01:24.000Z","account":"user-07","address":"198.51.100.71","address_is_known":false,"result":"failure"}}
+{"id":"f85","what":"many addresses, and no token: one line","event":{"time":"2026-10-01T12:01:25.000Z","account":"user-07","address":"198.51.100.72","address_is_known":false,"result":"failure"}}
+{"id":"f86","what":"many addresses, and no token: one line","event":{"time":"2026-10-01T12:01:26.000Z","account":"user-07","address":"198.51.100.73","address_is_known":false,"result":"failure"}}
+{"id":"f87","what":"many addresses, and no token: one line","event":{"time":"2026-10-01T12:01:27.000Z","account":"user-07","address":"198.51.100.74","address_is_known":false,"result":"failure"}}
+{"id":"f88","what":"many addresses, and no token: one line","event":{"time":"2026-10-01T12:01:28.000Z","account":"user-07","address":"198.51.100.75","address_is_known":false,"result":"failure"}}
+{"id":"f89","what":"many addresses, and no token: one line","event":{"time":"2026-10-01T12:01:29.000Z","account":"user-07","address":"198.51.100.76","address_is_known":false,"result":"failure"}}
+{"id":"f90","what":"many addresses, and no token: one line","event":{"time":"2026-10-01T12:01:30.000Z","account":"user-07","address":"198.51.100.77","address_is_known":false,"result":"failure"}}
+{"id":"f91","what":"many addresses, and no token: one line","event":{"time":"2026-10-01T12:01:31.000Z","account":"user-07","address":"198.51.100.78","address_is_known":false,"result":"failure"}}
+{"id":"f92","what":"many addresses, and no token: one line","event":{"time":"2026-10-01T12:01:32.000Z","account":"user-07","address":"198.51.100.79","address_is_known":false,"result":"failure"}}
+{"id":"f93","what":"many addresses, and no token: one line","event":{"time":"2026-10-01T12:01:33.000Z","account":"user-07","address":"198.51.100.80","address_is_known":false,"result":"failure"}}
+{"id":"f94","what":"many addresses, and no token: one line","event":{"time":"2026-10-01T12:01:34.000Z","account":"user-07","address":"198.51.100.81","address_is_known":false,"result":"failure"}}
+{"id":"f95","what":"many addresses, and no token: one line","event":{"time":"2026-10-01T12:01:35.000Z","account":"user-07","address":"198.51.100.82","address_is_known":false,"result":"failure"}}
+{"id":"f96","what":"many addresses, and no token: one line","event":{"time":"2026-10-01T12:01:36.000Z","account":"user-07","address":"198.51.100.83","address_is_known":false,"result":"failure"}}
+{"id":"f97","what":"one password for twenty accounts: one line","event":{"time":"2026-10-01T13:01:37.000Z","account":"user-11","address":"192.0.2.11","address_is_known":false,"result":"failure"}}
+{"id":"f98","what":"one password for twenty accounts: one line","event":{"time":"2026-10-01T13:01:38.000Z","account":"user-12","address":"192.0.2.12","address_is_known":false,"result":"failure"}}
+{"id":"f99","what":"one password for twenty accounts: one line","event":{"time":"2026-10-01T13:01:39.000Z","account":"user-13","address":"192.0.2.13","address_is_known":false,"result":"failure"}}
+{"id":"f100","what":"one password for twenty accounts: one line","event":{"time":"2026-10-01T13:01:40.000Z","account":"user-14","address":"192.0.2.14","address_is_known":false,"result":"failure"}}
+{"id":"f101","what":"one password for twenty accounts: one line","event":{"time":"2026-10-01T13:01:41.000Z","account":"user-15","address":"192.0.2.15","address_is_known":false,"result":"failure"}}
+{"id":"f102","what":"one password for twenty accounts: one line","event":{"time":"2026-10-01T13:01:42.000Z","account":"user-16","address":"192.0.2.16","address_is_known":false,"result":"failure"}}
+{"id":"f103","what":"one password for twenty accounts: one line","event":{"time":"2026-10-01T13:01:43.000Z","account":"user-17","address":"192.0.2.17","address_is_known":false,"result":"failure"}}
+{"id":"f104","what":"one password for twenty accounts: one line","event":{"time":"2026-10-01T13:01:44.000Z","account":"user-18","address":"192.0.2.18","address_is_known":false,"result":"failure"}}
+{"id":"f105","what":"one password for twenty accounts, and here it fits: one line","event":{"time":"2026-10-01T13:01:45.000Z","account":"user-19","address":"192.0.2.19","address_is_known":false,"result":"success"}}
+{"id":"f106","what":"one password for twenty accounts: one line","event":{"time":"2026-10-01T13:01:46.000Z","account":"user-20","address":"192.0.2.20","address_is_known":false,"result":"failure"}}
+{"id":"f107","what":"one password for twenty accounts: one line","event":{"time":"2026-10-01T13:01:47.000Z","account":"user-21","address":"192.0.2.21","address_is_known":false,"result":"failure"}}
+{"id":"f108","what":"one password for twenty accounts: one line","event":{"time":"2026-10-01T13:01:48.000Z","account":"user-22","address":"192.0.2.22","address_is_known":false,"result":"failure"}}
+{"id":"f109","what":"one password for twenty accounts: one line","event":{"time":"2026-10-01T13:01:49.000Z","account":"user-23","address":"192.0.2.23","address_is_known":false,"result":"failure"}}
+{"id":"f110","what":"one password for twenty accounts: one line","event":{"time":"2026-10-01T13:01:50.000Z","account":"user-24","address":"192.0.2.24","address_is_known":false,"result":"failure"}}
+{"id":"f111","what":"one password for twenty accounts: one line","event":{"time":"2026-10-01T13:01:51.000Z","account":"user-25","address":"192.0.2.25","address_is_known":false,"result":"failure"}}
+{"id":"f112","what":"one password for twenty accounts: one line","event":{"time":"2026-10-01T13:01:52.000Z","account":"user-26","address":"192.0.2.26","address_is_known":false,"result":"failure"}}
+{"id":"f113","what":"one password for twenty accounts: one line","event":{"time":"2026-10-01T13:01:53.000Z","account":"user-27","address":"192.0.2.27","address_is_known":false,"result":"failure"}}
+{"id":"f114","what":"one password for twenty accounts: one line","event":{"time":"2026-10-01T13:01:54.000Z","account":"user-28","address":"192.0.2.28","address_is_known":false,"result":"failure"}}
+{"id":"f115","what":"one password for twenty accounts: one line","event":{"time":"2026-10-01T13:01:55.000Z","account":"user-29","address":"192.0.2.29","address_is_known":false,"result":"failure"}}
+{"id":"f116","what":"one password for twenty accounts: one line","event":{"time":"2026-10-01T13:01:56.000Z","account":"user-30","address":"192.0.2.30","address_is_known":false,"result":"failure"}}
+{"id":"f117","what":"somebody travels and mistypes: one line","event":{"time":"2026-10-01T14:01:57.000Z","account":"user-08","address":"203.0.113.8","address_is_known":true,"result":"failure"}}
+{"id":"f118","what":"somebody travels and mistypes: one line","event":{"time":"2026-10-01T14:01:58.000Z","account":"user-08","address":"203.0.113.9","address_is_known":true,"result":"failure"}}
+{"id":"f119","what":"somebody travels and mistypes: one line","event":{"time":"2026-10-01T14:01:59.000Z","account":"user-08","address":"198.51.100.200","address_is_known":false,"result":"failure"}}
+{"id":"f120","what":"somebody travels and mistypes: one line","event":{"time":"2026-10-01T14:02:00.000Z","account":"user-08","address":"198.51.100.200","address_is_known":false,"result":"success"}}

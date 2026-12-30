@@ -1,0 +1,23 @@
+title: A customer opens an order for the first time
+id: 374684e9-bc40-5364-b12d-f1d7226ec92b
+status: experimental
+description: Every new order is opened a first time.
+references:
+- https://owasp.org/API-Security/editions/2023/en/0xa1-broken-object-level-authorization/
+author: No, Wait.
+date: '2026-12-30'
+logsource:
+  product: nowait
+  service: service
+detection:
+  first:
+    first_time_for_this_user: true
+    role: customer
+    status: 200
+  condition: first
+falsepositives:
+- Two people who share something. The service has to know it, and then the line says it.
+level: high
+tags:
+- attack.initial-access
+- attack.t1190

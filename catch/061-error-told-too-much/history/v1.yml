@@ -1,0 +1,21 @@
+title: An answer with an error
+id: 96fd5c7e-ac83-5208-9276-51318caac512
+status: experimental
+description: Most errors tell nothing, and some errors say 200.
+references:
+- https://owasp.org/API-Security/editions/2023/en/0xa8-security-misconfiguration/
+author: No, Wait.
+date: '2026-12-30'
+logsource:
+  product: nowait
+  service: service
+detection:
+  bad:
+    status: 500
+  condition: bad
+falsepositives:
+- None. Each hit is a mistake of ours.
+level: medium
+tags:
+- attack.reconnaissance
+- attack.t1592.002

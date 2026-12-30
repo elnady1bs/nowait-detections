@@ -1,0 +1,21 @@
+title: The word admin in a message
+id: fb082bcb-a77d-53de-a9d1-459a223c5b17
+status: experimental
+description: Omar has it in his name. And money has another word.
+references:
+- https://owasp.org/API-Security/editions/2023/en/0xa3-broken-object-property-level-authorization/
+author: No, Wait.
+date: '2026-12-30'
+logsource:
+  product: nowait
+  service: service
+detection:
+  word:
+    values|contains: admin
+  condition: word
+falsepositives:
+- A new app that is faster than its contract. Add the field to the contract.
+level: medium
+tags:
+- attack.initial-access
+- attack.t1190

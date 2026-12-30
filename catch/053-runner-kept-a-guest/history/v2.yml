@@ -1,0 +1,20 @@
+title: A program that is older than the job
+id: f72027a1-9c20-5388-93e5-12228f2ce78d
+status: experimental
+description: The runner is older than each job, and so is the cache.
+references:
+- https://docs.github.com/en/actions/reference/security/secure-use
+author: No, Wait.
+date: '2026-12-30'
+logsource:
+  product: nowait
+  service: runtime
+detection:
+  old:
+    older_than_this_job: true
+  condition: old
+falsepositives:
+- A cache or a helper that you started yourself. Write its whole path into the rule.
+level: high
+tags:
+- attack.persistence

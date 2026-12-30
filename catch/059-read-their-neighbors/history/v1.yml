@@ -1,0 +1,23 @@
+title: The service said no
+id: d3be7a28-e623-5f76-9123-fba0811d8250
+status: experimental
+description: It hears typing mistakes, and the routes that work.
+references:
+- https://owasp.org/API-Security/editions/2023/en/0xa1-broken-object-level-authorization/
+author: No, Wait.
+date: '2026-12-30'
+logsource:
+  product: nowait
+  service: service
+detection:
+  'no':
+    status:
+    - 403
+    - 404
+  condition: 'no'
+falsepositives:
+- Two people who share something. The service has to know it, and then the line says it.
+level: high
+tags:
+- attack.initial-access
+- attack.t1190

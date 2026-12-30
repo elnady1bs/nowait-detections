@@ -1,0 +1,22 @@
+title: A release that is not in its own source, and we built with it
+id: e7207d8f-1194-565f-baa8-087106cba861
+status: experimental
+description: The registry has a version, and the project has no tag for it. Then we look if a build of ours took it. The rows are made by catch/windows.py.
+references:
+- https://docs.npmjs.com/generating-provenance-statements
+author: No, Wait.
+date: '2026-12-30'
+logsource:
+  product: nowait
+  service: windows
+detection:
+  ghost:
+    has_a_tag_in_the_source: false
+    builds_that_took_it|gte: 1
+  condition: ghost
+falsepositives:
+- A maintainer who forgot the tag. Ask him, it takes a day.
+level: high
+tags:
+- attack.initial-access
+- attack.t1195.001

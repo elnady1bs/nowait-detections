@@ -1,0 +1,23 @@
+title: A longer build that calls somebody else
+id: defdd2ca-c541-5e3e-bdd7-dac105373f64
+status: experimental
+description: The list of addresses finds both attacks without the time. With the time it finds one. Do not use this rule, use the one of case 52. The rows are made by catch/windows.py.
+references:
+- https://attack.mitre.org/techniques/T1677/
+author: No, Wait.
+date: '2026-12-30'
+logsource:
+  product: nowait
+  service: windows
+detection:
+  long:
+    longer_by_percent|gte: 7
+  other:
+    calls_somebody_else: true
+  condition: long and other
+falsepositives:
+- Every change of the project. That is why we do not ship it.
+level: low
+tags:
+- attack.execution
+- attack.t1677

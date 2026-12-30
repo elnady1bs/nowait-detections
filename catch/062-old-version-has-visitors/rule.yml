@@ -1,0 +1,22 @@
+title: An answer from a route that is not on the list, or not for this caller
+id: f04fd71a-7028-525e-8001-e907b88e383c
+status: experimental
+description: The list has each route, and for the old ones the name of the caller who may still use it.
+references:
+- https://owasp.org/API-Security/editions/2023/en/0xa9-improper-inventory-management/
+author: No, Wait.
+date: '2026-12-30'
+logsource:
+  product: nowait
+  service: service
+detection:
+  open:
+    status: 200
+    caller_may_use_it: false
+  condition: open
+falsepositives:
+- A page that nobody wrote down. Write it down.
+level: medium
+tags:
+- attack.initial-access
+- attack.t1190
