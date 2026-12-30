@@ -1,0 +1,169 @@
+{
+ "no": 58,
+ "slug": "maintainer-to-production",
+ "title": "From One Maintainer to Production",
+ "technique": [
+  "T1195.001"
+ ],
+ "review": "2027-06-30",
+ "log": "windows",
+ "rules": [
+  [
+   "v1",
+   "history/v1.yml",
+   "an unknown address"
+  ],
+  [
+   "v2",
+   "history/v2.yml",
+   "no proof of origin"
+  ],
+  [
+   "v3",
+   "rule.yml",
+   "not in its own source, and we took it"
+  ]
+ ],
+ "hunt": {
+  "question": "Which versions that we built with do not exist in the source of their own project?",
+  "how": [
+   "Make the rows with catch/windows.py, or run the query. One row for each release, with the builds and the images behind it.",
+   "Take the versions without a tag in the source.",
+   "For each one that reached a build, open the archive and read what is new."
+  ],
+  "normal": "A tag for each version. A maintainer who travels.",
+  "strange": "A version that only the registry knows. Two releases in one night."
+ },
+ "triage": [
+  "Which builds took this version? The fingerprint tells you.",
+  "Which images came from these builds, and where do they run?",
+  "Go back to the last good version, and build again.",
+  "Which secrets could the build and the service read?",
+  "Write to the maintainer, by another way than his mail."
+ ],
+ "source": {
+  "need": "Four logs with something in common: the version, the fingerprint of the archive, the id of the image.",
+  "on": "A waiting time of some days for new versions. npm has a setting for it, min-release-age.",
+  "trap": "Each approval was real: he has the account, the build is green, the image is signed.",
+  "cost": "A few lines for each package and day.",
+  "check": "Take one image in production, and follow it back to all its packages. How long did it take?"
+ },
+ "safe": [
+  "Make a test package and a small registry, or use a scope of your own.",
+  "Publish a version without a tag in the source.",
+  "Build with it, and wait for the alert.",
+  "Set a waiting time of three days, and try again. The build does not take it."
+ ],
+ "noise": [
+  {
+   "what": "A maintainer who forgot the tag",
+   "do": "It happens. Ask him, and wait a day before you build."
+  },
+  {
+   "what": "A release by hand",
+   "do": "No proof of origin, but there is a tag. The rule is quiet."
+  }
+ ],
+ "evades": [
+  {
+   "what": "He owns the source, too",
+   "why": "There is a tag, and there is a proof of origin.",
+   "next": "The waiting time, and somebody who reads the difference.",
+   "seen": "rows.jsonl",
+   "ids": "the stranger owns the source, too"
+  },
+  {
+   "what": "The package is one of the packages of your packages",
+   "why": "You never heard its name.",
+   "next": "The list must have all of them, and not only the ones that you wrote down."
+  },
+  {
+   "what": "He waits until a service is built only once a month",
+   "why": "The alert comes with the build.",
+   "next": "Look at the registry each day, and not only when you build."
+  }
+ ],
+ "card": [
+  [
+   "Follow one image back to its packages",
+   "It takes longer than you like"
+  ],
+  [
+   "Publish a test version without a tag and build",
+   "An alert with the image"
+  ],
+  [
+   "Publish one with a tag",
+   "Silence"
+  ],
+  [
+   "Set the waiting time",
+   "The build takes the older version"
+  ],
+  [
+   "Ask who may raise a version",
+   "A name, or a robot"
+  ]
+ ],
+ "evidence": {
+  "label": "Recorded in our lab",
+  "source": "Real archives with real fingerprints, and small programs that play the registry, the build and production",
+  "url": "https://github.com/elnady1bs/nowait-detections/blob/main/catch/record_builds_and_apis.py",
+  "licence": "MIT",
+  "commit": "",
+  "changes": "The archives have one line of text. The clock of the story is ours: one step of the script is an hour or a day. The rows are made by catch/windows.py. The names of services, people, repositories and addresses are invented.",
+  "files": [
+   {
+    "name": "lines.jsonl",
+    "sha256": "7e3d439c99f67f552509a0e99418a63b6667b962c7861c415c7721913c036507",
+    "lines": 28
+   },
+   {
+    "name": "rows.jsonl",
+    "sha256": "f539c362a73195b4ec40beeef38f6b4285ca427ef9489ad37704fda54699afc0",
+    "lines": 8
+   }
+  ]
+ },
+ "folder": "catch/058-maintainer-to-production",
+ "hand": [
+  "elastic",
+  "sentinel",
+  "splunk"
+ ],
+ "results": {
+  "v1": {
+   "lines.jsonl": [
+    "m1",
+    "m9",
+    "m17"
+   ],
+   "rows.jsonl": [
+    "r1",
+    "r3",
+    "r5"
+   ]
+  },
+  "v2": {
+   "lines.jsonl": [
+    "m13",
+    "m17",
+    "m20",
+    "m23"
+   ],
+   "rows.jsonl": [
+    "r4",
+    "r5",
+    "r6",
+    "r7"
+   ]
+  },
+  "v3": {
+   "lines.jsonl": [],
+   "rows.jsonl": [
+    "r5",
+    "r6"
+   ]
+  }
+ }
+}

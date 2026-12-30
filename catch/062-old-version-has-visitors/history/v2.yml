@@ -1,0 +1,22 @@
+title: Somebody uses version one
+id: 039d9072-7d3b-5946-a791-45dac56877a0
+status: experimental
+description: A partner has to, until March. And there are more old doors than this one.
+references:
+- https://owasp.org/API-Security/editions/2023/en/0xa9-improper-inventory-management/
+author: No, Wait.
+date: '2026-12-30'
+logsource:
+  product: nowait
+  service: service
+detection:
+  old:
+    route|startswith: /v1/
+    status: 200
+  condition: old
+falsepositives:
+- A page that nobody wrote down. Write it down.
+level: medium
+tags:
+- attack.initial-access
+- attack.t1190

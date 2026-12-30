@@ -1,0 +1,23 @@
+title: A field that is not in the contract, and the service took it
+id: 6e323af0-64dc-5b31-9682-548add2e8576
+status: experimental
+description: The contract of the interface is the list. Somebody already wrote it.
+references:
+- https://owasp.org/API-Security/editions/2023/en/0xa3-broken-object-property-level-authorization/
+author: No, Wait.
+date: '2026-12-30'
+logsource:
+  product: nowait
+  service: service
+detection:
+  took:
+    status: 200
+  fits:
+    how_many_outside: 0
+  condition: took and not fits
+falsepositives:
+- A new app that is faster than its contract. Add the field to the contract.
+level: medium
+tags:
+- attack.initial-access
+- attack.t1190

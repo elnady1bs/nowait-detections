@@ -1,0 +1,1 @@
+job=* NOT older_than_this_job=false NOT (path IN ("/runner/runner", "/runner/build-cache"))

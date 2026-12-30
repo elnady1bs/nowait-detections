@@ -1,0 +1,6 @@
+`comment("Written by hand. The rule reads rows that catch/windows.py makes. Not run in Splunk.")`
+sourcetype="github:audit" action="git.clone" earliest=-30d@d
+| bin _time span=1d
+| stats dc(repo) AS repos BY _time actor
+| eventstats median(eval(if(_time<relative_time(now(), "@d"), repos, null()))) AS usual
+| where _time>=relative_time(now(), "@d") AND repos>=5*usual AND actor!="backup"

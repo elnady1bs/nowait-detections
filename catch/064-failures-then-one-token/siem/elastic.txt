@@ -1,0 +1,8 @@
+// Written by hand in ES|QL, because the rule reads rows that catch/windows.py makes. The names of the fields depend on your logs. Not run in Elastic.
+FROM logs-service.logins-*
+| EVAL hour = DATE_TRUNC(1 hour, @timestamp), good_at = CASE(result == "success" AND COALESCE(address_is_known, false) == false, @timestamp, null)
+| INLINE STATS last_new = MAX(good_at) BY hour, account
+| WHERE result == "failure" AND @timestamp < last_new
+| STATS addresses = COUNT_DISTINCT(address) BY hour, account
+| WHERE addresses >= 5
+// INLINE STATS needs a new version of Elasticsearch. The hour is cut at the full hour here, and not at the first try.

@@ -1,0 +1,21 @@
+title: Ten times more repositories than on his usual day
+id: 77d874fb-643c-5eb6-ae18-1cab2b3a32f3
+status: experimental
+description: Somebody who is new has no usual day. The rows are made by catch/windows.py.
+references:
+- https://attack.mitre.org/techniques/T1213/003/
+author: No, Wait.
+date: '2026-12-30'
+logsource:
+  product: nowait
+  service: windows
+detection:
+  much:
+    times_its_own_usual|gte: 10
+  condition: much
+falsepositives:
+- A new robot that copies everything. Put it on the list with an owner.
+level: medium
+tags:
+- attack.collection
+- attack.t1213.003

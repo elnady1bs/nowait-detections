@@ -1,0 +1,26 @@
+title: A program with a name that we do not know
+id: 3a2a6849-e2c8-5b85-9eee-556e69db1ad5
+status: experimental
+description: A name is free. The guest can take the name of the cache.
+references:
+- https://docs.github.com/en/actions/reference/security/secure-use
+author: No, Wait.
+date: '2026-12-30'
+logsource:
+  product: nowait
+  service: runtime
+detection:
+  known:
+    program:
+    - runner
+    - build-cache
+    - compiler
+    - tests
+  any:
+    program|re: .+
+  condition: any and not known
+falsepositives:
+- A cache or a helper that you started yourself. Write its whole path into the rule.
+level: high
+tags:
+- attack.persistence

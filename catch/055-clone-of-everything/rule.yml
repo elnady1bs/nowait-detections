@@ -1,0 +1,23 @@
+title: Five times more different repositories than the usual day of everybody
+id: c02d9c48-5670-5075-8204-94f09ae05a99
+status: experimental
+description: A new colleague is compared with the team, and robots have a list. The rows are made by catch/windows.py.
+references:
+- https://attack.mitre.org/techniques/T1213/003/
+author: No, Wait.
+date: '2026-12-30'
+logsource:
+  product: nowait
+  service: windows
+detection:
+  much:
+    times_the_usual_of_everybody|gte: 5
+  robots:
+    person: backup
+  condition: much and not robots
+falsepositives:
+- A new robot that copies everything. Put it on the list with an owner.
+level: medium
+tags:
+- attack.collection
+- attack.t1213.003

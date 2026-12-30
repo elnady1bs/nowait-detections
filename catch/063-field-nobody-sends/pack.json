@@ -1,0 +1,149 @@
+{
+ "no": 63,
+ "slug": "field-nobody-sends",
+ "title": "The Field Nobody Sends",
+ "technique": [
+  "T1190"
+ ],
+ "review": "2027-06-30",
+ "log": "service",
+ "rules": [
+  [
+   "v1",
+   "history/v1.yml",
+   "the word admin"
+  ],
+  [
+   "v2",
+   "history/v2.yml",
+   "a field that is new"
+  ],
+  [
+   "v3",
+   "rule.yml",
+   "not in the contract, and accepted"
+  ]
+ ],
+ "hunt": {
+  "question": "Which fields did our service accept last month that are not in its own contract?",
+  "how": [
+   "Take the names of the fields in the messages, and not the values.",
+   "Compare them with the contract of the interface.",
+   "For each field that is left: does the service write it into the database?"
+  ],
+  "normal": "Only the fields of the contract. A new app that is a week ahead.",
+  "strange": "Fields like role, credit, verified, owner."
+ },
+ "triage": [
+  "Did the service store it? Look at this account now.",
+  "Set the value back, and look at what the account did with it.",
+  "Who else sent this field?",
+  "Let the service take only the fields that it knows.",
+  "Write a test that sends one field too many."
+ ],
+ "source": {
+  "need": "The names of the fields of each message, and a contract that a program can read.",
+  "on": "A service that says no to each field that it does not know. Most frameworks have a setting.",
+  "trap": "The app never shows this field, so nobody thinks of it. The service takes the whole message and stores it.",
+  "cost": "Only the names. The values can be private.",
+  "check": "Send a harmless extra field, and look for it."
+ },
+ "safe": [
+  "Take a test service.",
+  "Change the phone of a test account, and add a field with a name that nobody uses.",
+  "Wait for the alert.",
+  "Turn on the strict check, and send it again. You get a no."
+ ],
+ "noise": [
+  {
+   "what": "A new app with a new field",
+   "do": "It rings until the contract has the field. Put it there first."
+  }
+ ],
+ "evades": [
+  {
+   "what": "He writes something bad into a field that is allowed",
+   "why": "The name is in the contract.",
+   "next": "A rule for the value: a language has two letters.",
+   "seen": "bodies.jsonl",
+   "ids": "a stranger writes into a field that is allowed"
+  },
+  {
+   "what": "He puts the field inside another one",
+   "why": "We look at the first level.",
+   "next": "The contract has all levels. Use the program of your framework, and not a list."
+  },
+  {
+   "what": "The contract has the field",
+   "why": "Somebody wrote it down for the administrators.",
+   "next": "Two contracts, one for each kind of user."
+  }
+ ],
+ "card": [
+  [
+   "Read the contract of one route",
+   "Is there one?"
+  ],
+  [
+   "Send one field too many",
+   "An alert, and the code 200. Both are findings"
+  ],
+  [
+   "Use the new app",
+   "It rings until the contract is ready"
+  ],
+  [
+   "Turn on the strict check",
+   "A no"
+  ],
+  [
+   "Ask who writes the contract",
+   "A name"
+  ]
+ ],
+ "evidence": {
+  "label": "Recorded in our lab",
+  "source": "A small service of our own, with real requests and answers",
+  "url": "https://github.com/elnady1bs/nowait-detections/blob/main/catch/record_builds_and_apis.py",
+  "licence": "MIT",
+  "commit": "",
+  "changes": "Our service really stored the fields: the first stranger was an administrator after his message. The clock of the story is ours: one step of the script is an hour or a day. The names of services, people, repositories and addresses are invented.",
+  "files": [
+   {
+    "name": "bodies.jsonl",
+    "sha256": "9f8bad8b73029b6151435c9e4246554da839b939c82be6a2f0464f2bc14c4375",
+    "lines": 10
+   }
+  ]
+ },
+ "folder": "catch/063-field-nobody-sends",
+ "hand": [
+  "sentinel"
+ ],
+ "results": {
+  "v1": {
+   "bodies.jsonl": [
+    "d2",
+    "d6",
+    "d8",
+    "d9"
+   ]
+  },
+  "v2": {
+   "bodies.jsonl": [
+    "d4",
+    "d6",
+    "d7"
+   ]
+  },
+  "v3": {
+   "bodies.jsonl": [
+    "d4",
+    "d5",
+    "d6",
+    "d7",
+    "d8"
+   ]
+  }
+ }
+}

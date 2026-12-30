@@ -1,0 +1,153 @@
+{
+ "no": 59,
+ "slug": "read-their-neighbors",
+ "title": "The Customer Who Read Their Neighbors",
+ "technique": [
+  "T1190"
+ ],
+ "review": "2027-06-30",
+ "log": "service",
+ "rules": [
+  [
+   "v1",
+   "history/v1.yml",
+   "the service said no"
+  ],
+  [
+   "v2",
+   "history/v2.yml",
+   "a first time"
+  ],
+  [
+   "v3",
+   "rule.yml",
+   "somebody else is the owner"
+  ]
+ ],
+ "hunt": {
+  "question": "Did any customer get something that belongs to another customer?",
+  "how": [
+   "Ask the team if the log has the owner of the thing, next to the user. Most logs do not.",
+   "If it has, take all answers with code 200 where the two differ.",
+   "Leave out shared things and the support. The rest should be zero."
+  ],
+  "normal": "Zero. A shared order. The support, with a ticket.",
+  "strange": "One line is enough."
+ },
+ "triage": [
+  "Close the route, or this check, today.",
+  "Which other things did this user get? All of them, since the first day.",
+  "Who else did the same? Search without the name.",
+  "Tell the lawyers early. There are rules for this.",
+  "Repair the check, and write a test for it."
+ ],
+ "source": {
+  "need": "The log of the service with the user, the thing, and the owner of the thing.",
+  "on": "The service compares the owner with the user, for each route. No gateway can do this.",
+  "trap": "The login is good, the number exists, and the answer is 200. Without the owner in the line there is nothing to see.",
+  "cost": "One more field.",
+  "check": "Ask for a thing of a second test account, and look at the line."
+ },
+ "safe": [
+  "Make two test accounts with one order each.",
+  "Read the order of the second one with the first one.",
+  "If you get it, you have found more than an alert.",
+  "Repair the check, and try again."
+ ],
+ "noise": [
+  {
+   "what": "A shared order",
+   "do": "The service has to know that it is shared, and to write it down."
+  },
+  {
+   "what": "The support",
+   "do": "Leave the role out, and count for each person of the support."
+  }
+ ],
+ "evades": [
+  {
+   "what": "He has an account of the support",
+   "why": "The support may read everything.",
+   "next": "For each person: how many customers a day, and is there a ticket?",
+   "seen": "reads.jsonl",
+   "ids": "the stranger has an account of the support"
+  },
+  {
+   "what": "The service writes the wrong owner",
+   "why": "The line repeats the mistake of the code.",
+   "next": "A test with two accounts, from outside."
+  },
+  {
+   "what": "He changes something and reads nothing",
+   "why": "Another verb.",
+   "next": "The same field for each verb."
+  }
+ ],
+ "card": [
+  [
+   "Ask for the owner in one line of your log",
+   "It is not there"
+  ],
+  [
+   "Read the order of the second test account",
+   "An alert, or a hole. Both are good to know"
+  ],
+  [
+   "Read a shared order",
+   "Silence"
+  ],
+  [
+   "Mistype a number",
+   "Silence"
+  ],
+  [
+   "Add the field to one route",
+   "An hour of work"
+  ]
+ ],
+ "evidence": {
+  "label": "Recorded in our lab",
+  "source": "A small service of our own, with real requests and answers",
+  "url": "https://github.com/elnady1bs/nowait-detections/blob/main/catch/record_builds_and_apis.py",
+  "licence": "MIT",
+  "commit": "",
+  "changes": "The tokens are signed for real. One route of our service forgets to compare the owner, and another one does it. The clock of the story is ours: one step of the script is an hour or a day. The names of services, people, repositories and addresses are invented.",
+  "files": [
+   {
+    "name": "reads.jsonl",
+    "sha256": "a64255c4bdf40e36611a7b83e7bdbb414bc14f60731724fc2c23b1da3c2ef257",
+    "lines": 13
+   }
+  ]
+ },
+ "folder": "catch/059-read-their-neighbors",
+ "hand": [
+  "sentinel"
+ ],
+ "results": {
+  "v1": {
+   "reads.jsonl": [
+    "o6",
+    "o12"
+   ]
+  },
+  "v2": {
+   "reads.jsonl": [
+    "o1",
+    "o2",
+    "o3",
+    "o4",
+    "o7",
+    "o9",
+    "o10"
+   ]
+  },
+  "v3": {
+   "reads.jsonl": [
+    "o9",
+    "o10",
+    "o11"
+   ]
+  }
+ }
+}

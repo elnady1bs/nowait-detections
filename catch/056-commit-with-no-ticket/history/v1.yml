@@ -1,0 +1,21 @@
+title: The cluster could not take a change
+id: ae19879b-eb32-59d7-adf0-72d66f4204ad
+status: experimental
+description: It hears typing mistakes. The rows are made by catch/windows.py.
+references:
+- https://attack.mitre.org/techniques/T1072/
+author: No, Wait.
+date: '2026-12-30'
+logsource:
+  product: nowait
+  service: windows
+detection:
+  bad:
+    applied: false
+  condition: bad
+falsepositives:
+- A repair at night. It has a name, and somebody reads the change in the morning.
+level: high
+tags:
+- attack.execution
+- attack.t1072

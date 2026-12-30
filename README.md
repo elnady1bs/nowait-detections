@@ -64,6 +64,16 @@ Each case of the series on the site has a folder in [`catch/`](catch): one quest
 | [50. The Pipeline Token Used After the Job](catch/050-token-after-the-job) | Which tokens of our pipeline still open something after their job is over? | The runner, and the log of the called service |
 | [51. The Cloud Role Taken by Another Repository](catch/051-role-taken-by-another-repository) | Which repositories and branches really took our role for production in the last month? | The cloud, when it gives out a role |
 | [52. The Package That Ran at Install](catch/052-package-at-install) | Whom do our build machines call while they install packages? | Connections of a build machine, from a sensor |
+| [53. The Runner That Kept a Guest](catch/053-runner-kept-a-guest) | What is running on our build machines before a job begins? | Programs on a build machine, from a sensor or a script |
+| [55. The Clone of Everything](catch/055-clone-of-everything) | Who copied more different repositories this week than a normal person needs? | Clones, from the audit log of the code platform |
+| [56. The GitOps Commit With No Ticket](catch/056-commit-with-no-ticket) | Which changes did our cluster take last week that no second person had seen? | The controller that follows a repository, and the reviews |
+| [57. The Build That Took Twenty Seconds Longer](catch/057-twenty-seconds-longer) | Whom did our builds call last week, in every step and not only while they install? | Addresses that a build calls, and its times. The times did not help |
+| [58. From One Maintainer to Production](catch/058-maintainer-to-production) | Which versions that we built with do not exist in the source of their own project? | The registry, the source, the build and production |
+| [59. The Customer Who Read Their Neighbors](catch/059-read-their-neighbors) | Did any customer get something that belongs to another customer? | The log of a service, with the owner of each thing |
+| [61. The Error That Told Too Much](catch/061-error-told-too-much) | Did a stranger ever get a page with the names of our files and the numbers of our lines? | Answers of a service, only their shape |
+| [62. The Old Version Still Has Visitors](catch/062-old-version-has-visitors) | Which routes of ours answered last month, and are not in our own list? | Routes at the gateway, and a list of them |
+| [63. The Field Nobody Sends](catch/063-field-nobody-sends) | Which fields did our service accept last month that are not in its own contract? | Names of the fields in messages |
+| [64. Many Failures, Then One Token](catch/064-failures-then-one-token) | Which accounts were tried from many addresses, and did one of them open? | Logins, also the failed ones |
 | [65. The Preview That Asked an Inside Address](catch/065-preview-asked-inside) | Did a service that opens links for strangers ever connect to an address inside our network? | The preview service, with both addresses |
 | [66. One, Two, Three, Four](catch/066-one-two-three-four) | Does our log say who owns the thing that somebody reads? | A service with numbers. The result is that no rule is worth it |
 | [67. The Query That Cost a Thousand](catch/067-query-cost-a-thousand) | Which single request cost us the most work last week, and who sent it? | Queries, with the work behind each one |

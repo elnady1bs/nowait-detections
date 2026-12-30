@@ -1,0 +1,22 @@
+title: The cluster took a change without a review
+id: 4f79efde-9c43-5767-83c9-5fab9da9f396
+status: experimental
+description: A robot raises versions all day, and nobody reviews it. The rows are made by catch/windows.py.
+references:
+- https://attack.mitre.org/techniques/T1072/
+author: No, Wait.
+date: '2026-12-30'
+logsource:
+  product: nowait
+  service: windows
+detection:
+  alone:
+    has_a_review: false
+    applied: true
+  condition: alone
+falsepositives:
+- A repair at night. It has a name, and somebody reads the change in the morning.
+level: high
+tags:
+- attack.execution
+- attack.t1072

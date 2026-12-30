@@ -1,0 +1,7 @@
+// Written by hand. The names of the table and the fields depend on you. Not run in Sentinel.
+let Contract = dynamic(["name", "phone", "language"]);
+ProfileApi_CL
+| where Status == 200
+| extend More = set_difference(coalesce(Fields, dynamic(["no names in the log"])), Contract)
+| where array_length(More) > 0
+| project TimeGenerated, User, More
