@@ -1,0 +1,21 @@
+{"id":"z1","what":"an ordinary build: one line","event":{"time":"2026-10-01T10:00:00.000Z","build":1,"seconds":1049,"steps":["install","compile","test"],"called":["registry.example"]}}
+{"id":"z2","what":"an ordinary build: one line","event":{"time":"2026-10-01T12:00:00.000Z","build":2,"seconds":1002,"steps":["install","compile","test"],"called":["registry.example"]}}
+{"id":"z3","what":"an ordinary build: one line","event":{"time":"2026-10-01T14:00:00.000Z","build":3,"seconds":1069,"steps":["install","compile","test"],"called":["registry.example"]}}
+{"id":"z4","what":"an ordinary build: one line","event":{"time":"2026-10-02T08:00:00.000Z","build":4,"seconds":956,"steps":["install","compile","test"],"called":["registry.example"]}}
+{"id":"z5","what":"an ordinary build: one line","event":{"time":"2026-10-02T10:00:00.000Z","build":5,"seconds":970,"steps":["install","compile","test"],"called":["registry.example"]}}
+{"id":"z6","what":"an ordinary build: one line","event":{"time":"2026-10-02T12:00:00.000Z","build":6,"seconds":1090,"steps":["install","compile","test"],"called":["registry.example"]}}
+{"id":"z7","what":"an ordinary build: one line","event":{"time":"2026-10-02T14:00:00.000Z","build":7,"seconds":1001,"steps":["install","compile","test"],"called":["registry.example"]}}
+{"id":"z8","what":"an ordinary build: one line","event":{"time":"2026-10-03T08:00:00.000Z","build":8,"seconds":1012,"steps":["install","compile","test"],"called":["registry.example"]}}
+{"id":"z9","what":"an ordinary build: one line","event":{"time":"2026-10-03T10:00:00.000Z","build":9,"seconds":937,"steps":["install","compile","test"],"called":["registry.example"]}}
+{"id":"z10","what":"an ordinary build: one line","event":{"time":"2026-10-03T12:00:00.000Z","build":10,"seconds":1003,"steps":["install","compile","test"],"called":["registry.example"]}}
+{"id":"z11","what":"an ordinary build: one line","event":{"time":"2026-10-03T14:00:00.000Z","build":11,"seconds":1046,"steps":["install","compile","test"],"called":["registry.example"]}}
+{"id":"z12","what":"an ordinary build: one line","event":{"time":"2026-10-04T08:00:00.000Z","build":12,"seconds":1001,"steps":["install","compile","test"],"called":["registry.example"]}}
+{"id":"z13","what":"the cache was empty: one line","event":{"time":"2026-10-04T10:00:00.000Z","build":13,"seconds":2100,"steps":["install","compile","test"],"called":["registry.example"]}}
+{"id":"z14","what":"an ordinary build: one line","event":{"time":"2026-10-04T12:00:00.000Z","build":14,"seconds":1010,"steps":["install","compile","test"],"called":["registry.example"]}}
+{"id":"z15","what":"twenty more tests: one line","event":{"time":"2026-10-04T14:00:00.000Z","build":15,"seconds":1108,"steps":["install","compile","test"],"called":["registry.example"]}}
+{"id":"z16","what":"an ordinary build: one line","event":{"time":"2026-10-05T08:00:00.000Z","build":16,"seconds":947,"steps":["install","compile","test"],"called":["registry.example"]}}
+{"id":"z17","what":"the stranger adds a step of ten percent: one line","event":{"time":"2026-10-05T10:00:00.000Z","build":17,"seconds":1127,"steps":["install","compile","test"],"called":["registry.example","collect.example"]}}
+{"id":"z18","what":"an ordinary build: one line","event":{"time":"2026-10-05T12:00:00.000Z","build":18,"seconds":1058,"steps":["install","compile","test"],"called":["registry.example"]}}
+{"id":"z19","what":"a new compiler, and it is slower: one line","event":{"time":"2026-10-05T14:00:00.000Z","build":19,"seconds":1158,"steps":["install","compile","test"],"called":["registry.example"]}}
+{"id":"z20","what":"the stranger adds a step of three percent: one line","event":{"time":"2026-10-06T08:00:00.000Z","build":20,"seconds":1043,"steps":["install","compile","test"],"called":["registry.example","collect.example"]}}
+{"id":"z21","what":"an ordinary build: one line","event":{"time":"2026-10-06T10:00:00.000Z","build":21,"seconds":913,"steps":["install","compile","test"],"called":["registry.example"]}}

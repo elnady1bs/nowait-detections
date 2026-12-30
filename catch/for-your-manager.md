@@ -61,7 +61,7 @@
 | [53](053-runner-kept-a-guest) | A program of an old job still runs on our build machine | How old our build machines are |
 | [55](055-clone-of-everything) | One person copies all our programs in one day | Who may read everything |
 | [56](056-commit-with-no-ticket) | Our systems take a change that no second person saw | What may change them without a review |
-| [57](057-two-minutes-longer) | A hidden step makes a build a little longer | Nothing. The time does not show it, and we wrote down why |
+| [57](057-twenty-seconds-longer) | A hidden step in a build sends something home | Whether we know whom our builds call. The time of a build does not show it |
 | [58](058-maintainer-to-production) | A bad version of a package travels into our product | How fast we can say which product has it |
 | [59](059-read-their-neighbors) | A customer reads the order of another customer | Whether our log knows who owns a thing |
 | [61](061-error-told-too-much) | An error page explains our program to a stranger | Whether test settings are off in production |

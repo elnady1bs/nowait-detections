@@ -4,7 +4,7 @@
 
 1. Make the rows with catch/windows.py, or run the query. One row for each account and hour.
 2. Sort by the number of different addresses that failed.
-3. For each account with a success after that, call the person.
+3. For each account where a new address got in after that, call the person.
 
 **Normal:** Three failures and a success from the same place. A phone with an old password.
 

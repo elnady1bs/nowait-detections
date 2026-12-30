@@ -1,6 +1,6 @@
 # The log: Many Failures, Then One Token
 
-**You need:** Each login with account, address and result, also the failed ones.
+**You need:** Each login with account, address and result, also the failed ones. The field that has to arrive is the address of the visitor: behind a proxy it is often the one of the proxy.
 
 **Switch on:** A second factor. Then the right password is not enough.
 

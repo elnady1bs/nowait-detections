@@ -1,0 +1,4 @@
+`comment("Written by hand. The rule reads rows that catch/windows.py makes. Not run in Splunk.")`
+sourcetype="pipeline:connections"
+| where isnull(address) OR address!="registry.example"
+| stats min(_time) AS first values(step) AS steps BY project build address

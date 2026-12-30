@@ -1,4 +1,8 @@
 // Written by hand, because the rule reads rows that catch/windows.py makes. The names of the tables and fields depend on you. Not run in Sentinel.
+let Failed = Logins_CL | where Result == "failure" | project Account, BadAddress = Address, BadTime = TimeGenerated;
 Logins_CL
-| summarize Addresses = dcountif(Address, Result == "failure"), LastFailure = maxif(TimeGenerated, Result == "failure"), LastSuccess = maxif(TimeGenerated, Result == "success") by Account, bin(TimeGenerated, 1h)
-| where Addresses >= 5 and LastSuccess > LastFailure
+| where Result == "success" and coalesce(AddressIsKnown, false) == false
+| join kind=inner Failed on Account
+| where BadTime between ((TimeGenerated - 1h) .. TimeGenerated)
+| summarize Addresses = dcount(BadAddress) by Account, Address, TimeGenerated
+| where Addresses >= 5

@@ -1,5 +1,5 @@
 title: A build took half as long again
-id: eafd37c1-0f51-55d9-867a-ecd5387779d0
+id: 1df7da5f-6f51-589d-94f0-d5aac9ffeb00
 status: experimental
 description: It finds an empty cache. The rows are made by catch/windows.py.
 references:
@@ -14,8 +14,8 @@ detection:
     longer_by_percent|gte: 50
   condition: long
 falsepositives:
-- Every change of the project. That is why we do not ship it.
-level: low
+- A test that calls a new service. Put the address on the list of this project.
+level: high
 tags:
 - attack.execution
 - attack.t1677

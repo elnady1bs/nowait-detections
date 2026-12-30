@@ -1,6 +1,0 @@
-// Written by hand, because the rule reads rows that catch/windows.py makes. The names of the tables and fields depend on you. Not run in Sentinel.
-// We do not recommend this rule. Use the one of case 52. It is here so that you can try it on your own builds.
-Builds_CL
-| where TimeGenerated > ago(14d)
-| summarize Middle = percentile(Seconds, 50), arg_max(TimeGenerated, Seconds, Called) by Project
-| where Seconds >= 1.07 * Middle

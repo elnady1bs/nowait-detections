@@ -1,1 +1,1 @@
-Not available. The review and the sync are two lines with the same commit. ES|QL can count them for each commit, and it cannot say that all changed lines begin with the same word. Let the controller write that down, as our rows do.
+Not available. The review and the sync are two lines with the same commit. ES|QL can count them for each commit, and it cannot say that all changed lines name the same image. Let the controller write that down, as our rows do.
