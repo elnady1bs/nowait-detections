@@ -1,1 +1,1 @@
-how_many_outside:>=1 AND status:200
+status:200 AND (NOT how_many_outside:0)

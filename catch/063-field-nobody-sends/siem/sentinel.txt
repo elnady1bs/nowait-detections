@@ -2,6 +2,6 @@
 let Contract = dynamic(["name", "phone", "language"]);
 ProfileApi_CL
 | where Status == 200
-| extend More = set_difference(Fields, Contract)
+| extend More = set_difference(coalesce(Fields, dynamic(["no names in the log"])), Contract)
 | where array_length(More) > 0
 | project TimeGenerated, User, More

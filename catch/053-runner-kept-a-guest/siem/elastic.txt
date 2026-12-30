@@ -1,1 +1,1 @@
-older_than_this_job:true AND (NOT (path:(\/runner\/runner OR \/runner\/build\-cache)))
+_exists_:job AND (NOT older_than_this_job:false) AND (NOT (path:(\/runner\/runner OR \/runner\/build\-cache)))

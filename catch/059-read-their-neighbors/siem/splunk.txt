@@ -1,1 +1,1 @@
-status=200 role="customer" owner_is_the_user=false NOT shared_with_the_user=true
+status=200 NOT owner_is_the_user=true NOT shared_with_the_user=true NOT role="support"

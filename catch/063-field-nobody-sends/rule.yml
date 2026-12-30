@@ -10,10 +10,11 @@ logsource:
   product: nowait
   service: service
 detection:
-  more:
-    how_many_outside|gte: 1
+  took:
     status: 200
-  condition: more
+  fits:
+    how_many_outside: 0
+  condition: took and not fits
 falsepositives:
 - A new app that is faster than its contract. Add the field to the contract.
 level: medium

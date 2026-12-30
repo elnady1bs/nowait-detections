@@ -1,4 +1,4 @@
 `comment("Written by hand. The rule reads rows that catch/windows.py makes. Not run in Splunk.")`
-(sourcetype="gitops:sync" applied="true") OR (sourcetype="github:reviews" state="approved")
-| stats values(author) AS author values(files) AS files values(changed_lines) AS lines count(eval(state="approved")) AS reviews count(eval(applied="true")) AS applied BY commit
+(sourcetype="gitops:sync" NOT applied="false") OR (sourcetype="github:reviews" state="approved")
+| stats values(author) AS author values(files) AS files values(changed_lines) AS lines count(eval(state="approved")) AS reviews count(eval(sourcetype="gitops:sync")) AS applied BY commit
 | where applied>0 AND reviews=0 AND NOT (author="version-robot" AND mvcount(lines)=mvcount(mvfilter(match(lines, "^image:"))))

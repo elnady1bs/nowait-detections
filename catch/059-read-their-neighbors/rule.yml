@@ -1,7 +1,7 @@
 title: A customer got an order that belongs to somebody else
 id: 6d2c73c7-85a0-568d-87b1-45cdd88db65b
 status: experimental
-description: The owner stands in the line, next to the user. This field is the whole rule.
+description: The owner stands in the line, next to the user. This field is the whole rule, and without it the rule rings for each order.
 references:
 - https://owasp.org/API-Security/editions/2023/en/0xa1-broken-object-level-authorization/
 author: No, Wait.
@@ -12,11 +12,13 @@ logsource:
 detection:
   got:
     status: 200
-    role: customer
-    owner_is_the_user: false
+  own:
+    owner_is_the_user: true
   shared:
     shared_with_the_user: true
-  condition: got and not shared
+  staff:
+    role: support
+  condition: got and not own and not shared and not staff
 falsepositives:
 - Two people who share something. The service has to know it, and then the line says it.
 level: high

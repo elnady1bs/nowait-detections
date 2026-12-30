@@ -10,10 +10,11 @@ logsource:
   product: nowait
   service: windows
 detection:
-  ghost:
-    has_a_tag_in_the_source: false
+  took:
     builds_that_took_it|gte: 1
-  condition: ghost
+  at_home:
+    has_a_tag_in_the_source: true
+  condition: took and not at_home
 falsepositives:
 - A maintainer who forgot the tag. Ask him, it takes a day.
 level: high

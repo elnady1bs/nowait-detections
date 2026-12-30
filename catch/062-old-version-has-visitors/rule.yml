@@ -12,8 +12,9 @@ logsource:
 detection:
   open:
     status: 200
-    caller_may_use_it: false
-  condition: open
+  listed:
+    caller_may_use_it: true
+  condition: open and not listed
 falsepositives:
 - A page that nobody wrote down. Write it down.
 level: medium
