@@ -1,0 +1,26 @@
+title: A new deploy key that may write, on a Friday or at the weekend
+id: c4795bdc-d708-5ca0-b31e-44fa6e628ec3
+status: experimental
+description: We wanted fewer alerts. It is blind from Monday to Thursday.
+references:
+- https://docs.github.com/en/authentication/connecting-to-github-with-ssh/managing-deploy-keys
+author: No, Wait.
+date: '2026-12-30'
+logsource:
+  product: nowait
+  service: audit
+detection:
+  key:
+    action: deploy_key.create
+    read_only: false
+  day:
+    weekday:
+    - Friday
+    - Saturday
+    - Sunday
+  condition: key and day
+falsepositives:
+- A robot that has to write. It happens a few times in a year, and somebody knows about it.
+level: high
+tags:
+- attack.persistence

@@ -1,0 +1,1 @@
+accepted=true NOT (repository="shop/web" from="branch main")

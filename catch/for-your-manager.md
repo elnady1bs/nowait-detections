@@ -48,6 +48,16 @@
 | [40](040-knocked-on-every-door) | A program tries every door in the house | Whether anybody hears the knocking |
 | [41](041-message-nobody-produced) | A message in the queue pays money, and nobody wrote it | Who may write messages, and who checks them |
 | [42](042-one-slow-caller) | One impatient program slows down forty others | Which programs never stop asking |
+| [43](043-sidecar-saw-the-exit) | Customer data leaves through a door that we left open for storage | Whom our programs may send something |
+| [44](044-seven-services) | One visitor makes our database read everything | Whether we can follow one request through the house |
+| [45](045-tag-that-moved) | A tool in our build changes overnight, and its name stays the same | Which tools of others we use by name only |
+| [46](046-secret-in-the-log) | A key stands in a log that many people can read | Which build steps get a key and do not need it |
+| [47](047-deploy-key-on-friday) | A key that can change our programs, and no person behind it | Who may give a machine the right to write |
+| [48](048-rule-off-for-a-minute) | The rule “a second person looks” was off for a minute | Who may turn this rule off |
+| [49](049-workflow-in-a-pull-request) | A stranger proposes a change that our build runs before anybody reads it | What runs when somebody from outside proposes a change |
+| [50](050-token-after-the-job) | A pass for one job is used after the job | How long our passes live |
+| [51](051-role-taken-by-another-repository) | The cloud lets a stranger in, because his name begins like ours | Which names our cloud trusts |
+| [52](052-package-at-install) | A package from the internet calls somebody while it is installed | Whom our build machines may call |
 | [93](093-encoded-powershell) | Somebody hides a command from the person who reads the log | How many attempts our present search does not see |
 
 **What you get back.** For each case one of four words: prevented, alerted, logged only, or no telemetry. “Logged only” means that the proof was there and nobody was told. “No telemetry” means that we could not even prove it.

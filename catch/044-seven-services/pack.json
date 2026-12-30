@@ -1,0 +1,158 @@
+{
+ "no": 44,
+ "slug": "seven-services",
+ "title": "One Request Through Seven Services",
+ "technique": [
+  "T1190"
+ ],
+ "review": "2027-06-30",
+ "log": "windows",
+ "rules": [
+  [
+   "v1",
+   "history/v1.yml",
+   "an error"
+  ],
+  [
+   "v2",
+   "history/v2.yml",
+   "a thousand rows"
+  ],
+  [
+   "v3",
+   "rule.yml",
+   "from outside, and too much work"
+  ]
+ ],
+ "hunt": {
+  "question": "Which requests from the internet made our database or a program do something that no visitor needs?",
+  "how": [
+   "Make the rows with catch/windows.py, or run the query. One row for each trace, with the lines of the database and of the sensor next to it.",
+   "Take the traces that begin at the gateway. Sort them by the number of rows.",
+   "Then count the lines without a trace. Each one is a service that loses the number."
+  ],
+  "normal": "A few rows for a page, some hundred for a long history.",
+  "strange": "A page that reads the whole table. A program under a service that never starts one."
+ },
+ "triage": [
+  "What did the visitor ask for? The trace has the first line, at the gateway.",
+  "Which service read the rows, and what did it send back?",
+  "Did a program start? Which one, and what came after it?",
+  "Is there more from the same visitor, before and after?",
+  "Close the route at the gateway while the team looks for the mistake."
+ ],
+ "source": {
+  "need": "One id for each request, from the gateway to the last service, and the time in all logs.",
+  "on": "A database that counts the rows of each question, and a sensor for starts of programs.",
+  "trap": "The database and the sensor do not know the id. Name of the service and time have to join them, so the clocks must agree.",
+  "cost": "Traces are often a sample of one in a hundred. For this rule you need all of them, but only the first and the last line.",
+  "check": "Send one test request, and count in how many logs you find it."
+ },
+ "safe": [
+  "Take a test shop with a table of invented customers.",
+  "Ask for one page that reads the whole test table.",
+  "Wait for the alert with the trace.",
+  "Switch the trace off in one service, do it again, and see how the story breaks."
+ ],
+ "noise": [
+  {
+   "what": "A page that really reads a lot",
+   "do": "A higher limit for this page only."
+  },
+  {
+   "what": "A report or an export",
+   "do": "It does not come through the gateway, so the rule is quiet. Case 16 looks at these."
+  }
+ ],
+ "evades": [
+  {
+   "what": "One service loses the number",
+   "why": "The work has no beginning. It looks like the report of the night.",
+   "next": "Count the lines without a trace for each service. The number should be zero.",
+   "seen": "rows.jsonl",
+   "ids": "one request, and the search service loses its number"
+  },
+  {
+   "what": "He reads ten rows at a time",
+   "why": "No single request is large.",
+   "next": "Count for each visitor and day, as in case 16."
+  },
+  {
+   "what": "He comes through a queue",
+   "why": "The number has to travel inside the message.",
+   "next": "Case 41."
+  }
+ ],
+ "card": [
+  [
+   "Follow one order through the logs",
+   "Somebody has to open seven tools"
+  ],
+  [
+   "Read the whole test table through the shop",
+   "An alert with one id"
+  ],
+  [
+   "Run the nightly report",
+   "Silence"
+  ],
+  [
+   "Count the lines without a trace",
+   "More than you want"
+  ],
+  [
+   "Repair the first service that loses it",
+   "The number goes down"
+  ]
+ ],
+ "evidence": {
+  "label": "Recorded in our lab",
+  "source": "Six small services of our own and a script that plays the gateway, on one computer",
+  "url": "https://github.com/elnady1bs/nowait-detections/blob/main/catch/record_delivery.py",
+  "licence": "MIT",
+  "commit": "",
+  "changes": "The database is a real SQLite with 4,000 invented customers. There is no real hole and no attack text: the request says how many rows a service should read, and the program that starts is the harmless id. The rows are made by catch/windows.py. The names of services, people, repositories and addresses are invented.",
+  "files": [
+   {
+    "name": "lines.jsonl",
+    "sha256": "bce8d8c173080b5f82f732799b600fac1f56484dae54f44076cb6659f80859f5",
+    "lines": 65
+   },
+   {
+    "name": "rows.jsonl",
+    "sha256": "2950bc88bbd8cc539c526adad8aeb8c03b047731bce39665035b49888a7b86c7",
+    "lines": 11
+   }
+  ]
+ },
+ "folder": "catch/044-seven-services",
+ "hand": [
+  "elastic",
+  "sentinel",
+  "splunk"
+ ],
+ "results": {
+  "v1": {
+   "lines.jsonl": [],
+   "rows.jsonl": [
+    "r5"
+   ]
+  },
+  "v2": {
+   "lines.jsonl": [],
+   "rows.jsonl": [
+    "r6",
+    "r7",
+    "r8",
+    "r11"
+   ]
+  },
+  "v3": {
+   "lines.jsonl": [],
+   "rows.jsonl": [
+    "r8",
+    "r9"
+   ]
+  }
+ }
+}

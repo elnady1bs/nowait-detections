@@ -1,0 +1,1 @@
+Not available. Elastic has a rule type for a first time, New Terms. Use the workload and the address together as the terms, a history of 30 days, and a query for entries with a star. It does not compare the bytes. We did not run it.

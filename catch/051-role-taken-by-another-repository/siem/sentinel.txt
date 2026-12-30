@@ -1,0 +1,7 @@
+// Written by hand. The names of the table and the fields depend on you. Not run in Sentinel.
+AWSCloudTrail
+| where EventName == "AssumeRoleWithWebIdentity" and isempty(ErrorCode)
+| extend Subject = tostring(parse_json(ResponseElements).subjectFromWebIdentityToken)
+// For repositories made after 15 July 2026 GitHub writes the numbers into the subject: repo:shop@1234/web@5678:ref:refs/heads/main
+| where Subject !in ("repo:shop/web:ref:refs/heads/main")
+| project TimeGenerated, Subject, Role = tostring(parse_json(RequestParameters).roleArn)

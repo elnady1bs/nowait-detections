@@ -1,0 +1,25 @@
+title: A visitor from outside, and work that no visitor needs
+id: ccbb195d-6721-59c6-a472-0b7e52169528
+status: experimental
+description: The trace came through the gateway, and behind it somebody read a thousand rows or started a program. The rows are made by catch/windows.py.
+references:
+- https://attack.mitre.org/techniques/T1190/
+author: No, Wait.
+date: '2026-12-30'
+logsource:
+  product: nowait
+  service: windows
+detection:
+  door:
+    came_through_the_gateway: true
+  much:
+    rows_read|gte: 1000
+  program:
+    programs|gte: 1
+  condition: door and (much or program)
+falsepositives:
+- A new page that really reads a lot for a visitor. Raise the limit for this page only.
+level: high
+tags:
+- attack.initial-access
+- attack.t1190

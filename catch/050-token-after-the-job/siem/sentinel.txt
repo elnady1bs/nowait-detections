@@ -1,0 +1,6 @@
+// Written by hand, because the rule reads rows that catch/windows.py makes. The names of the tables and fields depend on you. Not run in Sentinel.
+RunnerJobs_CL
+| project Token, Job, Ended
+| join kind=inner (ServiceLog_CL | where Status < 400 | project Token, Used = TimeGenerated, Address) on Token
+| where Used > Ended + 1m
+| project Job, Ended, Used, Address

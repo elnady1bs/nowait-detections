@@ -1,0 +1,21 @@
+title: Something that looks like a key
+id: f88a883e-16ca-59d9-9c80-ad23b24dbf9d
+status: experimental
+description: It knows how our keys look. A key in base64 looks different. The rows are made by catch/windows.py.
+references:
+- https://docs.github.com/en/actions/reference/security/secrets
+author: No, Wait.
+date: '2026-12-30'
+logsource:
+  product: nowait
+  service: windows
+detection:
+  key:
+    looks_like_a_key: true
+  condition: key
+falsepositives:
+- None that we saw. A key that is only an example can be on a list.
+level: high
+tags:
+- attack.credential-access
+- attack.t1552.001

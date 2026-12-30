@@ -1,0 +1,21 @@
+title: The rule was open, and somebody went through
+id: 4d039d32-2243-5409-95d8-5f34853b8c84
+status: experimental
+description: A change of the rule, and a push without a second person before it was back. The rows are made by catch/windows.py.
+references:
+- https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches
+author: No, Wait.
+date: '2026-12-30'
+logsource:
+  product: nowait
+  service: windows
+detection:
+  open:
+    changes_of_the_rule|gte: 1
+    pushes_without_a_review|gte: 1
+  condition: open
+falsepositives:
+- A real emergency. It has a ticket, and somebody reads the change on the next morning.
+level: high
+tags:
+- attack.defense-impairment

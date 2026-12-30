@@ -1,0 +1,4 @@
+// Written by hand, because the rule reads rows that catch/windows.py makes. The names of the tables and fields depend on you. Not run in Sentinel.
+BuildLog_CL
+| where Line matches regex @"nwk-[0-9a-f]{32}"
+// This is only the half that looks at the shape. The other half needs the fingerprints of your secrets, and it belongs next to the runner: catch/windows.py prints.

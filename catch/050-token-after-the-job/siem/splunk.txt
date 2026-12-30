@@ -1,0 +1,5 @@
+`comment("Written by hand. The rule reads rows that catch/windows.py makes. Not run in Splunk.")`
+sourcetype="runner:jobs" OR (sourcetype="service:log" status<400)
+| eval used=if(sourcetype="service:log", _time, null())
+| stats values(job) AS job max(ended) AS ended max(used) AS used BY token
+| where used>ended+60

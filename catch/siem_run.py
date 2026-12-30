@@ -124,7 +124,7 @@ def run(name, siem, here=HERE):
         for f, E in events(d).items():
             where = f"catch-{no}-{f.removesuffix('.jsonl')}".lower(); lost = siem.load(where, E); word, got = siem.ask(where, text)
             if word == "wrong": r = {"is": "wrong", "says": got}; break
-            want = p["results"][p["rules"][-1][0]].get(f, []); x = {"lines": len(E), "rule": len(want), "query": len(set(got))}
+            want = p["results"][next(v for v, r, _ in p["rules"] if r == "rule.yml")].get(f, []); x = {"lines": len(E), "rule": len(want), "query": len(set(got))}
             if set(got) != set(want): r["is"] = "different"; x |= {"only the rule": sorted(set(want) - set(got)), "only the query": sorted(set(got) - set(want))}
             if lost: x["not loaded"] = lost
             r["files"][f] = x

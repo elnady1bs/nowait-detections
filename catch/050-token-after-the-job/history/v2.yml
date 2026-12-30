@@ -1,0 +1,21 @@
+title: A token older than one hour
+id: 0aa29e11-8d95-5f11-844a-caa9e8e161fe
+status: experimental
+description: A long build has an old token. A quick stranger has a young one. The rows are made by catch/windows.py.
+references:
+- https://docs.github.com/en/actions/concepts/security/github_token
+author: No, Wait.
+date: '2026-12-30'
+logsource:
+  product: nowait
+  service: windows
+detection:
+  old:
+    oldest_use_in_minutes|gte: 60
+  condition: old
+falsepositives:
+- A job that cleans up for more than a minute. Let the job do it before it ends.
+level: high
+tags:
+- attack.lateral-movement
+- attack.t1550.001

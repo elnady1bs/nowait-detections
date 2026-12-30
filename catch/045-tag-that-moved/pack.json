@@ -1,0 +1,171 @@
+{
+ "no": 45,
+ "slug": "tag-that-moved",
+ "title": "The Tag That Moved Under the Pipeline",
+ "technique": [
+  "T1195.001"
+ ],
+ "review": "2027-06-30",
+ "log": "windows",
+ "rules": [
+  [
+   "v1",
+   "history/v1.yml",
+   "a name that is not on the list"
+  ],
+  [
+   "v2",
+   "history/v2.yml",
+   "the same name, another commit"
+  ],
+  [
+   "v3",
+   "rule.yml",
+   "the commit is not fixed"
+  ]
+ ],
+ "hunt": {
+  "question": "Which of our workflows use an action by its name, and would take whatever this name means tomorrow?",
+  "how": [
+   "Search all workflow files for the word uses.",
+   "Every line without 40 letters and numbers behind the @, and without an entry in a lockfile, goes on the list.",
+   "Sort by the secrets that this workflow has. Begin at the top."
+  ],
+  "normal": "A short list that gets shorter each week.",
+  "strange": "A finished version, for example v4.0.0, that has another commit than yesterday."
+ },
+ "triage": [
+  "Which workflows ran with this commit? The log of the runs has it.",
+  "Which secrets did these runs have? All of them have to change.",
+  "Is the commit on a branch of the project? If it is on none, somebody pushed it there from outside.",
+  "Pin the last good commit in all workflows, today.",
+  "Tell the owner of the action. He may not know it yet."
+ ],
+ "source": {
+  "need": "The log of each run with the name of the action and the commit behind it.",
+  "on": "A lockfile for the workflows, or the full commit id in each line. GitHub has a setting that demands the one or the other.",
+  "trap": "The page of the action shows a version, for example v4. It does not show that v4 was another commit an hour ago.",
+  "cost": "Pinned ids get old. A bot has to propose new ones, and a person has to read them.",
+  "check": "Move a tag in a test repository of your own, run the workflow twice, and compare the two commits."
+ },
+ "safe": [
+  "Make a test action in a repository of your own, with a tag.",
+  "Use it once by the tag and once by the commit.",
+  "Move the tag to a harmless new commit, and run both again.",
+  "The first one takes the new code. The second one does not."
+ ],
+ "noise": [
+  {
+   "what": "The owner brings a new version and moves v4",
+   "do": "Version two rings for it. Version three does not care, because it asks only how you call the action."
+  },
+  {
+   "what": "The rule rings for our own workflows",
+   "do": "It is meant to. It is a list of work with an end."
+  },
+  {
+   "what": "A workflow with a lockfile",
+   "do": "The name v4 stays in the file, and the locked commit runs. Your log has to know the lockfile, or this workflow is on the list for no reason."
+  }
+ ],
+ "evades": [
+  {
+   "what": "The commit that you pinned was bad on the first day",
+   "why": "The id is right, and the code is wrong.",
+   "next": "Read the change before you raise the id."
+  },
+  {
+   "what": "The pinned action loads something else by its name",
+   "why": "Your pin ends at the first door.",
+   "next": "Look into the action: does it use other actions, or an image with a tag?"
+  },
+  {
+   "what": "Somebody takes the pin away again",
+   "why": "The rule rings one time, in a week when nobody reads it.",
+   "next": "The setting of the platform refuses the run."
+  }
+ ],
+ "card": [
+  [
+   "Search your workflows for actions without a full id",
+   "A number"
+  ],
+  [
+   "Move the tag of the test action",
+   "The workflow with the name takes the new code"
+  ],
+  [
+   "Run the workflow with the id",
+   "Nothing changed"
+  ],
+  [
+   "Lock the ten workflows with the most secrets",
+   "An afternoon"
+  ],
+  [
+   "Turn on the setting that demands a lockfile or a full id",
+   "The rule has nothing to do any more"
+  ]
+ ],
+ "evidence": {
+  "label": "Recorded in our lab",
+  "source": "A real git repository with real commits and tags that we moved ourselves",
+  "url": "https://github.com/elnady1bs/nowait-detections/blob/main/catch/record_delivery.py",
+  "licence": "MIT",
+  "commit": "",
+  "changes": "The action is a text file, and nothing runs it. The lockfile is played: our script gives this run the commit that was locked. There is no GitHub here: a small platform of our own keeps the rules and writes the log, so the names of the fields are ours. The clock of the story is ours: one step of the script is an hour or a day. The rows are made by catch/windows.py. The names of services, people, repositories and addresses are invented.",
+  "files": [
+   {
+    "name": "runs.jsonl",
+    "sha256": "a0be8975cb5d2ef83d79d4fa18fe383404bc1f8e73331a9de121c4c5e0a74cbd",
+    "lines": 14
+   },
+   {
+    "name": "rows.jsonl",
+    "sha256": "f06c3c41be666eba2608867792ae749de2b54746f63e6b231defea597aed46fa",
+    "lines": 14
+   }
+  ]
+ },
+ "folder": "catch/045-tag-that-moved",
+ "hand": [
+  "elastic",
+  "sentinel",
+  "splunk"
+ ],
+ "results": {
+  "v1": {
+   "runs.jsonl": [
+    "u8"
+   ],
+   "rows.jsonl": [
+    "r8"
+   ]
+  },
+  "v2": {
+   "runs.jsonl": [],
+   "rows.jsonl": [
+    "r6",
+    "r9",
+    "r11",
+    "r12",
+    "r13"
+   ]
+  },
+  "v3": {
+   "runs.jsonl": [],
+   "rows.jsonl": [
+    "r1",
+    "r2",
+    "r4",
+    "r5",
+    "r6",
+    "r8",
+    "r9",
+    "r11",
+    "r12",
+    "r13"
+   ]
+  }
+ }
+}

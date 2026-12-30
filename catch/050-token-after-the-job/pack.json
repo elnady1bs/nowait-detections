@@ -1,0 +1,157 @@
+{
+ "no": 50,
+ "slug": "token-after-the-job",
+ "title": "The Pipeline Token Used After the Job",
+ "technique": [
+  "T1550.001"
+ ],
+ "review": "2027-06-30",
+ "log": "windows",
+ "rules": [
+  [
+   "v1",
+   "history/v1.yml",
+   "another address"
+  ],
+  [
+   "v2",
+   "history/v2.yml",
+   "older than an hour"
+  ],
+  [
+   "v3",
+   "rule.yml",
+   "later than its job"
+  ]
+ ],
+ "hunt": {
+  "question": "Which tokens of our pipeline still open something after their job is over?",
+  "how": [
+   "Make the rows with catch/windows.py, or run the query. One row for each token, with the end of its job next to it.",
+   "Take the rows with a use after the end. Leave out the first minute.",
+   "For each service in these rows, ask why it still says yes."
+  ],
+  "normal": "Nothing after the end. Sometimes a job that cleans up for some seconds.",
+  "strange": "A use twenty minutes later. A token that lives for a whole day."
+ },
+ "triage": [
+  "Is the token still alive? End it now.",
+  "What did it do after the job? Look at the called service.",
+  "Is something still running on the runner? Case 53 looks at that.",
+  "Which other jobs ran on the same runner?",
+  "Replace the runner, and do not only clean it."
+ ],
+ "source": {
+  "need": "The end of each job from the runner, and the id of the token in the log of the called service.",
+  "on": "A token that ends with the job. The token that GitHub makes for a job does this by itself. Your own keys do not.",
+  "trap": "The address is right, and so is the name. Only the time is wrong, and no single log has both times.",
+  "cost": "One line for each token and job.",
+  "check": "Use a test token one minute after its test job."
+ },
+ "safe": [
+  "Make a test job with a token that opens a test service.",
+  "Copy the token out of the job, in your own test.",
+  "Use it two minutes after the end, and wait for the alert.",
+  "End the token, and try again. Now it is refused."
+ ],
+ "noise": [
+  {
+   "what": "A job that cleans up",
+   "do": "It has one minute. Let it clean before it ends."
+  },
+  {
+   "what": "A long build",
+   "do": "Its token is old, and the job is still running. The rule is quiet."
+  }
+ ],
+ "evades": [
+  {
+   "what": "He uses the token while the job is running",
+   "why": "The job is not over yet.",
+   "next": "A second address, case 28. Or give the token to one step only.",
+   "seen": "rows.jsonl",
+   "ids": "the stranger is faster than the job"
+  },
+  {
+   "what": "He makes a new key with the token",
+   "why": "The new key has no job.",
+   "next": "New keys that were made by a pipeline, case 47."
+  },
+  {
+   "what": "The runner does not write when the job ended",
+   "why": "Without an end there is no after.",
+   "next": "A job without an end after six hours is an alert of its own."
+  }
+ ],
+ "card": [
+  [
+   "Find out how long your tokens live",
+   "A day. Sometimes a year"
+  ],
+  [
+   "Use the test token after its job",
+   "An alert"
+  ],
+  [
+   "Run a long build",
+   "Silence"
+  ],
+  [
+   "Let the token end with the job and try again",
+   "Refused. The rule has nothing to find"
+  ],
+  [
+   "Keep the rule as a test for each month",
+   "It is green"
+  ]
+ ],
+ "evidence": {
+  "label": "Recorded in our lab",
+  "source": "A small service of our own and real signed tokens",
+  "url": "https://github.com/elnady1bs/nowait-detections/blob/main/catch/record_delivery.py",
+  "licence": "MIT",
+  "commit": "",
+  "changes": "The tokens open nothing except this service. The clock of the story is ours: one step of the script is an hour or a day. The rows are made by catch/windows.py. The names of services, people, repositories and addresses are invented.",
+  "files": [
+   {
+    "name": "lines.jsonl",
+    "sha256": "b545a78cbf312c49dceb6f7bea697a7fc5800845484f742ceb581c7e02c94385",
+    "lines": 25
+   },
+   {
+    "name": "rows.jsonl",
+    "sha256": "89e4843033bf2d576e685d8b504474f835ad4079ada10886a1f1e3fb12a149b7",
+    "lines": 8
+   }
+  ]
+ },
+ "folder": "catch/050-token-after-the-job",
+ "hand": [
+  "elastic",
+  "sentinel",
+  "splunk"
+ ],
+ "results": {
+  "v1": {
+   "lines.jsonl": [],
+   "rows.jsonl": [
+    "r6",
+    "r8"
+   ]
+  },
+  "v2": {
+   "lines.jsonl": [],
+   "rows.jsonl": [
+    "r3",
+    "r6"
+   ]
+  },
+  "v3": {
+   "lines.jsonl": [],
+   "rows.jsonl": [
+    "r5",
+    "r6"
+   ]
+  }
+ }
+}

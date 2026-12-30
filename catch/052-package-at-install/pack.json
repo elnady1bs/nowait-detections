@@ -1,0 +1,146 @@
+{
+ "no": 52,
+ "slug": "package-at-install",
+ "title": "The Package That Ran at Install",
+ "technique": [
+  "T1195.001"
+ ],
+ "review": "2027-06-30",
+ "log": "runtime",
+ "rules": [
+  [
+   "v1",
+   "history/v1.yml",
+   "a bad name"
+  ],
+  [
+   "v2",
+   "history/v2.yml",
+   "a script at install"
+  ],
+  [
+   "v3",
+   "rule.yml",
+   "a call that is not the registry"
+  ]
+ ],
+ "hunt": {
+  "question": "Whom do our build machines call while they install packages?",
+  "how": [
+   "Take the connections of the step that installs packages.",
+   "Leave out your registry. The rest should be almost nothing.",
+   "For each line, find the package and ask if it needs this."
+  ],
+  "normal": "Only the registry. One or two packages that fetch a program from their maker.",
+  "strange": "A package for texts that calls an address nobody knows."
+ },
+ "triage": [
+  "Which package was it, and since which version?",
+  "Which secrets did this machine have? Change them.",
+  "Where else is the package installed? Search all lock files.",
+  "Go back to the last good version, and pin it.",
+  "Clean the cache, or the bad version comes back."
+ ],
+ "source": {
+  "need": "A sensor on the build machine: which program connects to which address, and in which step.",
+  "on": "Install without scripts. Since npm 12 this is the default, and older versions have a setting for it.",
+  "trap": "The lock file says which version you get. It does not say what this version does.",
+  "cost": "Keep only the connections of this one step.",
+  "check": "Install a test package of your own that calls an address of your own."
+ },
+ "safe": [
+  "Make a test package with a script that calls a test address of your own.",
+  "Install it on a test machine, and wait for the alert.",
+  "Install it again without scripts. Nothing is called.",
+  "Remove the package."
+ ],
+ "noise": [
+  {
+   "what": "A package that fetches its program from its maker",
+   "do": "Allow this package with this address, and not the address for all."
+  },
+  {
+   "what": "A package that builds itself",
+   "do": "It calls nobody. The rule is quiet."
+  }
+ ],
+ "evades": [
+  {
+   "what": "It waits until the tests load it",
+   "why": "The install step is over.",
+   "next": "The same rule for the step with the tests. It is harder, because tests really call others.",
+   "seen": "sensor.jsonl",
+   "ids": "the stranger’s package waits for the tests"
+  },
+  {
+   "what": "It asks the registry itself for a second package",
+   "why": "The registry is allowed.",
+   "next": "Packages that are not in the lock file."
+  },
+  {
+   "what": "It works on the computer of a developer",
+   "why": "There is no step and no sensor.",
+   "next": "The setting without scripts for all, and not only for the build."
+  }
+ ],
+ "card": [
+  [
+   "Install your project on a test machine and list all connections",
+   "The list is short"
+  ],
+  [
+   "Install the test package",
+   "An alert with the package"
+  ],
+  [
+   "Turn the scripts off and install all again",
+   "Two packages break. You know them now"
+  ],
+  [
+   "Run a normal build",
+   "Silence"
+  ],
+  [
+   "Ask who reads the change of a lock file",
+   "A name"
+  ]
+ ],
+ "evidence": {
+  "label": "Recorded in our lab",
+  "source": "A real npm, version 10.9.9, with a small registry of our own, followed with strace",
+  "url": "https://github.com/elnady1bs/nowait-detections/blob/main/catch/record_delivery.py",
+  "licence": "MIT",
+  "commit": "",
+  "changes": "npm 12 would not run these scripts unless you allow them. The five packages are ours. The script of the stranger only says hello to an address on the same computer. The names of services, people, repositories and addresses are invented.",
+  "files": [
+   {
+    "name": "sensor.jsonl",
+    "sha256": "af7097d13df8c6749b50f115578ca74b34e33c2d9669c5da2d125e73df73edf4",
+    "lines": 12
+   }
+  ]
+ },
+ "folder": "catch/052-package-at-install",
+ "hand": [
+  "sentinel"
+ ],
+ "results": {
+  "v1": {
+   "sensor.jsonl": []
+  },
+  "v2": {
+   "sensor.jsonl": [
+    "i3",
+    "i5",
+    "i6",
+    "i8",
+    "i9"
+   ]
+  },
+  "v3": {
+   "sensor.jsonl": [
+    "i9"
+   ]
+  }
+ }
+}

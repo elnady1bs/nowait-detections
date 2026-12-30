@@ -1,0 +1,4 @@
+// Written by hand. The names of the table and the fields depend on you. Not run in Sentinel.
+GitHubAudit_CL
+| where Action == "public_key.create" and isnotempty(Repo) and tostring(ReadOnly) == "false"
+| project TimeGenerated, Actor, Repo, Title

@@ -1,0 +1,25 @@
+title: Somebody from outside changes the pipeline or what it runs
+id: 275ec779-fb68-5dec-b323-c352f02bc7df
+status: experimental
+description: The files decide, and the team. How often he was here does not matter.
+references:
+- https://attack.mitre.org/techniques/T1677/
+author: No, Wait.
+date: '2026-12-30'
+logsource:
+  product: nowait
+  service: audit
+detection:
+  team:
+    author_is_in_the_team: true
+  file:
+    changes_the_pipeline: true
+  script:
+    changes_what_the_pipeline_runs: true
+  condition: (file or script) and not team
+falsepositives:
+- An honest helper from outside who repairs the pipeline. Read the change before anything runs.
+level: medium
+tags:
+- attack.execution
+- attack.t1677

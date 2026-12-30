@@ -1,0 +1,7 @@
+// Written by hand, because the rule reads rows that catch/windows.py makes. The names of the tables and fields depend on you. Not run in Sentinel.
+let Open = GitHubAudit_CL | where Action in ("protected_branch.destroy", "protected_branch.policy_override") | project Repo, Opened = TimeGenerated, By = Actor;
+let Closed = GitHubAudit_CL | where Action == "protected_branch.create" | project Repo, Back = TimeGenerated;
+Open
+| join kind=inner Closed on Repo | where Back > Opened | summarize Back = min(Back) by Repo, Opened, By
+| join kind=inner (GitHubAudit_CL | where Action == "git.push" | project Repo, Pushed = TimeGenerated, Pusher = Actor) on Repo
+| where Pushed between (Opened .. Back)

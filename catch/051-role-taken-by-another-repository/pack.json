@@ -1,0 +1,142 @@
+{
+ "no": 51,
+ "slug": "role-taken-by-another-repository",
+ "title": "The Cloud Role Taken by Another Repository",
+ "technique": [],
+ "no_exact_technique": "MITRE ATT&CK has no exact technique for this case. Nobody stole a login, and no partner was broken into. The cloud gave the role to a stranger because our own rule fits his name.",
+ "review": "2027-06-30",
+ "log": "audit",
+ "rules": [
+  [
+   "v1",
+   "history/v1.yml",
+   "the cloud said no"
+  ],
+  [
+   "v2",
+   "history/v2.yml",
+   "not our organization"
+  ],
+  [
+   "v3",
+   "rule.yml",
+   "not on the list"
+  ]
+ ],
+ "hunt": {
+  "question": "Which repositories and branches really took our role for production in the last month?",
+  "how": [
+   "Take all events where a role was taken with a token of the pipeline.",
+   "Group them by the subject. The subject has the repository and the branch.",
+   "Compare the list with the one that you have in your head."
+  ],
+  "normal": "One line for each application, always from the main branch.",
+  "strange": "A repository for tests. A pull request. A name that begins like ours."
+ },
+ "triage": [
+  "Which repository was it, and who can write there?",
+  "What did the role do after that? Search for its session.",
+  "Write the exact repository and branch into the trust rule.",
+  "Is the star also in the rules of other roles?",
+  "Remove everything that this session made."
+ ],
+ "source": {
+  "need": "The event in which the cloud gives out the role, with the subject of the token. In AWS it is AssumeRoleWithWebIdentity.",
+  "on": "A trust rule with the whole name of the repository and of the branch, without a star.",
+  "trap": "The event says success, and the trust rule was followed. Nobody broke anything.",
+  "cost": "Few events, one for each release.",
+  "check": "Take the role from a test repository, and find the subject in the event."
+ },
+ "safe": [
+  "Make a test role that may do nothing, with the same trust rule as your real one.",
+  "Try to take it from another repository of your own.",
+  "If it works, your rule has a star.",
+  "Repair the rule and try again."
+ ],
+ "noise": [
+  {
+   "what": "A new application",
+   "do": "It rings one time. Put it on the list on the day when it gets the right."
+  }
+ ],
+ "evades": [
+  {
+   "what": "He changes the code on the right branch",
+   "why": "The subject is right.",
+   "next": "The review of the change, case 48 and case 49.",
+   "seen": "roles.jsonl",
+   "ids": "the stranger changed the code on main"
+  },
+  {
+   "what": "A repository gets a new name, and somebody takes the old one",
+   "why": "The name is right, and it is another place.",
+   "next": "Use the number of the repository in the trust rule. GitHub writes it into the subject for repositories made after 15 July 2026."
+  },
+  {
+   "what": "He takes the role from inside of the cloud",
+   "why": "No token of the pipeline is used.",
+   "next": "Case 8."
+  }
+ ],
+ "card": [
+  [
+   "Read the trust rule aloud",
+   "Somebody hears the star"
+  ],
+  [
+   "Try the test role from another repository",
+   "It works, and it should not"
+  ],
+  [
+   "Repair the rule",
+   "Refused"
+  ],
+  [
+   "Do a normal release",
+   "Silence"
+  ],
+  [
+   "Look for the same star in other roles",
+   "A list"
+  ]
+ ],
+ "evidence": {
+  "label": "Recorded in our lab",
+  "source": "A small service of our own that checks real signed tokens against a trust rule with a star",
+  "url": "https://github.com/elnady1bs/nowait-detections/blob/main/catch/record_delivery.py",
+  "licence": "MIT",
+  "commit": "",
+  "changes": "No cloud was used. There is no GitHub here: a small platform of our own keeps the rules and writes the log, so the names of the fields are ours. The clock of the story is ours: one step of the script is an hour or a day. The names of services, people, repositories and addresses are invented.",
+  "files": [
+   {
+    "name": "roles.jsonl",
+    "sha256": "19497c13f52d1ff7c8c5bae6c6eaca7835935df8f8280895dbea6124eee0d3ad",
+    "lines": 9
+   }
+  ]
+ },
+ "folder": "catch/051-role-taken-by-another-repository",
+ "hand": [
+  "sentinel"
+ ],
+ "results": {
+  "v1": {
+   "roles.jsonl": [
+    "o4"
+   ]
+  },
+  "v2": {
+   "roles.jsonl": [
+    "o7"
+   ]
+  },
+  "v3": {
+   "roles.jsonl": [
+    "o5",
+    "o6",
+    "o7",
+    "o8"
+   ]
+  }
+ }
+}

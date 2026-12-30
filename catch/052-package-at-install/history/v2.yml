@@ -1,0 +1,23 @@
+title: A script runs while a package is installed
+id: 48ba6c21-8dc2-5a4b-8135-a59ea85e0073
+status: experimental
+description: Honest packages do that, too.
+references:
+- https://docs.npmjs.com/cli/v11/using-npm/scripts
+author: No, Wait.
+date: '2026-12-30'
+logsource:
+  product: nowait
+  service: runtime
+detection:
+  script:
+    step: install
+    package_has_an_install_script: true
+    program|startswith: node install.js
+  condition: script
+falsepositives:
+- A package that really fetches its program from its maker. Write the address down, with the package.
+level: high
+tags:
+- attack.initial-access
+- attack.t1195.001

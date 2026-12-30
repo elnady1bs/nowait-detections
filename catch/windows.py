@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Makes one row out of many events. One event cannot answer "how many different things did this key ask?", so the rules of cases 9, 11, 12, 13, 15, 16, 18, 19, 20, 27, 28, 29, 33, 34 and 38 to 42 read these rows.
+"""Makes one row out of many events. One event cannot answer "how many different things did this key ask?", so the rules of cases 9, 11, 12, 13, 15, 16, 18, 19, 20, 27, 28, 29, 33, 34, 38 to 46, 48 and 50 read these rows.
 
   python3 catch/windows.py calls cloudtrail.jsonl     one row for each access key and window
   python3 catch/windows.py pushes okta.jsonl          one row for each user and window
@@ -20,9 +20,15 @@
   python3 catch/windows.py knocks connections.jsonl   one row for each workload and day
   python3 catch/windows.py messages both.jsonl        one row for each message that was read, the logs of producer and consumer in one file
   python3 catch/windows.py retries counts.jsonl       one row for each caller and run, next to its own earlier runs
+  python3 catch/windows.py exits exits.jsonl          one row for each workload, outside address and day, from the proxy at the exit
+  python3 catch/windows.py stories lines.jsonl        one row for each trace, the logs of services, database and sensor in one file
+  python3 catch/windows.py refs runs.jsonl            one row for each action in a run, next to its earlier runs
+  python3 catch/windows.py prints both.jsonl          one row for each line of a build log, the lines and the fingerprints of your secrets in one file
+  python3 catch/windows.py gaps audit.jsonl           one row for each change of a branch rule, and one for each push outside of these
+  python3 catch/windows.py ends both.jsonl            one row for each token of a job, the logs of the runner and of the called service in one file
 
 A line is one event, as the log writes it. The files in the folders events/ of the packs have two more fields around each event, so take the field event out of them first. A window starts at the first event, not at a round minute."""
-import json, math, re, statistics, sys
+import base64, binascii, hashlib, json, math, re, statistics, sys
 from collections import defaultdict
 from datetime import datetime
 when = lambda s: datetime.fromisoformat(s[:19]).timestamp()
@@ -241,7 +247,79 @@ def retries(events):
         k = (e["caller"], e["callee"]); u = statistics.median(past[k]) if past[k] else 0; yield e["caller"], [e], {**e, "errors_percent": round(100 * e["errors"] / e["calls"]), "earlier_runs": len(past[k]), "usual_retries": u, "times_its_usual_retries": round(e["retries"] / max(u, 1), 1)}; past[k].append(e["retries"])
 
 
-KINDS = {"strangers": strangers, "nodes": nodes, "audiences": audiences, "pairs": pairs, "knocks": knocks, "messages": messages, "retries": retries, "jobs": jobs, "tokens": tokens, "rights": rights, "calls": calls, "pushes": pushes, "sessions": sessions, "runs": runs, "travel": travel, "downloads": downloads, "chain": chain, "people": people, "locks": locks}
+def exits(events):
+    """What one workload sent to one address on one day, next to its own earlier days."""
+    by = defaultdict(lambda: defaultdict(list))
+    for e in events: by[e["workload"]][e["time"][:10]].append(e)
+    for w, per in by.items():
+        for d in sorted(per):
+            past = [x for x in sorted(per) if x < d]; usual = statistics.median(sum(e["bytes_sent"] for e in per[x]) for x in past) if past else 0
+            for h in dict.fromkeys(e["host"] for e in per[d]):
+                l = [e for e in per[d] if e["host"] == h]; out, back = (sum(e[k] for e in l) for k in ("bytes_sent", "bytes_received"))
+                yield w, l, {"day": d, "workload": w, "host": h, "entry_in_the_list": l[0]["entry_in_the_list"], "entry_has_a_star": "*" in (l[0]["entry_in_the_list"] or ""), "refused": sum(not e["allowed"] for e in l), "bytes_sent": out, "sends_more_than_it_gets": out > back, "days_we_know_the_workload": len(past), "days_with_this_host": sum(any(e["host"] == h for e in per[x]) for x in past), "usual_bytes_of_a_day": usual, "times_its_usual_bytes": round(out / usual, 1) if usual else None}
+
+
+def stories(events):
+    """One trace, and what the database and the sensor saw while its services were at work. These two do not know the trace, so the name of the service and the time join them."""
+    ev = list(events); S = [e for e in ev if e["log"] == "service"]; rest = [e for e in ev if e["log"] != "service"]; by = defaultdict(list); used = set()
+    for e in S: by[e["trace"]].append(e)
+    row = lambda t, l, more: {"trace": t, "start": min(e.get("began") or e["time"] for e in l + more), "came_through_the_gateway": any(e["service"] == "gateway" for e in l), "services": list(dict.fromkeys(e["service"] for e in sorted(l, key=lambda e: e["began"]))), "errors": sum(e["status"] >= 500 and e["service"] != "gateway" for e in l), "rows_read": sum(e.get("rows", 0) for e in more), "programs_started": sorted({e["program"] for e in more if "program" in e})}
+    for t, l in by.items():
+        if t is None: continue
+        more = [(i, e) for i, e in enumerate(rest) if any(s["service"] == e["service"] and s["began"] <= e["time"] <= s["time"] for s in l)]; used |= {i for i, _ in more}; yield t, l, {**row(t, l, [e for _, e in more]), "programs": len({e["program"] for _, e in more if "program" in e})}
+    for s in by.get(None, []):  # a service without a number: its work has no beginning
+        more = [(i, e) for i, e in enumerate(rest) if i not in used and s["service"] == e["service"] and s["began"] <= e["time"] <= s["time"]]; used |= {i for i, _ in more}
+        if more: yield "none", [s], {**row(None, [s], [e for _, e in more]), "programs": len({e["program"] for _, e in more if "program" in e})}
+
+
+def refs(events):
+    """Did the same name in the same workflow bring another commit than the last time?"""
+    last = {}
+    for e in sorted(events, key=lambda e: e["run"]):
+        k = (e["workflow"], e["action"], e["ref"]); yield e["workflow"], [e], {**e, "full_id_of_a_commit": e["kind_of_ref"] == "commit", "same_name_other_commit": k in last and last[k] != e["commit"]}; last[k] = e["commit"]
+
+
+def readings(text):
+    """The words of a line, and what they are in base64 or in hex."""
+    for w in re.findall(r"[^\s\"'=:,]+=*", text):
+        yield "plain", w
+        with_ = [("hex", lambda x: bytes.fromhex(x)), ("base64", lambda x: base64.b64decode(x, validate=True))]
+        for name, f in with_:
+            try: yield name, f(w).decode()
+            except (ValueError, binascii.Error): pass
+
+
+def prints(events):
+    """What a build log says when you read it like a thief: decoded, and with the next line behind it. Only fingerprints of the secrets are needed."""
+    ev = list(events); known = {e["sha256"] for e in ev if "sha256" in e}; L = [e for e in ev if "line" in e]; hit = lambda t: next((n for n, w in readings(t) if hashlib.sha256(w.encode()).hexdigest() in known), None)
+    for i, e in enumerate(L):
+        near = lambda j: 0 <= j < len(L) and L[j]["run"] == e["run"]; way = hit(e["line"]) or ("two lines" if near(i + 1) and hit(e["line"] + L[i + 1]["line"]) or near(i - 1) and hit(L[i - 1]["line"] + e["line"]) else None)
+        yield str(e["run"]), [e], {**e, "looks_like_a_key": bool(re.search(r"nwk-[0-9a-f]{32}", e["line"])), "long_random_text": bool(re.search(r"[A-Za-z0-9+/]{32,}", e["line"])), "known_secret_after_decoding": way is not None, "way": way}
+
+
+def gaps(events):
+    """From the first change of the rule until it is as before, and what went into the branch in this time without a second person. A push outside of such a time has its own row."""
+    ev = sorted(events, key=lambda e: e["time"]); WEAKER, BACK = {"branch_rule.off", "branch_rule.exception_added"}, {"branch_rule.on", "branch_rule.exception_removed"}; gap = None
+    row = lambda a, b, l: {"start": a["time"], "changed_by": a["actor"], "change": a["action"].split(".")[-1], "changes_of_the_rule": sum(e["action"].startswith("branch_rule.") for e in l), "seconds_open": round(when(b["time"]) - when(a["time"])), "off_at_midnight": any(e["action"] == "nightly_check" and not e["rule_is_on"] for e in l), "pushes_without_a_review": sum(e["action"] == "push" and e["accepted"] and not e["reviewed_by"] for e in l), "refused_pushes": sum(e["action"] == "push" and not e["accepted"] for e in l)}
+    for e in ev:
+        if gap:
+            gap.append(e)
+            if e["action"] in BACK: yield gap[0]["actor"], gap, row(gap[0], e, gap); gap = None
+        elif e["action"] in WEAKER: gap = [e]
+        elif e["action"] != "nightly_check": yield e["actor"], [e], row(e, e, [e])
+
+
+def ends(events):
+    """The life of a token next to the life of its job."""
+    ev = list(events); jobs_ = {e["token"]: e for e in ev if e["log"] == "runner"}; by = defaultdict(list)
+    for e in ev:
+        if e["log"] == "api": by[e["token"]].append(e)
+    for t, l in by.items():
+        j = jobs_[t]; end = when(j["ended"]); late = [e for e in l if when(e["time"]) > end]; ok = [e for e in l if e["status"] < 400]
+        yield t, l, {"token": t, "job": j["job"], "start": j["began"], "minutes_of_the_job": round((end - when(j["began"])) / 60), "uses": len(l), "uses_from_another_address": sum(e["address"] != j["address"] for e in l), "oldest_use_in_minutes": round(max(when(e["time"]) - when(j["began"]) for e in l) / 60), "accepted_after_the_end": sum(e in late for e in ok), "seconds_after_the_end": round(max((when(e["time"]) - end for e in ok if e in late), default=0)), "refused_after_the_end": sum(e["status"] >= 400 for e in late)}
+
+
+KINDS = {"exits": exits, "stories": stories, "refs": refs, "prints": prints, "gaps": gaps, "ends": ends, "strangers": strangers, "nodes": nodes, "audiences": audiences, "pairs": pairs, "knocks": knocks, "messages": messages, "retries": retries, "jobs": jobs, "tokens": tokens, "rights": rights, "calls": calls, "pushes": pushes, "sessions": sessions, "runs": runs, "travel": travel, "downloads": downloads, "chain": chain, "people": people, "locks": locks}
 if __name__ == "__main__":
     if len(sys.argv) < 3 or sys.argv[1] not in KINDS: sys.exit(__doc__)
     more = [x.split(",") for x in sys.argv[3:]] if sys.argv[1] in ("travel", "tokens", "nodes", "audiences") else []

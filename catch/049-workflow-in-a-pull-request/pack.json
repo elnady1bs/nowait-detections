@@ -1,0 +1,153 @@
+{
+ "no": 49,
+ "slug": "workflow-in-a-pull-request",
+ "title": "The Workflow File in a Pull Request",
+ "technique": [
+  "T1677"
+ ],
+ "review": "2027-06-30",
+ "log": "audit",
+ "rules": [
+  [
+   "v1",
+   "history/v1.yml",
+   "a change of the pipeline"
+  ],
+  [
+   "v2",
+   "history/v2.yml",
+   "from a first helper"
+  ],
+  [
+   "v3",
+   "rule.yml",
+   "from outside, and what it runs"
+  ]
+ ],
+ "hunt": {
+  "question": "Who from outside changed our pipeline, or a script that it runs, and did it run before somebody read it?",
+  "how": [
+   "Write down which files your pipeline runs. It is more than the workflow file.",
+   "Search the pull requests of the last 90 days for these files.",
+   "Leave out the team. Look at the first run of each one that is left."
+  ],
+  "normal": "The team, each week. Now and then a helper who raises a version.",
+  "strange": "A small change with a new address or with the name of a secret."
+ },
+ "triage": [
+  "Did the pipeline run with this change? Stop it.",
+  "Which secrets could this run read?",
+  "What do the new lines do? Read them, do not run them.",
+  "Has the same account other pull requests, also in other projects?",
+  "Change the secrets, if the run had any."
+ ],
+ "source": {
+  "need": "For each pull request: the author, if he belongs to the team, and the names of the changed files.",
+  "on": "Runs for people from outside wait for a yes. And they get no secrets.",
+  "trap": "The pipeline runs scripts, tests and settings of the build. A rule for the workflow file alone sees one door of many.",
+  "cost": "One line for each pull request.",
+  "check": "Open a pull request with a second account that changes a comment in the workflow."
+ },
+ "safe": [
+  "Take a test repository and a second account.",
+  "Change a comment in the workflow file and open a pull request.",
+  "Wait for the alert. Close the pull request without a merge.",
+  "Do the same with the test script."
+ ],
+ "noise": [
+  {
+   "what": "An honest helper who raises a version",
+   "do": "It rings. Reading three lines takes a minute."
+  },
+  {
+   "what": "The team",
+   "do": "The rule leaves it out."
+  }
+ ],
+ "evades": [
+  {
+   "what": "He has the account of somebody in the team",
+   "why": "The rule trusts the team.",
+   "next": "A second person for each change of the pipeline, also for the team.",
+   "seen": "pulls.jsonl",
+   "ids": "the stranger has the account of the team"
+  },
+  {
+   "what": "He changes a package that the pipeline installs",
+   "why": "The files of the project stay as they are.",
+   "next": "Case 52."
+  },
+  {
+   "what": "He changes the code that the tests load",
+   "why": "It is not on our list of files.",
+   "next": "No secrets in runs for people from outside. Then it does not matter."
+  }
+ ],
+ "card": [
+  [
+   "Write down all files that your pipeline runs",
+   "The list has a surprise"
+  ],
+  [
+   "Open the test pull request",
+   "An alert, and the run waits for a yes"
+  ],
+  [
+   "Change the test script instead",
+   "The same alert"
+  ],
+  [
+   "Repair a word in the README",
+   "Silence"
+  ],
+  [
+   "Ask which secrets the test run gets",
+   "None is the right answer"
+  ]
+ ],
+ "evidence": {
+  "label": "Recorded in our lab",
+  "source": "A real git repository with real branches and differences",
+  "url": "https://github.com/elnady1bs/nowait-detections/blob/main/catch/record_delivery.py",
+  "licence": "MIT",
+  "commit": "",
+  "changes": "The new lines of the strangers are only a comment with two words that a rule can look for. No attack is in them, and no pipeline ran. There is no GitHub here: a small platform of our own keeps the rules and writes the log, so the names of the fields are ours. The clock of the story is ours: one step of the script is an hour or a day. The names of services, people, repositories and addresses are invented.",
+  "files": [
+   {
+    "name": "pulls.jsonl",
+    "sha256": "6b55edd901110d70557313504c7630efcad872c913cb9be56be15acfa4b07074",
+    "lines": 10
+   }
+  ]
+ },
+ "folder": "catch/049-workflow-in-a-pull-request",
+ "hand": [
+  "sentinel"
+ ],
+ "results": {
+  "v1": {
+   "pulls.jsonl": [
+    "p1",
+    "p2",
+    "p5",
+    "p7",
+    "p8",
+    "p10"
+   ]
+  },
+  "v2": {
+   "pulls.jsonl": [
+    "p5",
+    "p7"
+   ]
+  },
+  "v3": {
+   "pulls.jsonl": [
+    "p5",
+    "p7",
+    "p8",
+    "p9"
+   ]
+  }
+ }
+}

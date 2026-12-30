@@ -1,0 +1,8 @@
+`comment("Written by hand. The rule reads rows that catch/windows.py makes. Not run in Splunk.")`
+sourcetype="egress:proxy" allowed="true" earliest=-30d
+| bin _time span=1d AS day
+| eventstats min(day) AS first_with_host BY workload host
+| eventstats dc(day) AS days BY workload
+| where first_with_host=relative_time(now(), "@d") AND days>=4 AND like(entry, "%*%")
+| stats sum(bytes_sent) AS sent sum(bytes_received) AS got BY workload host
+| where sent>got

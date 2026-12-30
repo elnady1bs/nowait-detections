@@ -1,0 +1,20 @@
+title: The cloud refused a token of the pipeline
+id: 5f58bb2a-9e6e-51dd-aac1-693768d6c42e
+status: experimental
+description: It hears the stranger who had no chance.
+references:
+- https://docs.github.com/en/actions/reference/security/oidc
+author: No, Wait.
+date: '2026-12-30'
+logsource:
+  product: nowait
+  service: audit
+detection:
+  'no':
+    accepted: false
+  condition: 'no'
+falsepositives:
+- A new repository that may deploy. Put it on the list on the day when it gets the right.
+level: high
+tags:
+- attack.initial-access

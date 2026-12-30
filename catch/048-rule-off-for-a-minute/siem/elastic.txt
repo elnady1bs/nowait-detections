@@ -1,0 +1,1 @@
+Not available. Elastic can say this with a sequence in EQL: the rule is off, then a push, in the same repository. The names of the events depend on your platform. We did not write or run it.

@@ -1,0 +1,21 @@
+title: A pull request changes the pipeline
+id: 4f27e0b2-96af-557b-9af9-2e2ec6976d13
+status: experimental
+description: The team does it each week. The script next to it is not in the rule.
+references:
+- https://attack.mitre.org/techniques/T1677/
+author: No, Wait.
+date: '2026-12-30'
+logsource:
+  product: nowait
+  service: audit
+detection:
+  file:
+    changes_the_pipeline: true
+  condition: file
+falsepositives:
+- An honest helper from outside who repairs the pipeline. Read the change before anything runs.
+level: medium
+tags:
+- attack.execution
+- attack.t1677

@@ -1,0 +1,4 @@
+`comment("Written by hand. The rule reads rows that catch/windows.py makes. Not run in Splunk.")`
+sourcetype="build:log"
+| regex line="nwk-[0-9a-f]{32}"
+`comment("Only the half that looks at the shape. The other half needs the fingerprints of your secrets: catch/windows.py prints.")`

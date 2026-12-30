@@ -1,0 +1,9 @@
+// Written by hand, because the rule reads rows that catch/windows.py makes. The names of the tables and fields depend on you. Not run in Sentinel.
+let Before = EgressProxy_CL | where TimeGenerated between (ago(30d) .. startofday(now())) | summarize Days = dcount(startofday(TimeGenerated)) by Workload, Host;
+let Known = EgressProxy_CL | where TimeGenerated between (ago(30d) .. startofday(now())) | summarize Seen = dcount(startofday(TimeGenerated)) by Workload | where Seen >= 3;
+EgressProxy_CL
+| where TimeGenerated > startofday(now()) and Entry contains "*"
+| summarize Sent = sum(BytesSent), Got = sum(BytesReceived) by Workload, Host
+| where Sent > Got
+| join kind=inner Known on Workload
+| join kind=leftanti Before on Workload, Host

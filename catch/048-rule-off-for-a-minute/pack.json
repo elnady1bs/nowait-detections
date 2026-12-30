@@ -1,0 +1,160 @@
+{
+ "no": 48,
+ "slug": "rule-off-for-a-minute",
+ "title": "The Branch Rule That Was Off for a Minute",
+ "technique": [],
+ "no_exact_technique": "MITRE ATT&CK has no exact technique for this case. T1685 is about security tools that somebody turns off. This is a rule for our own work.",
+ "review": "2027-06-30",
+ "log": "windows",
+ "rules": [
+  [
+   "v1",
+   "history/v1.yml",
+   "the rule is off at midnight"
+  ],
+  [
+   "v2",
+   "history/v2.yml",
+   "any change of the rule"
+  ],
+  [
+   "v3",
+   "rule.yml",
+   "open, and somebody went through"
+  ]
+ ],
+ "hunt": {
+  "question": "What went into our main branches while the rule was weaker than usual?",
+  "how": [
+   "Make the rows with catch/windows.py, or run the query. One row for each time when the rule was open.",
+   "Look at the rows with a push without a review.",
+   "Open each of these commits and read it. There are few."
+  ],
+  "normal": "No row at all in most weeks.",
+  "strange": "A gap of some seconds. The same person who opens the rule, pushes and closes it."
+ },
+ "triage": [
+  "Which commit went in? Read it now.",
+  "Did a build or a release take it already?",
+  "Who changed the rule, and does this person know about it?",
+  "Take the commit out, and build again.",
+  "Look for the same account in other repositories."
+ ],
+ "source": {
+  "need": "The audit log with each change of a branch rule, and each push with the information if somebody reviewed it.",
+  "on": "A rule that also counts for administrators, and one that lives in the organization and not in the repository.",
+  "trap": "A nightly check of the setting sees only the state at this moment. In the morning everything is right again.",
+  "cost": "Few lines. Keep them for a year.",
+  "check": "Open the rule of a test repository, push a word, and close it again."
+ },
+ "safe": [
+  "Take a test repository with a rule for its main branch.",
+  "Turn the rule off, push a harmless word, and turn it on again within a minute.",
+  "Wait for the alert with the commit.",
+  "Make the rule stronger. Nothing should happen."
+ ],
+ "noise": [
+  {
+   "what": "An emergency at night",
+   "do": "It rings. The ticket is the answer, and somebody reads the change in the morning."
+  },
+  {
+   "what": "A rule that gets stronger",
+   "do": "Version three is quiet."
+  }
+ ],
+ "evades": [
+  {
+   "what": "He has two accounts, and one reviews the other",
+   "why": "The rule was never open.",
+   "next": "A person who approves the change of somebody whom he never worked with. Case 88 looks at quick approvals.",
+   "seen": "rows.jsonl",
+   "ids": "the stranger has two accounts, and one reviews the other"
+  },
+  {
+   "what": "He opens the rule today and pushes tomorrow",
+   "why": "Our row lives until the rule is back.",
+   "next": "The check at midnight. Here version one is useful."
+  },
+  {
+   "what": "He changes a branch without a rule that goes into the release",
+   "why": "No rule, no change of a rule.",
+   "next": "A list of all branches from which you release."
+  }
+ ],
+ "card": [
+  [
+   "Ask who may turn off the rule",
+   "More people than you want"
+  ],
+  [
+   "Turn it off for a minute and push a word",
+   "An alert with the commit"
+  ],
+  [
+   "Add one more reviewer",
+   "Silence"
+  ],
+  [
+   "Try the same as an administrator",
+   "You learn if the rule counts for you"
+  ],
+  [
+   "Read the last three emergencies",
+   "Each one has a ticket"
+  ]
+ ],
+ "evidence": {
+  "label": "Recorded in our lab",
+  "source": "A real git repository with a hook that asks for a review",
+  "url": "https://github.com/elnady1bs/nowait-detections/blob/main/catch/record_delivery.py",
+  "licence": "MIT",
+  "commit": "",
+  "changes": "The pushes are real, and the hook accepted or refused them. There is no GitHub here: a small platform of our own keeps the rules and writes the log, so the names of the fields are ours. The clock of the story is ours: one step of the script is an hour or a day. The rows are made by catch/windows.py. The names of services, people, repositories and addresses are invented.",
+  "files": [
+   {
+    "name": "audit.jsonl",
+    "sha256": "5e8bb2ab51e23ce3f603acbb2356f8499d60528e1ba66769c964325ab87f97c7",
+    "lines": 24
+   },
+   {
+    "name": "rows.jsonl",
+    "sha256": "3783c90a307ef36afaaab21ff1d7b369ada3cfb0684e24e801ee312086c20d63",
+    "lines": 10
+   }
+  ]
+ },
+ "folder": "catch/048-rule-off-for-a-minute",
+ "hand": [
+  "elastic",
+  "sentinel",
+  "splunk"
+ ],
+ "results": {
+  "v1": {
+   "audit.jsonl": [],
+   "rows.jsonl": [
+    "r8"
+   ]
+  },
+  "v2": {
+   "audit.jsonl": [],
+   "rows.jsonl": [
+    "r2",
+    "r5",
+    "r6",
+    "r7",
+    "r8",
+    "r9"
+   ]
+  },
+  "v3": {
+   "audit.jsonl": [],
+   "rows.jsonl": [
+    "r5",
+    "r6",
+    "r9"
+   ]
+  }
+ }
+}

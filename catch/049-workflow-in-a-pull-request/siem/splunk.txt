@@ -1,0 +1,1 @@
+(changes_the_pipeline=true OR changes_what_the_pipeline_runs=true) NOT author_is_in_the_team=true

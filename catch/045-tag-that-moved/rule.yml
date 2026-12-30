@@ -1,0 +1,24 @@
+title: An action whose commit is not fixed
+id: b51985c2-139c-5599-b43a-0094166becbf
+status: experimental
+description: No full id, and no lockfile. A log that says nothing about lockfiles counts as not locked. A list of work and not an alert. When it is empty, a moved tag changes nothing here, and this rule
+  can go. The rows are made by catch/windows.py.
+references:
+- https://docs.github.com/en/actions/reference/security/secure-use
+author: No, Wait.
+date: '2026-12-30'
+logsource:
+  product: nowait
+  service: windows
+detection:
+  loose:
+    full_id_of_a_commit: false
+  locked:
+    commit_is_in_a_lockfile: true
+  condition: loose and not locked
+falsepositives:
+- 'A lockfile that your log does not know. GitHub has them since October 2026: the workflow keeps the name v4 and still runs the locked commit.'
+level: low
+tags:
+- attack.initial-access
+- attack.t1195.001

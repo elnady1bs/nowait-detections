@@ -1,0 +1,5 @@
+// Written by hand, because the rule reads rows that catch/windows.py makes. The names of the tables and fields depend on you. Not run in Sentinel.
+PipelineRuns_CL
+| where TimeGenerated > ago(7d)
+| where not(Ref matches regex "^[0-9a-f]{40}$") and coalesce(CommitIsLocked, false) == false
+| summarize Runs = count(), Last = max(TimeGenerated) by Repository, Workflow, Action, Ref

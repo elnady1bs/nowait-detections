@@ -54,6 +54,16 @@ Each case of the series on the site has a folder in [`catch/`](catch): one quest
 | [40. The Service That Knocked on Every Door](catch/040-knocked-on-every-door) | Which workload tried the largest number of different closed doors yesterday? | Connections of pods, from the network plugin |
 | [41. The Message Nobody Produced](catch/041-message-nobody-produced) | Which messages did our services read that no service of ours wrote? | Logs of producer and consumer of a queue |
 | [42. One Slow Caller, Forty Slow Services](catch/042-one-slow-caller) | Which caller made the most second attempts yesterday, and how many does it usually make? | Counts of calls and second attempts |
+| [43. The Sidecar That Saw the Exit](catch/043-sidecar-saw-the-exit) | Which of our services sent data to a new address in the last week, and which entry of the list let them out? | The proxy at the exit, bytes in both directions |
+| [44. One Request Through Seven Services](catch/044-seven-services) | Which requests from the internet made our database or a program do something that no visitor needs? | Logs of seven services, the database and a sensor |
+| [45. The Tag That Moved Under the Pipeline](catch/045-tag-that-moved) | Which of our workflows use an action by its name, and would take whatever this name means tomorrow? | Runs of the pipeline, with the commit behind each name |
+| [46. The Secret Printed in the Build Log](catch/046-secret-in-the-log) | Do our stored build logs have a key in them, in any spelling? | Build logs, and the fingerprints of the secrets |
+| [47. The Deploy Key Added on Friday](catch/047-deploy-key-on-friday) | Which keys can write into our repositories without a person, and who made them? | Audit log of the code platform |
+| [48. The Branch Rule That Was Off for a Minute](catch/048-rule-off-for-a-minute) | What went into our main branches while the rule was weaker than usual? | Audit log of the code platform, and pushes |
+| [49. The Workflow File in a Pull Request](catch/049-workflow-in-a-pull-request) | Who from outside changed our pipeline, or a script that it runs, and did it run before somebody read it? | Pull requests, with the changed files |
+| [50. The Pipeline Token Used After the Job](catch/050-token-after-the-job) | Which tokens of our pipeline still open something after their job is over? | The runner, and the log of the called service |
+| [51. The Cloud Role Taken by Another Repository](catch/051-role-taken-by-another-repository) | Which repositories and branches really took our role for production in the last month? | The cloud, when it gives out a role |
+| [52. The Package That Ran at Install](catch/052-package-at-install) | Whom do our build machines call while they install packages? | Connections of a build machine, from a sensor |
 | [93. The Flag Had Thirty Spellings](catch/093-encoded-powershell) | Which accounts start PowerShell with a coded command? | Process starts |
 
 ```sh
