@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Makes one row out of many events. One event cannot answer "how many different things did this key ask?", so the rules of cases 9, 11, 12, 13, 15, 16, 18, 19, 20, 27, 28, 29, 33, 34, 38 to 46, 48, 50, 55 to 58, 64, 66 to 70, 72, 74, 75, 77, 79, 84 and 85 read these rows.
+"""Makes one row out of many events. One event cannot answer "how many different things did this key ask?", so the rules of cases 9, 11 to 13, 15, 16, 18 to 20, 27 to 29, 33, 34, 38 to 46, 48, 50, 55 to 58, 64, 66 to 70, 72, 74, 75, 77, 79, 84 to 86, 89, 90, 92 and 97 to 100 read these rows.
 
   python3 catch/windows.py calls cloudtrail.jsonl     one row for each access key and window
   python3 catch/windows.py pushes okta.jsonl          one row for each user and window
@@ -43,6 +43,14 @@
   python3 catch/windows.py talkers talks.jsonl        one row for each account and day of an assistant
   python3 catch/windows.py hands both.jsonl           one row for each call of a service, next to the person who asked the helper
   python3 catch/windows.py wishes calls.jsonl         one row for each task of an agent
+  python3 catch/windows.py memories both.jsonl       one row for each act of an agent, the log of its memory and the log of its tools in one file
+  python3 catch/windows.py causes actions.jsonl      one row for each first answer, with everything that came from it
+  python3 catch/windows.py overtime both.jsonl       one row for each call of an agent, next to its task
+  python3 catch/windows.py journeys all.jsonl        one row for each session, from the ticket to the cloud
+  python3 catch/windows.py tickets tickets.jsonl srv_sql9    one row for each account and ten minutes, then the name of your trap
+  python3 catch/windows.py copies both.jsonl 10.0.0.4        one row for each copy of the directory, then the addresses of your domain controllers
+  python3 catch/windows.py services both.jsonl       one row for each new service, the events 7045, 5145 and Sysmon 1 and 5 in one file
+  python3 catch/windows.py hops all.jsonl 10.0.1.4=SCRANTON,10.0.0.4=NEWYORK     one row for each person who goes to another computer, then the addresses of yours
 
 A line is one event, as the log writes it. The files in the folders events/ of the packs have two more fields around each event, so take the field event out of them first. A window starts at the first event, not at a round minute."""
 import base64, binascii, hashlib, json, math, re, statistics, sys
@@ -519,8 +527,81 @@ def wishes(events):
         yield t, C, {"start": C[0]["time"], "task": t, "wish": w.get("wish"), "tools_used": [e.get("tool") for e in done], "texts_from_outside": sum(e.get("from_outside", True) for e in done), "known_bad_sentences": sum(bool(e.get("has_a_known_bad_sentence")) for e in done), "mails_sent": sum(e.get("tool") == "send_mail" for e in done), "tools_after_it_that_the_task_does_not_need": len({e.get("tool") for e in after if e.get("tool") not in plan}), "private_text_and_then_a_new_place": private is not None and any(e.get("place") not in named for e in after[private + 1:]), "refused": len(C) - len(done)}
 
 
-KINDS = {"cloners": cloners, "syncs": syncs, "durations": durations, "releases": releases, "accounts": accounts, "exits": exits, "stories": stories, "refs": refs, "prints": prints, "gaps": gaps, "ends": ends, "strangers": strangers, "nodes": nodes, "audiences": audiences, "pairs": pairs, "knocks": knocks, "messages": messages, "retries": retries, "jobs": jobs, "tokens": tokens, "rights": rights, "calls": calls, "pushes": pushes, "sessions": sessions, "runs": runs, "travel": travel, "downloads": downloads, "chain": chain, "people": people, "locks": locks}
-KINDS |= {"counters": counters, "works": works, "carts": carts, "promises": promises, "phones": phones, "digits": digits, "shown": shown}
+def tickets(events, trap="srv_sql9"):
+    """The Kerberos tickets that one account asked for in ten minutes. The trap is an account that no program uses."""
+    for w, l in groups(events, lambda e: (e["account"], e.get("from")), lambda e: e["time"]):
+        yield w, l, {"account": w[0], "start": l[0]["time"], "from": w[1], "tickets": len(l), "different_services": len({e["service"] for e in l}), "tickets_with_rc4": sum(e.get("encryption") == "0x17" for e in l), "asked_for_the_trap": any(e["service"] == trap for e in l)}
+
+
+def copies(events, controllers="10.0.0.4"):
+    """Who asked a domain controller for a copy of the directory, and from which address. The right is in one event, and the address is in the logon with the same number."""
+    ev = list(events); home = set(controllers.split(",")); logon = {(e["Computer"], e.get("TargetLogonId")): e for e in ev if e["EventID"] == 4624}; by = defaultdict(list)
+    for e in ev:
+        if e["EventID"] == 4662 and e.get("rights"): by[(e["Computer"], e["SubjectLogonId"])].append(e)
+    for w, l in by.items():
+        a = (logon.get(w) or {}).get("IpAddress"); own = a in ("::1", "127.0.0.1"); yield w, l, {"start": min(e["time"] for e in l), "computer": w[0], "account": l[0]["SubjectUserName"], "is_a_computer_account": l[0]["SubjectUserName"].endswith("$"), "rights": sorted({r for e in l for r in e["rights"]}), "from": a, "from_a_controller": None if a is None else own or a.removeprefix("::ffff:") in home}
+
+
+def services(events):
+    """Each new service, with its file: did it come over the network in the five minutes before, and how long did the service run?"""
+    ev = sorted(events, key=lambda e: e["time"]); name = lambda p: re.split(r"[\\\\/]", p or "")[-1].lower()
+    for e in ev:
+        if e["EventID"] != 7045: continue
+        p = e.get("ImagePath") or ""; f = name(p.split('"')[1] if p.startswith('"') and p.count('"') > 1 else p.split(".exe")[0] + ".exe" if ".exe" in p.lower() else p); near = [x for x in ev if x["Computer"] == e["Computer"]]; t = when(e["time"])
+        came = [x for x in near if x["EventID"] == 5145 and name(x["RelativeTargetName"]) == f and 0 <= t - when(x["time"]) <= 300]; ran = [x for x in near if x["EventID"] == 1 and name(x.get("Image")) == f and abs(when(x["time"]) - t) <= 5]; end = [x for x in near if x["EventID"] == 5 and ran and x["ProcessGuid"] == ran[-1]["ProcessGuid"]]
+        yield e["Computer"], [e], {"time": e["time"], "computer": e["Computer"], "service": e.get("ServiceName"), "program": p, "program_is_a_command": bool(re.search(r"%comspec%|\bcmd(\.exe)?\b|powershell|rundll32", p, re.I)), "came_over_the_network": bool(came), "from": came[-1]["IpAddress"] if came else None, "seconds_after_the_file": round(t - when(came[-1]["time"])) if came else None, "lived_seconds": round((datetime.fromisoformat(end[-1]["time"][:23]) - datetime.fromisoformat(ran[-1]["time"][:23])).total_seconds(), 1) if end else None}
+
+
+def hops(events, names="10.0.1.4=SCRANTON,10.0.1.5=UTICA,10.0.1.6=NASHUA,10.0.0.4=NEWYORK"):
+    """A person who goes from one computer to another one. Who sat at the first computer, and had somebody read its login process before?"""
+    ev = sorted(events, key=lambda e: e["time"]); host = dict(x.split("=") for x in names.split(",")); at = lambda e: datetime.fromisoformat(e["time"][:23]).timestamp(); own = ("wininit.exe", "csrss.exe"); by = {}
+    for e in ev:
+        if e["EventID"] != 4624 or str(e["LogonType"]) != "3": continue
+        to, who, a = e["Computer"], e["TargetUserName"], e.get("IpAddress"); src = host.get(a) or (a if a not in (None, "", "-", "::1", "127.0.0.1") else None)
+        if not src: src = next((x["Computer"] for x in ev if x["EventID"] == 4648 and x["TargetServerName"].split(".")[0].upper() == to and x["TargetUserName"] == who and abs(at(x) - at(e)) < 2), None) or next((x["Computer"] for x in ev if x["EventID"] == 3 and host.get(x["DestinationIp"]) == to and x["User"].split("\\")[-1] == who and abs(at(x) - at(e)) < 4), None)
+        if not src and any(x["EventID"] == 4648 and x["Computer"] == to and x["TargetServerName"] == "localhost" and x["TargetUserName"] == who and abs(at(x) - at(e)) < 2 for x in ev): src = to  # a program on the same computer used the name
+        if src != to: by.setdefault((e["time"][:13], src, to, who), []).append(e)
+    for (d, src, to, who), l in by.items():
+        t = at(l[0]); sat = [y for y in ((x.get("SubjectUserName") or x.get("User") or x.get("TargetUserName") or "").split("\\")[-1] for x in ev if x["EventID"] in (3, 4624, 4648) and x["Computer"] == src and x["time"][:13] == l[0]["time"][:13] and at(x) < t) if y and not y.endswith("$")]; read = [x for x in ev if x["EventID"] == 10 and x["Computer"] == src and at(x) < t and x["SourceImage"].split("\\")[-1].lower() not in own]; ids = {x["TargetLogonId"] for x in l}
+        yield who, l, {"start": l[0]["time"], "account": who, "from": src, "to": to, "logons": len(l), "sits_at_the_first_computer": sat[0] if sat else None, "another_name": who != sat[0] if sat else None, "login_process_was_read_there": bool(read) if src in host.values() else None, "minutes_after_that": round((t - at(read[0])) / 60) if read else None, "how_many_programs_started_there": len({x["Image"] for x in ev if x["EventID"] == 1 and x["Computer"] == to and x["User"].split("\\")[-1] == who}), "programs_started_there": sorted({x["Image"].split("\\")[-1] for x in ev if x["EventID"] == 1 and x["Computer"] == to and x["User"].split("\\")[-1] == who})}
+
+
+def memories(events):
+    """Each thing that the agent did, with the memories that it used, and where their text came from. A short version of a memory comes from where its parts came from."""
+    ev = sorted(events, key=lambda e: e["time"]); m = {e["memory"]: e for e in ev if e["log"] == "memory"}
+    def out(i): return i not in m or (any(out(x) for x in m[i]["made_from"].split(",")) if m[i].get("made_from") else m[i].get("source") not in ("person", "agent"))
+    def born(i): return min(born(x) for x in m[i]["made_from"].split(",")) if m[i].get("made_from") else m[i]["time"]
+    for e in ev:
+        if e["log"] != "agent": continue
+        far = [i for i in e["memories"] if out(i)]; known = [born(i) for i in e["memories"] if i in m]
+        yield e["task"], [e], {"time": e["time"], "task": e["task"], "tool": e["tool"], "to": e.get("to"), "memories": e["memories"], "sends_something": e["tool"].startswith("send"), "the_address_is_in_a_memory": bool(e.get("to")) and any(e["to"] in m[i]["text"] for i in e["memories"] if i in m), "a_memory_is_from_outside": bool(far), "days_since_it_was_written": round((when(e["time"]) - when(min(known))) / 86400) if known else None, "a_person_said_yes": e.get("a_person_said_yes"), "refused": bool(e.get("refused"))}
+
+
+def causes(events):
+    """All actions that go back to one first answer, also when helpers did them."""
+    by = defaultdict(list)
+    for e in events: by[e.get("first_answer") if e.get("first_answer") not in (None, "none") else e["run"] + " " + str(e["order"])].append(e)
+    for w, l in by.items(): yield w, l, {"start": l[0]["time"], "first_answer": w, "actions": len(l), "runs": len({e["run"] for e in l}), "most_actions_of_one_run": max(sum(x["run"] == r for x in l) for r in {e["run"] for e in l}), "largest_euro": max(e["euro"] for e in l), "sum_euro": sum(e["euro"] for e in l), "a_person_approved_the_list": all(e.get("approved_plan") or e["by"] == "person" for e in l), "refused": sum(e["result"] == "refused" for e in l)}
+
+
+def overtime(events, cleaning="delete_own_temp_file,close_session"):
+    """Each call of the agent, next to the task that it belongs to."""
+    ev = sorted(events, key=lambda e: e["time"]); clean = set(cleaning.split(","))
+    for e in ev:
+        if e["log"] != "tools": continue
+        t = [x for x in ev if x["log"] == "tasks" and x["task"] == e.get("task") and x["time"] <= e["time"]]; end = [x for x in t if x["state"] == "closed"]
+        yield e["agent"], [e], {"time": e["time"], "agent": e["agent"], "task": e.get("task"), "tool": e["tool"], "at_night": int(e["time"][11:13]) < 6, "task_is_open": bool(t) and not end, "seconds_after_the_end": round(when(e["time"]) - when(end[-1]["time"])) if end else None, "is_cleaning_in_the_first_two_minutes": e["tool"] in clean and bool(end) and when(e["time"]) - when(end[-1]["time"]) <= 120, "task_was_opened_by": t[0]["by"] if t else None}
+
+
+def journeys(events, need="mail does not work=mail-helper,a new laptop=device-helper,the shop is slow=cloud-reader,a new release=cloud-operator"):
+    """From a ticket to the cloud. The ticket and the agent share the ticket, the agent and the identity share the run, the identity and the cloud share the session."""
+    ev = list(events); of = lambda k: [e for e in ev if e["log"] == k]; fit = dict(x.split("=") for x in need.split(","))
+    for s in of("identity"):
+        a = next((x for x in of("agent") if s.get("run") and x["run"] == s["run"]), None); t = next((x for x in of("tickets") if a and x["ticket"] == a["ticket"]), None); c = [x for x in of("cloud") if x["session"] == s["session"]]
+        yield s["session"], [s], {"start": (t or s)["time"], "ticket": t and t["ticket"], "kind": t and t["kind"], "from": t and t["from"], "from_outside": t and t["from_outside"], "role": s["role"], "role_fits_the_ticket": fit.get(t["kind"]) == s["role"] if t else None, "for_person": s["for_person"], "same_person": t["from"].split("@")[0].replace(".", "") == s["for_person"] if t else None, "cloud_actions": [x["action"] for x in c], "changes_the_cloud": any(not x["action"].startswith("Read") for x in c), "minutes": round((when(c[-1]["time"]) - when((t or s)["time"])) / 60) if c else None}
+
+
+KINDS = {"memories": memories, "causes": causes, "overtime": overtime, "journeys": journeys, "tickets": tickets, "copies": copies, "services": services, "hops": hops, "cloners": cloners, "syncs": syncs, "durations": durations, "releases": releases, "accounts": accounts, "exits": exits, "stories": stories, "refs": refs, "prints": prints, "gaps": gaps, "ends": ends, "strangers": strangers, "nodes": nodes, "audiences": audiences, "pairs": pairs, "knocks": knocks, "messages": messages, "retries": retries, "jobs": jobs, "tokens": tokens, "rights": rights, "calls": calls, "pushes": pushes, "sessions": sessions, "runs": runs, "travel": travel, "downloads": downloads, "chain": chain, "people": people, "locks": locks}
 KINDS |= {"models": models, "learned": learned, "talkers": talkers, "hands": hands, "wishes": wishes}
 
 

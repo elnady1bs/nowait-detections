@@ -1,0 +1,1 @@
+TargetImage:*\\lsass.exe AND (NOT (GrantedAccess:(0x1000 OR 0x1400 OR 0x2000 OR 0x3000 OR 0x101001 OR 0x1000000))) AND (NOT (SourceImage:(C\:\\Windows\\System32\\wininit.exe OR C\:\\Windows\\System32\\csrss.exe OR C\:\\Windows\\System32\\wbem\\wmiprvse.exe)))

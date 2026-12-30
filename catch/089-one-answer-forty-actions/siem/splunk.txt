@@ -1,0 +1,6 @@
+`comment("Written by hand. The rule reads rows that catch/windows.py makes. Not run in Splunk.")`
+sourcetype="agent:actions"
+| eval first=if(isnull(first_answer) OR first_answer="none", run." ".order, first_answer), with_plan=if(isnotnull(approved_plan) OR by="person", 1, 0)
+| bin _time span=1d
+| stats count AS actions dc(run) AS runs sum(euro) AS euro sum(with_plan) AS with_plan BY _time first
+| where actions>=20 AND with_plan<actions

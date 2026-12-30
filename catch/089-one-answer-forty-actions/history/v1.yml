@@ -1,0 +1,20 @@
+title: A payment above the limit
+id: 38ab5d42-9bff-5719-93f5-edd52f3653c9
+status: experimental
+description: The small ones are the problem. The rows are made by catch/windows.py.
+references:
+- https://genai.owasp.org/top-10-for-agentic-applications-2026/
+author: No, Wait.
+date: '2026-12-30'
+logsource:
+  product: nowait
+  service: windows
+detection:
+  big:
+    largest_euro|gte: 50
+  condition: big
+falsepositives:
+- A list that a person approved by mail. Write the number of the plan into the task.
+level: high
+tags:
+- attack.impact

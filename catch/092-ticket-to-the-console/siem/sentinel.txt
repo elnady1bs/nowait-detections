@@ -1,0 +1,9 @@
+// Written by hand, because the rule reads rows that catch/windows.py makes. The names of the tables and fields depend on you. Not run in Sentinel.
+let Need = datatable(Kind: string, Role: string) ["mail does not work", "mail-helper", "a new laptop", "device-helper", "the shop is slow", "cloud-reader", "a new release", "cloud-operator"];
+IdentitySessions_CL
+| where Account == "helpdesk-agent"
+| join kind=leftouter (AgentRuns_CL | project Run, Ticket) on Run
+| join kind=leftouter (Tickets_CL | project Ticket, Kind, From) on Ticket
+| join kind=leftouter (Need | project Kind, Fits = Role) on Kind
+| where isempty(Fits) or Role != Fits
+| project TimeGenerated, Ticket, Kind, From, Role, Session

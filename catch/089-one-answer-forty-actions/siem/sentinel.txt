@@ -1,0 +1,5 @@
+// Written by hand, because the rule reads rows that catch/windows.py makes. The names of the tables and fields depend on you. Not run in Sentinel.
+AgentActions_CL
+| extend Plan = coalesce(ApprovedPlan, ""), First = iff(isempty(FirstAnswer) or FirstAnswer == "none", strcat(Run, " ", Order), FirstAnswer)
+| summarize Actions = count(), Runs = dcount(Run), Euro = sum(Euro), WithPlan = countif(isnotempty(Plan) or By == "person") by First, bin(TimeGenerated, 1d)
+| where Actions >= 20 and WithPlan < Actions

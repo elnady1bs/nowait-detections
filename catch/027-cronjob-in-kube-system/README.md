@@ -16,6 +16,6 @@ Which jobs in our system namespaces run an image that no other workload uses?
 | [card.md](card.md) | An exercise for one hour |
 | [history/](history) | The versions that failed |
 
-Evidence: recorded in our lab. A real Kubernetes API server, v1.38.0, on one machine, without a node and without controllers. Each visitor used its own loopback address, and we wrote a fitting address in its place. People, names and images are invented. No job ever ran. The rows are made by catch/windows.py. public.jsonl is one line from splunk/attack_data, commit 5950536c6392, Apache 2.0. Licence: MIT, and Apache 2.0 for public.jsonl.
+Evidence: recorded in our lab. A real Kubernetes API server, v1.38.0, on one machine, without a node and without controllers. Each visitor used its own loopback address, and we wrote a fitting address in its place. People, names and images are invented. No job ever ran. The rows are made by catch/windows.py. public.jsonl is one line from splunk/attack_data, commit 5950536c6392, Apache 2.0. Licence: MIT, and Apache 2.0 for public.jsonl, and the texts are in [OTHER-PEOPLES-DATA.md](../../OTHER-PEOPLES-DATA.md).
 
 The story is on [No, Wait.](https://nowaitsec.com/catch/cronjob-in-kube-system/)

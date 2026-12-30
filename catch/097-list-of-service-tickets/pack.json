@@ -1,0 +1,193 @@
+{
+ "no": 97,
+ "slug": "list-of-service-tickets",
+ "title": "The Shopping List of Service Tickets",
+ "technique": [
+  "T1558.003"
+ ],
+ "review": "2027-06-30",
+ "log": "windows",
+ "rules": [
+  [
+   "v1",
+   "history/v1.yml",
+   "ten in ten minutes"
+  ],
+  [
+   "v2",
+   "history/v2.yml",
+   "the old encryption"
+  ],
+  [
+   "v3",
+   "rule.yml",
+   "the trap"
+  ]
+ ],
+ "hunt": {
+  "question": "Did anybody ask for a ticket for an account that no program uses?",
+  "how": [
+   "Make an account with a service name, a long random password, and no use at all.",
+   "Search event 4769 for this name. The answer has to be zero.",
+   "Then count for each person how many different services he asked for in ten minutes."
+  ],
+  "normal": "Zero for the trap. One or two services for a person.",
+  "strange": "Thirty services in two seconds."
+ },
+ "triage": [
+  "Who asked, and from which computer?",
+  "What else did this computer do in the same hour?",
+  "Which service accounts were on the list, and how old are their passwords?",
+  "Change these passwords, the ones with rights first.",
+  "Did one of these accounts log on from a new place since then?"
+ ],
+ "source": {
+  "need": "Event 4769 on all domain controllers, with the name of the service.",
+  "on": "The setting “Audit Kerberos Service Ticket Operations”.",
+  "trap": "The number of the encryption was a good sign for years. Since the updates of July 2026 a domain controller gives the old one only where somebody allowed it, and such a domain uses it all day.",
+  "cost": "Millions of lines. Keep the trap for everything, and the counts for each person.",
+  "check": "Ask for one ticket for the trap from a test computer."
+ },
+ "safe": [
+  "Take a test domain.",
+  "Make the trap, and ask for a ticket for it with a normal account.",
+  "Wait for the alert with the account and the address.",
+  "Work a day as usual. Nothing should happen."
+ ],
+ "noise": [
+  {
+   "what": "A tool that makes a list of the network",
+   "do": "Its account and its address, with an end date."
+  },
+  {
+   "what": "A domain that still gives RC4",
+   "do": "Its tickets have the old encryption. The trap does not look at that."
+  }
+ ],
+ "evades": [
+  {
+   "what": "He asks for one account that he knows",
+   "why": "He never touches the trap.",
+   "next": "Long random passwords for service accounts, or accounts that Windows manages.",
+   "seen": "rows.jsonl",
+   "ids": "only one service account"
+  },
+  {
+   "what": "He reads the description and sees a trap",
+   "why": "It was too new, or its name too funny.",
+   "next": "Give it a boring name, an age and a group."
+  },
+  {
+   "what": "He takes one account each day",
+   "why": "Only the day with the trap rings.",
+   "next": "That is one day out of five here. In a real list it comes sooner or later.",
+   "seen": "rows.jsonl",
+   "ids": "the same list, one account each day"
+  }
+ ],
+ "card": [
+  [
+   "Make the trap",
+   "Ten minutes of work"
+  ],
+  [
+   "Ask for a ticket for it",
+   "An alert"
+  ],
+  [
+   "Work as usual for a week",
+   "Silence"
+  ],
+  [
+   "Count the services that one person asks for",
+   "Two or three"
+  ],
+  [
+   "Look at the age of the passwords of service accounts",
+   "Older than some colleagues"
+  ]
+ ],
+ "evidence": {
+  "label": "Public dataset",
+  "source": "splunk/attack_data at 5950536 (Apache 2.0): T1558.003, three folders, and ordinary tickets from three other folders",
+  "url": "https://github.com/splunk/attack_data/tree/5950536c6392deaf5332da997ce41c48f4ac4e05/datasets/attack_techniques/T1558.003",
+  "licence": "Apache 2.0",
+  "commit": "5950536c6392deaf5332da997ce41c48f4ac4e05",
+  "changes": "Cut out by catch/cut_windows_sets.py, which keeps only the fields that the rules and the page read. The thirty service accounts were made for the attack test. We call one of them the trap. Two groups of lines are the recorded tickets, changed by us. In “the same list, with AES” we changed the encryption and the day. In “one account each day” we changed only the day. The tickets with RC4 are thirty from a test domain, all for the same service. We took the first sixty ordinary tickets of each folder. The rows are made by catch/windows.py.",
+  "files": [
+   {
+    "name": "tickets.jsonl",
+    "sha256": "01966bf6cbdecaa7035eb3a8e97ce33313a2167733e44a09ca964c7de43471ce",
+    "lines": 276
+   },
+   {
+    "name": "rows.jsonl",
+    "sha256": "8bb4607ebe8f59c713ed0ba87eb9e99d3974425bed4e7a8d5816530ef9cbce66",
+    "lines": 44
+   }
+  ]
+ },
+ "folder": "catch/097-list-of-service-tickets",
+ "hand": [
+  "elastic",
+  "sentinel",
+  "splunk"
+ ],
+ "results": {
+  "v1": {
+   "tickets.jsonl": [],
+   "rows.jsonl": [
+    "r4",
+    "r5"
+   ]
+  },
+  "v2": {
+   "tickets.jsonl": [],
+   "rows.jsonl": [
+    "r4",
+    "r6",
+    "r7",
+    "r8",
+    "r9",
+    "r10",
+    "r11",
+    "r12",
+    "r13",
+    "r14",
+    "r15",
+    "r16",
+    "r17",
+    "r18",
+    "r19",
+    "r20",
+    "r21",
+    "r22",
+    "r23",
+    "r24",
+    "r25",
+    "r26",
+    "r27",
+    "r28",
+    "r29",
+    "r30",
+    "r31",
+    "r32",
+    "r33",
+    "r34",
+    "r35",
+    "r36",
+    "r37",
+    "r38",
+    "r39"
+   ]
+  },
+  "v3": {
+   "tickets.jsonl": [],
+   "rows.jsonl": [
+    "r4",
+    "r5",
+    "r10"
+   ]
+  }
+ }
+}

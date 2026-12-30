@@ -93,8 +93,19 @@ Each case of the series on the site has a folder in [`catch/`](catch): one quest
 | [83. The Agent That Opened a Shell](catch/083-agent-opened-a-shell) | Which programs did our coding agent start outside of its box? | Process starts, with the box in which each one ran |
 | [84. The Agent That Used Your Name](catch/084-agent-used-your-name) | For which actions of our helper is the name on the line not the name of the person who asked? | The log of a service and the log of the helper |
 | [85. The Web Page That Changed the Task](catch/085-page-changed-the-task) | What did our agent do after it had read a text from outside, that the person had not asked for? | The wish of the person and the tools that the agent used |
+| [86. The Memory Written on Monday](catch/086-memory-from-monday) | What does our agent remember, and who wrote each sentence of it? | The memory of an agent, with the origin of each sentence |
 | [88. The Approval Given in Two Seconds](catch/088-approved-in-two-seconds) | Which large actions does an agent start after one click, and could somebody know from the button what will happen? | Clicks. The result is that no rule is worth it |
+| [89. One Wrong Answer, Forty Actions](catch/089-one-answer-forty-actions) | Which single answer of our agent moved the most money last month? | Actions of an agent, with the first answer behind them |
+| [90. The Agent That Worked While We Slept](catch/090-agent-after-hours) | What did our agents do last week when they had no task? | The board of tasks, and the calls of the tools |
+| [92. From a Support Ticket to the Cloud Console](catch/092-ticket-to-the-console) | Which tickets ended with a role that this kind of ticket never needs? | Tickets, agent, identity and cloud |
 | [93. The Flag Had Thirty Spellings](catch/093-encoded-powershell) | Which accounts start PowerShell with a coded command? | Process starts |
+| [94. The Log That Said It Was Empty](catch/094-log-said-it-was-empty) | Which computers had a log that somebody cleared in the last 90 days? | Events 1102 and 104 of Windows |
+| [95. The Task That Wakes at Three](catch/095-task-that-wakes-at-three) | Which scheduled tasks on our servers start a program from an odd folder? | Event 4698 of Windows |
+| [96. The Dump File With Every Login](catch/096-dump-with-every-login) | Which programs on our servers may read the memory of the login process? | Sysmon event 10 |
+| [97. The Shopping List of Service Tickets](catch/097-list-of-service-tickets) | Did anybody ask for a ticket for an account that no program uses? | Event 4769 on the domain controllers |
+| [98. The Replication Nobody Scheduled](catch/098-replication-nobody-planned) | From which addresses did somebody ask for a copy of our directory? | Events 4662 and 4624 on the domain controllers |
+| [99. The Service That Lived Twenty Seconds](catch/099-service-lived-twenty-seconds) | Which services on our computers came over the network just before they started? | Events 7045 and 5145 of Windows |
+| [100. From One Laptop to the Domain](catch/100-laptop-to-the-domain) | Where did people go from a computer on which somebody had read the login process? | Logons, Sysmon and new services of all computers |
 
 ```sh
 python3 catch/catch.py                  # what is in here
@@ -1267,6 +1278,6 @@ python3 -m pytest -q
 
 ## License
 
-Sigma rules: [Detection Rule License 1.1](https://github.com/SigmaHQ/Detection-Rule-License). Everything else: [MIT](LICENSE).
+Sigma rules: [Detection Rule License 1.1](https://github.com/SigmaHQ/Detection-Rule-License). The log lines that other people recorded keep their own licence, Apache 2.0 or MIT, and [OTHER-PEOPLES-DATA.md](OTHER-PEOPLES-DATA.md) says which cases have them. Everything else: [MIT](LICENSE).
 
 Written by Mohamed Elnadi for [nowaitsec.com](https://nowaitsec.com). From the first shell to the boardroom.

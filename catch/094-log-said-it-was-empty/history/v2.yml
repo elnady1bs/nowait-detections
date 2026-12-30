@@ -1,0 +1,23 @@
+title: The command that clears a log
+id: 47d5ce90-4788-506a-bb0a-9688621493b9
+status: experimental
+description: PowerShell, a script or the window of the event viewer do it without this command.
+references:
+- https://attack.mitre.org/techniques/T1685/005/
+author: No, Wait.
+date: '2026-12-30'
+logsource:
+  product: windows
+  service: security
+detection:
+  command:
+    EventID: 1
+    Image|endswith: \wevtutil.exe
+    clears_a_log: true
+  condition: command
+falsepositives:
+- Somebody who prepares a test computer. Ask him, it takes a minute.
+level: high
+tags:
+- attack.defense-evasion
+- attack.t1685.005

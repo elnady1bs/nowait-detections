@@ -1,0 +1,6 @@
+`comment("Written by hand. The rule reads rows that catch/windows.py makes. Not run in Splunk.")`
+(EventCode=10 TargetImage="*lsass.exe" NOT GrantedAccess IN ("0x1000", "0x1400", "0x2000", "0x3000", "0x101001", "0x1000000") NOT SourceImage="*wininit.exe" NOT SourceImage="*csrss.exe") OR (EventCode=4648 NOT TargetServerName="localhost")
+| sort 0 _time
+| streamstats min(eval(if(EventCode=10, _time, null()))) AS read BY host
+| where EventCode=4648 AND isnotnull(read) AND _time<=read+86400
+| table read _time host SubjectUserName TargetUserName TargetServerName

@@ -1,0 +1,1 @@
+EventID:4698 AND (NOT ((Command:(C\:\\Program\ Files\\* OR C\:\\Program\ Files\ \(x86\)\\*)) AND actions:1)) AND (NOT ((Command:(%systemroot%\\system32\\usoclient.exe OR %localappdata%\\Microsoft\\OneDrive\\OneDriveStandaloneUpdater.exe)) AND actions:1)) AND (NOT (Command:C\:\\Windows\\explorer.exe AND Arguments:\/NOUACCHECK AND actions:1))

@@ -1,0 +1,20 @@
+title: A ticket that ends with a change in the cloud
+id: 12bd7b37-ac5f-5540-a796-86ec3be81bbe
+status: experimental
+description: Half of the tickets do that. The rows are made by catch/windows.py.
+references:
+- https://genai.owasp.org/top-10-for-agentic-applications-2026/
+author: No, Wait.
+date: '2026-12-30'
+logsource:
+  product: nowait
+  service: windows
+detection:
+  change:
+    changes_the_cloud: true
+  condition: change
+falsepositives:
+- A new kind of ticket that is not on the list. Add it with its role.
+level: high
+tags:
+- attack.privilege-escalation

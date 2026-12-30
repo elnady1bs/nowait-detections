@@ -1,0 +1,1 @@
+TargetImage="*\\lsass.exe" NOT (GrantedAccess IN ("0x1000", "0x1400", "0x2000", "0x3000", "0x101001", "0x1000000")) NOT (SourceImage IN ("C:\\Windows\\System32\\wininit.exe", "C:\\Windows\\System32\\csrss.exe", "C:\\Windows\\System32\\wbem\\wmiprvse.exe"))

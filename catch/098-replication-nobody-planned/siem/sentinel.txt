@@ -1,0 +1,7 @@
+// Written by hand, because the rule reads rows that catch/windows.py makes. The names of the tables and fields depend on you. Not run in Sentinel.
+let Controllers = dynamic(["10.0.0.4", "::1", "127.0.0.1"]);
+SecurityEvent
+| where EventID == 4662 and Properties has "1131f6ad-9c07-11d1-f79f-00c04fc2dcd2"
+| join kind=leftouter (SecurityEvent | where EventID == 4624 | project Computer, LogonId = TargetLogonId, IpAddress) on Computer, $left.SubjectLogonId == $right.LogonId
+| where isempty(IpAddress1) or IpAddress1 !in (Controllers)
+| project TimeGenerated, Computer, SubjectUserName, IpAddress1

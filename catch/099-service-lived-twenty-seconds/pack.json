@@ -1,0 +1,198 @@
+{
+ "no": 99,
+ "slug": "service-lived-twenty-seconds",
+ "title": "The Service That Lived Twenty Seconds",
+ "technique": [
+  "T1569.002"
+ ],
+ "review": "2027-06-30",
+ "log": "windows",
+ "rules": [
+  [
+   "v1",
+   "history/v1.yml",
+   "the name PSEXESVC"
+  ],
+  [
+   "v2",
+   "history/v2.yml",
+   "a program in an odd folder"
+  ],
+  [
+   "v3",
+   "rule.yml",
+   "it came over the network, or it is a command"
+  ]
+ ],
+ "hunt": {
+  "question": "Which services on our computers came over the network just before they started?",
+  "how": [
+   "Take event 7045 of the last 90 days.",
+   "For each one look for event 5145 on the share ADMIN$ in the five minutes before, with the same file.",
+   "Look at the services that are only a command, too."
+  ],
+  "normal": "Products that were installed on the computer itself.",
+  "strange": "PsExec, from a computer that is not the one of the administrators."
+ },
+ "triage": [
+  "From which computer did it come, and who sat there?",
+  "What did the service start? Look at the next programs.",
+  "Is the same service on other computers in the same hour?",
+  "Close the account and the computer that it came from.",
+  "Which rights did the account have there, and why?"
+ ],
+ "source": {
+  "need": "Event 7045 from the System log, and event 5145 for the share. The second one is the log that is often missing, and without it a renamed tool looks like a product.",
+  "on": "The setting “Audit Detailed File Share”. It writes a lot, so take only ADMIN$ and C$.",
+  "trap": "The honest tool of the administrators does the same. The address is the difference.",
+  "cost": "7045 is small. 5145 is large without a filter.",
+  "check": "Use PsExec from one test computer to another, and find both lines."
+ },
+ "safe": [
+  "Take two test computers.",
+  "Run a harmless command with PsExec from one to the other.",
+  "Wait for the alert with the address.",
+  "Install a product on the computer itself. Nothing should happen."
+ ],
+ "noise": [
+  {
+   "what": "The administrators use PsExec",
+   "do": "One computer for this work, and its address on the list."
+  },
+  {
+   "what": "A tool that installs software on all computers",
+   "do": "The same, with its own account."
+  }
+ ],
+ "evades": [
+  {
+   "what": "The log of the share is off",
+   "why": "The rule sees a service, and nothing before it.",
+   "next": "Turn it on for two shares.",
+   "seen": "rows.jsonl",
+   "ids": "the attack test uses RemCom, and the log of the share is missing"
+  },
+  {
+   "what": "He is on the computer already",
+   "why": "His file did not come over the network.",
+   "next": "The folder and the time of the file, as version two does it.",
+   "seen": "rows.jsonl",
+   "ids": "a thief installs a service on the laptop where he already is"
+  },
+  {
+   "what": "He copies the file, and waits for six minutes",
+   "why": "We look back five minutes. This number is our choice.",
+   "next": "Take an hour, and look how much louder it gets."
+  },
+  {
+   "what": "He uses remote control of PowerShell",
+   "why": "No service at all.",
+   "next": "Case 100."
+  }
+ ],
+ "card": [
+  [
+   "Use PsExec between two test computers",
+   "An alert"
+  ],
+  [
+   "Give the service another name",
+   "The same alert"
+  ],
+  [
+   "Install a product",
+   "Silence"
+  ],
+  [
+   "Turn off the log of the share, and do it again",
+   "Silence, and that is the lesson"
+  ],
+  [
+   "Ask which computer the administrators use",
+   "A name, I hope"
+  ]
+ ],
+ "evidence": {
+  "label": "Public dataset",
+  "source": "OTRF/Security-Datasets at d9d40ef (MIT): one day of the APT29 evaluation and six other recordings",
+  "url": "https://github.com/OTRF/Security-Datasets/tree/d9d40ef123d2c87d5d3df28c96bcab4f0faccc87/datasets",
+  "licence": "MIT and Apache 2.0",
+  "commit": "d9d40ef123d2c87d5d3df28c96bcab4f0faccc87",
+  "also": [
+   {
+    "source": "splunk/attack_data at 5950536 (Apache 2.0): the services of ten folders",
+    "url": "https://github.com/splunk/attack_data/tree/5950536c6392deaf5332da997ce41c48f4ac4e05/datasets/attack_techniques",
+    "licence": "Apache 2.0",
+    "commit": "5950536c6392deaf5332da997ce41c48f4ac4e05"
+   }
+  ],
+  "changes": "Cut out by catch/cut_windows_sets.py, which keeps only the fields that the rules and the page read. What stands behind the word powershell in a service is left out. A sentence of ours says what each service is. The rows are made by catch/windows.py.",
+  "files": [
+   {
+    "name": "services.jsonl",
+    "sha256": "9b74348a7fbdfd8a15deac035f9294e121b920c5fd440fcc7d1b511984b23ed1",
+    "lines": 183
+   },
+   {
+    "name": "rows.jsonl",
+    "sha256": "86fac9d72610650fce213169e8801653d96c5ddb320e1f73329b8978aeccfb8f",
+    "lines": 163
+   }
+  ]
+ },
+ "folder": "catch/099-service-lived-twenty-seconds",
+ "hand": [
+  "elastic",
+  "sentinel",
+  "splunk"
+ ],
+ "results": {
+  "v1": {
+   "services.jsonl": [],
+   "rows.jsonl": [
+    "r2",
+    "r3",
+    "r4",
+    "r5",
+    "r29"
+   ]
+  },
+  "v2": {
+   "services.jsonl": [],
+   "rows.jsonl": [
+    "r49",
+    "r89",
+    "r90",
+    "r151",
+    "r152",
+    "r155",
+    "r156",
+    "r157",
+    "r158",
+    "r159",
+    "r160",
+    "r161",
+    "r162",
+    "r163"
+   ]
+  },
+  "v3": {
+   "services.jsonl": [],
+   "rows.jsonl": [
+    "r2",
+    "r3",
+    "r4",
+    "r5",
+    "r6",
+    "r7",
+    "r150",
+    "r155",
+    "r156",
+    "r159",
+    "r160",
+    "r161",
+    "r162"
+   ]
+  }
+ }
+}

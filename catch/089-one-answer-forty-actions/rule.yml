@@ -1,0 +1,22 @@
+title: Twenty payments that go back to one answer, and nobody approved the list
+id: 8e62f98c-4ad1-534d-9282-e345d813be07
+status: experimental
+description: Count for each cause. Without the mark of a plan nobody approved it. The rows are made by catch/windows.py.
+references:
+- https://genai.owasp.org/top-10-for-agentic-applications-2026/
+author: No, Wait.
+date: '2026-12-30'
+logsource:
+  product: nowait
+  service: windows
+detection:
+  many:
+    actions|gte: 20
+  plan:
+    a_person_approved_the_list: true
+  condition: many and not plan
+falsepositives:
+- A list that a person approved by mail. Write the number of the plan into the task.
+level: high
+tags:
+- attack.impact

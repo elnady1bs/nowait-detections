@@ -7,6 +7,8 @@ Needs openssl, strace (35), redis-server (41) and pip install pyjwt cryptography
 Each service has its own loopback address, and we write a fitting pod address in its place. The log is written by the service that is called, as a proxy next to it would do it. In your mesh the fields have other names.
 The connections, certificates, tokens, messages and times are real. The names of services and people are invented."""
 import contextlib, hashlib, http.client, http.server, json, os, pathlib, re, secrets, signal, socket, ssl, subprocess, sys, tempfile, threading, time, urllib.parse
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+import make_rows
 HERE = pathlib.Path(__file__).resolve().parent; sys.path.insert(0, str(HERE)); PORT = 18080
 iso = lambda t=None: time.strftime("%Y-%m-%dT%H:%M:%S", time.gmtime(t or time.time())) + f".{int((t or time.time()) % 1 * 1000):03d}Z"
 NAMES = ["gateway", "shop", "orders", "payments", "accounts", "ledger", "backoffice", "recommendations", "newsletter", "monitor", "invoice-old", "web", "gift", "mail", "report", "catalog", "export", "search"]
@@ -288,4 +290,4 @@ def case_42():
 
 
 if __name__ == "__main__":
-    for n in [int(x) for x in sys.argv[1:]] or range(35, 43): globals()[f"case_{n}"]()
+    for n in [int(x) for x in sys.argv[1:]] or range(35, 43): globals()[f"case_{n}"](); make_rows.make(n)

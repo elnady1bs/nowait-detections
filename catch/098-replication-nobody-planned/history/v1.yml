@@ -1,0 +1,21 @@
+title: Somebody asked for a copy of the directory
+id: 4867cf4e-9ce1-5456-ad4c-1b1b0b3ee0bc
+status: experimental
+description: Domain controllers do it with each other. The rows are made by catch/windows.py.
+references:
+- https://attack.mitre.org/techniques/T1003/006/
+author: No, Wait.
+date: '2026-12-30'
+logsource:
+  product: nowait
+  service: windows
+detection:
+  copy:
+    rights|exists: true
+  condition: copy
+falsepositives:
+- A new domain controller, or the server that copies passwords to the cloud. Put the address on the list.
+level: critical
+tags:
+- attack.credential-access
+- attack.t1003.006

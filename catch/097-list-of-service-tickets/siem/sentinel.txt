@@ -1,0 +1,5 @@
+// Written by hand, because the rule reads rows that catch/windows.py makes. The names of the tables and fields depend on you. Not run in Sentinel.
+SecurityEvent
+| where EventID == 4769 and ServiceName =~ "srv_sql9"
+| project TimeGenerated, TargetUserName, ServiceName, IpAddress
+// One line is enough here. The rows are only for the two versions that count.

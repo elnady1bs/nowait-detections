@@ -1,0 +1,35 @@
+title: A new task that starts something outside of the folders for programs
+id: 02fdb364-1eea-5f81-8b82-67ebb127c900
+status: experimental
+description: The folder decides, and not the name of the task. A program that is missing in the line rings, too, and so does a task with more than one action.
+references:
+- https://attack.mitre.org/techniques/T1053/005/
+author: No, Wait.
+date: '2026-12-30'
+logsource:
+  product: windows
+  service: security
+detection:
+  made:
+    EventID: 4698
+  folder:
+    Command|startswith:
+    - C:\Program Files\
+    - C:\Program Files (x86)\
+    actions: 1
+  path:
+    Command:
+    - '%systemroot%\system32\usoclient.exe'
+    - '%localappdata%\Microsoft\OneDrive\OneDriveStandaloneUpdater.exe'
+    actions: 1
+  desktop:
+    Command: C:\Windows\explorer.exe
+    Arguments: /NOUACCHECK
+    actions: 1
+  condition: made and not folder and not path and not desktop
+falsepositives:
+- A new product with a task. Add its folder, or the whole path, and never its name.
+level: medium
+tags:
+- attack.persistence
+- attack.t1053.005

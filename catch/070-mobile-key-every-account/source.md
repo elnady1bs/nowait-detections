@@ -6,6 +6,6 @@
 
 **The trap:** The key is real in each line, and it says nothing.
 
-**The cost:** One row for each address and hour.
+**The cost:** One row for each address and hour. The limit has a price, too: with five wrong codes a stranger can lock the account of another person on purpose.
 
 **Does it arrive?** Ask for ten test numbers and open one after six wrong codes.

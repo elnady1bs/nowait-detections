@@ -1,0 +1,23 @@
+title: A service whose program came over the network just before, or is only a command
+id: 3d79c3ca-fcfb-51c6-af30-1452d8ecdbe6
+status: experimental
+description: 'Two logs: the share and the service. The rows are made by catch/windows.py.'
+references:
+- https://attack.mitre.org/techniques/T1569/002/
+author: No, Wait.
+date: '2026-12-30'
+logsource:
+  product: nowait
+  service: windows
+detection:
+  came:
+    came_over_the_network: true
+  command:
+    program_is_a_command: true
+  condition: came or command
+falsepositives:
+- An administrator with the same tool. Give the team one computer for this work, and allow its address.
+level: high
+tags:
+- attack.execution
+- attack.t1569.002

@@ -5,5 +5,5 @@ let Everybody = toscalar(Past | summarize percentile(Work, 50));
 Queries_CL
 | where TimeGenerated > startofday(now())
 | join kind=leftouter (Past | summarize Usual = percentile(Work, 50) by Caller) on Caller
-| where Work >= 20 * max_of(coalesce(Usual, Everybody), real(1))
+| where isnotnull(coalesce(Usual, Everybody)) and Work >= 20 * max_of(coalesce(Usual, Everybody), real(1))
 | project TimeGenerated, Caller, QueryName, Levels, Parts, Work, Usual

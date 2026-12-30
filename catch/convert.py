@@ -11,7 +11,7 @@ from sigma.backends.splunk import SplunkBackend
 from sigma.backends.elasticsearch import LuceneBackend
 from sigma.backends.kusto import KustoBackend
 HERE = pathlib.Path(__file__).resolve().parent; old = []
-for rule in sorted(HERE.glob("0*/rule.yml")):
+for rule in sorted(HERE.glob("[01]*/rule.yml")):
     for name, make in (("splunk", SplunkBackend), ("elastic", LuceneBackend), ("sentinel", KustoBackend)):
         out = rule.parent / f"siem/{name}.txt"
         if name in json.loads((rule.parent / "pack.json").read_text())["hand"]: continue  # the converter is wrong here, see the first line of the file

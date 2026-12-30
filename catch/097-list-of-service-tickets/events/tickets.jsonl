@@ -1,0 +1,276 @@
+{"id":"k1","what":"a list of all service accounts, in two seconds: one line","event":{"time":"2022-02-11T19:29:07Z","account":"Administrator","service":"srv_smb8","encryption":"0x17","from":"::1"}}
+{"id":"k2","what":"a list of all service accounts, in two seconds: one line","event":{"time":"2022-02-11T19:29:07Z","account":"Administrator","service":"srv_smb7","encryption":"0x17","from":"::1"}}
+{"id":"k3","what":"a list of all service accounts, in two seconds: one line","event":{"time":"2022-02-11T19:29:07Z","account":"Administrator","service":"srv_smb6","encryption":"0x17","from":"::1"}}
+{"id":"k4","what":"a list of all service accounts, in two seconds: one line","event":{"time":"2022-02-11T19:29:07Z","account":"Administrator","service":"srv_smb5","encryption":"0x17","from":"::1"}}
+{"id":"k5","what":"a list of all service accounts, in two seconds: one line","event":{"time":"2022-02-11T19:29:07Z","account":"Administrator","service":"srv_smb4","encryption":"0x17","from":"::1"}}
+{"id":"k6","what":"a list of all service accounts, in two seconds: one line","event":{"time":"2022-02-11T19:29:07Z","account":"Administrator","service":"srv_smb3","encryption":"0x17","from":"::1"}}
+{"id":"k7","what":"a list of all service accounts, in two seconds: one line","event":{"time":"2022-02-11T19:29:07Z","account":"Administrator","service":"srv_smb2","encryption":"0x17","from":"::1"}}
+{"id":"k8","what":"a list of all service accounts, in two seconds: one line","event":{"time":"2022-02-11T19:29:07Z","account":"Administrator","service":"srv_smb10","encryption":"0x17","from":"::1"}}
+{"id":"k9","what":"a list of all service accounts, in two seconds: one line","event":{"time":"2022-02-11T19:29:07Z","account":"Administrator","service":"srv_smb1","encryption":"0x17","from":"::1"}}
+{"id":"k10","what":"a list of all service accounts, in two seconds: one line","event":{"time":"2022-02-11T19:29:08Z","account":"Administrator","service":"srv_sql2","encryption":"0x17","from":"::1"}}
+{"id":"k11","what":"a list of all service accounts, in two seconds: one line","event":{"time":"2022-02-11T19:29:08Z","account":"Administrator","service":"srv_sql10","encryption":"0x17","from":"::1"}}
+{"id":"k12","what":"a list of all service accounts, in two seconds: one line","event":{"time":"2022-02-11T19:29:08Z","account":"Administrator","service":"srv_sql1","encryption":"0x17","from":"::1"}}
+{"id":"k13","what":"a list of all service accounts, in two seconds: one line","event":{"time":"2022-02-11T19:29:08Z","account":"Administrator","service":"srv_http9","encryption":"0x17","from":"::1"}}
+{"id":"k14","what":"a list of all service accounts, in two seconds: one line","event":{"time":"2022-02-11T19:29:08Z","account":"Administrator","service":"srv_http8","encryption":"0x17","from":"::1"}}
+{"id":"k15","what":"a list of all service accounts, in two seconds: one line","event":{"time":"2022-02-11T19:29:08Z","account":"Administrator","service":"srv_http7","encryption":"0x17","from":"::1"}}
+{"id":"k16","what":"a list of all service accounts, in two seconds: one line","event":{"time":"2022-02-11T19:29:08Z","account":"Administrator","service":"srv_http6","encryption":"0x17","from":"::1"}}
+{"id":"k17","what":"a list of all service accounts, in two seconds: one line","event":{"time":"2022-02-11T19:29:08Z","account":"Administrator","service":"srv_http5","encryption":"0x17","from":"::1"}}
+{"id":"k18","what":"a list of all service accounts, in two seconds: one line","event":{"time":"2022-02-11T19:29:08Z","account":"Administrator","service":"srv_http4","encryption":"0x17","from":"::1"}}
+{"id":"k19","what":"a list of all service accounts, in two seconds: one line","event":{"time":"2022-02-11T19:29:08Z","account":"Administrator","service":"srv_http3","encryption":"0x17","from":"::1"}}
+{"id":"k20","what":"a list of all service accounts, in two seconds: one line","event":{"time":"2022-02-11T19:29:08Z","account":"Administrator","service":"srv_http2","encryption":"0x17","from":"::1"}}
+{"id":"k21","what":"a list of all service accounts, in two seconds: one line","event":{"time":"2022-02-11T19:29:08Z","account":"Administrator","service":"srv_http10","encryption":"0x17","from":"::1"}}
+{"id":"k22","what":"a list of all service accounts, in two seconds: one line","event":{"time":"2022-02-11T19:29:08Z","account":"Administrator","service":"srv_http1","encryption":"0x17","from":"::1"}}
+{"id":"k23","what":"a list of all service accounts, in two seconds: one line","event":{"time":"2022-02-11T19:29:08Z","account":"Administrator","service":"srv_smb9","encryption":"0x17","from":"::1"}}
+{"id":"k24","what":"a list of all service accounts, in two seconds: one line","event":{"time":"2022-02-11T19:29:09Z","account":"Administrator","service":"srv_sql9","encryption":"0x17","from":"::1"}}
+{"id":"k25","what":"a list of all service accounts, in two seconds: one line","event":{"time":"2022-02-11T19:29:09Z","account":"Administrator","service":"srv_sql8","encryption":"0x17","from":"::1"}}
+{"id":"k26","what":"a list of all service accounts, in two seconds: one line","event":{"time":"2022-02-11T19:29:09Z","account":"Administrator","service":"srv_sql7","encryption":"0x17","from":"::1"}}
+{"id":"k27","what":"a list of all service accounts, in two seconds: one line","event":{"time":"2022-02-11T19:29:09Z","account":"Administrator","service":"srv_sql6","encryption":"0x17","from":"::1"}}
+{"id":"k28","what":"a list of all service accounts, in two seconds: one line","event":{"time":"2022-02-11T19:29:09Z","account":"Administrator","service":"srv_sql5","encryption":"0x17","from":"::1"}}
+{"id":"k29","what":"a list of all service accounts, in two seconds: one line","event":{"time":"2022-02-11T19:29:09Z","account":"Administrator","service":"srv_sql4","encryption":"0x17","from":"::1"}}
+{"id":"k30","what":"a list of all service accounts, in two seconds: one line","event":{"time":"2022-02-11T19:29:09Z","account":"Administrator","service":"srv_sql3","encryption":"0x17","from":"::1"}}
+{"id":"k31","what":"only one service account: one line","event":{"time":"2024-04-08T23:56:13.253708900Z","account":"Administrator","service":"KerberoastableUser","encryption":"0x17","from":"::ffff:10.0.1.15"}}
+{"id":"k32","what":"an ordinary ticket in a test domain that still gives RC4: one line","event":{"time":"2024-03-04T06:53:49.273165500Z","account":"AR-WIN-2$","service":"krbtgt","encryption":"0x17","from":"::ffff:10.0.1.15"}}
+{"id":"k33","what":"an ordinary ticket in a test domain that still gives RC4: one line","event":{"time":"2024-03-02T23:54:04.817604770Z","account":"AR-WIN-2$","service":"krbtgt","encryption":"0x17","from":"::ffff:10.0.1.15"}}
+{"id":"k34","what":"an ordinary ticket in a test domain that still gives RC4: one line","event":{"time":"2024-03-02T16:58:30.027037300Z","account":"AR-WIN-2$","service":"krbtgt","encryption":"0x17","from":"::ffff:10.0.1.15"}}
+{"id":"k35","what":"an ordinary ticket in a test domain that still gives RC4: one line","event":{"time":"2024-03-02T14:51:59.126215400Z","account":"AR-WIN-DC$","service":"krbtgt","encryption":"0x17","from":"::1"}}
+{"id":"k36","what":"an ordinary ticket in a test domain that still gives RC4: one line","event":{"time":"2024-03-02T14:24:09.680990000Z","account":"AR-WIN-DC$","service":"krbtgt","encryption":"0x17","from":"::1"}}
+{"id":"k37","what":"an ordinary ticket in a test domain that still gives RC4: one line","event":{"time":"2024-03-02T14:24:03.806399100Z","account":"AR-WIN-2$","service":"krbtgt","encryption":"0x17","from":"::ffff:10.0.1.15"}}
+{"id":"k38","what":"an ordinary ticket in a test domain that still gives RC4: one line","event":{"time":"2024-03-02T06:07:24.465828100Z","account":"AR-WIN-2$","service":"krbtgt","encryption":"0x17","from":"::ffff:10.0.1.15"}}
+{"id":"k39","what":"an ordinary ticket in a test domain that still gives RC4: one line","event":{"time":"2024-03-02T05:21:59.894941700Z","account":"AR-WIN-DC$","service":"krbtgt","encryption":"0x17","from":"::1"}}
+{"id":"k40","what":"an ordinary ticket in a test domain that still gives RC4: one line","event":{"time":"2024-03-02T04:54:02.800086700Z","account":"AR-WIN-2$","service":"krbtgt","encryption":"0x17","from":"::ffff:10.0.1.15"}}
+{"id":"k41","what":"an ordinary ticket in a test domain that still gives RC4: one line","event":{"time":"2024-03-02T04:53:55.435300200Z","account":"AR-WIN-DC$","service":"krbtgt","encryption":"0x17","from":"::1"}}
+{"id":"k42","what":"an ordinary ticket in a test domain that still gives RC4: one line","event":{"time":"2024-03-01T21:03:20.080295500Z","account":"AR-WIN-2$","service":"krbtgt","encryption":"0x17","from":"::ffff:10.0.1.15"}}
+{"id":"k43","what":"an ordinary ticket in a test domain that still gives RC4: one line","event":{"time":"2024-03-01T19:51:59.662477800Z","account":"AR-WIN-DC$","service":"krbtgt","encryption":"0x17","from":"::1"}}
+{"id":"k44","what":"an ordinary ticket in a test domain that still gives RC4: one line","event":{"time":"2024-03-01T19:24:01.609724400Z","account":"AR-WIN-2$","service":"krbtgt","encryption":"0x17","from":"::ffff:10.0.1.15"}}
+{"id":"k45","what":"an ordinary ticket in a test domain that still gives RC4: one line","event":{"time":"2024-03-01T19:23:41.445072200Z","account":"AR-WIN-DC$","service":"krbtgt","encryption":"0x17","from":"::1"}}
+{"id":"k46","what":"an ordinary ticket in a test domain that still gives RC4: one line","event":{"time":"2024-03-01T10:59:14.613210300Z","account":"AR-WIN-2$","service":"krbtgt","encryption":"0x17","from":"::ffff:10.0.1.15"}}
+{"id":"k47","what":"an ordinary ticket in a test domain that still gives RC4: one line","event":{"time":"2024-03-01T10:21:59.411643700Z","account":"AR-WIN-DC$","service":"krbtgt","encryption":"0x17","from":"::1"}}
+{"id":"k48","what":"an ordinary ticket in a test domain that still gives RC4: one line","event":{"time":"2024-03-01T09:54:00.665949800Z","account":"AR-WIN-2$","service":"krbtgt","encryption":"0x17","from":"::ffff:10.0.1.15"}}
+{"id":"k49","what":"an ordinary ticket in a test domain that still gives RC4: one line","event":{"time":"2024-03-01T09:53:26.699158900Z","account":"AR-WIN-DC$","service":"krbtgt","encryption":"0x17","from":"::1"}}
+{"id":"k50","what":"an ordinary ticket in a test domain that still gives RC4: one line","event":{"time":"2024-03-01T00:51:59.187758700Z","account":"AR-WIN-DC$","service":"krbtgt","encryption":"0x17","from":"::1"}}
+{"id":"k51","what":"an ordinary ticket in a test domain that still gives RC4: one line","event":{"time":"2024-03-01T00:43:09.320644800Z","account":"AR-WIN-2$","service":"krbtgt","encryption":"0x17","from":"::ffff:10.0.1.15"}}
+{"id":"k52","what":"an ordinary ticket in a test domain that still gives RC4: one line","event":{"time":"2024-03-01T00:23:59.655900000Z","account":"AR-WIN-2$","service":"krbtgt","encryption":"0x17","from":"::ffff:10.0.1.15"}}
+{"id":"k53","what":"an ordinary ticket in a test domain that still gives RC4: one line","event":{"time":"2024-03-01T00:23:12.866171700Z","account":"AR-WIN-DC$","service":"krbtgt","encryption":"0x17","from":"::1"}}
+{"id":"k54","what":"an ordinary ticket in a test domain that still gives RC4: one line","event":{"time":"2024-02-29T16:18:04.670020900Z","account":"AR-WIN-2$","service":"krbtgt","encryption":"0x17","from":"::ffff:10.0.1.15"}}
+{"id":"k55","what":"an ordinary ticket in a test domain that still gives RC4: one line","event":{"time":"2024-02-29T15:21:59.848710500Z","account":"AR-WIN-DC$","service":"krbtgt","encryption":"0x17","from":"::1"}}
+{"id":"k56","what":"an ordinary ticket in a test domain that still gives RC4: one line","event":{"time":"2024-02-29T14:53:58.685792500Z","account":"AR-WIN-2$","service":"krbtgt","encryption":"0x17","from":"::ffff:10.0.1.15"}}
+{"id":"k57","what":"an ordinary ticket in a test domain that still gives RC4: one line","event":{"time":"2024-02-29T14:52:58.473931900Z","account":"AR-WIN-DC$","service":"krbtgt","encryption":"0x17","from":"::1"}}
+{"id":"k58","what":"an ordinary ticket in a test domain that still gives RC4: one line","event":{"time":"2024-02-29T05:23:58.356720200Z","account":"AR-WIN-2$","service":"krbtgt","encryption":"0x17","from":"::ffff:10.0.1.15"}}
+{"id":"k59","what":"an ordinary ticket in a test domain that still gives RC4: one line","event":{"time":"2024-02-29T05:23:56.911963600Z","account":"AR-WIN-2$","service":"krbtgt","encryption":"0x17","from":"::ffff:10.0.1.15"}}
+{"id":"k60","what":"an ordinary ticket in a test domain that still gives RC4: one line","event":{"time":"2024-02-29T05:22:45.114780000Z","account":"AR-WIN-DC$","service":"krbtgt","encryption":"0x17","from":"::1"}}
+{"id":"k61","what":"an ordinary ticket in a test domain that still gives RC4: one line","event":{"time":"2024-02-29T05:22:36.411281500Z","account":"AR-WIN-DC$","service":"krbtgt","encryption":"0x17","from":"::1"}}
+{"id":"k62","what":"ordinary tickets, with AES: one line","event":{"time":"2021-04-08T14:08:49Z","account":"WIN-HOST-847$","service":"krbtgt","encryption":"0x12","from":"::ffff:10.0.1.15"}}
+{"id":"k63","what":"ordinary tickets, with AES: one line","event":{"time":"2021-04-08T14:23:49Z","account":"WIN-HOST-847$","service":"WIN-DC-877$","encryption":"0x12","from":"::ffff:10.0.1.15"}}
+{"id":"k64","what":"ordinary tickets, with AES: one line","event":{"time":"2021-04-08T14:43:01Z","account":"Administrator","service":"WIN-DC-877$","encryption":"0x12","from":"::1"}}
+{"id":"k65","what":"ordinary tickets, with AES: one line","event":{"time":"2021-04-08T14:50:02Z","account":"Administrator","service":"WIN-DC-877$","encryption":"0x12","from":"::1"}}
+{"id":"k66","what":"ordinary tickets, with AES: one line","event":{"time":"2021-04-08T15:03:18Z","account":"WIN-DC-877$","service":"WIN-DC-877$","encryption":"0x12","from":"::1"}}
+{"id":"k67","what":"ordinary tickets, with AES: one line","event":{"time":"2021-04-08T15:04:37Z","account":"WIN-DC-877$","service":"WIN-DC-877$","encryption":"0x12","from":"::1"}}
+{"id":"k68","what":"ordinary tickets, with AES: one line","event":{"time":"2021-04-08T15:06:30Z","account":"WIN-DC-877$","service":"WIN-DC-877$","encryption":"0x12","from":"::1"}}
+{"id":"k69","what":"ordinary tickets, with AES: one line","event":{"time":"2021-04-08T15:06:30Z","account":"WIN-DC-877$","service":"WIN-DC-877$","encryption":"0x12","from":"::1"}}
+{"id":"k70","what":"ordinary tickets, with AES: one line","event":{"time":"2021-04-08T15:06:30Z","account":"WIN-DC-877$","service":"WIN-DC-877$","encryption":"0x12","from":"::1"}}
+{"id":"k71","what":"ordinary tickets, with AES: one line","event":{"time":"2021-04-08T15:06:30Z","account":"WIN-DC-877$","service":"WIN-DC-877$","encryption":"0x12","from":"::1"}}
+{"id":"k72","what":"ordinary tickets, with AES: one line","event":{"time":"2021-04-08T15:06:30Z","account":"WIN-DC-877$","service":"WIN-DC-877$","encryption":"0x12","from":"::1"}}
+{"id":"k73","what":"ordinary tickets, with AES: one line","event":{"time":"2021-04-08T15:06:30Z","account":"WIN-DC-877$","service":"WIN-DC-877$","encryption":"0x12","from":"::1"}}
+{"id":"k74","what":"ordinary tickets, with AES: one line","event":{"time":"2021-04-08T15:06:30Z","account":"WIN-DC-877$","service":"WIN-DC-877$","encryption":"0x12","from":"::1"}}
+{"id":"k75","what":"ordinary tickets, with AES: one line","event":{"time":"2021-04-08T15:06:30Z","account":"WIN-DC-877$","service":"WIN-DC-877$","encryption":"0x12","from":"::1"}}
+{"id":"k76","what":"ordinary tickets, with AES: one line","event":{"time":"2021-04-08T15:06:30Z","account":"WIN-DC-877$","service":"WIN-DC-877$","encryption":"0x12","from":"::1"}}
+{"id":"k77","what":"ordinary tickets, with AES: one line","event":{"time":"2021-04-08T15:06:30Z","account":"WIN-DC-877$","service":"WIN-DC-877$","encryption":"0x12","from":"::1"}}
+{"id":"k78","what":"ordinary tickets, with AES: one line","event":{"time":"2021-04-08T15:06:30Z","account":"WIN-DC-877$","service":"WIN-DC-877$","encryption":"0x12","from":"::1"}}
+{"id":"k79","what":"ordinary tickets, with AES: one line","event":{"time":"2021-04-08T15:06:30Z","account":"WIN-DC-877$","service":"WIN-DC-877$","encryption":"0x12","from":"::1"}}
+{"id":"k80","what":"ordinary tickets, with AES: one line","event":{"time":"2021-04-08T15:06:31Z","account":"WIN-DC-877$","service":"WIN-DC-877$","encryption":"0x12","from":"::1"}}
+{"id":"k81","what":"ordinary tickets, with AES: one line","event":{"time":"2021-04-08T15:06:31Z","account":"WIN-DC-877$","service":"WIN-DC-877$","encryption":"0x12","from":"::1"}}
+{"id":"k82","what":"ordinary tickets, with AES: one line","event":{"time":"2021-04-08T15:06:31Z","account":"WIN-DC-877$","service":"WIN-DC-877$","encryption":"0x12","from":"::1"}}
+{"id":"k83","what":"ordinary tickets, with AES: one line","event":{"time":"2021-04-08T15:06:31Z","account":"WIN-DC-877$","service":"WIN-DC-877$","encryption":"0x12","from":"::1"}}
+{"id":"k84","what":"ordinary tickets, with AES: one line","event":{"time":"2021-04-08T15:06:31Z","account":"WIN-DC-877$","service":"WIN-DC-877$","encryption":"0x12","from":"::1"}}
+{"id":"k85","what":"ordinary tickets, with AES: one line","event":{"time":"2021-04-08T15:06:31Z","account":"WIN-DC-877$","service":"WIN-DC-877$","encryption":"0x12","from":"::1"}}
+{"id":"k86","what":"ordinary tickets, with AES: one line","event":{"time":"2021-04-08T15:06:31Z","account":"WIN-DC-877$","service":"WIN-DC-877$","encryption":"0x12","from":"::1"}}
+{"id":"k87","what":"ordinary tickets, with AES: one line","event":{"time":"2021-04-08T15:06:31Z","account":"WIN-DC-877$","service":"WIN-DC-877$","encryption":"0x12","from":"::1"}}
+{"id":"k88","what":"ordinary tickets, with AES: one line","event":{"time":"2021-04-08T15:06:31Z","account":"WIN-DC-877$","service":"WIN-DC-877$","encryption":"0x12","from":"::1"}}
+{"id":"k89","what":"ordinary tickets, with AES: one line","event":{"time":"2021-04-08T15:06:31Z","account":"WIN-DC-877$","service":"WIN-DC-877$","encryption":"0x12","from":"::1"}}
+{"id":"k90","what":"ordinary tickets, with AES: one line","event":{"time":"2021-04-08T15:06:31Z","account":"WIN-DC-877$","service":"WIN-DC-877$","encryption":"0x12","from":"::1"}}
+{"id":"k91","what":"ordinary tickets, with AES: one line","event":{"time":"2021-04-08T15:06:31Z","account":"WIN-DC-877$","service":"WIN-DC-877$","encryption":"0x12","from":"::1"}}
+{"id":"k92","what":"ordinary tickets, with AES: one line","event":{"time":"2021-04-08T15:06:31Z","account":"WIN-DC-877$","service":"WIN-DC-877$","encryption":"0x12","from":"::1"}}
+{"id":"k93","what":"ordinary tickets, with AES: one line","event":{"time":"2021-04-08T15:06:31Z","account":"WIN-DC-877$","service":"WIN-DC-877$","encryption":"0x12","from":"::1"}}
+{"id":"k94","what":"ordinary tickets, with AES: one line","event":{"time":"2021-04-08T15:06:31Z","account":"WIN-DC-877$","service":"WIN-DC-877$","encryption":"0x12","from":"::1"}}
+{"id":"k95","what":"ordinary tickets, with AES: one line","event":{"time":"2021-04-08T15:06:31Z","account":"WIN-DC-877$","service":"WIN-DC-877$","encryption":"0x12","from":"::1"}}
+{"id":"k96","what":"ordinary tickets, with AES: one line","event":{"time":"2021-04-08T15:06:31Z","account":"WIN-DC-877$","service":"WIN-DC-877$","encryption":"0x12","from":"::1"}}
+{"id":"k97","what":"ordinary tickets, with AES: one line","event":{"time":"2021-04-08T15:06:31Z","account":"WIN-DC-877$","service":"WIN-DC-877$","encryption":"0x12","from":"::1"}}
+{"id":"k98","what":"ordinary tickets, with AES: one line","event":{"time":"2021-04-08T15:06:31Z","account":"WIN-DC-877$","service":"WIN-DC-877$","encryption":"0x12","from":"::1"}}
+{"id":"k99","what":"ordinary tickets, with AES: one line","event":{"time":"2021-04-08T15:06:31Z","account":"WIN-DC-877$","service":"WIN-DC-877$","encryption":"0x12","from":"::1"}}
+{"id":"k100","what":"ordinary tickets, with AES: one line","event":{"time":"2021-04-08T15:06:31Z","account":"WIN-DC-877$","service":"WIN-DC-877$","encryption":"0x12","from":"::1"}}
+{"id":"k101","what":"ordinary tickets, with AES: one line","event":{"time":"2021-04-08T15:06:31Z","account":"WIN-DC-877$","service":"WIN-DC-877$","encryption":"0x12","from":"::1"}}
+{"id":"k102","what":"ordinary tickets, with AES: one line","event":{"time":"2021-04-08T15:06:31Z","account":"WIN-DC-877$","service":"WIN-DC-877$","encryption":"0x12","from":"::1"}}
+{"id":"k103","what":"ordinary tickets, with AES: one line","event":{"time":"2021-04-08T15:06:31Z","account":"WIN-DC-877$","service":"WIN-DC-877$","encryption":"0x12","from":"::1"}}
+{"id":"k104","what":"ordinary tickets, with AES: one line","event":{"time":"2021-04-08T15:06:31Z","account":"WIN-DC-877$","service":"WIN-DC-877$","encryption":"0x12","from":"::1"}}
+{"id":"k105","what":"ordinary tickets, with AES: one line","event":{"time":"2021-04-08T15:06:31Z","account":"WIN-DC-877$","service":"WIN-DC-877$","encryption":"0x12","from":"::1"}}
+{"id":"k106","what":"ordinary tickets, with AES: one line","event":{"time":"2021-04-08T15:06:31Z","account":"WIN-DC-877$","service":"WIN-DC-877$","encryption":"0x12","from":"::1"}}
+{"id":"k107","what":"ordinary tickets, with AES: one line","event":{"time":"2021-04-08T15:06:31Z","account":"WIN-DC-877$","service":"WIN-DC-877$","encryption":"0x12","from":"::1"}}
+{"id":"k108","what":"ordinary tickets, with AES: one line","event":{"time":"2021-04-08T15:06:31Z","account":"WIN-DC-877$","service":"WIN-DC-877$","encryption":"0x12","from":"::1"}}
+{"id":"k109","what":"ordinary tickets, with AES: one line","event":{"time":"2021-04-08T15:06:31Z","account":"WIN-DC-877$","service":"WIN-DC-877$","encryption":"0x12","from":"::1"}}
+{"id":"k110","what":"ordinary tickets, with AES: one line","event":{"time":"2021-04-08T15:06:31Z","account":"WIN-DC-877$","service":"WIN-DC-877$","encryption":"0x12","from":"::1"}}
+{"id":"k111","what":"ordinary tickets, with AES: one line","event":{"time":"2021-04-08T15:06:31Z","account":"WIN-DC-877$","service":"WIN-DC-877$","encryption":"0x12","from":"::1"}}
+{"id":"k112","what":"ordinary tickets, with AES: one line","event":{"time":"2021-04-08T15:06:31Z","account":"WIN-DC-877$","service":"WIN-DC-877$","encryption":"0x12","from":"::1"}}
+{"id":"k113","what":"ordinary tickets, with AES: one line","event":{"time":"2021-04-08T15:06:31Z","account":"WIN-DC-877$","service":"WIN-DC-877$","encryption":"0x12","from":"::1"}}
+{"id":"k114","what":"ordinary tickets, with AES: one line","event":{"time":"2021-04-08T15:06:31Z","account":"WIN-DC-877$","service":"WIN-DC-877$","encryption":"0x12","from":"::1"}}
+{"id":"k115","what":"ordinary tickets, with AES: one line","event":{"time":"2021-04-08T15:06:31Z","account":"WIN-DC-877$","service":"WIN-DC-877$","encryption":"0x12","from":"::1"}}
+{"id":"k116","what":"ordinary tickets, with AES: one line","event":{"time":"2021-04-08T15:06:31Z","account":"WIN-DC-877$","service":"WIN-DC-877$","encryption":"0x12","from":"::1"}}
+{"id":"k117","what":"ordinary tickets, with AES: one line","event":{"time":"2021-04-08T15:06:31Z","account":"WIN-DC-877$","service":"WIN-DC-877$","encryption":"0x12","from":"::1"}}
+{"id":"k118","what":"ordinary tickets, with AES: one line","event":{"time":"2021-04-08T15:06:31Z","account":"WIN-DC-877$","service":"WIN-DC-877$","encryption":"0x12","from":"::1"}}
+{"id":"k119","what":"ordinary tickets, with AES: one line","event":{"time":"2021-04-08T15:06:31Z","account":"WIN-DC-877$","service":"WIN-DC-877$","encryption":"0x12","from":"::1"}}
+{"id":"k120","what":"ordinary tickets, with AES: one line","event":{"time":"2021-04-08T15:06:31Z","account":"WIN-DC-877$","service":"WIN-DC-877$","encryption":"0x12","from":"::1"}}
+{"id":"k121","what":"ordinary tickets, with AES: one line","event":{"time":"2021-04-08T15:06:31Z","account":"WIN-DC-877$","service":"WIN-DC-877$","encryption":"0x12","from":"::1"}}
+{"id":"k122","what":"ordinary tickets, with AES: one line","event":{"time":"2021-04-05T14:06:21Z","account":"WIN-DC-906$","service":"WIN-DC-906$","encryption":"0x12","from":"::1"}}
+{"id":"k123","what":"ordinary tickets, with AES: one line","event":{"time":"2021-04-05T14:06:22Z","account":"WIN-DC-906$","service":"WIN-DC-906$","encryption":"0x12","from":"::1"}}
+{"id":"k124","what":"ordinary tickets, with AES: one line","event":{"time":"2021-04-05T14:06:22Z","account":"WIN-DC-906$","service":"krbtgt","encryption":"0x12","from":"::1"}}
+{"id":"k125","what":"ordinary tickets, with AES: one line","event":{"time":"2021-04-05T14:06:22Z","account":"WIN-DC-906$","service":"WIN-DC-906$","encryption":"0x12","from":"::1"}}
+{"id":"k126","what":"ordinary tickets, with AES: one line","event":{"time":"2021-04-05T14:06:25Z","account":"WIN-DC-906$","service":"krbtgt","encryption":"0x12","from":"::1"}}
+{"id":"k127","what":"ordinary tickets, with AES: one line","event":{"time":"2021-04-05T14:06:25Z","account":"WIN-DC-906$","service":"WIN-DC-906$","encryption":"0x12","from":"::1"}}
+{"id":"k128","what":"ordinary tickets, with AES: one line","event":{"time":"2021-04-05T14:08:06Z","account":"WIN-DC-906$","service":"WIN-DC-906$","encryption":"0x12","from":"::1"}}
+{"id":"k129","what":"ordinary tickets, with AES: one line","event":{"time":"2021-04-05T14:09:48Z","account":"Administrator","service":"WIN-DC-906$","encryption":"0x12","from":"::1"}}
+{"id":"k130","what":"ordinary tickets, with AES: one line","event":{"time":"2021-04-05T14:09:48Z","account":"Administrator","service":"WIN-DC-906$","encryption":"0x12","from":"::1"}}
+{"id":"k131","what":"ordinary tickets, with AES: one line","event":{"time":"2021-04-05T14:09:48Z","account":"Administrator","service":"WIN-DC-906$","encryption":"0x12","from":"::1"}}
+{"id":"k132","what":"ordinary tickets, with AES: one line","event":{"time":"2021-04-05T14:09:48Z","account":"Administrator","service":"WIN-DC-906$","encryption":"0x12","from":"::1"}}
+{"id":"k133","what":"ordinary tickets, with AES: one line","event":{"time":"2021-04-05T14:09:48Z","account":"Administrator","service":"WIN-DC-906$","encryption":"0x12","from":"::1"}}
+{"id":"k134","what":"ordinary tickets, with AES: one line","event":{"time":"2021-04-05T14:09:48Z","account":"Administrator","service":"WIN-DC-906$","encryption":"0x12","from":"::1"}}
+{"id":"k135","what":"ordinary tickets, with AES: one line","event":{"time":"2021-04-05T14:09:48Z","account":"Administrator","service":"WIN-DC-906$","encryption":"0x12","from":"::1"}}
+{"id":"k136","what":"ordinary tickets, with AES: one line","event":{"time":"2021-04-05T14:09:49Z","account":"Administrator","service":"WIN-DC-906$","encryption":"0x12","from":"::1"}}
+{"id":"k137","what":"ordinary tickets, with AES: one line","event":{"time":"2021-04-05T14:09:49Z","account":"Administrator","service":"WIN-DC-906$","encryption":"0x12","from":"::1"}}
+{"id":"k138","what":"ordinary tickets, with AES: one line","event":{"time":"2021-04-05T14:09:49Z","account":"Administrator","service":"WIN-DC-906$","encryption":"0x12","from":"::1"}}
+{"id":"k139","what":"ordinary tickets, with AES: one line","event":{"time":"2021-04-05T14:09:49Z","account":"Administrator","service":"WIN-DC-906$","encryption":"0x12","from":"::1"}}
+{"id":"k140","what":"ordinary tickets, with AES: one line","event":{"time":"2021-04-05T14:09:49Z","account":"Administrator","service":"WIN-DC-906$","encryption":"0x12","from":"::1"}}
+{"id":"k141","what":"ordinary tickets, with AES: one line","event":{"time":"2021-04-05T14:09:49Z","account":"Administrator","service":"WIN-DC-906$","encryption":"0x12","from":"::1"}}
+{"id":"k142","what":"ordinary tickets, with AES: one line","event":{"time":"2021-04-05T14:09:50Z","account":"Administrator","service":"WIN-DC-906$","encryption":"0x12","from":"::1"}}
+{"id":"k143","what":"ordinary tickets, with AES: one line","event":{"time":"2021-04-05T14:09:50Z","account":"Administrator","service":"WIN-DC-906$","encryption":"0x12","from":"::1"}}
+{"id":"k144","what":"ordinary tickets, with AES: one line","event":{"time":"2021-04-05T14:09:50Z","account":"Administrator","service":"WIN-DC-906$","encryption":"0x12","from":"::1"}}
+{"id":"k145","what":"ordinary tickets, with AES: one line","event":{"time":"2021-04-05T14:09:51Z","account":"Administrator","service":"WIN-DC-906$","encryption":"0x12","from":"::1"}}
+{"id":"k146","what":"ordinary tickets, with AES: one line","event":{"time":"2021-04-05T14:09:51Z","account":"Administrator","service":"WIN-DC-906$","encryption":"0x12","from":"::1"}}
+{"id":"k147","what":"ordinary tickets, with AES: one line","event":{"time":"2021-04-05T14:09:51Z","account":"Administrator","service":"WIN-DC-906$","encryption":"0x12","from":"::1"}}
+{"id":"k148","what":"ordinary tickets, with AES: one line","event":{"time":"2021-04-05T14:09:51Z","account":"Administrator","service":"WIN-DC-906$","encryption":"0x12","from":"::1"}}
+{"id":"k149","what":"ordinary tickets, with AES: one line","event":{"time":"2021-04-05T14:09:51Z","account":"Administrator","service":"WIN-DC-906$","encryption":"0x12","from":"::1"}}
+{"id":"k150","what":"ordinary tickets, with AES: one line","event":{"time":"2021-04-05T14:09:53Z","account":"Administrator","service":"WIN-DC-906$","encryption":"0x12","from":"::1"}}
+{"id":"k151","what":"ordinary tickets, with AES: one line","event":{"time":"2021-04-05T14:09:53Z","account":"Administrator","service":"WIN-DC-906$","encryption":"0x12","from":"::1"}}
+{"id":"k152","what":"ordinary tickets, with AES: one line","event":{"time":"2021-04-05T14:09:53Z","account":"Administrator","service":"WIN-DC-906$","encryption":"0x12","from":"::1"}}
+{"id":"k153","what":"ordinary tickets, with AES: one line","event":{"time":"2021-04-05T14:09:53Z","account":"Administrator","service":"WIN-DC-906$","encryption":"0x12","from":"::1"}}
+{"id":"k154","what":"ordinary tickets, with AES: one line","event":{"time":"2021-04-05T14:09:53Z","account":"Administrator","service":"WIN-DC-906$","encryption":"0x12","from":"::1"}}
+{"id":"k155","what":"ordinary tickets, with AES: one line","event":{"time":"2021-04-05T14:09:54Z","account":"Administrator","service":"WIN-DC-906$","encryption":"0x12","from":"::1"}}
+{"id":"k156","what":"ordinary tickets, with AES: one line","event":{"time":"2021-04-05T14:09:54Z","account":"Administrator","service":"WIN-DC-906$","encryption":"0x12","from":"::1"}}
+{"id":"k157","what":"ordinary tickets, with AES: one line","event":{"time":"2021-04-05T14:10:14Z","account":"Administrator","service":"WIN-DC-906$","encryption":"0x12","from":"::1"}}
+{"id":"k158","what":"ordinary tickets, with AES: one line","event":{"time":"2021-04-05T14:10:15Z","account":"Administrator","service":"WIN-DC-906$","encryption":"0x12","from":"::1"}}
+{"id":"k159","what":"ordinary tickets, with AES: one line","event":{"time":"2021-04-05T14:10:15Z","account":"Administrator","service":"WIN-DC-906$","encryption":"0x12","from":"::1"}}
+{"id":"k160","what":"ordinary tickets, with AES: one line","event":{"time":"2021-04-05T14:10:15Z","account":"Administrator","service":"WIN-DC-906$","encryption":"0x12","from":"::1"}}
+{"id":"k161","what":"ordinary tickets, with AES: one line","event":{"time":"2021-04-05T14:10:15Z","account":"Administrator","service":"WIN-DC-906$","encryption":"0x12","from":"::1"}}
+{"id":"k162","what":"ordinary tickets, with AES: one line","event":{"time":"2021-04-05T14:10:15Z","account":"Administrator","service":"WIN-DC-906$","encryption":"0x12","from":"::1"}}
+{"id":"k163","what":"ordinary tickets, with AES: one line","event":{"time":"2021-04-05T14:10:16Z","account":"Administrator","service":"WIN-DC-906$","encryption":"0x12","from":"::1"}}
+{"id":"k164","what":"ordinary tickets, with AES: one line","event":{"time":"2021-04-05T14:10:16Z","account":"Administrator","service":"WIN-DC-906$","encryption":"0x12","from":"::1"}}
+{"id":"k165","what":"ordinary tickets, with AES: one line","event":{"time":"2021-04-05T14:10:19Z","account":"Administrator","service":"WIN-DC-906$","encryption":"0x12","from":"::1"}}
+{"id":"k166","what":"ordinary tickets, with AES: one line","event":{"time":"2021-04-05T14:10:19Z","account":"Administrator","service":"WIN-DC-906$","encryption":"0x12","from":"::1"}}
+{"id":"k167","what":"ordinary tickets, with AES: one line","event":{"time":"2021-04-05T14:10:19Z","account":"Administrator","service":"WIN-DC-906$","encryption":"0x12","from":"::1"}}
+{"id":"k168","what":"ordinary tickets, with AES: one line","event":{"time":"2021-04-05T14:10:19Z","account":"Administrator","service":"WIN-DC-906$","encryption":"0x12","from":"::1"}}
+{"id":"k169","what":"ordinary tickets, with AES: one line","event":{"time":"2021-04-05T14:10:19Z","account":"Administrator","service":"WIN-DC-906$","encryption":"0x12","from":"::1"}}
+{"id":"k170","what":"ordinary tickets, with AES: one line","event":{"time":"2021-04-05T14:10:19Z","account":"Administrator","service":"WIN-DC-906$","encryption":"0x12","from":"::1"}}
+{"id":"k171","what":"ordinary tickets, with AES: one line","event":{"time":"2021-04-05T14:10:20Z","account":"Administrator","service":"WIN-DC-906$","encryption":"0x12","from":"::1"}}
+{"id":"k172","what":"ordinary tickets, with AES: one line","event":{"time":"2021-04-05T14:10:20Z","account":"Administrator","service":"WIN-DC-906$","encryption":"0x12","from":"::1"}}
+{"id":"k173","what":"ordinary tickets, with AES: one line","event":{"time":"2021-04-05T14:10:20Z","account":"Administrator","service":"WIN-DC-906$","encryption":"0x12","from":"::1"}}
+{"id":"k174","what":"ordinary tickets, with AES: one line","event":{"time":"2021-04-05T14:10:20Z","account":"Administrator","service":"WIN-DC-906$","encryption":"0x12","from":"::1"}}
+{"id":"k175","what":"ordinary tickets, with AES: one line","event":{"time":"2021-04-05T14:10:20Z","account":"Administrator","service":"WIN-DC-906$","encryption":"0x12","from":"::1"}}
+{"id":"k176","what":"ordinary tickets, with AES: one line","event":{"time":"2021-04-05T14:10:20Z","account":"Administrator","service":"WIN-DC-906$","encryption":"0x12","from":"::1"}}
+{"id":"k177","what":"ordinary tickets, with AES: one line","event":{"time":"2021-04-05T14:10:20Z","account":"Administrator","service":"WIN-DC-906$","encryption":"0x12","from":"::1"}}
+{"id":"k178","what":"ordinary tickets, with AES: one line","event":{"time":"2021-04-05T14:10:20Z","account":"Administrator","service":"WIN-DC-906$","encryption":"0x12","from":"::1"}}
+{"id":"k179","what":"ordinary tickets, with AES: one line","event":{"time":"2021-04-05T14:10:20Z","account":"Administrator","service":"WIN-DC-906$","encryption":"0x12","from":"::1"}}
+{"id":"k180","what":"ordinary tickets, with AES: one line","event":{"time":"2021-04-05T14:10:20Z","account":"Administrator","service":"WIN-DC-906$","encryption":"0x12","from":"::1"}}
+{"id":"k181","what":"ordinary tickets, with AES: one line","event":{"time":"2021-04-05T14:10:21Z","account":"Administrator","service":"WIN-DC-906$","encryption":"0x12","from":"::1"}}
+{"id":"k182","what":"ordinary tickets, with AES: one line","event":{"time":"2020-11-10T13:14:53Z","account":"WIN-DC-292$","service":"WIN-DC-292$","encryption":"0x12","from":"::1"}}
+{"id":"k183","what":"ordinary tickets, with AES: one line","event":{"time":"2020-11-10T13:14:54Z","account":"WIN-DC-292$","service":"WIN-DC-292$","encryption":"0x12","from":"::1"}}
+{"id":"k184","what":"ordinary tickets, with AES: one line","event":{"time":"2020-11-10T13:14:54Z","account":"WIN-DC-292$","service":"WIN-DC-292$","encryption":"0x12","from":"::1"}}
+{"id":"k185","what":"ordinary tickets, with AES: one line","event":{"time":"2020-11-10T13:14:54Z","account":"WIN-DC-292$","service":"krbtgt","encryption":"0x12","from":"::1"}}
+{"id":"k186","what":"ordinary tickets, with AES: one line","event":{"time":"2020-11-10T13:14:54Z","account":"WIN-DC-292$","service":"WIN-DC-292$","encryption":"0x12","from":"::1"}}
+{"id":"k187","what":"ordinary tickets, with AES: one line","event":{"time":"2020-11-10T13:14:54Z","account":"WIN-DC-292$","service":"WIN-DC-292$","encryption":"0x12","from":"::1"}}
+{"id":"k188","what":"ordinary tickets, with AES: one line","event":{"time":"2020-11-10T13:14:57Z","account":"WIN-DC-292$","service":"krbtgt","encryption":"0x12","from":"::1"}}
+{"id":"k189","what":"ordinary tickets, with AES: one line","event":{"time":"2020-11-10T13:14:57Z","account":"WIN-DC-292$","service":"WIN-DC-292$","encryption":"0x12","from":"::1"}}
+{"id":"k190","what":"ordinary tickets, with AES: one line","event":{"time":"2020-11-10T13:14:57Z","account":"WIN-DC-292$","service":"WIN-DC-292$","encryption":"0x12","from":"::1"}}
+{"id":"k191","what":"ordinary tickets, with AES: one line","event":{"time":"2020-11-10T13:16:15Z","account":"WIN-DC-292$","service":"WIN-DC-292$","encryption":"0x12","from":"::1"}}
+{"id":"k192","what":"ordinary tickets, with AES: one line","event":{"time":"2020-11-10T13:16:15Z","account":"WIN-DC-292$","service":"WIN-DC-292$","encryption":"0x12","from":"::1"}}
+{"id":"k193","what":"ordinary tickets, with AES: one line","event":{"time":"2020-11-10T13:16:15Z","account":"WIN-DC-292$","service":"WIN-DC-292$","encryption":"0x12","from":"::1"}}
+{"id":"k194","what":"ordinary tickets, with AES: one line","event":{"time":"2020-11-10T13:18:35Z","account":"Administrator","service":"WIN-DC-292$","encryption":"0x12","from":"::1"}}
+{"id":"k195","what":"ordinary tickets, with AES: one line","event":{"time":"2020-11-10T13:18:35Z","account":"Administrator","service":"WIN-DC-292$","encryption":"0x12","from":"::1"}}
+{"id":"k196","what":"ordinary tickets, with AES: one line","event":{"time":"2020-11-10T13:18:35Z","account":"Administrator","service":"WIN-DC-292$","encryption":"0x12","from":"::1"}}
+{"id":"k197","what":"ordinary tickets, with AES: one line","event":{"time":"2020-11-10T13:18:35Z","account":"Administrator","service":"WIN-DC-292$","encryption":"0x12","from":"::1"}}
+{"id":"k198","what":"ordinary tickets, with AES: one line","event":{"time":"2020-11-10T13:18:35Z","account":"Administrator","service":"WIN-DC-292$","encryption":"0x12","from":"::1"}}
+{"id":"k199","what":"ordinary tickets, with AES: one line","event":{"time":"2020-11-10T13:18:35Z","account":"Administrator","service":"WIN-DC-292$","encryption":"0x12","from":"::1"}}
+{"id":"k200","what":"ordinary tickets, with AES: one line","event":{"time":"2020-11-10T13:18:35Z","account":"Administrator","service":"WIN-DC-292$","encryption":"0x12","from":"::1"}}
+{"id":"k201","what":"ordinary tickets, with AES: one line","event":{"time":"2020-11-10T13:18:35Z","account":"Administrator","service":"WIN-DC-292$","encryption":"0x12","from":"::1"}}
+{"id":"k202","what":"ordinary tickets, with AES: one line","event":{"time":"2020-11-10T13:18:35Z","account":"Administrator","service":"WIN-DC-292$","encryption":"0x12","from":"::1"}}
+{"id":"k203","what":"ordinary tickets, with AES: one line","event":{"time":"2020-11-10T13:18:35Z","account":"Administrator","service":"WIN-DC-292$","encryption":"0x12","from":"::1"}}
+{"id":"k204","what":"ordinary tickets, with AES: one line","event":{"time":"2020-11-10T13:18:35Z","account":"Administrator","service":"WIN-DC-292$","encryption":"0x12","from":"::1"}}
+{"id":"k205","what":"ordinary tickets, with AES: one line","event":{"time":"2020-11-10T13:18:35Z","account":"Administrator","service":"WIN-DC-292$","encryption":"0x12","from":"::1"}}
+{"id":"k206","what":"ordinary tickets, with AES: one line","event":{"time":"2020-11-10T13:18:36Z","account":"Administrator","service":"WIN-DC-292$","encryption":"0x12","from":"::1"}}
+{"id":"k207","what":"ordinary tickets, with AES: one line","event":{"time":"2020-11-10T13:18:36Z","account":"Administrator","service":"WIN-DC-292$","encryption":"0x12","from":"::1"}}
+{"id":"k208","what":"ordinary tickets, with AES: one line","event":{"time":"2020-11-10T13:18:40Z","account":"Administrator","service":"WIN-DC-292$","encryption":"0x12","from":"::1"}}
+{"id":"k209","what":"ordinary tickets, with AES: one line","event":{"time":"2020-11-10T13:18:40Z","account":"Administrator","service":"WIN-DC-292$","encryption":"0x12","from":"::1"}}
+{"id":"k210","what":"ordinary tickets, with AES: one line","event":{"time":"2020-11-10T13:18:40Z","account":"Administrator","service":"WIN-DC-292$","encryption":"0x12","from":"::1"}}
+{"id":"k211","what":"ordinary tickets, with AES: one line","event":{"time":"2020-11-10T13:18:40Z","account":"Administrator","service":"WIN-DC-292$","encryption":"0x12","from":"::1"}}
+{"id":"k212","what":"ordinary tickets, with AES: one line","event":{"time":"2020-11-10T13:18:40Z","account":"Administrator","service":"WIN-DC-292$","encryption":"0x12","from":"::1"}}
+{"id":"k213","what":"ordinary tickets, with AES: one line","event":{"time":"2020-11-10T13:18:41Z","account":"Administrator","service":"WIN-DC-292$","encryption":"0x12","from":"::1"}}
+{"id":"k214","what":"ordinary tickets, with AES: one line","event":{"time":"2020-11-10T13:18:41Z","account":"Administrator","service":"WIN-DC-292$","encryption":"0x12","from":"::1"}}
+{"id":"k215","what":"ordinary tickets, with AES: one line","event":{"time":"2020-11-10T13:18:42Z","account":"Administrator","service":"WIN-DC-292$","encryption":"0x12","from":"::1"}}
+{"id":"k216","what":"ordinary tickets, with AES: one line","event":{"time":"2020-11-10T13:18:42Z","account":"Administrator","service":"WIN-DC-292$","encryption":"0x12","from":"::1"}}
+{"id":"k217","what":"ordinary tickets, with AES: one line","event":{"time":"2020-11-10T13:18:42Z","account":"Administrator","service":"WIN-DC-292$","encryption":"0x12","from":"::1"}}
+{"id":"k218","what":"ordinary tickets, with AES: one line","event":{"time":"2020-11-10T13:18:42Z","account":"Administrator","service":"WIN-DC-292$","encryption":"0x12","from":"::1"}}
+{"id":"k219","what":"ordinary tickets, with AES: one line","event":{"time":"2020-11-10T13:18:42Z","account":"Administrator","service":"WIN-DC-292$","encryption":"0x12","from":"::1"}}
+{"id":"k220","what":"ordinary tickets, with AES: one line","event":{"time":"2020-11-10T13:18:42Z","account":"Administrator","service":"WIN-DC-292$","encryption":"0x12","from":"::1"}}
+{"id":"k221","what":"ordinary tickets, with AES: one line","event":{"time":"2020-11-10T13:18:43Z","account":"Administrator","service":"WIN-DC-292$","encryption":"0x12","from":"::1"}}
+{"id":"k222","what":"ordinary tickets, with AES: one line","event":{"time":"2020-11-10T13:18:45Z","account":"Administrator","service":"WIN-DC-292$","encryption":"0x12","from":"::1"}}
+{"id":"k223","what":"ordinary tickets, with AES: one line","event":{"time":"2020-11-10T13:18:45Z","account":"Administrator","service":"WIN-DC-292$","encryption":"0x12","from":"::1"}}
+{"id":"k224","what":"ordinary tickets, with AES: one line","event":{"time":"2020-11-10T13:18:45Z","account":"Administrator","service":"WIN-DC-292$","encryption":"0x12","from":"::1"}}
+{"id":"k225","what":"ordinary tickets, with AES: one line","event":{"time":"2020-11-10T13:18:45Z","account":"Administrator","service":"WIN-DC-292$","encryption":"0x12","from":"::1"}}
+{"id":"k226","what":"ordinary tickets, with AES: one line","event":{"time":"2020-11-10T13:18:45Z","account":"Administrator","service":"WIN-DC-292$","encryption":"0x12","from":"::1"}}
+{"id":"k227","what":"ordinary tickets, with AES: one line","event":{"time":"2020-11-10T13:18:45Z","account":"Administrator","service":"WIN-DC-292$","encryption":"0x12","from":"::1"}}
+{"id":"k228","what":"ordinary tickets, with AES: one line","event":{"time":"2020-11-10T13:18:45Z","account":"Administrator","service":"WIN-DC-292$","encryption":"0x12","from":"::1"}}
+{"id":"k229","what":"ordinary tickets, with AES: one line","event":{"time":"2020-11-10T13:19:05Z","account":"Administrator","service":"WIN-DC-292$","encryption":"0x12","from":"::1"}}
+{"id":"k230","what":"ordinary tickets, with AES: one line","event":{"time":"2020-11-10T13:19:06Z","account":"Administrator","service":"WIN-DC-292$","encryption":"0x12","from":"::1"}}
+{"id":"k231","what":"ordinary tickets, with AES: one line","event":{"time":"2020-11-10T13:19:06Z","account":"Administrator","service":"WIN-DC-292$","encryption":"0x12","from":"::1"}}
+{"id":"k232","what":"ordinary tickets, with AES: one line","event":{"time":"2020-11-10T13:19:06Z","account":"Administrator","service":"WIN-DC-292$","encryption":"0x12","from":"::1"}}
+{"id":"k233","what":"ordinary tickets, with AES: one line","event":{"time":"2020-11-10T13:19:06Z","account":"Administrator","service":"WIN-DC-292$","encryption":"0x12","from":"::1"}}
+{"id":"k234","what":"ordinary tickets, with AES: one line","event":{"time":"2020-11-10T13:19:06Z","account":"Administrator","service":"WIN-DC-292$","encryption":"0x12","from":"::1"}}
+{"id":"k235","what":"ordinary tickets, with AES: one line","event":{"time":"2020-11-10T13:19:07Z","account":"Administrator","service":"WIN-DC-292$","encryption":"0x12","from":"::1"}}
+{"id":"k236","what":"ordinary tickets, with AES: one line","event":{"time":"2020-11-10T13:19:07Z","account":"Administrator","service":"WIN-DC-292$","encryption":"0x12","from":"::1"}}
+{"id":"k237","what":"ordinary tickets, with AES: one line","event":{"time":"2020-11-10T13:19:08Z","account":"Administrator","service":"WIN-DC-292$","encryption":"0x12","from":"::1"}}
+{"id":"k238","what":"ordinary tickets, with AES: one line","event":{"time":"2020-11-10T13:19:08Z","account":"Administrator","service":"WIN-DC-292$","encryption":"0x12","from":"::1"}}
+{"id":"k239","what":"ordinary tickets, with AES: one line","event":{"time":"2020-11-10T13:19:08Z","account":"Administrator","service":"WIN-DC-292$","encryption":"0x12","from":"::1"}}
+{"id":"k240","what":"ordinary tickets, with AES: one line","event":{"time":"2020-11-10T13:19:09Z","account":"Administrator","service":"WIN-DC-292$","encryption":"0x12","from":"::1"}}
+{"id":"k241","what":"ordinary tickets, with AES: one line","event":{"time":"2020-11-10T13:19:09Z","account":"Administrator","service":"WIN-DC-292$","encryption":"0x12","from":"::1"}}
+{"id":"k242","what":"the same list, with AES: one line","event":{"time":"2022-03-11T19:29:07Z","account":"Administrator","service":"srv_smb8","encryption":"0x12","from":"::1"}}
+{"id":"k243","what":"the same list, with AES: one line","event":{"time":"2022-03-11T19:29:07Z","account":"Administrator","service":"srv_smb7","encryption":"0x12","from":"::1"}}
+{"id":"k244","what":"the same list, with AES: one line","event":{"time":"2022-03-11T19:29:07Z","account":"Administrator","service":"srv_smb6","encryption":"0x12","from":"::1"}}
+{"id":"k245","what":"the same list, with AES: one line","event":{"time":"2022-03-11T19:29:07Z","account":"Administrator","service":"srv_smb5","encryption":"0x12","from":"::1"}}
+{"id":"k246","what":"the same list, with AES: one line","event":{"time":"2022-03-11T19:29:07Z","account":"Administrator","service":"srv_smb4","encryption":"0x12","from":"::1"}}
+{"id":"k247","what":"the same list, with AES: one line","event":{"time":"2022-03-11T19:29:07Z","account":"Administrator","service":"srv_smb3","encryption":"0x12","from":"::1"}}
+{"id":"k248","what":"the same list, with AES: one line","event":{"time":"2022-03-11T19:29:07Z","account":"Administrator","service":"srv_smb2","encryption":"0x12","from":"::1"}}
+{"id":"k249","what":"the same list, with AES: one line","event":{"time":"2022-03-11T19:29:07Z","account":"Administrator","service":"srv_smb10","encryption":"0x12","from":"::1"}}
+{"id":"k250","what":"the same list, with AES: one line","event":{"time":"2022-03-11T19:29:07Z","account":"Administrator","service":"srv_smb1","encryption":"0x12","from":"::1"}}
+{"id":"k251","what":"the same list, with AES: one line","event":{"time":"2022-03-11T19:29:08Z","account":"Administrator","service":"srv_sql2","encryption":"0x12","from":"::1"}}
+{"id":"k252","what":"the same list, with AES: one line","event":{"time":"2022-03-11T19:29:08Z","account":"Administrator","service":"srv_sql10","encryption":"0x12","from":"::1"}}
+{"id":"k253","what":"the same list, with AES: one line","event":{"time":"2022-03-11T19:29:08Z","account":"Administrator","service":"srv_sql1","encryption":"0x12","from":"::1"}}
+{"id":"k254","what":"the same list, with AES: one line","event":{"time":"2022-03-11T19:29:08Z","account":"Administrator","service":"srv_http9","encryption":"0x12","from":"::1"}}
+{"id":"k255","what":"the same list, with AES: one line","event":{"time":"2022-03-11T19:29:08Z","account":"Administrator","service":"srv_http8","encryption":"0x12","from":"::1"}}
+{"id":"k256","what":"the same list, with AES: one line","event":{"time":"2022-03-11T19:29:08Z","account":"Administrator","service":"srv_http7","encryption":"0x12","from":"::1"}}
+{"id":"k257","what":"the same list, with AES: one line","event":{"time":"2022-03-11T19:29:08Z","account":"Administrator","service":"srv_http6","encryption":"0x12","from":"::1"}}
+{"id":"k258","what":"the same list, with AES: one line","event":{"time":"2022-03-11T19:29:08Z","account":"Administrator","service":"srv_http5","encryption":"0x12","from":"::1"}}
+{"id":"k259","what":"the same list, with AES: one line","event":{"time":"2022-03-11T19:29:08Z","account":"Administrator","service":"srv_http4","encryption":"0x12","from":"::1"}}
+{"id":"k260","what":"the same list, with AES: one line","event":{"time":"2022-03-11T19:29:08Z","account":"Administrator","service":"srv_http3","encryption":"0x12","from":"::1"}}
+{"id":"k261","what":"the same list, with AES: one line","event":{"time":"2022-03-11T19:29:08Z","account":"Administrator","service":"srv_http2","encryption":"0x12","from":"::1"}}
+{"id":"k262","what":"the same list, with AES: one line","event":{"time":"2022-03-11T19:29:08Z","account":"Administrator","service":"srv_http10","encryption":"0x12","from":"::1"}}
+{"id":"k263","what":"the same list, with AES: one line","event":{"time":"2022-03-11T19:29:08Z","account":"Administrator","service":"srv_http1","encryption":"0x12","from":"::1"}}
+{"id":"k264","what":"the same list, with AES: one line","event":{"time":"2022-03-11T19:29:08Z","account":"Administrator","service":"srv_smb9","encryption":"0x12","from":"::1"}}
+{"id":"k265","what":"the same list, with AES: one line","event":{"time":"2022-03-11T19:29:09Z","account":"Administrator","service":"srv_sql9","encryption":"0x12","from":"::1"}}
+{"id":"k266","what":"the same list, with AES: one line","event":{"time":"2022-03-11T19:29:09Z","account":"Administrator","service":"srv_sql8","encryption":"0x12","from":"::1"}}
+{"id":"k267","what":"the same list, with AES: one line","event":{"time":"2022-03-11T19:29:09Z","account":"Administrator","service":"srv_sql7","encryption":"0x12","from":"::1"}}
+{"id":"k268","what":"the same list, with AES: one line","event":{"time":"2022-03-11T19:29:09Z","account":"Administrator","service":"srv_sql6","encryption":"0x12","from":"::1"}}
+{"id":"k269","what":"the same list, with AES: one line","event":{"time":"2022-03-11T19:29:09Z","account":"Administrator","service":"srv_sql5","encryption":"0x12","from":"::1"}}
+{"id":"k270","what":"the same list, with AES: one line","event":{"time":"2022-03-11T19:29:09Z","account":"Administrator","service":"srv_sql4","encryption":"0x12","from":"::1"}}
+{"id":"k271","what":"the same list, with AES: one line","event":{"time":"2022-03-11T19:29:09Z","account":"Administrator","service":"srv_sql3","encryption":"0x12","from":"::1"}}
+{"id":"k272","what":"the same list, one account each day: one line","event":{"time":"2022-04-11T19:29:07Z","account":"Administrator","service":"srv_smb2","encryption":"0x17","from":"::1"}}
+{"id":"k273","what":"the same list, one account each day: one line","event":{"time":"2022-04-12T19:29:07Z","account":"Administrator","service":"srv_smb1","encryption":"0x17","from":"::1"}}
+{"id":"k274","what":"the same list, one account each day: one line","event":{"time":"2022-04-13T19:29:07Z","account":"Administrator","service":"srv_http2","encryption":"0x17","from":"::1"}}
+{"id":"k275","what":"the same list, one account each day: one line","event":{"time":"2022-04-14T19:29:07Z","account":"Administrator","service":"srv_http1","encryption":"0x17","from":"::1"}}
+{"id":"k276","what":"the same list, one account each day: one line","event":{"time":"2022-04-15T19:29:07Z","account":"Administrator","service":"srv_sql9","encryption":"0x17","from":"::1"}}

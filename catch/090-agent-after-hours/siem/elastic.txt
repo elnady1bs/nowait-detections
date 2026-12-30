@@ -1,0 +1,1 @@
+Not available. The board of tasks and the tools are two logs. Put the tasks into an index for LOOKUP JOIN first.

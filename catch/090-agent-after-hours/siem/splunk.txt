@@ -1,0 +1,6 @@
+`comment("Written by hand. The rule reads rows that catch/windows.py makes. Not run in Splunk.")`
+sourcetype="agent:tools"
+| join type=left task [ search sourcetype="agent:tasks" | stats min(eval(if(state="open", _time, null()))) AS opened max(eval(if(state="closed", _time, null()))) AS closed BY task ]
+| where isnull(opened) OR (isnotnull(closed) AND _time>closed)
+| where NOT ((tool="delete_own_temp_file" OR tool="close_session") AND isnotnull(closed) AND _time<=closed+120)
+| table _time agent task tool closed

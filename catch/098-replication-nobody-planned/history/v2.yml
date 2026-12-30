@@ -1,0 +1,23 @@
+title: A person asked for a copy of the directory
+id: aa93149c-7b54-51de-8891-5dc27fef43cf
+status: experimental
+description: The account of a computer can be stolen, too. The rows are made by catch/windows.py.
+references:
+- https://attack.mitre.org/techniques/T1003/006/
+author: No, Wait.
+date: '2026-12-30'
+logsource:
+  product: nowait
+  service: windows
+detection:
+  copy:
+    rights|exists: true
+  computer:
+    is_a_computer_account: true
+  condition: copy and not computer
+falsepositives:
+- A new domain controller, or the server that copies passwords to the cloud. Put the address on the list.
+level: critical
+tags:
+- attack.credential-access
+- attack.t1003.006

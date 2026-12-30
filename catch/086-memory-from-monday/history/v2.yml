@@ -1,0 +1,20 @@
+title: The agent uses a memory that came from outside
+id: 57997846-a3f4-53ac-880f-309de6844429
+status: experimental
+description: Reading a price list is fine. The rows are made by catch/windows.py.
+references:
+- https://genai.owasp.org/top-10-for-agentic-applications-2026/
+author: No, Wait.
+date: '2026-12-30'
+logsource:
+  product: nowait
+  service: windows
+detection:
+  far:
+    a_memory_is_from_outside: true
+  condition: far
+falsepositives:
+- A person told the agent to use an address from a page, and nobody wrote down the yes.
+level: high
+tags:
+- attack.persistence

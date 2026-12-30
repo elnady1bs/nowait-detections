@@ -1,0 +1,27 @@
+title: A new task that starts a shell
+id: 8841adc9-e11b-5fd6-b067-4857ee005e37
+status: experimental
+description: Many other programs of Windows can start a file, too.
+references:
+- https://attack.mitre.org/techniques/T1053/005/
+author: No, Wait.
+date: '2026-12-30'
+logsource:
+  product: windows
+  service: security
+detection:
+  made:
+    EventID: 4698
+  shell:
+    Command|endswith:
+    - powershell.exe
+    - powershell
+    - cmd.exe
+    - cmd
+  condition: made and shell
+falsepositives:
+- A new product with a task. Add its folder, or the whole path, and never its name.
+level: medium
+tags:
+- attack.persistence
+- attack.t1053.005

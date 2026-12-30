@@ -1,0 +1,7 @@
+`comment("Written by hand. The rule reads rows that catch/windows.py makes. Not run in Splunk.")`
+sourcetype="agent:tools" tool="send*" NOT a_person_said_yes="true" NOT refused="true"
+| mvexpand memories
+| rename memories AS memory
+| join type=left memory [ search sourcetype="agent:memory" | stats first(source) AS origin BY memory ]
+| where isnotnull(memory) AND (isnull(origin) OR (origin!="person" AND origin!="agent"))
+| table _time task tool to memory origin

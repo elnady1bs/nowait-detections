@@ -1,0 +1,1 @@
+EventID=4698 NOT ((Command IN ("C:\\Program Files\\*", "C:\\Program Files (x86)\\*")) actions=1) NOT ((Command IN ("%systemroot%\\system32\\usoclient.exe", "%localappdata%\\Microsoft\\OneDrive\\OneDriveStandaloneUpdater.exe")) actions=1) NOT (Command="C:\\Windows\\explorer.exe" Arguments="/NOUACCHECK" actions=1)

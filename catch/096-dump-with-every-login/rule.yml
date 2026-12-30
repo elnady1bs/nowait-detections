@@ -1,0 +1,34 @@
+title: A program opens the login process, and may read its memory
+id: 44f18f47-2762-501a-879b-c515e7e0f881
+status: experimental
+description: The numbers on the list allow a look, and no reading. A new number rings.
+references:
+- https://attack.mitre.org/techniques/T1003/001/
+author: No, Wait.
+date: '2026-12-30'
+logsource:
+  product: windows
+  service: sysmon
+detection:
+  opened:
+    TargetImage|endswith: \lsass.exe
+  looks:
+    GrantedAccess:
+    - '0x1000'
+    - '0x1400'
+    - '0x2000'
+    - '0x3000'
+    - '0x101001'
+    - '0x1000000'
+  windows:
+    SourceImage:
+    - C:\Windows\System32\wininit.exe
+    - C:\Windows\System32\csrss.exe
+    - C:\Windows\System32\wbem\wmiprvse.exe
+  condition: opened and not looks and not windows
+falsepositives:
+- A new security product. Add its whole path, and only after you have asked the maker.
+level: high
+tags:
+- attack.credential-access
+- attack.t1003.001

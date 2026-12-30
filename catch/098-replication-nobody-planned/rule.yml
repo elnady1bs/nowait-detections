@@ -1,0 +1,23 @@
+title: Somebody asked for a copy with the secrets, and not from a domain controller
+id: 2a771ad3-f44a-55eb-83f3-210268159939
+status: experimental
+description: The address decides, and not the name. An address that is not in the log counts as a wrong one. The rows are made by catch/windows.py.
+references:
+- https://attack.mitre.org/techniques/T1003/006/
+author: No, Wait.
+date: '2026-12-30'
+logsource:
+  product: nowait
+  service: windows
+detection:
+  secrets:
+    rights: get changes all
+  home:
+    from_a_controller: true
+  condition: secrets and not home
+falsepositives:
+- A new domain controller, or the server that copies passwords to the cloud. Put the address on the list.
+level: critical
+tags:
+- attack.credential-access
+- attack.t1003.006

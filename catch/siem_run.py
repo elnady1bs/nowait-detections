@@ -22,7 +22,7 @@ IMAGE = {"elastic": "docker.elastic.co/elasticsearch/elasticsearch:9.2.0", "splu
 
 
 def packs(here=HERE):
-    for d in sorted(here.glob("0*")):
+    for d in sorted(here.glob("[01]*")):
         if (d / "pack.json").exists(): yield d, json.loads((d / "pack.json").read_text())
 
 

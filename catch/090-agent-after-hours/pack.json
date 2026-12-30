@@ -1,0 +1,207 @@
+{
+ "no": 90,
+ "slug": "agent-after-hours",
+ "title": "The Agent That Worked While We Slept",
+ "technique": [],
+ "no_exact_technique": "MITRE ATT&CK has no exact technique for this case. The nearest ones are about valid accounts. Here an agent of ours goes on after its work, or somebody uses its session, and the log cannot say which. The idea is in the list of OWASP for agents, as ASI10.",
+ "review": "2027-06-30",
+ "log": "windows",
+ "rules": [
+  [
+   "v1",
+   "history/v1.yml",
+   "at night"
+  ],
+  [
+   "v2",
+   "history/v2.yml",
+   "no open task"
+  ],
+  [
+   "v3",
+   "rule.yml",
+   "no open task, and no cleaning"
+  ]
+ ],
+ "hunt": {
+  "question": "What did our agents do last week when they had no task?",
+  "how": [
+   "Make the rows with catch/windows.py, or run the query. One row for each call, next to its task.",
+   "Take the calls whose task is closed or missing.",
+   "Leave out the cleaning of the first two minutes. Explain the rest."
+  ],
+  "normal": "Two or three calls of cleaning after each task.",
+  "strange": "A file that is sent hours after the end. A call without the number of a task."
+ },
+ "triage": [
+  "Close the session of the agent now.",
+  "Which task was it, and when was it closed?",
+  "What did the agent read and send after that?",
+  "Was it the agent at all, or somebody with its key?",
+  "Why did the session live longer than the task?"
+ ],
+ "source": {
+  "need": "The log of the tasks with begin and end, and the log of the tools with the number of the task. This number is the field that has to arrive.",
+  "on": "A session that dies with its task.",
+  "trap": "The board says “done”, and everybody believes it.",
+  "cost": "One line for each call. You have it already.",
+  "check": "Close a test task, and try to use its session."
+ },
+ "safe": [
+  "Take a test agent and a test task.",
+  "Close the task and call a harmless tool with the old session.",
+  "Wait for the alert.",
+  "Clean up within two minutes. The rule is quiet."
+ ],
+ "noise": [
+  {
+   "what": "Cleaning after the task",
+   "do": "Two names of tools and two minutes. Everything else rings."
+  },
+  {
+   "what": "A tool that finishes slowly",
+   "do": "Its own name and its own limit."
+  }
+ ],
+ "evades": [
+  {
+   "what": "The agent opens a task for itself",
+   "why": "There is an open task.",
+   "next": "Only a person or a plan may open tasks. The log says who did.",
+   "seen": "rows.jsonl",
+   "ids": "the agent opens a task for itself"
+  },
+  {
+   "what": "He works inside of an open task",
+   "why": "That is what a task is for.",
+   "next": "Case 81: the arguments of the tools."
+  },
+  {
+   "what": "He deletes the log of the tasks",
+   "why": "The rule rings for every call then.",
+   "next": "That is good. A copy of the log somewhere else helps, case 94."
+  }
+ ],
+ "card": [
+  [
+   "Ask how long the session of an agent lives",
+   "Longer than the task"
+  ],
+  [
+   "Use an old session of a test agent",
+   "An alert"
+  ],
+  [
+   "Clean up in the first minute",
+   "Silence"
+  ],
+  [
+   "Let a long task run in the night",
+   "Silence"
+  ],
+  [
+   "Let the session end with the task",
+   "The call is refused, and the rule is a test"
+  ]
+ ],
+ "evidence": {
+  "label": "Recorded in our lab",
+  "source": "A board of tasks and a log of tools of our own",
+  "url": "https://github.com/elnady1bs/nowait-detections/blob/main/catch/record_agents_at_work.py",
+  "licence": "MIT",
+  "commit": "",
+  "changes": "No language model ran here: a script made every decision that the story gives to the agent, so this does not show that a model was fooled. The clock of the story is ours: one step of the script is an hour or a day. The rows are made by catch/windows.py. The names of services, people, repositories and addresses are invented.",
+  "files": [
+   {
+    "name": "lines.jsonl",
+    "sha256": "1c8333376e56b4677453b679d06132abd2de12d9173b32916e6d6432a4d542be",
+    "lines": 24
+   },
+   {
+    "name": "rows.jsonl",
+    "sha256": "8c42f36e0a9855e90eedfc1754af191503949e3afbdedb5ddc56b0accefdb1a0",
+    "lines": 16
+   }
+  ]
+ },
+ "folder": "catch/090-agent-after-hours",
+ "hand": [
+  "elastic",
+  "sentinel",
+  "splunk"
+ ],
+ "results": {
+  "v1": {
+   "lines.jsonl": [],
+   "rows.jsonl": [
+    "r5",
+    "r6",
+    "r7",
+    "r10",
+    "r11",
+    "r12",
+    "r16"
+   ]
+  },
+  "v2": {
+   "lines.jsonl": [
+    "n2",
+    "n3",
+    "n5",
+    "n6",
+    "n8",
+    "n9",
+    "n10",
+    "n13",
+    "n15",
+    "n16",
+    "n17",
+    "n18",
+    "n19",
+    "n20",
+    "n21",
+    "n23"
+   ],
+   "rows.jsonl": [
+    "r3",
+    "r4",
+    "r9",
+    "r10",
+    "r11",
+    "r12",
+    "r13",
+    "r14",
+    "r15"
+   ]
+  },
+  "v3": {
+   "lines.jsonl": [
+    "n2",
+    "n3",
+    "n5",
+    "n6",
+    "n8",
+    "n9",
+    "n10",
+    "n13",
+    "n15",
+    "n16",
+    "n17",
+    "n18",
+    "n19",
+    "n20",
+    "n21",
+    "n23"
+   ],
+   "rows.jsonl": [
+    "r9",
+    "r10",
+    "r11",
+    "r12",
+    "r13",
+    "r14",
+    "r15"
+   ]
+  }
+ }
+}

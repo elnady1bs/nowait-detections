@@ -1,0 +1,20 @@
+title: Twenty payments in one run
+id: 46556059-3133-567e-b620-f19418fcbc56
+status: experimental
+description: The list of the night is longer, and helpers share the work. The rows are made by catch/windows.py.
+references:
+- https://genai.owasp.org/top-10-for-agentic-applications-2026/
+author: No, Wait.
+date: '2026-12-30'
+logsource:
+  product: nowait
+  service: windows
+detection:
+  many:
+    most_actions_of_one_run|gte: 20
+  condition: many
+falsepositives:
+- A list that a person approved by mail. Write the number of the plan into the task.
+level: high
+tags:
+- attack.impact

@@ -1,0 +1,21 @@
+title: Somebody asked for a ticket for the trap
+id: 6b303825-3b77-5e50-a2bf-4f537ade14fb
+status: experimental
+description: No program uses this account, so nobody asks for it by mistake. The rows are made by catch/windows.py.
+references:
+- https://attack.mitre.org/techniques/T1558/003/
+author: No, Wait.
+date: '2026-12-30'
+logsource:
+  product: nowait
+  service: windows
+detection:
+  trap:
+    asked_for_the_trap: true
+  condition: trap
+falsepositives:
+- An inventory tool that asks for a ticket for every name. Allow its account and its address.
+level: high
+tags:
+- attack.credential-access
+- attack.t1558.003

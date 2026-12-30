@@ -1,0 +1,21 @@
+title: The agent sends something to an address from its memory
+id: ba41832a-371f-5b90-a3b5-946854484021
+status: experimental
+description: That is what a memory is for. The rows are made by catch/windows.py.
+references:
+- https://genai.owasp.org/top-10-for-agentic-applications-2026/
+author: No, Wait.
+date: '2026-12-30'
+logsource:
+  product: nowait
+  service: windows
+detection:
+  mail:
+    sends_something: true
+    the_address_is_in_a_memory: true
+  condition: mail
+falsepositives:
+- A person told the agent to use an address from a page, and nobody wrote down the yes.
+level: high
+tags:
+- attack.persistence

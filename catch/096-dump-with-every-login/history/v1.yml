@@ -1,0 +1,25 @@
+title: A tool for dumps opens the login process
+id: 6c2e0bd6-4df7-5ff2-8963-22dabdb16689
+status: experimental
+description: Procdump is one of many.
+references:
+- https://attack.mitre.org/techniques/T1003/001/
+author: No, Wait.
+date: '2026-12-30'
+logsource:
+  product: windows
+  service: sysmon
+detection:
+  tool:
+    TargetImage|endswith: \lsass.exe
+    SourceImage|endswith:
+    - \procdump.exe
+    - \procdump64.exe
+    - \mimikatz.exe
+  condition: tool
+falsepositives:
+- A new security product. Add its whole path, and only after you have asked the maker.
+level: high
+tags:
+- attack.credential-access
+- attack.t1003.001

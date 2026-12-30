@@ -16,6 +16,6 @@ Which commands did somebody send to our servers through the cloud, and what did 
 | [card.md](card.md) | An exercise for one hour |
 | [history/](history) | The versions that failed |
 
-Evidence: synthetic. Cloud events and Linux processes that we wrote ourselves, and 17 recorded starts of the real agent on Windows from splunk/attack_data. agent.jsonl is recorded: T1027 and T1059.001 in splunk/attack_data, commit 5950536c6392, Apache 2.0. It shows the noise of the real agent. The other files are ours. The path of the script follows the public Elastic rule. The rows are made by catch/windows.py. Licence: MIT, and Apache 2.0 for agent.jsonl.
+Evidence: synthetic. Cloud events and Linux processes that we wrote ourselves, and 17 recorded starts of the real agent on Windows from splunk/attack_data. agent.jsonl is recorded: T1027 and T1059.001 in splunk/attack_data, commit 5950536c6392, Apache 2.0. It shows the noise of the real agent. The other files are ours. The path of the script follows the public Elastic rule. The rows are made by catch/windows.py. Licence: MIT, and Apache 2.0 for agent.jsonl, and the texts are in [OTHER-PEOPLES-DATA.md](../../OTHER-PEOPLES-DATA.md).
 
 The story is on [No, Wait.](https://nowaitsec.com/catch/command-through-the-agent/)

@@ -1,0 +1,9 @@
+// Written by hand, because the rule reads rows that catch/windows.py makes. The names of the tables and fields depend on you. Not run in Sentinel.
+let Read = SysmonEvents_CL | where EventID == 10 and TargetImage endswith "lsass.exe" and GrantedAccess !in ("0x1000", "0x1400", "0x2000", "0x3000", "0x101001", "0x1000000") and SourceImage !endswith "wininit.exe" and SourceImage !endswith "csrss.exe" | summarize Read = min(TimeGenerated) by FromComputer = Computer;
+SecurityEvent
+| where EventID == 4648 and TargetServerName !in ("localhost", "")
+| project TimeGenerated, FromComputer = Computer, SubjectUserName, TargetUserName, TargetServerName
+| join kind=inner Read on FromComputer
+| where TimeGenerated between (Read .. (Read + 1d))
+| project Read, TimeGenerated, FromComputer, SubjectUserName, TargetUserName, TargetServerName
+// Logons without a known first computer are not in this query. Look for event 4624 of type 3 with an empty address next to it.

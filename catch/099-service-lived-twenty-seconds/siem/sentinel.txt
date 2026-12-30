@@ -1,0 +1,9 @@
+// Written by hand, because the rule reads rows that catch/windows.py makes. The names of the tables and fields depend on you. Not run in Sentinel.
+let Share = SecurityEvent | where EventID == 5145 and ShareName has_any ("ADMIN$", "C$") | extend File = tolower(tostring(split(RelativeTargetName, "\\")[-1])) | project Computer, File, Came = TimeGenerated, From = IpAddress;
+Event
+| where EventLog == "System" and EventID == 7045
+| extend Path = extract(@"ImagePath.*?>([^<]+)<", 1, EventData), Name = extract(@"ServiceName.*?>([^<]+)<", 1, EventData)
+| extend File = tolower(extract(@"([^\\/]+?\.exe)", 1, Path))
+| join kind=leftouter Share on Computer, File
+| where (Came between ((TimeGenerated - 5m) .. TimeGenerated)) or Path matches regex @"(?i)%comspec%|\bcmd\b|powershell|rundll32"
+| project TimeGenerated, Computer, Name, Path, From

@@ -12,7 +12,7 @@ import datetime, json, pathlib, sys
 import yaml
 HERE = pathlib.Path(__file__).resolve().parent; sys.path.insert(0, str(HERE))
 import reader
-PACKS = {json.loads((d / "pack.json").read_text())["no"]: d for d in sorted(HERE.glob("0*")) if (d / "pack.json").exists()}
+PACKS = {json.loads((d / "pack.json").read_text())["no"]: d for d in sorted(HERE.glob("[01]*")) if (d / "pack.json").exists()}
 load = lambda d, f="rule.yml": yaml.safe_load((d / f).read_text())
 
 

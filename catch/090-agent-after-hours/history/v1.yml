@@ -1,0 +1,20 @@
+title: The agent works in the night
+id: f373bb2e-5d3c-5ed4-a358-920c0d7b80d4
+status: experimental
+description: A long task does that, too. The rows are made by catch/windows.py.
+references:
+- https://genai.owasp.org/top-10-for-agentic-applications-2026/
+author: No, Wait.
+date: '2026-12-30'
+logsource:
+  product: nowait
+  service: windows
+detection:
+  night:
+    at_night: true
+  condition: night
+falsepositives:
+- A tool that finishes slowly after the task. Give it a name on the list for cleaning, with a limit.
+level: high
+tags:
+- attack.persistence

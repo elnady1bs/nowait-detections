@@ -87,8 +87,19 @@
 | [83](083-agent-opened-a-shell) | A coding agent starts a program next to its box | Whether our agents have a box |
 | [84](084-agent-used-your-name) | A helper does something in the name of the wrong person | Whose keys our helpers hold |
 | [85](085-page-changed-the-task) | A web page gives our agent a new task | What an agent can carry out of the house |
+| [86](086-memory-from-monday) | Our agent does on Thursday what a stranger told it on Monday | Who may write into the memory of our agents |
 | [88](088-approved-in-two-seconds) | People say yes to an agent without reading | Nothing about people. Which buttons we have to change |
+| [89](089-one-answer-forty-actions) | One mistake of an agent becomes forty payments | After how many actions a person looks |
+| [90](090-agent-after-hours) | An agent works on when its task is over | Whether its access ends with its task |
+| [92](092-ticket-to-the-console) | A ticket from outside ends with a key for our cloud | Which role each kind of ticket needs |
 | [93](093-encoded-powershell) | Somebody hides a command from the person who reads the log | How many attempts our present search does not see |
+| [94](094-log-said-it-was-empty) | Somebody empties a log to hide what he did | Whether a copy of our logs is somewhere else |
+| [95](095-task-that-wakes-at-three) | A program starts each night, and nobody knows it | Which folders programs may start from |
+| [96](096-dump-with-every-login) | Somebody takes all passwords from one computer | Who may work as an administrator, and where |
+| [97](097-list-of-service-tickets) | Somebody collects tickets to guess the passwords of our services | How old these passwords are, and if we have a trap |
+| [98](098-replication-nobody-planned) | Somebody copies the passwords of the whole company | Which addresses may do this. It is a short list |
+| [99](099-service-lived-twenty-seconds) | A program comes over the network, runs for twenty seconds and is gone | From which computer our administrators work |
+| [100](100-laptop-to-the-domain) | Somebody goes from one laptop to the center of our network in four minutes | How fast the first alert reaches a person |
 
 **What you get back.** For each case one of four words: prevented, alerted, logged only, or no telemetry. “Logged only” means that the proof was there and nobody was told. “No telemetry” means that we could not even prove it.
 

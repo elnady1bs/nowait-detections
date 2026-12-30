@@ -1,0 +1,228 @@
+{
+ "no": 95,
+ "slug": "task-that-wakes-at-three",
+ "title": "The Task That Wakes at Three",
+ "technique": [
+  "T1053.005"
+ ],
+ "review": "2027-06-30",
+ "log": "eventlog",
+ "rules": [
+  [
+   "v1",
+   "history/v1.yml",
+   "a new task"
+  ],
+  [
+   "v2",
+   "history/v2.yml",
+   "a task that starts a shell"
+  ],
+  [
+   "v3",
+   "rule.yml",
+   "a program outside of the folders for programs"
+  ]
+ ],
+ "hunt": {
+  "question": "Which scheduled tasks on our servers start a program from an odd folder?",
+  "how": [
+   "Take all events 4698 of the last 90 days, or ask each server for its tasks today.",
+   "Write down only the program, without the name of the task.",
+   "Cross out the folders for programs. Read what is left."
+  ],
+  "normal": "Updates of products, from the folder of the product.",
+  "strange": "A shell, a script, a program in a folder for everybody. A task with a boring name."
+ },
+ "triage": [
+  "What does the task start, and does the file still exist?",
+  "Who made it, and from which computer did he come?",
+  "When did it run last, and what came after?",
+  "Is the same task on other computers? Search for the program, not for the name.",
+  "Take a copy of the file and of the task, then turn the task off."
+ ],
+ "source": {
+  "need": "Event 4698. It has the whole task as text: the programs, the times and the account. The fields that have to arrive are `Command` and `actions`. A task can have up to 32 actions: programs, parts of Windows, and two old kinds. So your parser has to count all of them, and a task with two rings.",
+  "on": "The setting “Audit Other Object Access Events”. It is off by default.",
+  "trap": "The name of the task is free. One in these recordings sits under Microsoft\\Windows and starts a shell.",
+  "cost": "A few lines for each computer and week.",
+  "check": "Make a harmless task on a test computer, and find it."
+ },
+ "safe": [
+  "Take a test computer.",
+  "Make a task that starts a program of yours from a folder of the user.",
+  "Wait for the alert.",
+  "Install a normal product that brings a task. Nothing should happen."
+ ],
+ "noise": [
+  {
+   "what": "OneDrive starts from the folder of the user",
+   "do": "One exact path on the list, down to the name of the program. The folder would be too much, because every user can write into it."
+  },
+  {
+   "what": "A task without a program in the line",
+   "do": "It rings. The line can be cut off, as two of ours are, or the task hands its work to a part of Windows. Compare it with a clean computer."
+  }
+ ],
+ "evades": [
+  {
+   "what": "He puts his program into the folder of a product",
+   "why": "The folder is on the list.",
+   "next": "Who wrote a new file there? Sysmon event 11."
+  },
+  {
+   "what": "He changes an old task",
+   "why": "Event 4702, and not 4698.",
+   "next": "The same rule for this number."
+  },
+  {
+   "what": "He writes a path that begins well and climbs out again",
+   "why": "The rule reads the beginning of the path.",
+   "next": "Clean the path before you compare it."
+  }
+ ],
+ "card": [
+  [
+   "Make a task that starts a shell",
+   "An alert"
+  ],
+  [
+   "Make one that starts a program from a folder of the user",
+   "An alert"
+  ],
+  [
+   "Install a product with a task",
+   "Silence"
+  ],
+  [
+   "Ask one server for all of its tasks",
+   "You know half of them"
+  ],
+  [
+   "Look at their times",
+   "Three at night is normal. The folder is not"
+  ]
+ ],
+ "evidence": {
+  "label": "Public dataset",
+  "source": "splunk/attack_data at 5950536 (Apache 2.0): T1053.005, ten folders",
+  "url": "https://github.com/splunk/attack_data/tree/5950536c6392deaf5332da997ce41c48f4ac4e05/datasets/attack_techniques/T1053.005",
+  "licence": "Apache 2.0 and MIT",
+  "commit": "5950536c6392deaf5332da997ce41c48f4ac4e05",
+  "also": [
+   {
+    "source": "OTRF/Security-Datasets at d9d40ef (MIT): four recordings",
+    "url": "https://github.com/OTRF/Security-Datasets/tree/d9d40ef123d2c87d5d3df28c96bcab4f0faccc87/datasets",
+    "licence": "MIT",
+    "commit": "d9d40ef123d2c87d5d3df28c96bcab4f0faccc87"
+   }
+  ],
+  "changes": "Cut out by catch/cut_windows_sets.py, which keeps only the fields that the rules and the page read. We took the program out of the text of the task and counted all of its actions. We left the arguments out, except one of the desktop of Windows. One task of an attack test had the name of a website for adults, and we wrote another name. In two lines the recording ends before the program. A sentence of ours says what each task is.",
+  "files": [
+   {
+    "name": "tasks.jsonl",
+    "sha256": "2407a22d325949432eb8b4e7b9aa6521ef26e7ece0352f9a69fc1999cc8ddb8b",
+    "lines": 49
+   }
+  ]
+ },
+ "folder": "catch/095-task-that-wakes-at-three",
+ "hand": [],
+ "results": {
+  "v1": {
+   "tasks.jsonl": [
+    "t1",
+    "t2",
+    "t3",
+    "t4",
+    "t5",
+    "t6",
+    "t7",
+    "t8",
+    "t9",
+    "t10",
+    "t11",
+    "t12",
+    "t13",
+    "t14",
+    "t15",
+    "t16",
+    "t17",
+    "t18",
+    "t19",
+    "t20",
+    "t21",
+    "t22",
+    "t23",
+    "t24",
+    "t25",
+    "t26",
+    "t27",
+    "t28",
+    "t29",
+    "t30",
+    "t31",
+    "t32",
+    "t33",
+    "t34",
+    "t35",
+    "t36",
+    "t37",
+    "t38",
+    "t39",
+    "t40",
+    "t41",
+    "t42",
+    "t43",
+    "t44",
+    "t45",
+    "t46",
+    "t47",
+    "t48",
+    "t49"
+   ]
+  },
+  "v2": {
+   "tasks.jsonl": [
+    "t1",
+    "t2",
+    "t18",
+    "t19",
+    "t20",
+    "t42",
+    "t44",
+    "t47",
+    "t48"
+   ]
+  },
+  "v3": {
+   "tasks.jsonl": [
+    "t1",
+    "t2",
+    "t9",
+    "t10",
+    "t18",
+    "t19",
+    "t20",
+    "t21",
+    "t22",
+    "t23",
+    "t24",
+    "t25",
+    "t26",
+    "t27",
+    "t28",
+    "t29",
+    "t33",
+    "t37",
+    "t40",
+    "t41",
+    "t42",
+    "t43",
+    "t44",
+    "t47",
+    "t48"
+   ]
+  }
+ }
+}

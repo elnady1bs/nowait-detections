@@ -1,0 +1,21 @@
+title: A ticket with the old encryption
+id: d1f9b591-e720-5674-a93a-9d549395667f
+status: experimental
+description: A domain that still gives it rings all day, and a new one never. The rows are made by catch/windows.py.
+references:
+- https://attack.mitre.org/techniques/T1558/003/
+author: No, Wait.
+date: '2026-12-30'
+logsource:
+  product: nowait
+  service: windows
+detection:
+  old:
+    tickets_with_rc4|gte: 1
+  condition: old
+falsepositives:
+- An inventory tool that asks for a ticket for every name. Allow its account and its address.
+level: high
+tags:
+- attack.credential-access
+- attack.t1558.003

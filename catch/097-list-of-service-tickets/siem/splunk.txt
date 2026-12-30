@@ -1,0 +1,3 @@
+`comment("Written by hand. The rule reads rows that catch/windows.py makes. Not run in Splunk.")`
+EventCode=4769 ServiceName="srv_sql9"
+| table _time TargetUserName ServiceName IpAddress
