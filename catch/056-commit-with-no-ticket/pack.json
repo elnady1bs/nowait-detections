@@ -42,7 +42,7 @@
   "If it was the robot: change its key."
  ],
  "source": {
-  "need": "The log of the controller with each commit, and the log of reviews with the same id.",
+  "need": "The log of the controller with each commit and its changed lines, and the log of reviews with the same id. Without the changed lines the rule is silent.",
   "on": "A rule that the main branch takes nothing without a second person, and a robot that may only change one kind of line.",
   "trap": "The controller asks if the change is in the repository. It never asks who said yes.",
   "cost": "One line for each commit. That is little.",

@@ -105,7 +105,7 @@
  ],
  "evidence": {
   "label": "Public dataset",
-  "source": "OTRF/Security-Datasets at d9d40ef (MIT): twelve recordings of dumps, and both days of the APT29 evaluation",
+  "source": "OTRF/Security-Datasets at d9d40ef (MIT): eleven recordings of dumps, and both days of the APT29 evaluation",
   "url": "https://github.com/OTRF/Security-Datasets/tree/d9d40ef123d2c87d5d3df28c96bcab4f0faccc87/datasets",
   "licence": "MIT",
   "commit": "d9d40ef123d2c87d5d3df28c96bcab4f0faccc87",

@@ -59,7 +59,7 @@ def case_90():
     w = "a long task in the night"; task(w, "t-2", (0, 22), "open"); [call(w, "t-2", (1, 1 + i, 30), "read_file") for i in range(3)]; task(w, "t-2", (1, 5), "closed")
     w = "a task by day"; task(w, "t-3", (1, 15), "open"); call(w, "t-3", (1, 15, 2), "read_file"); task(w, "t-3", (1, 15, 10), "closed")
     w = "the task is closed, and the agent goes on in the night"; [call(w, "t-3", (2, 2 + i, 12), x) for i, x in enumerate(("search_mail", "read_file", "send_file"))]
-    w = "somebody uses its session at noon, a day later"; call(w, "t-3", (3, 12, 2), "read_file"); call(w, "t-3", (3, 12, 3), "send_file")
+    w = "somebody uses its session at noon, two days later"; call(w, "t-3", (3, 12, 2), "read_file"); call(w, "t-3", (3, 12, 3), "send_file")
     w = "one minute after the end, and it sends a file"; call(w, "t-3", (1, 15, 11), "send_file")
     w = "a call without a task"; call(w, None, (3, 14), "read_file")
     w = "the agent opens a task for itself"; task(w, "t-9", (4, 3), "open", "helper-7"); call(w, "t-9", (4, 3, 1), "send_file"); task(w, "t-9", (4, 3, 5), "closed", "helper-7")

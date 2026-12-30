@@ -57,11 +57,11 @@ def case_94(S, O):
     for f in ("T1070.001__atomic_red_team__windows-sysmon.log", "T1070.001__ssa_wevtutil__clear_evt.log", "T1070.001__windows_pwh_log_cleared__wevtutil_clear_log.log"):
         for e in splunk(S / f):
             c = e.get("CommandLine") or ""
-            if e["EventID"] == 1 and re.search(r"wevtutil(\.exe)?\"?\s+cl", c, re.I) and last(e.get("Image")).lower() == "wevtutil.exe": put(94, "the command that clears a log, seen as a program", e, "EventID", "Computer", "Image", "CommandLine", "User")
+            if e["EventID"] == 1 and re.search(r"wevtutil(\.exe)?\"?\s+cl", c, re.I) and last(e.get("Image")).lower() == "wevtutil.exe": put("94 commands", "the command that clears a log, seen as a program", e, "EventID", "Computer", "Image", "CommandLine", "User")
     for d in sorted(x for x in O.iterdir() if not x.name.startswith("apt29")):
         for e in otrf(d):
             if e.get("EventID") in (1102, 104) and not e["sysmon"]: put(94, "the researchers clear a log before they record", e, "EventID", "Channel", "Computer", "SubjectUserName", cleared="Security" if e["EventID"] == 1102 else None, recording=d.name)
-    save(94, "094-log-said-it-was-empty", "cleared.jsonl", "l")
+    save(94, "094-log-said-it-was-empty", "cleared.jsonl", "l"); save("94 commands", "094-log-said-it-was-empty", "commands.jsonl", "w")
 
 
 KNOWN = {"mshta", "wmic", "calc.exe"}
