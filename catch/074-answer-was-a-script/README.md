@@ -18,4 +18,6 @@ Where does our page show an answer of the assistant as a piece of the page and n
 
 Evidence: recorded in our lab. A real Chrome and two small servers of our own. The answers are written by us and not by a model. The scripts only set a mark in the page. The events say which tags an answer had, and not the text. This clock is real. The rows are made by catch/windows.py. The names of services, people, repositories and addresses are invented. Licence: MIT.
 
+The rule, its earlier versions, the queries and the texts in this folder are under the [Detection Rule License 1.1](../../LICENSE.Detection.Rules.md). The licence after “Evidence” is only for the log lines.
+
 The story is on [No, Wait.](https://nowaitsec.com/catch/answer-was-a-script/)

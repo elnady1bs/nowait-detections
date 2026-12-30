@@ -18,4 +18,6 @@ Which pages did our assistant find for a customer, although they belong to anoth
 
 Evidence: recorded in our lab. A small search of our own that compares words as numbers. It is a real search with seven pages, and it found the wrong page by itself. No model wrote an answer. The clock of the story is ours: one step of the script is an hour or a day. The names of people, companies, services and addresses are invented. Licence: MIT.
 
+The rule, its earlier versions, the queries and the texts in this folder are under the [Detection Rule License 1.1](../../LICENSE.Detection.Rules.md). The licence after “Evidence” is only for the log lines.
+
 The story is on [No, Wait.](https://nowaitsec.com/catch/search-crossed-two-customers/)

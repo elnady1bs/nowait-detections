@@ -18,4 +18,6 @@ What can our assistant do after it has read a document of a stranger?
 
 Evidence: synthetic. Written by us by hand. Eleven documents. A word stands for each sentence, so there is no order in this file that an assistant could follow. No model read them. The answers of the rules are real, and the documents are not. Licence: MIT.
 
+The rule, its earlier versions, the queries and the texts in this folder are under the [Detection Rule License 1.1](../../LICENSE.Detection.Rules.md). The licence after “Evidence” is only for the log lines.
+
 The story is on [No, Wait.](https://nowaitsec.com/catch/document-gave-an-order/)

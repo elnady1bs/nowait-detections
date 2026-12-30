@@ -18,4 +18,6 @@ Which key made a list, read files and removed files on the same day?
 
 Evidence: synthetic. One chain of sixteen events that we wrote ourselves, and 20 rows of recorded keys from splunk/attack_data. recorded.jsonl has one row for each key and day from the AWS sets in splunk/attack_data, commit 5950536c6392, Apache 2.0. Some of the recorded keys come from attack tests. One of them copied a hundred files, and this rule does not see it. No recorded key did all three steps, so the chain is ours. The order of the steps follows the public Unit 42 report of 2024. The rows are made by catch/windows.py. Licence: MIT, and Apache 2.0 for recorded.jsonl, and the texts are in [OTHER-PEOPLES-DATA.md](../../OTHER-PEOPLES-DATA.md).
 
+The rule, its earlier versions, the queries and the texts in this folder are under the [Detection Rule License 1.1](../../LICENSE.Detection.Rules.md). The licence after “Evidence” is only for the log lines.
+
 The story is on [No, Wait.](https://nowaitsec.com/catch/empty-bucket/)

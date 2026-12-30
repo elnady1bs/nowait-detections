@@ -18,4 +18,6 @@ From which addresses were the roles of our servers used in the last 30 days, and
 
 Evidence: synthetic. Ten lines that we wrote ourselves, in the form of CloudTrail. We found no public recording of this theft with the fields that we need. Addresses are from the ranges for documentation. In the rules, 203.0.113.0/24 plays the part of the cloud provider. Licence: MIT.
 
+The rule, its earlier versions, the queries and the texts in this folder are under the [Detection Rule License 1.1](../../LICENSE.Detection.Rules.md). The licence after “Evidence” is only for the log lines.
+
 The story is on [No, Wait.](https://nowaitsec.com/catch/role-from-home/)

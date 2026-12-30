@@ -18,4 +18,6 @@ Who went into a running pod in the last 30 days, and through which door?
 
 Evidence: recorded in our lab. A real Kubernetes API server and a real kubectl, both v1.38.0, on one machine and without a node. A small program plays the node: it accepts the connection and closes it. So the audit log is real, and nobody typed in a shell. The older way is a POST request that our script sent, because this kubectl never sends it first. We removed the addresses. Licence: MIT.
 
+The rule, its earlier versions, the queries and the texts in this folder are under the [Detection Rule License 1.1](../../LICENSE.Detection.Rules.md). The licence after “Evidence” is only for the log lines.
+
 The story is on [No, Wait.](https://nowaitsec.com/catch/shell-in-the-pod/)

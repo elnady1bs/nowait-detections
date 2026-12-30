@@ -18,4 +18,6 @@ Which repositories and branches really took our role for production in the last 
 
 Evidence: recorded in our lab. A small service of our own that checks real signed tokens against a trust rule with a star. No cloud was used. There is no GitHub here: a small platform of our own keeps the rules and writes the log, so the names of the fields are ours. The clock of the story is ours: one step of the script is an hour or a day. The names of services, people, repositories and addresses are invented. Licence: MIT.
 
+The rule, its earlier versions, the queries and the texts in this folder are under the [Detection Rule License 1.1](../../LICENSE.Detection.Rules.md). The licence after “Evidence” is only for the log lines.
+
 The story is on [No, Wait.](https://nowaitsec.com/catch/role-taken-by-another-repository/)

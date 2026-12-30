@@ -18,4 +18,6 @@ Do our stored build logs have a key in them, in any spelling?
 
 Evidence: recorded in our lab. A small runner of our own that hides the exact text of a secret, as large platforms do. The two keys are random texts that open nothing. The clock of the story is ours: one step of the script is an hour or a day. The rows are made by catch/windows.py. The names of services, people, repositories and addresses are invented. Licence: MIT.
 
+The rule, its earlier versions, the queries and the texts in this folder are under the [Detection Rule License 1.1](../../LICENSE.Detection.Rules.md). The licence after “Evidence” is only for the log lines.
+
 The story is on [No, Wait.](https://nowaitsec.com/catch/secret-in-the-log/)

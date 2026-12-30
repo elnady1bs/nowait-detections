@@ -18,4 +18,6 @@ Which services still accept calls without a certificate, and from whom?
 
 Evidence: recorded in our lab. Small services of our own on one computer, with real connections and certificates. The log is written by the service that is called, as a proxy next to it would do it. In your mesh the fields have other names. Our service takes both kinds of calls on one port, as a mesh does in its open mode. It is not Istio. Nobody listened in between: we recorded only the open door. The names of services, people and images are invented. Licence: MIT.
 
+The rule, its earlier versions, the queries and the texts in this folder are under the [Detection Rule License 1.1](../../LICENSE.Detection.Rules.md). The licence after “Evidence” is only for the log lines.
+
 The story is on [No, Wait.](https://nowaitsec.com/catch/call-without-a-certificate/)

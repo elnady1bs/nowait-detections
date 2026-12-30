@@ -18,4 +18,6 @@ Which of our services start other programs, and which ones have to?
 
 Evidence: recorded in our lab. A small web service of our own, followed with strace. There is no real hole and no attack text: a route of our service starts the harmless program id. The kernel told us which program has an open port. The Java service is the same program, started under the name java. There is no real gateway: our script wrote its log from the answers of the service. The line in own.jsonl is written by us. The names of services, people and images are invented. Licence: MIT.
 
+The rule, its earlier versions, the queries and the texts in this folder are under the [Detection Rule License 1.1](../../LICENSE.Detection.Rules.md). The licence after “Evidence” is only for the log lines.
+
 The story is on [No, Wait.](https://nowaitsec.com/catch/service-that-ran-a-shell/)

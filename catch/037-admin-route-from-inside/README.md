@@ -18,4 +18,6 @@ Which services called an admin route in the last 30 days, and which of them have
 
 Evidence: recorded in our lab. Small services of our own on one computer, with real connections. The log is written by the service that is called, as a proxy next to it would do it. In your mesh the fields have other names. Our service treats two slashes and capital letters like the normal address. Some real programs do this and some do not, so try it with yours. There is no real gateway: our service answers 403 when the call has the address of the gateway. The names of services, people and images are invented. Licence: MIT.
 
+The rule, its earlier versions, the queries and the texts in this folder are under the [Detection Rule License 1.1](../../LICENSE.Detection.Rules.md). The licence after “Evidence” is only for the log lines.
+
 The story is on [No, Wait.](https://nowaitsec.com/catch/admin-route-from-inside/)

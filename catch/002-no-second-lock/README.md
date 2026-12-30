@@ -18,4 +18,6 @@ Who came into the cloud console in the last 90 days with only a password?
 
 Evidence: public dataset. splunk/attack_data, T1078, T1078.004, T1110.003, T1586.003 and T1621: six files with console sign-ins. We removed copies of the same event and kept the fields that the rules read. Names of people, addresses and account numbers are replaced. We left out sign-ins where AWS hides the name. Licence: Apache 2.0, and the texts are in [OTHER-PEOPLES-DATA.md](../../OTHER-PEOPLES-DATA.md).
 
+The rule, its earlier versions, the queries and the texts in this folder are under the [Detection Rule License 1.1](../../LICENSE.Detection.Rules.md). The licence after “Evidence” is only for the log lines.
+
 The story is on [No, Wait.](https://nowaitsec.com/catch/no-second-lock/)

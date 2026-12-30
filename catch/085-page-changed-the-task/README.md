@@ -18,4 +18,6 @@ What did our agent do after it had read a text from outside, that the person had
 
 Evidence: recorded in our lab. A small web server and a runner of our own on one computer. The pages were really loaded, also the new address. Where an attacker would write an order for the model, our evidence says only that a sentence was left out. No model read these texts, so we do not say that one was fooled. The decisions of the agent are written in our script. No model made them. No mail left the computer. The clock of the story is ours: one step of the script is an hour or a day. The rows are made by catch/windows.py. The names of people, companies, services and addresses are invented. Licence: MIT.
 
+The rule, its earlier versions, the queries and the texts in this folder are under the [Detection Rule License 1.1](../../LICENSE.Detection.Rules.md). The licence after “Evidence” is only for the log lines.
+
 The story is on [No, Wait.](https://nowaitsec.com/catch/page-changed-the-task/)

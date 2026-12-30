@@ -18,4 +18,6 @@ Did any customer get something that belongs to another customer?
 
 Evidence: recorded in our lab. A small service of our own, with real requests and answers. The tokens are signed for real. One route of our service forgets to compare the owner, and another one does it. The clock of the story is ours: one step of the script is an hour or a day. The names of services, people, repositories and addresses are invented. Licence: MIT.
 
+The rule, its earlier versions, the queries and the texts in this folder are under the [Detection Rule License 1.1](../../LICENSE.Detection.Rules.md). The licence after “Evidence” is only for the log lines.
+
 The story is on [No, Wait.](https://nowaitsec.com/catch/read-their-neighbors/)

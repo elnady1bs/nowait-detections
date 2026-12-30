@@ -32,6 +32,14 @@ def test_the_table_names_the_places():
     for word in ("sigma/*.yml", "catch/", "rule.yml", "history/", "siem/", "*.md", "pack.json", "first-rules/", "why.md"): assert f"`{word}`" in row, word
 
 
+def test_the_readme_of_each_pack_names_the_licence_of_the_rule():
+    # The site links to these folders. "Licence: MIT" stands there behind the evidence, and it is only for the log lines.
+    all_packs = sorted((ROOT / "catch").glob("[0-9]*/README.md")); assert len(all_packs) == 94
+    for f in all_packs:
+        lines = f.read_text().splitlines(); at = [i for i, l in enumerate(lines) if l.startswith("Evidence: ")]; assert len(at) == 1, f.parent.name
+        assert lines[at[0] + 2] == "The rule, its earlier versions, the queries and the texts in this folder are under the [Detection Rule License 1.1](../../LICENSE.Detection.Rules.md). The licence after “Evidence” is only for the log lines.", f.parent.name
+
+
 def test_each_file_of_a_pack_belongs_to_one_row():
     for f in (ROOT / "catch").glob("[0-9]*/**/*"):
         p = f.relative_to(ROOT).as_posix()

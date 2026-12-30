@@ -18,4 +18,6 @@ Which new workloads of the last 30 days run an image that nobody used before, an
 
 Evidence: recorded in our lab. A real Kubernetes API server, v1.38.0, on one machine, without a node and without controllers. The certificates are real and live in a test cluster. No image was pulled and no miner ran: harmless loops took the place of the programs. We measured the part of the time that a loop used the processor. The time that it waited for its turn is left out, because this computer had other work. One second plays the part of one minute. The two rows in own.jsonl are ours: we changed the address. The names of services, people and images are invented. Licence: MIT.
 
+The rule, its earlier versions, the queries and the texts in this folder are under the [Detection Rule License 1.1](../../LICENSE.Detection.Rules.md). The licence after “Evidence” is only for the log lines.
+
 The story is on [No, Wait.](https://nowaitsec.com/catch/kubeconfig-to-miner/)

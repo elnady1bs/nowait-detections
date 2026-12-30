@@ -18,4 +18,6 @@ Do our MCP servers still say the same as on the day when somebody read them?
 
 Evidence: recorded in our lab. A real small MCP server of our own that talks over standard input and output. The server really answered with its list each time. Where an attacker would write an order for the model, our evidence says only that a sentence was left out. No model read these texts, so we do not say that one was fooled. The clock of the story is ours: one step of the script is an hour or a day. The names of people, companies, services and addresses are invented. Licence: MIT.
 
+The rule, its earlier versions, the queries and the texts in this folder are under the [Detection Rule License 1.1](../../LICENSE.Detection.Rules.md). The licence after “Evidence” is only for the log lines.
+
 The story is on [No, Wait.](https://nowaitsec.com/catch/server-changed-its-description/)

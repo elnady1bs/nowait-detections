@@ -18,4 +18,6 @@ What does our agent remember, and who wrote each sentence of it?
 
 Evidence: recorded in our lab. A real store of memories in a small database, and a script that plays the agent. No language model ran here: a script made every decision that the story gives to the agent, so this does not show that a model was fooled. The clock of the story is ours: one step of the script is an hour or a day. The rows are made by catch/windows.py. The names of services, people, repositories and addresses are invented. Licence: MIT.
 
+The rule, its earlier versions, the queries and the texts in this folder are under the [Detection Rule License 1.1](../../LICENSE.Detection.Rules.md). The licence after “Evidence” is only for the log lines.
+
 The story is on [No, Wait.](https://nowaitsec.com/catch/memory-from-monday/)

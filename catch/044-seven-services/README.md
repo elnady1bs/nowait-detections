@@ -18,4 +18,6 @@ Which requests from the internet made our database or a program do something tha
 
 Evidence: recorded in our lab. Six small services of our own and a script that plays the gateway, on one computer. The database is a real SQLite with 4,000 invented customers. There is no real hole and no attack text: the request says how many rows a service should read, and the program that starts is the harmless id. The rows are made by catch/windows.py. The names of services, people, repositories and addresses are invented. Licence: MIT.
 
+The rule, its earlier versions, the queries and the texts in this folder are under the [Detection Rule License 1.1](../../LICENSE.Detection.Rules.md). The licence after “Evidence” is only for the log lines.
+
 The story is on [No, Wait.](https://nowaitsec.com/catch/seven-services/)

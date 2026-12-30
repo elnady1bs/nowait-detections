@@ -18,4 +18,6 @@ Which fields did our service accept last month that are not in its own contract?
 
 Evidence: recorded in our lab. A small service of our own, with real requests and answers. Our service really stored the fields: the first stranger was an administrator after his message. The clock of the story is ours: one step of the script is an hour or a day. The names of services, people, repositories and addresses are invented. Licence: MIT.
 
+The rule, its earlier versions, the queries and the texts in this folder are under the [Detection Rule License 1.1](../../LICENSE.Detection.Rules.md). The licence after “Evidence” is only for the log lines.
+
 The story is on [No, Wait.](https://nowaitsec.com/catch/field-nobody-sends/)

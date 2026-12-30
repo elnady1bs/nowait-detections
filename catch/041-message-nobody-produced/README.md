@@ -18,4 +18,6 @@ Which messages did our services read that no service of ours wrote?
 
 Evidence: recorded in our lab. A real queue (Redis 7.0 streams) and two small programs of our own. The ids of the messages come from the queue. The log of the producer is our idea of a good one, with the id and a fingerprint of the content. The amounts are invented, and the log does not contain them. The rows are made by catch/windows.py. The names of services, people and images are invented. Licence: MIT.
 
+The rule, its earlier versions, the queries and the texts in this folder are under the [Detection Rule License 1.1](../../LICENSE.Detection.Rules.md). The licence after “Evidence” is only for the log lines.
+
 The story is on [No, Wait.](https://nowaitsec.com/catch/message-nobody-produced/)
