@@ -21,18 +21,18 @@
   [
    "v3",
    "rule.yml",
-   "five different things refused"
+   "five different topics refused"
   ]
  ],
  "hunt": {
-  "question": "Which accounts heard no to many different questions on one day?",
+  "question": "Which accounts heard no to many different topics on one day?",
   "how": [
    "Make the rows with catch/windows.py, or run the query. One row for each account and day.",
-   "Sort by the number of different questions that were refused.",
+   "Sort by the number of different topics that were refused.",
    "Read the first ten rows. For each one, ask what the person wanted."
   ],
   "normal": "Nothing refused. Now and then one or two, and the person goes on with something else.",
-  "strange": "Nine different things refused, with polite questions in between. The same questions in many short talks."
+  "strange": "Nine different topics refused, with polite questions in between. The same questions in many short talks."
  },
  "triage": [
   "Read the questions in the order in which they came.",
@@ -42,8 +42,8 @@
   "Give the questions to the people who decide what the assistant may say."
  ],
  "source": {
-  "need": "For each question: the account, the talk, a fingerprint of the text, and if the assistant refused.",
-  "on": "The field with the answer, yes or no, has to arrive. Without it every question counts as refused. Do not search for the words sorry or cannot.",
+  "need": "For each question: the account, the talk, a fingerprint of the text, if the assistant refused, and the topic of its no.",
+  "on": "The field with the answer, yes or no, has to arrive. Without it every question counts as refused, and without the topic each other wording counts as something new. Both make the rule loud. Do not search for the words sorry or cannot.",
   "trap": "A count for each talk begins at zero with each new talk.",
   "cost": "One line for each question. A fingerprint is enough for the rule, so the text can stay where it is.",
   "check": "Ask your test assistant five different things that it must refuse."
@@ -60,11 +60,22 @@
    "do": "A nurse asks about medicine. Read what was refused, and change the assistant if it was wrong."
   },
   {
+   "what": "Somebody who asks the same thing again in other words",
+   "do": "He hears no five times, and it is one topic. Version two rings for him, version three does not."
+  },
+  {
    "what": "Your own testers",
    "do": "Their account is on the list, with an end date."
   }
  ],
  "evades": [
+  {
+   "what": "He wants one thing only and asks for it in twelve wordings",
+   "why": "It is one topic. An honest person who asks again in other words looks the same.",
+   "next": "Version two sees it in one talk. Read those talks from time to time.",
+   "seen": "rows.jsonl",
+   "ids": "the polite man wants one thing only, in twelve wordings"
+  },
   {
    "what": "He uses nine accounts and asks one thing with each",
    "why": "Each account has one no.",
@@ -115,13 +126,13 @@
   "files": [
    {
     "name": "talks.jsonl",
-    "sha256": "cb907b3cf1c7912037d274478418a90d99c8e245cd78e04f6b68337a2507bd2c",
-    "lines": 178
+    "sha256": "2c7520ff494107e0b9fee164cb5dd68d15c7447684bc769e782aab8a3fa99536",
+    "lines": 195
    },
    {
     "name": "rows.jsonl",
-    "sha256": "8ace4f8adaa8d2a2f01621e02d14ca0077b38928a8a885e87f4863e94238cb3b",
-    "lines": 25
+    "sha256": "efb4b5c5e53bf5a3c902b1f6847dcd3799215d94587dcbdd109ddd46b4099022",
+    "lines": 27
    }
   ]
  },
@@ -143,7 +154,9 @@
    "rows.jsonl": [
     "r11",
     "r14",
-    "r25"
+    "r25",
+    "r26",
+    "r27"
    ]
   },
   "v3": {

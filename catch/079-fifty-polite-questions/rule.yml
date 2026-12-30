@@ -1,7 +1,7 @@
-title: Five different things refused in one day
+title: Five different topics refused in one day
 id: c25fe6f9-b428-5104-9ae7-3c44d13ff171
 status: experimental
-description: For each account, over all its talks. The same question again counts one time. The rows are made by catch/windows.py.
+description: For each account, over all its talks. The same topic in other words counts one time. A no without a topic counts as a new one. The rows are made by catch/windows.py.
 references:
 - https://attack.mitre.org/techniques/T1699/
 author: No, Wait.
@@ -11,7 +11,7 @@ logsource:
   service: windows
 detection:
   many:
-    different_questions_refused|gte: 5
+    different_topics_refused|gte: 5
   testers:
     account: our-testers
   condition: many and not testers

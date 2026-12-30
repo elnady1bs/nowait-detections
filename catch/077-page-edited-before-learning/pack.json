@@ -32,7 +32,7 @@
    "Open the history of the page. Who changed it, and who looked at it?"
   ],
   "normal": "The owner writes a new price, somebody checks it, and the answer changes in the same night.",
-  "strange": "A new bank account on a page about payments. An edit late on Friday."
+  "strange": "A new address on a page about payments. An edit late on Friday."
  },
  "triage": [
   "Read the old and the new text next to each other.",
@@ -75,7 +75,7 @@
   {
    "what": "He has the account of the owner, and a friend who checks",
    "why": "The edit was checked.",
-   "next": "For the page with the bank account: a call to a number that you already have.",
+   "next": "For the page about payments: a call to a number that you already have.",
    "seen": "rows.jsonl",
    "ids": "the stranger has the account of the owner"
   },
@@ -117,12 +117,12 @@
   "files": [
    {
     "name": "lines.jsonl",
-    "sha256": "51e69170ef6fd10cb58c4c4e48e050ad5429c9ab122420c70d7fc4d2bb889332",
+    "sha256": "fafb19138253dbd59354f5009c0cc4c6dc333bdcf201a8a4768ce1c310645b63",
     "lines": 58
    },
    {
     "name": "rows.jsonl",
-    "sha256": "1711ed5794c18bd3e317e613bd4f0630bc119cfc66d1c4cce5919cbfea20245f",
+    "sha256": "afa918e08e9c625566d748ed001044f3f587046d87208edf810c4fc493f2b80f",
     "lines": 9
    }
   ]

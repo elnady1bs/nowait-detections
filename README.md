@@ -77,7 +77,7 @@ Each case of the series on the site has a folder in [`catch/`](catch): one quest
 | [75. The Key That Bought the Night Shift](catch/075-key-bought-the-night) | Which keys called a model from a region or an address that they had never used before? | CloudTrail, calls to a model |
 | [76. The Search That Crossed Two Customers](catch/076-search-crossed-two-customers) | Which pages did our assistant find for a customer, although they belong to another one? | The log of the search, with the owner of each page |
 | [77. The Page Edited Before It Was Learned](catch/077-page-edited-before-learning) | Which answers of our assistant changed after an edit that nobody had checked? | The wiki, the nights when the assistant learns, and ten questions |
-| [79. Fifty Polite Questions](catch/079-fifty-polite-questions) | Which accounts heard no to many different questions on one day? | Questions to an assistant, only as fingerprints |
+| [79. Fifty Polite Questions](catch/079-fifty-polite-questions) | Which accounts heard no to many different topics on one day? | Questions to an assistant, only as fingerprints |
 | [81. The Tool Called With Strange Arguments](catch/081-strange-arguments) | Which files, customers and addresses did our agents touch that their task did not need? | The log of the tools of an agent, with the real target |
 | [82. The MCP Server That Changed Its Description](catch/082-server-changed-its-description) | Do our MCP servers still say the same as on the day when somebody read them? | The list of tools of each MCP server, once a day |
 | [83. The Agent That Opened a Shell](catch/083-agent-opened-a-shell) | Which programs did our coding agent start outside of its box? | Process starts, with the box in which each one ran |

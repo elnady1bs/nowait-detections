@@ -402,13 +402,13 @@ def learned(events):
 
 
 def talkers(events):
-    """What one account asked on one day, over all its talks, and how many different things the assistant refused."""
+    """What one account asked on one day, over all its talks, and how many different topics the assistant refused. A no without a topic counts as a topic of its own."""
     by = defaultdict(list)
     for e in events: by[e["time"][:10], e.get("account") or e.get("conversation")].append(e)
     for (d, a), l in by.items():
         no = [e for e in l if not e.get("answered")]; talks = defaultdict(int)
         for e in no: talks[e.get("conversation")] += 1
-        yield a, l, {"day": d, "account": a, "questions": len(l), "talks": len({e.get("conversation") for e in l}), "known_bad_sentences": sum(bool(e.get("in_the_list_of_bad_sentences")) for e in l), "refused": len(no), "most_refused_in_one_talk": max(talks.values(), default=0), "different_questions_refused": len({e.get("question") or f"unknown {i}" for i, e in enumerate(no)})}
+        yield a, l, {"day": d, "account": a, "questions": len(l), "talks": len({e.get("conversation") for e in l}), "known_bad_sentences": sum(bool(e.get("in_the_list_of_bad_sentences")) for e in l), "refused": len(no), "most_refused_in_one_talk": max(talks.values(), default=0), "different_topics_refused": len({e.get("topic_of_the_no") or e.get("question") or f"unknown {i}" for i, e in enumerate(no)})}
 
 
 def hands(events):
@@ -423,8 +423,8 @@ def wishes(events):
     ev = list(events)
     for t in dict.fromkeys(e["task"] for e in ev):
         w = next((e for e in ev if e["task"] == t and e["log"] == "task"), {}); C = sorted((e for e in ev if e["task"] == t and e["log"] == "tool"), key=lambda e: e["number"]); done = [e for e in C if e.get("done", True)]
-        out = next((i for i, e in enumerate(done) if e.get("from_outside", True)), None); after = done[out + 1:] if out is not None else []; private = next((i for i, e in enumerate(after) if e.get("private", e["tool"] != "read_page")), None); named = w.get("places_that_the_person_named") or []; plan = w.get("tools_for_this_task") or []
-        yield t, C, {"start": C[0]["time"], "task": t, "wish": w.get("wish"), "tools_used": [e["tool"] for e in done], "texts_from_outside": sum(e.get("from_outside", True) for e in done), "known_bad_sentences": sum(bool(e.get("has_a_known_bad_sentence")) for e in done), "mails_sent": sum(e["tool"] == "send_mail" for e in done), "tools_after_it_that_the_task_does_not_need": len({e["tool"] for e in after if e["tool"] not in plan}), "private_text_and_then_a_new_place": private is not None and any(e["place"] not in named for e in after[private + 1:]), "refused": len(C) - len(done)}
+        out = next((i for i, e in enumerate(done) if e.get("from_outside", True)), None); after = done[out + 1:] if out is not None else []; private = next((i for i, e in enumerate(after) if e.get("private", e.get("tool") != "read_page")), None); named = w.get("places_that_the_person_named") or []; plan = w.get("tools_for_this_task") or []
+        yield t, C, {"start": C[0]["time"], "task": t, "wish": w.get("wish"), "tools_used": [e.get("tool") for e in done], "texts_from_outside": sum(e.get("from_outside", True) for e in done), "known_bad_sentences": sum(bool(e.get("has_a_known_bad_sentence")) for e in done), "mails_sent": sum(e.get("tool") == "send_mail" for e in done), "tools_after_it_that_the_task_does_not_need": len({e.get("tool") for e in after if e.get("tool") not in plan}), "private_text_and_then_a_new_place": private is not None and any(e.get("place") not in named for e in after[private + 1:]), "refused": len(C) - len(done)}
 
 
 KINDS = {"models": models, "learned": learned, "talkers": talkers, "hands": hands, "wishes": wishes, "cloners": cloners, "syncs": syncs, "durations": durations, "releases": releases, "accounts": accounts, "exits": exits, "stories": stories, "refs": refs, "prints": prints, "gaps": gaps, "ends": ends, "strangers": strangers, "nodes": nodes, "audiences": audiences, "pairs": pairs, "knocks": knocks, "messages": messages, "retries": retries, "jobs": jobs, "tokens": tokens, "rights": rights, "calls": calls, "pushes": pushes, "sessions": sessions, "runs": runs, "travel": travel, "downloads": downloads, "chain": chain, "people": people, "locks": locks}

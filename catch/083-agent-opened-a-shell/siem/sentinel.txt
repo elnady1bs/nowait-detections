@@ -1,1 +1,1 @@
-isnotempty(program) and (not(agent_is_above_it =~ false)) and (not(in_the_box =~ true)) and (not((program =~ "bwrap" and started_by =~ "agent")))
+isnotempty(program) and (not(agent_is_above_it =~ false)) and (not(in_the_box =~ true)) and (not((path =~ "/usr/bin/bwrap" and builds =~ "our box")))

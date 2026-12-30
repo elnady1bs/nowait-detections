@@ -8,6 +8,6 @@
 
 **Normal:** The owner writes a new price, somebody checks it, and the answer changes in the same night.
 
-**Strange:** A new bank account on a page about payments. An edit late on Friday.
+**Strange:** A new address on a page about payments. An edit late on Friday.
 
 The query is in `siem/`, and the source of it is `rule.yml`. To try it on a local file: `python3 catch/catch.py 077 your-log.jsonl`

@@ -2,5 +2,6 @@
 sourcetype="assistant:talks" NOT answered="true" NOT account="our-testers"
 | fillnull value="unknown" account
 | bin _time span=1d
-| stats dc(question) AS refused dc(conversation) AS talks BY _time account
+| eval topic=coalesce(topic_of_the_no, question)
+| stats dc(topic) AS refused dc(conversation) AS talks BY _time account
 | where refused>=5

@@ -1,6 +1,6 @@
 # 79. Fifty Polite Questions
 
-Which accounts heard no to many different questions on one day?
+Which accounts heard no to many different topics on one day?
 
 | File | For what |
 |---|---|

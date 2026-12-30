@@ -1,5 +1,5 @@
 // Written by hand, because the rule reads rows that catch/windows.py makes. The names of the tables and fields depend on you. Not run in Sentinel.
 AssistantTalks_CL
 | where coalesce(Answered, false) == false and coalesce(Account, "") != "our-testers"
-| summarize Refused = dcount(Question), Talks = dcount(Conversation) by Account, Day = startofday(TimeGenerated)
+| summarize Refused = dcount(coalesce(TopicOfTheNo, Question)), Talks = dcount(Conversation) by Account, Day = startofday(TimeGenerated)
 | where Refused >= 5

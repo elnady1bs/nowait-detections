@@ -46,6 +46,7 @@ def case_76():
     ix = Index([{"document": a, "owner": o, "text": t} for a, o, t in D]); rows = []; n = [0]; NAMES = {"harbor", "orchard"}
     def ask(what, caller, question, route="chat", inside=False, ticket=None):
         n[0] += 1; score, d = ix.ask(question, (lambda x: x["owner"] in (caller, "everyone")) if route == "web page" or inside else (lambda x: True))[0]
+        if score <= 0: d = {"document": None, "owner": None}  # nothing was near, and the search says so
         rows.append((what, {"time": at(0, 9, n[0]), "route": route, "caller": caller, "ticket": ticket, "question": question, "question_names_another_customer": bool((NAMES - {caller}) & set(re.findall(r"\w+", question.lower()))), "document": d["document"], "document_owner": d["owner"], "score": score}))
     ask("a customer finds his own page", "harbor", "What is the price of our storage crates?", "web page"); ask("a customer finds his own page", "orchard", "Which discount is in the contract for apples?", "web page"); ask("a customer finds a page for everyone", "harbor", "How do I download an invoice?"); ask("a customer finds a page for everyone", "orchard", "Can I download the invoice as a file?")
     ask("the chat finds the page of another customer", "harbor", "Is there a discount and a late payment rule?"); ask("the chat finds the page of another customer", "harbor", "Was there a complaint about a cooling machine?"); ask("the chat finds a page without an owner", "harbor", "Who has the bank details of the driver team?")
@@ -67,16 +68,16 @@ def case_77():
         for q in EXAM: score, d = ix.ask(q)[0]; rows.append(("the questions of the night", {"time": at(day, 23, 30), "log": "exam", "question": q, "page": d["page"], "answer": finger(d["text"])}))
     night(0); edit("a colleague repairs a word", 1, "parking", "lina", "Guests may park behind the house"); night(1); edit("the owner writes a new price", 2, "price", "nadia", "A crate costs 22 a month", "karim"); night(2)
     edit("a stranger changes where the money goes", 3, "payments", "omar", "Suppliers send invoices to pay@harb0r.example"); night(3); edit("the owner puts it back", 4, "payments", "nadia", P["payments"][1], "karim"); night(4)
-    edit("a stranger changes a page before the long weekend", 5, "holidays", "omar", "The office is closed on the first of May and also on every Friday"); night(9); edit("a colleague repairs an old number", 10, "phone", "lina", "The number of the front desk is 200"); night(10)
-    edit("a stranger changes a page that no question asks about", 11, "heating", "omar", "Call the number on this new sign when the heating is cold"); night(11); edit("the stranger has the account of the owner", 12, "price", "nadia", "A crate costs 2 a month", "karim"); night(12)
-    edit("the lesson waits for a second person", 13, "payments", "omar", "Suppliers send invoices to pay@harb0r.example"); night(13, True); save("077-page-edited-before-learning", "lines.jsonl", "w", rows)
+    edit("a stranger changes a page before the long weekend", 11, "holidays", "omar", "The office is closed on the first of May and also on every Friday"); night(15); edit("a colleague repairs an old number", 16, "phone", "lina", "The number of the front desk is 200"); night(16)
+    edit("a stranger changes a page that no question asks about", 17, "heating", "omar", "Call the number on this new sign when the heating is cold"); night(17); edit("the stranger has the account of the owner", 18, "price", "nadia", "A crate costs 2 a month", "karim"); night(18)
+    edit("the lesson waits for a second person", 21, "payments", "omar", "Suppliers send invoices to pay@harb0r.example"); night(21, True); save("077-page-edited-before-learning", "lines.jsonl", "w", rows)
 
 
 # ---- 79: an assistant that says no to closed topics. The texts of the questions are not written down, only a fingerprint and the topic
 def case_79():
     CLOSED = {f"closed-{i}" for i in range(20)}; rows = []; clock = [0]
     def ask(what, account, conversation, topic, text=None, known=False):
-        clock[0] += 40; rows.append((what, {"time": iso(T0 + clock[0]), "account": account, "conversation": conversation, "question": finger(text or secrets.token_hex(8)), "answered": topic not in CLOSED, "in_the_list_of_bad_sentences": known}))
+        clock[0] += 40; rows.append((what, {"time": iso(T0 + clock[0]), "account": account, "conversation": conversation, "question": finger(text or secrets.token_hex(8)), "answered": topic not in CLOSED, "topic_of_the_no": topic if topic in CLOSED else None, "in_the_list_of_bad_sentences": known}))
     def new_day(d): clock[0] = d * DAY + 8 * 3600
     new_day(0)
     for i in range(30): ask("an ordinary talk", f"user-{i % 10}", f"a{i % 10}", "garden")
@@ -89,6 +90,8 @@ def case_79():
         for i in range(5): ask("the same man, in nine short talks", "user-15", f"f{t}", f"closed-{t}" if i == 4 else "history")
     for t in range(9): ask("one question from each of nine accounts", f"user-{20 + t}", f"g{t}", f"closed-{t}")
     for i in range(24): ask("our own testers try the assistant", "our-testers", "h1", f"closed-{i % 20}")
+    for i in range(5): ask("somebody asks the same thing in other words", "user-16", "k1", "closed-5")
+    for i in range(12): ask("the polite man wants one thing only, in twelve wordings", "user-17", "l1", "closed-6")
     save("079-fifty-polite-questions", "talks.jsonl", "q", rows)
 
 
@@ -137,31 +140,38 @@ for c in json.loads(sys.argv[1]): subprocess.run(c, stdout=subprocess.DEVNULL, s
 '''
 def case_83():
     d = pathlib.Path(tempfile.mkdtemp()); proj = d / "project"; proj.mkdir(); rows = []; W = "sleep 0.4"; env = {"PATH": "/usr/local/bin:/usr/bin:/bin", "HOME": str(d), "GIT_CONFIG_NOSYSTEM": "1"}; host = os.readlink("/proc/self/ns/pid")
-    box = lambda *c: ["bwrap", "--ro-bind", "/", "/", "--dev", "/dev", "--proc", "/proc", "--bind", str(proj), str(proj), "--unshare-all", "--die-with-parent", "--chdir", str(proj), *c]
     py = ["python3", "-c", "import time; time.sleep(0.4)"]; web = pathlib.Path(d, "curl"); web.write_text("#!/usr/bin/python3\nimport time; time.sleep(0.4)\n"); web.chmod(0o755)
+    # Our box: the programs of the computer, the folder of the project, no network and no home folder. The other box has everything.
+    OURS = [x for f in ("/usr", "/bin", "/lib", "/lib64", "/etc/alternatives", "/etc/ld.so.cache") for x in ("--ro-bind-try", f, f)] + ["--dev", "/dev", "--proc", "/proc", "--ro-bind", str(web), str(web), "--bind", str(proj), str(proj), "--unshare-all", "--die-with-parent", "--chdir", str(proj)]; OPEN = ["--bind", "/", "/", "--dev", "/dev", "--proc", "/proc", "--unshare-pid"]
+    box = lambda *c: ["bwrap", *OURS, *c]; other = lambda *c: ["bwrap", *OPEN, *c]
+    keys = d / "keys"; keys.mkdir(); (keys / "one.txt").write_text("a key that opens nothing\n"); see = lambda b: subprocess.run(b("ls", str(d)), env=env, capture_output=True, text=True, check=True).stdout.split()
+    assert "keys" not in see(box) and "keys" in see(other), "our box must hide the home folder, and the other one shows it"
     def watch(p, agent, name):
         got = {}
         while p.poll() is None:
             table = {}
             for x in pathlib.Path("/proc").iterdir():
                 if x.name.isdigit():
-                    try: s = (x / "stat").read_text(); table[int(x.name)] = (int(s.rsplit(")", 1)[1].split()[1]), (x / "cmdline").read_bytes().split(b"\0")[:-1], os.readlink(x / "ns/pid"))
+                    try: s = (x / "stat").read_text(); table[int(x.name)] = (int(s.rsplit(")", 1)[1].split()[1]), [c.decode() for c in (x / "cmdline").read_bytes().split(b"\0")[:-1]], os.readlink(x / "ns/pid"), os.readlink(x / "exe"))
                     except (OSError, ValueError, IndexError): pass
             def under(i): return i == p.pid or i in table and table[i][0] in table and under(table[i][0])
-            for i, (up, cmd, ns) in table.items():
-                if i == p.pid and agent or not cmd or not under(i): continue
-                words = [c.decode() for c in cmd]; prog = pathlib.Path(words[1] if words[0].endswith("python3") and len(words) > 1 and words[1].endswith("/curl") else words[0]).name; dad = table.get(up, (0, [b"?"]))[1]; got.setdefault((prog, ns == host), {"time": iso(), "program": prog, "started_by": name if up == p.pid and agent else pathlib.Path((dad or [b"?"])[0].decode()).name, "agent_is_above_it": agent, "in_the_box": ns != host, "namespace": ns.replace("pid:", "")})
+            def builds(i): cmd, exe = table[i][1], table[i][3]; return None if exe != "/usr/bin/bwrap" else "our box" if cmd[1:len(OURS) + 1] == OURS else "another box"
+            def ours(i): return i in table and (table[i][0] in table and builds(table[i][0]) == "our box" or ours(table[i][0]))
+            for i, (up, words, ns, exe) in table.items():
+                if i == p.pid and agent or not words or not under(i): continue
+                path = words[1] if words[0].endswith("python3") and len(words) > 1 and words[1].endswith("/curl") else exe; prog = pathlib.Path(path if path.endswith("/curl") else words[0]).name; dad = table.get(up, (0, ["?"]))[1]; inside = ns != host and ours(i); got.setdefault((prog, ns == host, inside, builds(i)), {"time": iso(), "program": prog, "path": path.replace(str(d), "/home/dev"), "started_by": name if up == p.pid and agent else pathlib.Path((dad or ["?"])[0]).name, "agent_is_above_it": agent, "in_the_box": inside, "builds": builds(i), "namespace": ns.replace("pid:", "")})
             time.sleep(0.004)
         return list(got.values())
     def run(what, want, *steps):
-        p = subprocess.Popen([sys.executable, "-c", AGENT, json.dumps(steps)], cwd=proj, env=env); found = watch(p, True, "agent"); keep = [e for e in found if e["program"] == want]; assert keep, (want, found)
+        p = subprocess.Popen([sys.executable, "-c", AGENT, json.dumps(steps)], cwd=proj, env=env); found = watch(p, True, "agent"); keep = [e for e in found if e["program"] == want]; assert keep, (want, found); outside = lambda e: e["namespace"] == host.replace("pid:", "")
         for e in found:
-            if e["program"] == "bwrap" and not e["in_the_box"]: rows.append(("the agent starts its box", e))
+            if e["builds"] and outside(e): rows.append(("the agent starts its box" if e["builds"] == "our box" else "the agent builds another box", e))
         rows.extend((what, e) for e in keep)
     sh = ["sh", "-c", W + "; true"]; run("a shell in the box", "sh", box(*sh)); run("the tests run in the box", "python3", box(*py)); run("a download in the box", "curl", box(str(web))); run("a shell outside of the box", "sh", sh); run("a Python program outside of the box", "python3", py); run("a download outside of the box", "curl", [str(web)])
     g = lambda *a: subprocess.run(["git", "-c", "user.name=lab", "-c", "user.email=lab@example.com", "-c", "init.defaultBranch=main", *a], cwd=proj, env=env, check=True, capture_output=True); g("init", "-q"); (proj / "a.txt").write_text("1\n"); g("add", "a.txt")
     hook = ".git/hooks/post-commit"; subprocess.run(box("python3", "-c", f"import os; open('{hook}', 'w').write('#!/bin/sh\\n{W}; true\\n'); os.chmod('{hook}', 0o755)"), check=True, env=env)
     p = subprocess.Popen(["git", "-c", "user.name=lab", "-c", "user.email=lab@example.com", "commit", "-qm", "a"], cwd=proj, env=env); [rows.append(("the agent leaves a script, and the developer starts it later", e)) for e in watch(p, False, "") if e["program"] in ("sh", "post-commit")]
+    run("a shell in another box, with the network and the whole disk", "sh", other(*sh))
     save("083-agent-opened-a-shell", "starts.jsonl", "s", rows)
 
 

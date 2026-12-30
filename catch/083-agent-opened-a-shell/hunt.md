@@ -6,8 +6,8 @@
 2. Leave out those that ran in the box.
 3. What is left is short. Each line needs a reason.
 
-**Normal:** Hundreds of starts in the box, and one outside: the program that makes the box.
+**Normal:** Many starts in the box, and one outside: the program that makes the box.
 
-**Strange:** A shell or a Python program next to the box. The same program in and outside on one day.
+**Strange:** A shell or a Python program next to the box. A second box with other settings.
 
 The query is in `siem/`, and the source of it is `rule.yml`. To try it on a local file: `python3 catch/catch.py 083 your-log.jsonl`
