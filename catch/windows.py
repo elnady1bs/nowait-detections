@@ -486,7 +486,7 @@ def copies(events, controllers="10.0.0.4"):
     for e in ev:
         if e["EventID"] == 4662 and e.get("rights"): by[(e["Computer"], e["SubjectLogonId"])].append(e)
     for w, l in by.items():
-        a = (logon.get(w) or {}).get("IpAddress"); own = a in ("-", "::1", "127.0.0.1"); yield w, l, {"start": min(e["time"] for e in l), "computer": w[0], "account": l[0]["SubjectUserName"], "is_a_computer_account": l[0]["SubjectUserName"].endswith("$"), "rights": sorted({r for e in l for r in e["rights"]}), "from": a, "from_a_controller": None if a is None else own or a.removeprefix("::ffff:") in home}
+        a = (logon.get(w) or {}).get("IpAddress"); own = a in ("::1", "127.0.0.1"); yield w, l, {"start": min(e["time"] for e in l), "computer": w[0], "account": l[0]["SubjectUserName"], "is_a_computer_account": l[0]["SubjectUserName"].endswith("$"), "rights": sorted({r for e in l for r in e["rights"]}), "from": a, "from_a_controller": None if a is None else own or a.removeprefix("::ffff:") in home}
 
 
 def services(events):

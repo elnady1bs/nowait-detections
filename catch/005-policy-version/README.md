@@ -16,6 +16,6 @@ Which policies got a new version in the last 90 days, and what does the new vers
 | [card.md](card.md) | An exercise for one hour |
 | [history/](history) | The versions that failed |
 
-Evidence: public dataset. splunk/attack_data, T1078: aws_create_policy_version and aws_setdefaultpolicyversion. We removed copies of the same event and kept the fields that the rules read. Names of people, addresses and account numbers are replaced. Seven lines in own.jsonl are written by us, to show what the recording does not have. Licence: Apache 2.0.
+Evidence: public dataset. splunk/attack_data, T1078: aws_create_policy_version and aws_setdefaultpolicyversion. We removed copies of the same event and kept the fields that the rules read. Names of people, addresses and account numbers are replaced. Seven lines in own.jsonl are written by us, to show what the recording does not have. Licence: Apache 2.0, and the texts are in [OTHER-PEOPLES-DATA.md](../../OTHER-PEOPLES-DATA.md).
 
 The story is on [No, Wait.](https://nowaitsec.com/catch/policy-version/)

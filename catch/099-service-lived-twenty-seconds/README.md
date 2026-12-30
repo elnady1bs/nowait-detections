@@ -16,6 +16,6 @@ Which services on our computers came over the network just before they started?
 | [card.md](card.md) | An exercise for one hour |
 | [history/](history) | The versions that failed |
 
-Evidence: public dataset. OTRF/Security-Datasets at d9d40ef (MIT): one day of the APT29 evaluation and six other recordings. splunk/attack_data at 5950536 (Apache 2.0): the services of ten folders. Cut out by catch/cut_windows_sets.py, which keeps only the fields that the rules and the page read. What stands behind the word powershell in a service is left out. A sentence of ours says what each service is. The rows are made by catch/windows.py. Licence: Apache 2.0 and MIT.
+Evidence: public dataset. OTRF/Security-Datasets at d9d40ef (MIT): one day of the APT29 evaluation and six other recordings. splunk/attack_data at 5950536 (Apache 2.0): the services of ten folders. Cut out by catch/cut_windows_sets.py, which keeps only the fields that the rules and the page read. What stands behind the word powershell in a service is left out. A sentence of ours says what each service is. The rows are made by catch/windows.py. Licence: MIT and Apache 2.0, and the texts are in [OTHER-PEOPLES-DATA.md](../../OTHER-PEOPLES-DATA.md).
 
 The story is on [No, Wait.](https://nowaitsec.com/catch/service-lived-twenty-seconds/)

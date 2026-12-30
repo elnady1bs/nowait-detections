@@ -6,6 +6,7 @@
 No language model runs here. A script makes every decision that a story gives to the agent, so the lines show what a log sees, and they do not show that a model was fooled. Real are the store of the memories, the money in a small database, the tasks with their locks, and the signed sessions. The clock is ours."""
 import json, pathlib, sqlite3, sys
 HERE = pathlib.Path(__file__).resolve().parent; sys.path.insert(0, str(HERE))
+import make_rows
 from record_services import iso, save
 DAY = 86400; T0 = 1793577600  # Monday, 2 November 2026, 00:00 UTC, on the clock of the story
 at = lambda day=0, h=0, m=0, s=0: iso(T0 + day * DAY + h * 3600 + m * 60 + s)
@@ -85,4 +86,4 @@ def case_92():
 
 
 if __name__ == "__main__":
-    for c in sys.argv[1:] or ["86", "89", "90", "92"]: print("case", c); globals()[f"case_{c}"]()
+    for c in sys.argv[1:] or ["86", "89", "90", "92"]: print("case", c); globals()[f"case_{c}"](); make_rows.make(c)

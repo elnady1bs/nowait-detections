@@ -16,6 +16,6 @@ Did anybody lock our files with a key that is not ours?
 | [card.md](card.md) | An exercise for one hour |
 | [history/](history) | The versions that failed |
 
-Evidence: synthetic. Rows from events that we wrote ourselves, and five recorded events from splunk/attack_data. recorded.jsonl is from T1486: s3_file_encryption and aws_kms_key, in splunk/attack_data, commit 5950536c6392, Apache 2.0. It has one locked copy, so the many copies are ours. The rows are made by catch/windows.py. Licence: MIT, and Apache 2.0 for recorded.jsonl.
+Evidence: synthetic. Rows from events that we wrote ourselves, and five recorded events from splunk/attack_data. recorded.jsonl is from T1486: s3_file_encryption and aws_kms_key, in splunk/attack_data, commit 5950536c6392, Apache 2.0. It has one locked copy, so the many copies are ours. The rows are made by catch/windows.py. Licence: MIT, and Apache 2.0 for recorded.jsonl, and the texts are in [OTHER-PEOPLES-DATA.md](../../OTHER-PEOPLES-DATA.md).
 
 The story is on [No, Wait.](https://nowaitsec.com/catch/cloud-did-the-work/)

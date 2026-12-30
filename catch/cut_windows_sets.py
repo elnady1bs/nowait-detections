@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Cuts the evidence of cases 94 to 100 out of public recordings. It runs nothing and changes no value except where the page says so.
+"""Cuts the evidence of cases 94 to 100 out of public recordings. It runs nothing and changes no value except where the page says so. At the end make_rows.py makes the rows.
 
   python3 catch/cut_windows_sets.py DOWNLOADS
 
@@ -8,6 +8,7 @@ otrf/ has the unpacked JSON files of github.com/OTRF/Security-Datasets (MIT), ea
 import collections, html, json, pathlib, re, sys
 import xml.etree.ElementTree as ET
 from datetime import datetime
+import make_rows
 HERE = pathlib.Path(__file__).resolve().parent; NS = "{http://schemas.microsoft.com/win/2004/08/events/event}"
 SHORT = {"Account Name": "SubjectUserName", "Logon ID": "SubjectLogonId", "Service Name": "ServiceName", "Service File Name": "ImagePath", "Task Name": "TaskName", "Client Address": "IpAddress", "Ticket Encryption Type": "TicketEncryptionType", "Process Command Line": "CommandLine"}
 
@@ -57,26 +58,27 @@ def case_94(S, O):
     for f in ("T1070.001__atomic_red_team__windows-sysmon.log", "T1070.001__ssa_wevtutil__clear_evt.log", "T1070.001__windows_pwh_log_cleared__wevtutil_clear_log.log"):
         for e in splunk(S / f):
             c = e.get("CommandLine") or ""
-            if e["EventID"] == 1 and re.search(r"wevtutil(\.exe)?\"?\s+cl", c, re.I) and last(e.get("Image")).lower() == "wevtutil.exe": put("94 commands", "the command that clears a log, seen as a program", e, "EventID", "Computer", "Image", "CommandLine", "User")
+            if e["EventID"] == 1 and re.search(r"wevtutil(\.exe)?\"?\s+cl", c, re.I) and last(e.get("Image")).lower() == "wevtutil.exe": put("94 commands", "the command that clears a log, seen as a program", e, "EventID", "Computer", "Image", "User", CommandLine="wevtutil [left out]", clears_a_log=True)
     for d in sorted(x for x in O.iterdir() if not x.name.startswith("apt29")):
         for e in otrf(d):
             if e.get("EventID") in (1102, 104) and not e["sysmon"]: put(94, "the researchers clear a log before they record", e, "EventID", "Channel", "Computer", "SubjectUserName", cleared="Security" if e["EventID"] == 1102 else None, recording=d.name)
     save(94, "094-log-said-it-was-empty", "cleared.jsonl", "l"); save("94 commands", "094-log-said-it-was-empty", "commands.jsonl", "w")
 
 
-KNOWN = {"mshta", "wmic", "calc.exe"}
+# One task of the attack test had the name of a website for adults. The name is ours, everything else is recorded.
+NAMES = {"\\Pornhub": "\\VideoSite"}
 def case_95(S, O):
     def task(e):
-        c = html.unescape(html.unescape(e.get("TaskContent") or "")); m = re.search(r"<Command>(.*?)</Command>(?:\s*<Arguments>(.*?)</Arguments>)?", c, re.S)
-        return (m[1].strip().strip('"'), (m[2] or "").strip()[:160]) if m else (None, None)
+        c = html.unescape(html.unescape(e.get("TaskContent") or "")); m = re.findall(r"<Command>(.*?)</Command>(?:\s*<Arguments>(.*?)</Arguments>)?", c, re.S)
+        return (m[0][0].strip().strip('"'), m[0][1].strip(), len(m)) if m else (None, None, 0)
     def add(e, mine, where):
-        p, a = task(e); n = e.get("TaskName", ""); q = (p or "").lower(); honest = mine(n, q)
-        if honest: what = "a product hands its task to a part of Windows, with no program in the line" if not p else "a product updates itself from the folder of the user" if "localappdata" in q or "\\appdata\\" in q else "a product makes a task for itself"
+        p, a, many = task(e); n = NAMES.get(e.get("TaskName"), e.get("TaskName", "")); q = (p or "").lower(); honest = mine(n, q)
+        if honest: what = "a product makes a task, and the recording ends before its program" if not p else "a product updates itself from the folder of the user" if "localappdata" in q or "\\appdata\\" in q else "a product makes a task for itself"
         elif re.search(r"(powershell|cmd|cmd\.exe)(\.exe)?$", q): what = "the attack test starts a shell"
         elif re.search(r"mshta|wmic|rundll32|regsvr32|explorer\.exe$", q): what = "the attack test lets a Windows tool open its file"
         elif "\\" in q: what = "the attack test starts a program from an odd folder"
         else: what = "the attack test starts the calculator, without a folder"
-        put(95, what, e, "EventID", "Computer", "TaskName", "SubjectUserName", Command=p or "", has_arguments=bool(a), kind_of_action="program" if p else "handler", recording=where)
+        put(95, what, {**e, "TaskName": n}, "EventID", "Computer", "TaskName", "SubjectUserName", Command=p, Arguments=a if a == "/NOUACCHECK" else None, has_arguments=bool(a) if p else None, programs=many, recording=where)
     good = lambda n, q: bool(re.search(r"^\\(Microsoft\\(Office|VisualStudio)|MicrosoftEdge|OneDrive|Mozilla|npcap|aurora|CreateExplorerShell|Microsoft\\Windows\\UpdateOrchestrator)", n))
     seen = set()
     for p in sorted(S.glob("T1053.005__*")):
@@ -98,13 +100,14 @@ def case_96(S, O):
             who = last(e["SourceImage"]).lower(); m = int(e["GrantedAccess"], 16); reads = bool(m & 0x10); k = (d.name, who, m)
             n[k] += 1
             if n[k] > 10: continue
-            if who in ("csrss.exe", "wininit.exe", "wmiprvse.exe") and reads: what = "Windows itself opens it with full rights"
+            if who in ("csrss.exe", "wininit.exe") and reads: what = "Windows itself opens it with full rights"
+            elif who == "wmiprvse.exe" and reads: what = "the WMI program of Windows may read it, and we do not know who asked"
             elif who == "svchost.exe" and reads: what = "a thief inside a process of Windows reads it"
             elif who in TOOL: what = TOOL[who] if reads else "the same tool only looks"
             elif who in ("csrss.exe", "wininit.exe", "wmiprvse.exe", "svchost.exe", "services.exe", "tasklist.exe", "vboxservice.exe", "compattelrunner.exe", "antimalwareconfig.exe", "windowsazuretelemetryservice.exe"): what = "a program asks how it is, and reads nothing"
             else: what = "a tool of a thief reads it" if reads else "a tool of a thief only looks"
             put(96, what, e, "Computer", "SourceImage", "TargetImage", "GrantedAccess", recording=d.name)
-    save(96, "096-dump-with-every-login", "opened.jsonl", "d", lambda x: "Windows itself" in x[0] or "asks how" in x[0])
+    save(96, "096-dump-with-every-login", "opened.jsonl", "d", lambda x: "Windows itself" in x[0] or "WMI program" in x[0] or "asks how" in x[0])
 
 
 def ticket(e): return {"account": (e.get("TargetUserName") or e.get("SubjectUserName") or "").split("@")[0], "service": e.get("ServiceName"), "encryption": e.get("TicketEncryptionType"), "from": e.get("IpAddress")}
@@ -112,14 +115,14 @@ def case_97(S, O):
     roast = []; ids = set()
     for e in splunk(S / "T1558.003__rubeus__windows-security.log"):
         if e["EventID"] == 4769: roast.append(e); put(97, "a list of all service accounts, in two seconds", e, **ticket(e))
-    for f, w in (("T1558.003__kerberoasting_spn_request_with_rc4_encryption__windows-xml.log", "only one service account"), ("T1558.003__unusual_number_of_kerberos_service_tickets_requested__windows-xml.log", "an ordinary ticket in an old domain, with RC4")):
+    for f, w in (("T1558.003__kerberoasting_spn_request_with_rc4_encryption__windows-xml.log", "only one service account"), ("T1558.003__unusual_number_of_kerberos_service_tickets_requested__windows-xml.log", "an ordinary ticket in a test domain that still gives RC4")):
         for e in splunk(S / f):
-            if e["EventID"] == 4769 and (w != "an ordinary ticket in an old domain, with RC4" or e["ServiceName"] == "krbtgt") and e["record"] not in ids: ids.add(e["record"]); put(97, w, e, **ticket(e))
+            if e["EventID"] == 4769 and (w != "an ordinary ticket in a test domain that still gives RC4" or e["ServiceName"] == "krbtgt") and e["record"] not in ids: ids.add(e["record"]); put(97, w, e, **ticket(e))
     for f in ("T1053.005__taskschedule__windows-security.log", "T1569.002__atomic_red_team__windows-security.log", "T1021.002__atomic_red_team__windows-security.log"):
         k = 0
         for e in splunk(S / f):
             if e["EventID"] == 4769 and k < 60: k += 1; put(97, "ordinary tickets, with AES", e, **ticket(e))
-    # The next two are the same thirty lines with one value changed by us: the encryption, and the day.
+    # The next two are the recorded tickets, changed by us. All thirty: the encryption and the day. Five of them: only the day, one for each.
     for e in roast: put(97, "the same list, with AES", {**e, "time": e["time"].replace("2022-02-11", "2022-03-11")}, **{**ticket(e), "encryption": "0x12"})
     for i, e in enumerate([x for x in roast if x["ServiceName"] in ("srv_sql9", "srv_http1", "srv_smb1", "srv_smb2", "srv_http2")]): put(97, "the same list, one account each day", {**e, "time": f"2022-04-{11 + i}T19:29:07Z"}, **ticket(e))
     save(97, "097-list-of-service-tickets", "tickets.jsonl", "k")
@@ -128,11 +131,11 @@ def case_97(S, O):
 GET, ALL = "1131f6aa-9c07-11d1-f79f-00c04fc2dcd2", "1131f6ad-9c07-11d1-f79f-00c04fc2dcd2"
 def case_98(S, O):
     def feed(L, attack):
-        L = list(L); logon = {e.get("TargetLogonId"): e for e in L if e.get("EventID") == 4624 and e.get("TargetLogonId")}; used = set()
+        L = list(L); logon = {e.get("TargetLogonId"): e for e in L if e.get("EventID") == 4624 and e.get("TargetLogonId")}; used = {}
         for e in L:
             if e.get("EventID") != 4662 or e.get("sysmon"): continue
             p = (e.get("Properties") or "").lower(); r = [n for n, g in (("get changes", GET), ("get changes all", ALL)) if g in p]; w = attack if r or attack.startswith("the thief") else "somebody reads an ordinary object"
-            put(98, w, e, "EventID", "Computer", "SubjectUserName", "SubjectLogonId", "AccessMask", rights=r); used.add(e.get("SubjectLogonId"))
+            put(98, w, e, "EventID", "Computer", "SubjectUserName", "SubjectLogonId", "AccessMask", rights=r); used[e.get("SubjectLogonId")] = 1
         for i in used:
             if i in logon: e = logon[i]; put(98, attack, e, "EventID", "Computer", "TargetUserName", "TargetLogonId", "IpAddress", "LogonType", "AuthenticationPackageName")
     feed(splunk(S / "T1003.006__mimikatz__xml-windows-security.log"), "the thief copies with the account of an administrator"); feed(splunk(S / "T1003.006__impacket__windows-security-xml.log"), "the thief copies with the account of a domain controller")
@@ -176,4 +179,4 @@ def case_100(S, O):
 
 if __name__ == "__main__":
     at = pathlib.Path(sys.argv[1])
-    for c in sys.argv[2:] or map(str, range(94, 101)): print("case", c); globals()[f"case_{c}"](at / "splunk", at / "otrf")
+    for c in sys.argv[2:] or map(str, range(94, 101)): print("case", c); globals()[f"case_{c}"](at / "splunk", at / "otrf"); make_rows.make(c)

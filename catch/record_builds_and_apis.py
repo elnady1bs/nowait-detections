@@ -9,6 +9,7 @@ from datetime import datetime
 import base64, contextlib, hashlib, http.client, http.server, io, json, os, pathlib, re, secrets, shutil, signal, subprocess, sys, tarfile, tempfile, threading, time, traceback
 HERE = pathlib.Path(__file__).resolve().parent; sys.path.insert(0, str(HERE))
 from record_delivery import SMALL, T0, at, commit, git
+import make_rows
 from record_services import iso, save
 DAY = 86400
 
@@ -218,4 +219,4 @@ def case_64():
 
 
 if __name__ == "__main__":
-    for c in sys.argv[1:] or ["53", "55", "56", "57", "58", "59", "61", "62", "63", "64"]: print("case", c); globals()[f"case_{c}"]()
+    for c in sys.argv[1:] or ["53", "55", "56", "57", "58", "59", "61", "62", "63", "64"]: print("case", c); globals()[f"case_{c}"](); make_rows.make(c)

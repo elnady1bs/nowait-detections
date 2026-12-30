@@ -16,6 +16,6 @@ Which computers had a log that somebody cleared in the last 90 days?
 | [card.md](card.md) | An exercise for one hour |
 | [history/](history) | The versions that failed |
 
-Evidence: public dataset. splunk/attack_data at 5950536 (Apache 2.0): T1070.001, three folders. OTRF/Security-Datasets at d9d40ef (MIT): ten recordings that begin with a cleared log. Cut out by catch/cut_windows_sets.py, which keeps only the fields that the rules and the page read. The lines of the attack tests are from the first one. In the second one the researchers cleared the logs before they started. A sentence of ours says which is which. Licence: Apache 2.0 and MIT.
+Evidence: public dataset. splunk/attack_data at 5950536 (Apache 2.0): T1070.001, three folders. OTRF/Security-Datasets at d9d40ef (MIT): ten recordings that begin with a cleared log. Cut out by catch/cut_windows_sets.py, which keeps only the fields that the rules and the page read. The lines of the attack tests are from the first one. In the second one the researchers cleared the logs before they started. We left out what stands behind the name of the program in three commands. A sentence of ours says which is which. Licence: Apache 2.0 and MIT, and the texts are in [OTHER-PEOPLES-DATA.md](../../OTHER-PEOPLES-DATA.md).
 
 The story is on [No, Wait.](https://nowaitsec.com/catch/log-said-it-was-empty/)

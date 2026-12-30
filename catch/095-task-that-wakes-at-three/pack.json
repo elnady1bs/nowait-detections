@@ -42,7 +42,7 @@
   "Take a copy of the file and of the task, then turn the task off."
  ],
  "source": {
-  "need": "Event 4698. It has the whole task as text: the program, the times and the account.",
+  "need": "Event 4698. It has the whole task as text: the programs, the times and the account. The fields that have to arrive are `Command` and `programs`. A task can have more than one program, so your parser has to count them, and a task with two of them rings.",
   "on": "The setting “Audit Other Object Access Events”. It is off by default.",
   "trap": "The name of the task is free. One in these recordings sits under Microsoft\\Windows and starts a shell.",
   "cost": "A few lines for each computer and week.",
@@ -57,11 +57,11 @@
  "noise": [
   {
    "what": "OneDrive starts from the folder of the user",
-   "do": "One exact path on the list."
+   "do": "One exact path on the list, down to the name of the program. The folder would be too much, because every user can write into it."
   },
   {
-   "what": "A task that hands its work to a part of Windows",
-   "do": "It has no program in the line, so the rule is quiet. That is also a small hole."
+   "what": "A task without a program in the line",
+   "do": "It rings. The line can be cut off, as two of ours are, or the task hands its work to a part of Windows. Compare it with a clean computer."
   }
  ],
  "evades": [
@@ -76,9 +76,9 @@
    "next": "The same rule for this number."
   },
   {
-   "what": "His task uses a part of Windows and no program",
-   "why": "The line has only an id.",
-   "next": "A list of the ids that your computers have."
+   "what": "He writes a path that begins well and climbs out again",
+   "why": "The rule reads the beginning of the path.",
+   "next": "Clean the path before you compare it."
   }
  ],
  "card": [
@@ -105,15 +105,23 @@
  ],
  "evidence": {
   "label": "Public dataset",
-  "source": "splunk/attack_data at 5950536 (Apache 2.0): T1053.005, ten folders. OTRF/Security-Datasets at d9d40ef (MIT): four recordings",
-  "url": "https://github.com/OTRF/Security-Datasets/tree/d9d40ef123d2c87d5d3df28c96bcab4f0faccc87/datasets",
+  "source": "splunk/attack_data at 5950536 (Apache 2.0): T1053.005, ten folders",
+  "url": "https://github.com/splunk/attack_data/tree/5950536c6392deaf5332da997ce41c48f4ac4e05/datasets/attack_techniques/T1053.005",
   "licence": "Apache 2.0 and MIT",
-  "commit": "d9d40ef123d2c87d5d3df28c96bcab4f0faccc87",
-  "changes": "Cut out by catch/cut_windows_sets.py, which keeps only the fields that the rules and the page read. We took the program out of the text of the task, and left its arguments out. A sentence of ours says what each task is.",
+  "commit": "5950536c6392deaf5332da997ce41c48f4ac4e05",
+  "also": [
+   {
+    "source": "OTRF/Security-Datasets at d9d40ef (MIT): four recordings",
+    "url": "https://github.com/OTRF/Security-Datasets/tree/d9d40ef123d2c87d5d3df28c96bcab4f0faccc87/datasets",
+    "licence": "MIT",
+    "commit": "d9d40ef123d2c87d5d3df28c96bcab4f0faccc87"
+   }
+  ],
+  "changes": "Cut out by catch/cut_windows_sets.py, which keeps only the fields that the rules and the page read. We took the program out of the text of the task and counted the programs. We left the arguments out, except one of the desktop of Windows. One task of an attack test had the name of a website for adults, and we wrote another name. In two lines the recording ends before the program. A sentence of ours says what each task is.",
   "files": [
    {
     "name": "tasks.jsonl",
-    "sha256": "2516f24ea402eaa3a8a2273d2bf02011a22240eaa7de588e86fd6ecf8f16f485",
+    "sha256": "239038c77990d77121cd1dc775f4a37339e1dd590d93da7d6ffa0da789a0b879",
     "lines": 49
    }
   ]
@@ -205,6 +213,8 @@
     "t27",
     "t28",
     "t29",
+    "t33",
+    "t37",
     "t40",
     "t41",
     "t42",

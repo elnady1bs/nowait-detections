@@ -105,15 +105,23 @@
  ],
  "evidence": {
   "label": "Public dataset",
-  "source": "splunk/attack_data at 5950536 (Apache 2.0): T1003.006, two folders. OTRF/Security-Datasets at d9d40ef (MIT): two recordings, and both days of the APT29 evaluation",
-  "url": "https://github.com/OTRF/Security-Datasets/tree/d9d40ef123d2c87d5d3df28c96bcab4f0faccc87/datasets",
+  "source": "splunk/attack_data at 5950536 (Apache 2.0): T1003.006, two folders",
+  "url": "https://github.com/splunk/attack_data/tree/5950536c6392deaf5332da997ce41c48f4ac4e05/datasets/attack_techniques/T1003.006",
   "licence": "Apache 2.0 and MIT",
-  "commit": "d9d40ef123d2c87d5d3df28c96bcab4f0faccc87",
+  "commit": "5950536c6392deaf5332da997ce41c48f4ac4e05",
+  "also": [
+   {
+    "source": "OTRF/Security-Datasets at d9d40ef (MIT): two recordings, and both days of the APT29 evaluation",
+    "url": "https://github.com/OTRF/Security-Datasets/tree/d9d40ef123d2c87d5d3df28c96bcab4f0faccc87/datasets",
+    "licence": "MIT",
+    "commit": "d9d40ef123d2c87d5d3df28c96bcab4f0faccc87"
+   }
+  ],
   "changes": "Cut out by catch/cut_windows_sets.py, which keeps only the fields that the rules and the page read. We translated the ids of the two rights into words. The list of controllers has one address. The rows are made by catch/windows.py.",
   "files": [
    {
     "name": "copies.jsonl",
-    "sha256": "a6073dc57659e4c54fb2585c87b99769efbadc8f10d127e85f9561357b83df30",
+    "sha256": "0de97bc4e82c6bafb95a1bb1f3e33385d784638ed685060a3c0ae9c44cfd06ca",
     "lines": 57
    },
    {

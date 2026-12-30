@@ -16,6 +16,6 @@ Which identity reads files that it never read before, day after day?
 | [card.md](card.md) | An exercise for one hour |
 | [history/](history) | The versions that failed |
 
-Evidence: synthetic. An invented company with 51 days of reads, made by make.py, and one recorded day from splunk/attack_data. Nobody recorded a slow download for us. The script has a fixed seed, so each run gives the same file. recorded.jsonl is one row from T1530, aws_exfil_high_no_getobject, in splunk/attack_data, commit 5950536c6392, Apache 2.0. Licence: MIT, and Apache 2.0 for recorded.jsonl.
+Evidence: synthetic. An invented company with 51 days of reads, made by make.py, and one recorded day from splunk/attack_data. Nobody recorded a slow download for us. The script has a fixed seed, so each run gives the same file. recorded.jsonl is one row from T1530, aws_exfil_high_no_getobject, in splunk/attack_data, commit 5950536c6392, Apache 2.0. Licence: MIT, and Apache 2.0 for recorded.jsonl, and the texts are in [OTHER-PEOPLES-DATA.md](../../OTHER-PEOPLES-DATA.md).
 
 The story is on [No, Wait.](https://nowaitsec.com/catch/slow-download/)

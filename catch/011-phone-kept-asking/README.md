@@ -16,6 +16,6 @@ Who refused five or more pushes in ten minutes, and did one of them end with yes
 | [card.md](card.md) | An exercise for one hour |
 | [history/](history) | The versions that failed |
 
-Evidence: public dataset. splunk/attack_data, T1621: okta_multiple_failed_mfa_pushes, okta_multiple_failed_mfa_requests and azure_ad_multiple_denied_mfa_requests. We counted the Okta events in windows of ten minutes, with catch/windows.py. The single answers are in answers.jsonl. Names and addresses are replaced. Licence: Apache 2.0.
+Evidence: public dataset. splunk/attack_data, T1621: okta_multiple_failed_mfa_pushes, okta_multiple_failed_mfa_requests and azure_ad_multiple_denied_mfa_requests. We counted the Okta events in windows of ten minutes, with catch/windows.py. The single answers are in answers.jsonl. Names and addresses are replaced. Licence: Apache 2.0, and the texts are in [OTHER-PEOPLES-DATA.md](../../OTHER-PEOPLES-DATA.md).
 
 The story is on [No, Wait.](https://nowaitsec.com/catch/phone-kept-asking/)

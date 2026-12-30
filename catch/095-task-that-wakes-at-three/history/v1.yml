@@ -14,7 +14,7 @@ detection:
     EventID: 4698
   condition: made
 falsepositives:
-- A new product with a task. Add its folder, and not its name.
+- A new product with a task. Add its folder, or the whole path, and never its name.
 level: medium
 tags:
 - attack.persistence

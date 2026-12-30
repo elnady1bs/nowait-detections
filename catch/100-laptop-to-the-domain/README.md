@@ -16,6 +16,6 @@ Where did people go from a computer on which somebody had read the login process
 | [card.md](card.md) | An exercise for one hour |
 | [history/](history) | The versions that failed |
 
-Evidence: public dataset. OTRF/Security-Datasets at d9d40ef (MIT): both days of the APT29 evaluation, four computers. Cut out by catch/cut_windows_sets.py, which keeps only the fields that the rules and the page read. This is a public exercise with an invented company. We left out the arguments of programs. The rows are made by catch/windows.py, and it knows which address belongs to which computer. A sentence of ours says what each step is. Licence: MIT.
+Evidence: public dataset. OTRF/Security-Datasets at d9d40ef (MIT): both days of the APT29 evaluation, four computers. Cut out by catch/cut_windows_sets.py, which keeps only the fields that the rules and the page read. This is a public exercise with an invented company. We left out the arguments of programs. The rows are made by catch/windows.py, and it knows which address belongs to which computer. A sentence of ours says what each step is. Licence: MIT, and the texts are in [OTHER-PEOPLES-DATA.md](../../OTHER-PEOPLES-DATA.md).
 
 The story is on [No, Wait.](https://nowaitsec.com/catch/laptop-to-the-domain/)

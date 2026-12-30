@@ -1268,6 +1268,6 @@ python3 -m pytest -q
 
 ## License
 
-Sigma rules: [Detection Rule License 1.1](https://github.com/SigmaHQ/Detection-Rule-License). Everything else: [MIT](LICENSE).
+Sigma rules: [Detection Rule License 1.1](https://github.com/SigmaHQ/Detection-Rule-License). The log lines that other people recorded keep their own licence, Apache 2.0 or MIT, and [OTHER-PEOPLES-DATA.md](OTHER-PEOPLES-DATA.md) says which cases have them. Everything else: [MIT](LICENSE).
 
 Written by Mohamed Elnadi for [nowaitsec.com](https://nowaitsec.com). From the first shell to the boardroom.

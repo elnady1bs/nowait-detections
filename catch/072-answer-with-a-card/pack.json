@@ -63,6 +63,10 @@
    "do": "One in ten. Give your order numbers a letter, and it is over."
   },
   {
+   "what": "A bank account number (IBAN) with gaps",
+   "do": "Its blocks of four digits can pass the check by chance. Take these numbers out before you count."
+  },
+  {
    "what": "Our own help page",
    "do": "The example number is on a list."
   }

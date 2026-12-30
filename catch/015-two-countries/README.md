@@ -16,6 +16,6 @@ Who moved faster than an airplane last week, and was it only our VPN?
 | [card.md](card.md) | An exercise for one hour |
 | [history/](history) | The versions that failed |
 
-Evidence: public dataset. splunk/attack_data, T1110.001: azure_ad_successful_authentication_from_different_ips, and T1185: azure_ad_concurrent_sessions_from_different_ips. We made one row for each change of address, with catch/windows.py. Names and addresses are replaced. Somebody changed the coordinates in the set: one town has two places. So the kilometers show how the rule works, and they are not a measurement. Six lines in own.jsonl are written by us. Licence: Apache 2.0.
+Evidence: public dataset. splunk/attack_data, T1110.001: azure_ad_successful_authentication_from_different_ips, and T1185: azure_ad_concurrent_sessions_from_different_ips. We made one row for each change of address, with catch/windows.py. Names and addresses are replaced. Somebody changed the coordinates in the set: one town has two places. So the kilometers show how the rule works, and they are not a measurement. Six lines in own.jsonl are written by us. Licence: Apache 2.0, and the texts are in [OTHER-PEOPLES-DATA.md](../../OTHER-PEOPLES-DATA.md).
 
 The story is on [No, Wait.](https://nowaitsec.com/catch/two-countries/)

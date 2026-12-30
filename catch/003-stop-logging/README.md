@@ -16,6 +16,6 @@ Did anybody make our audit trail smaller in the last 90 days?
 | [card.md](card.md) | An exercise for one hour |
 | [history/](history) | The versions that failed |
 
-Evidence: public dataset. splunk/attack_data, T1562.008: stop_delete_cloudtrail, update_cloudtrail and put_bucketlifecycle. We removed copies of the same event and kept the fields that the rules read. Names of people, addresses and account numbers are replaced. We left out three storage rules on other buckets. Two lines in own.jsonl are written by us, to show what the recording does not have. Licence: Apache 2.0.
+Evidence: public dataset. splunk/attack_data, T1562.008: stop_delete_cloudtrail, update_cloudtrail and put_bucketlifecycle. We removed copies of the same event and kept the fields that the rules read. Names of people, addresses and account numbers are replaced. We left out three storage rules on other buckets. Two lines in own.jsonl are written by us, to show what the recording does not have. Licence: Apache 2.0, and the texts are in [OTHER-PEOPLES-DATA.md](../../OTHER-PEOPLES-DATA.md).
 
 The story is on [No, Wait.](https://nowaitsec.com/catch/stop-logging/)

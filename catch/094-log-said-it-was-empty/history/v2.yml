@@ -13,7 +13,7 @@ detection:
   command:
     EventID: 1
     Image|endswith: \wevtutil.exe
-    CommandLine|contains: ' cl '
+    clears_a_log: true
   condition: command
 falsepositives:
 - Somebody who prepares a test computer. Ask him, it takes a minute.

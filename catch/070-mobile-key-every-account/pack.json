@@ -45,7 +45,7 @@
   "need": "Three logs with the same two fields, address and phone: the question if an account exists, the codes, and the sign-in. The fields that have to arrive are `phone` and `result`.",
   "on": "The same answer for each number, and five wrong codes as the limit. The count belongs to the account: a new code must not begin it again.",
   "trap": "The key is real in each line, and it says nothing.",
-  "cost": "One row for each address and hour.",
+  "cost": "One row for each address and hour. The limit has a price, too: with five wrong codes a stranger can lock the account of another person on purpose.",
   "check": "Ask for ten test numbers and open one after six wrong codes."
  },
  "safe": [

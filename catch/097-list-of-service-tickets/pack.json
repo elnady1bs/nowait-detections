@@ -60,7 +60,7 @@
    "do": "Its account and its address, with an end date."
   },
   {
-   "what": "An old domain",
+   "what": "A domain that still gives RC4",
    "do": "Its tickets have the old encryption. The trap does not look at that."
   }
  ],
@@ -113,16 +113,16 @@
   "url": "https://github.com/splunk/attack_data/tree/5950536c6392deaf5332da997ce41c48f4ac4e05/datasets/attack_techniques/T1558.003",
   "licence": "Apache 2.0",
   "commit": "5950536c6392deaf5332da997ce41c48f4ac4e05",
-  "changes": "Cut out by catch/cut_windows_sets.py, which keeps only the fields that the rules and the page read. The thirty service accounts were made for the attack test. We call one of them the trap. Two groups of lines are the same tickets with one value changed by us: the encryption, or the day. Their names say so. We took the first sixty ordinary tickets of each folder. The rows are made by catch/windows.py.",
+  "changes": "Cut out by catch/cut_windows_sets.py, which keeps only the fields that the rules and the page read. The thirty service accounts were made for the attack test. We call one of them the trap. Two groups of lines are the recorded tickets, changed by us. In “the same list, with AES” we changed the encryption and the day. In “one account each day” we changed only the day. The tickets with RC4 are thirty from a test domain, all for the same service. We took the first sixty ordinary tickets of each folder. The rows are made by catch/windows.py.",
   "files": [
    {
     "name": "tickets.jsonl",
-    "sha256": "9fa5054e6b943ba741f57eef268971e5bd1200923312b1daea257f74ffd2aabd",
+    "sha256": "01966bf6cbdecaa7035eb3a8e97ce33313a2167733e44a09ca964c7de43471ce",
     "lines": 276
    },
    {
     "name": "rows.jsonl",
-    "sha256": "b0b345810cbba769b86a85f69cbae86621e1919756f081feeae32b6716994128",
+    "sha256": "8bb4607ebe8f59c713ed0ba87eb9e99d3974425bed4e7a8d5816530ef9cbce66",
     "lines": 44
    }
   ]

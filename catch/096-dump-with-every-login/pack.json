@@ -61,7 +61,11 @@
   },
   {
    "what": "Windows opens it when a person logs on",
-   "do": "Three full paths are on the list."
+   "do": "Two full paths are on the list."
+  },
+  {
+   "what": "The WMI program of Windows",
+   "do": "Its full path is on the list, too. It works for whoever asks it."
   }
  ],
  "evades": [
@@ -69,6 +73,11 @@
    "what": "He uses a driver and reads the memory from below",
    "why": "No program opens the process.",
    "next": "The list of drivers that are new, case 99."
+  },
+  {
+   "what": "He works inside one of the three programs on our list",
+   "why": "The rule believes the full path. Four lines of the WMI program stand in recordings of an attack tool, and the log does not say who asked.",
+   "next": "Look at who started this program, and what came just before."
   },
   {
    "what": "He copies the numbers of an open door of another program",
@@ -113,7 +122,7 @@
   "files": [
    {
     "name": "opened.jsonl",
-    "sha256": "c797702693d5cf3ca7ae5074e0e9c951b69a0acb265bbc7383ea57178589a6ef",
+    "sha256": "f7e9ae0cfd96747d5b725a6ab044950ecd7ea505c802f432bcbd5e945aa39623",
     "lines": 312
    }
   ]

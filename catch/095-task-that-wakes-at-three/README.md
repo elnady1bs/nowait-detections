@@ -16,6 +16,6 @@ Which scheduled tasks on our servers start a program from an odd folder?
 | [card.md](card.md) | An exercise for one hour |
 | [history/](history) | The versions that failed |
 
-Evidence: public dataset. splunk/attack_data at 5950536 (Apache 2.0): T1053.005, ten folders. OTRF/Security-Datasets at d9d40ef (MIT): four recordings. Cut out by catch/cut_windows_sets.py, which keeps only the fields that the rules and the page read. We took the program out of the text of the task, and left its arguments out. A sentence of ours says what each task is. Licence: Apache 2.0 and MIT.
+Evidence: public dataset. splunk/attack_data at 5950536 (Apache 2.0): T1053.005, ten folders. OTRF/Security-Datasets at d9d40ef (MIT): four recordings. Cut out by catch/cut_windows_sets.py, which keeps only the fields that the rules and the page read. We took the program out of the text of the task and counted the programs. We left the arguments out, except one of the desktop of Windows. One task of an attack test had the name of a website for adults, and we wrote another name. In two lines the recording ends before the program. A sentence of ours says what each task is. Licence: Apache 2.0 and MIT, and the texts are in [OTHER-PEOPLES-DATA.md](../../OTHER-PEOPLES-DATA.md).
 
 The story is on [No, Wait.](https://nowaitsec.com/catch/task-that-wakes-at-three/)

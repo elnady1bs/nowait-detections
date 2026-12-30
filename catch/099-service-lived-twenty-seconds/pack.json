@@ -80,6 +80,11 @@
    "ids": "a thief installs a service on the laptop where he already is"
   },
   {
+   "what": "He copies the file, and waits for six minutes",
+   "why": "We look back five minutes. This number is our choice.",
+   "next": "Take an hour, and look how much louder it gets."
+  },
+  {
    "what": "He uses remote control of PowerShell",
    "why": "No service at all.",
    "next": "Case 100."
@@ -109,10 +114,18 @@
  ],
  "evidence": {
   "label": "Public dataset",
-  "source": "OTRF/Security-Datasets at d9d40ef (MIT): one day of the APT29 evaluation and six other recordings. splunk/attack_data at 5950536 (Apache 2.0): the services of ten folders",
+  "source": "OTRF/Security-Datasets at d9d40ef (MIT): one day of the APT29 evaluation and six other recordings",
   "url": "https://github.com/OTRF/Security-Datasets/tree/d9d40ef123d2c87d5d3df28c96bcab4f0faccc87/datasets",
-  "licence": "Apache 2.0 and MIT",
+  "licence": "MIT and Apache 2.0",
   "commit": "d9d40ef123d2c87d5d3df28c96bcab4f0faccc87",
+  "also": [
+   {
+    "source": "splunk/attack_data at 5950536 (Apache 2.0): the services of ten folders",
+    "url": "https://github.com/splunk/attack_data/tree/5950536c6392deaf5332da997ce41c48f4ac4e05/datasets/attack_techniques",
+    "licence": "Apache 2.0",
+    "commit": "5950536c6392deaf5332da997ce41c48f4ac4e05"
+   }
+  ],
   "changes": "Cut out by catch/cut_windows_sets.py, which keeps only the fields that the rules and the page read. What stands behind the word powershell in a service is left out. A sentence of ours says what each service is. The rows are made by catch/windows.py.",
   "files": [
    {

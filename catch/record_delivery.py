@@ -7,6 +7,7 @@ Needs git (45, 48, 49), npm and strace (52), and pip install pyjwt cryptography 
 There is no GitHub here. A small platform of our own keeps the repositories, the runs and the rules, and writes the log. The commits, tags, pushes, tokens, connections and bytes are real. The clock of 43 and of 46 to 51 is ours: a day or an hour is one step of the script. The names are invented."""
 import base64, contextlib, fnmatch, hashlib, http.client, http.server, io, json, os, pathlib, re, secrets, socket, sqlite3, subprocess, sys, tarfile, tempfile, threading, time, urllib.parse
 HERE = pathlib.Path(__file__).resolve().parent; sys.path.insert(0, str(HERE))
+import make_rows
 from record_services import IP, NAME, Service, call, iso, save, seen
 DAY = 86400; T0 = 1790841600  # Thursday, 1 October 2026, 08:00 UTC, on the clock of the story
 at = lambda day=0, h=0, m=0, s=0: iso(T0 + day * DAY + h * 3600 + m * 60 + s)
@@ -253,4 +254,4 @@ def case_52():
 
 
 if __name__ == "__main__":
-    for c in sys.argv[1:] or [str(n) for n in range(43, 53)]: print("case", c); globals()[f"case_{c}"]()
+    for c in sys.argv[1:] or [str(n) for n in range(43, 53)]: print("case", c); globals()[f"case_{c}"](); make_rows.make(c)

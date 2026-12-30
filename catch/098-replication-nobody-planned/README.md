@@ -16,6 +16,6 @@ From which addresses did somebody ask for a copy of our directory?
 | [card.md](card.md) | An exercise for one hour |
 | [history/](history) | The versions that failed |
 
-Evidence: public dataset. splunk/attack_data at 5950536 (Apache 2.0): T1003.006, two folders. OTRF/Security-Datasets at d9d40ef (MIT): two recordings, and both days of the APT29 evaluation. Cut out by catch/cut_windows_sets.py, which keeps only the fields that the rules and the page read. We translated the ids of the two rights into words. The list of controllers has one address. The rows are made by catch/windows.py. Licence: Apache 2.0 and MIT.
+Evidence: public dataset. splunk/attack_data at 5950536 (Apache 2.0): T1003.006, two folders. OTRF/Security-Datasets at d9d40ef (MIT): two recordings, and both days of the APT29 evaluation. Cut out by catch/cut_windows_sets.py, which keeps only the fields that the rules and the page read. We translated the ids of the two rights into words. The list of controllers has one address. The rows are made by catch/windows.py. Licence: Apache 2.0 and MIT, and the texts are in [OTHER-PEOPLES-DATA.md](../../OTHER-PEOPLES-DATA.md).
 
 The story is on [No, Wait.](https://nowaitsec.com/catch/replication-nobody-planned/)

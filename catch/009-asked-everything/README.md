@@ -16,6 +16,6 @@ Which keys asked the most different questions in ten minutes, and are they scann
 | [card.md](card.md) | An exercise for one hour |
 | [history/](history) | The versions that failed |
 
-Evidence: public dataset. splunk/attack_data, T1580, T1526 and T1486: four files, 6,095 events. We counted 6,095 events in windows of ten minutes for each key, with catch/windows.py. That made 1,483 rows. We keep all 27 rows with more than one kind of call, and each 36th of the other 1,456. Key ids are replaced. Licence: Apache 2.0.
+Evidence: public dataset. splunk/attack_data, T1580, T1526 and T1486: four files, 6,095 events. We counted 6,095 events in windows of ten minutes for each key, with catch/windows.py. That made 1,483 rows. We keep all 27 rows with more than one kind of call, and each 36th of the other 1,456. Key ids are replaced. Licence: Apache 2.0, and the texts are in [OTHER-PEOPLES-DATA.md](../../OTHER-PEOPLES-DATA.md).
 
 The story is on [No, Wait.](https://nowaitsec.com/catch/asked-everything/)

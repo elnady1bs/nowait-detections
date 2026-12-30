@@ -8,7 +8,7 @@ Case 33: the processor time is measured from harmless loops of our own that take
 Case 34 also needs root, docker and strace: real containers open a fake key on a fake disk of a node. No real key of a node is touched."""
 import argparse, json, os, pathlib, subprocess, sys, tempfile, time
 HERE = pathlib.Path(__file__).resolve().parent; sys.path.insert(0, str(HERE))
-import record_kubernetes as k8s, record_runtime as runtime, record_services as services
+import make_rows, record_kubernetes as k8s, record_runtime as runtime, record_services as services
 CORE, APPS, BOX = k8s.CORE, "/apis/apps/v1", k8s.BOX
 k8s.WHERE.update({f"127.20.0.{n}": f"10.0.0.{n}" for n in range(12, 17)}); NODE = {n: f"127.20.0.{n + 10}" for n in range(1, 6)}
 
@@ -96,3 +96,4 @@ if __name__ == "__main__":
         l = Lab(a.bin)
         try: f(l)
         finally: l.c.stop()
+        make_rows.make(no)
