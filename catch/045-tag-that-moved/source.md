@@ -2,7 +2,7 @@
 
 **You need:** The log of each run with the name of the action and the commit behind it.
 
-**Switch on:** The setting that allows only actions with a full commit id. GitHub has it for a repository and for an organization.
+**Switch on:** A lockfile for the workflows, or the full commit id in each line. GitHub has a setting that demands the one or the other.
 
 **The trap:** The page of the action shows a version, for example v4. It does not show that v4 was another commit an hour ago.
 

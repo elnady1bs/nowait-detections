@@ -16,6 +16,6 @@ Which of our workflows use an action by its name, and would take whatever this n
 | [card.md](card.md) | An exercise for one hour |
 | [history/](history) | The versions that failed |
 
-Evidence: recorded in our lab. A real git repository with real commits and tags that we moved ourselves. The action is a text file, and nothing runs it. There is no GitHub here: a small platform of our own keeps the rules and writes the log, so the names of the fields are ours. The clock of the story is ours: one step of the script is an hour or a day. The rows are made by catch/windows.py. The names of services, people, repositories and addresses are invented. Licence: MIT.
+Evidence: recorded in our lab. A real git repository with real commits and tags that we moved ourselves. The action is a text file, and nothing runs it. The lockfile is played: our script gives this run the commit that was locked. There is no GitHub here: a small platform of our own keeps the rules and writes the log, so the names of the fields are ours. The clock of the story is ours: one step of the script is an hour or a day. The rows are made by catch/windows.py. The names of services, people, repositories and addresses are invented. Licence: MIT.
 
 The story is on [No, Wait.](https://nowaitsec.com/catch/tag-that-moved/)

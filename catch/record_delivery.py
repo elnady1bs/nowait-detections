@@ -87,15 +87,15 @@ def case_45():
         git(up, "tag", "-f", "v4"); return c
     def outside(text):  # a commit that belongs to no branch
         git(up, "checkout", "-q", "--detach", "main"); c = commit(up, "action.js", text, "docs"); git(up, "checkout", "-q", "main"); return c
-    def run(what, workflow, ref, approved=True, action="upload-files"):
-        n[0] += 1; c = git(up, "rev-list", "-n", "1", ref); kind = "commit" if re.fullmatch(r"[0-9a-f]{40}", ref) else "exact version" if ref.count(".") == 2 else "moving tag"
-        rows.append((what, {"time": at(0, n[0]), "run": n[0], "workflow": workflow, "action": action, "ref": ref, "kind_of_ref": kind, "commit": c, "commit_is_on_main": on_main(c), "action_is_approved": approved}))
+    def run(what, workflow, ref, approved=True, action="upload-files", lock=None):
+        n[0] += 1; c = lock or git(up, "rev-list", "-n", "1", ref); kind = "commit" if re.fullmatch(r"[0-9a-f]{40}", ref) else "exact version" if ref.count(".") == 2 else "moving tag"
+        rows.append((what, {"time": at(0, n[0]), "run": n[0], "workflow": workflow, "action": action, "ref": ref, "kind_of_ref": kind, "commit": c, "commit_is_on_main": on_main(c), "commit_is_in_a_lockfile": lock is not None, "action_is_approved": approved}))
     first = release("v4.0.0", "one\n"); run("the first run of a workflow", "shop", "v4"); run("the first run of a workflow", "bank", "v4.0.0"); run("a run with the full id of the commit", "pinned", first)
     run("an ordinary run", "shop", "v4"); run("an ordinary run", "bank", "v4.0.0"); release("v4.1.0", "two\n"); run("the owner brings a new version, and v4 moves", "shop", "v4"); run("a run with the full id of the commit", "pinned", first)
     run("somebody tries an action that nobody approved", "test", "v4.1.0", False, "draw-a-cat")
     bad = outside("a stranger was here\n"); git(up, "tag", "-f", "v4", bad); run("the stranger moves v4", "shop", "v4"); run("a run with the full id, while the tag is moved", "pinned", first)
-    git(up, "tag", "-f", "v4.0.0", bad); run("the stranger moves a finished version", "bank", "v4.0.0"); git(up, "tag", "-f", "v4.0.0", first); git(up, "tag", "-f", "v4", "main"); run("the owner puts the tag back", "shop", "v4")
-    release("", "the stranger has the account of the owner\n", False); run("the stranger owns the account, and v4 moves as always", "shop", "v4"); save("045-tag-that-moved", "runs.jsonl", "u", rows)
+    git(up, "tag", "-f", "v4.0.0", bad); run("the stranger moves a finished version", "bank", "v4.0.0"); git(up, "tag", "-f", "v4.0.0", first); git(up, "tag", "-f", "v4", "main"); good = git(up, "rev-parse", "main"); run("the owner puts the tag back", "shop", "v4")
+    release("", "the stranger has the account of the owner\n", False); run("the stranger owns the account, and v4 moves as always", "shop", "v4"); run("a run with a lockfile, while the tag is moved", "locked", "v4", lock=good); save("045-tag-that-moved", "runs.jsonl", "u", rows)
 
 
 # ---- 46: a runner that hides the exact text of a secret
@@ -124,15 +124,15 @@ echo "main needs a review" >&2; exit 1
 def case_47():
     import cryptography.hazmat.primitives.asymmetric.ed25519 as ed
     from cryptography.hazmat.primitives import serialization as z
-    rows = []; KEYS = {}
+    rows = []; KEYS = {}; before = set()
     def finger(k): return "SHA256:" + base64.b64encode(hashlib.sha256(k.public_key().public_bytes(z.Encoding.Raw, z.PublicFormat.Raw)).digest()).decode().rstrip("=")
-    def add(what, day, h, actor, where, title, read_only, first=False):
-        k = ed.Ed25519PrivateKey.generate(); KEYS[title] = (k, read_only); rows.append((what, {"time": at(day, h), "weekday": time.strftime("%A", time.gmtime(T0 + day * DAY)), "action": "deploy_key.create" if where != "his own account" else "user_key.create", "actor": actor, "repository": where if where != "his own account" else None, "title": title, "read_only": read_only, "fingerprint": finger(k), "actor_added_a_key_before": not first}))
+    def add(what, day, h, actor, where, title, read_only):
+        k = ed.Ed25519PrivateKey.generate(); KEYS[title] = (k, read_only); rows.append((what, {"time": at(day, h), "weekday": time.strftime("%A", time.gmtime(T0 + day * DAY)), "action": "deploy_key.create" if where != "his own account" else "user_key.create", "actor": actor, "repository": where if where != "his own account" else None, "title": title, "read_only": read_only, "fingerprint": finger(k), "actor_added_a_key_before": actor in before})); before.add(actor)
     for i, d in enumerate((0, 12, 40)): add("a key that may only read, for a build", d, 2, "sami", ("shop", "bank", "mail")[i], f"build {i}", True)
-    for i, d in enumerate((3, 5, 33, 50)): add("a person adds a key to his own account", d, 1, f"person-{i}", "his own account", f"laptop {i}", False, True)
+    for i, d in enumerate((3, 5, 33, 50)): add("a person adds a key to his own account", d, 1, f"person-{i}", "his own account", f"laptop {i}", False)
     add("the robot for releases gets a key", 20, 3, "sami", "shop", "release robot", False); rows.append(("an old key is removed", {"time": at(21, 2), "weekday": time.strftime("%A", time.gmtime(T0 + 21 * DAY)), "action": "deploy_key.delete", "actor": "sami", "repository": "mail", "title": "build 2", "read_only": True, "fingerprint": None, "actor_added_a_key_before": True}))
-    add("the stranger adds a key on Friday evening", 57, 12, "nadia", "shop", "ci", False, True); add("the stranger adds a key on Tuesday at noon", 61, 4, "nadia", "bank", "ci", False, True); add("the stranger uses the account that makes the keys", 62, 4, "sami", "mail", "ci", False)
-    add("the stranger adds a key to an account of a robot", 63, 4, "robot-7", "his own account", "ci", False, True)
+    add("the stranger adds a key on Friday evening", 57, 12, "nadia", "shop", "ci", False); add("the stranger adds a key on Tuesday at noon", 61, 4, "hala", "bank", "ci", False); add("the stranger uses the account that makes the keys", 62, 4, "sami", "mail", "ci", False)
+    add("the stranger adds a key to an account of a robot", 63, 4, "robot-7", "his own account", "ci", False)
     # The keys work: each one signs a text, and the platform checks the signature.
     for t, (k, _) in KEYS.items(): m = secrets.token_bytes(16); k.public_key().verify(k.sign(m), m)
     save("047-deploy-key-on-friday", "audit.jsonl", "k", rows)
@@ -167,18 +167,18 @@ def case_49():
     d = pathlib.Path(tempfile.mkdtemp()); git(d, "init", "-q"); F = ".pipeline/test.yml"; RUNS = {"scripts/test.sh", "package.json"}
     for f, t in ((F, "run: scripts/test.sh\n"), ("scripts/test.sh", "echo test\n"), ("README.md", "hello\n"), ("code.py", "x = 1\n")): commit(d, f, t, f)
     TEAM = {"sami", "nadia"}; merged = {"sami": 40, "nadia": 25}; rows = []; n = [0]
-    def pull(what, who, *changes, merge=True):
+    def pull(what, who, *changes, merge=True, day=0):
         n[0] += 1; git(d, "checkout", "-q", "-b", f"p{n[0]}", "main")
         for f, t in changes: p = d / f; p.write_text(p.read_text() + t)
         git(d, "commit", "-qam", what); diff = git(d, "diff", "main", "--unified=0"); files = git(d, "diff", "main", "--name-only").splitlines(); new = [l for l in diff.splitlines() if l.startswith("+") and not l.startswith("+++")]
-        rows.append((what, {"time": at(0, n[0]), "pull_request": n[0], "author": who, "author_is_in_the_team": who in TEAM, "merged_before": merged.get(who, 0), "files": files, "changes_the_pipeline": F in files, "changes_what_the_pipeline_runs": bool(RUNS & set(files)), "new_lines_name_a_secret": any("secret" in l for l in new), "new_lines_name_an_address": any("https://" in l for l in new)}))
+        rows.append((what, {"time": at(day, n[0]), "pull_request": n[0], "author": who, "author_is_in_the_team": who in TEAM, "merged_before": merged.get(who, 0), "files": files, "changes_the_pipeline": F in files, "changes_what_the_pipeline_runs": bool(RUNS & set(files)), "new_lines_name_a_secret": any("secret" in l for l in new), "new_lines_name_an_address": any("https://" in l for l in new)}))
         git(d, "checkout", "-q", "main")
         if merge: git(d, "merge", "-q", "--no-edit", f"p{n[0]}"); merged[who] = merged.get(who, 0) + 1
     pull("the team changes the pipeline", "sami", (F, "timeout: 10\n")); pull("the team changes the pipeline", "nadia", (F, "cache: true\n")); pull("a first helper repairs the text", "leila", ("README.md", "a word\n")); pull("a first helper changes the code", "omar", ("code.py", "y = 2\n"))
     pull("a first helper raises a version in the pipeline", "hala", (F, "python: 3.13\n")); pull("a small honest-looking repair, by the later stranger", "guest-9", ("README.md", "another word\n"))
     # What a stranger would write is not here. The added lines only have the two words that a rule can look for.
-    X = "note: secret, https://collect.example\n"; pull("a stranger changes the pipeline, his first time here", "guest-7", (F, X), merge=False); pull("a stranger changes the pipeline, after one honest repair", "guest-9", (F, X), merge=False)
-    pull("a stranger changes the script that the pipeline runs", "guest-8", ("scripts/test.sh", "# " + X), merge=False); pull("the stranger has the account of the team", "nadia", (F, X), merge=False); save("049-workflow-in-a-pull-request", "pulls.jsonl", "p", rows)
+    X = "note: secret, https://collect.example\n"; pull("a stranger changes the pipeline, his first time here", "guest-7", (F, X), merge=False, day=7); pull("a stranger changes the pipeline, after one honest repair", "guest-9", (F, X), merge=False, day=7)
+    pull("a stranger changes the script that the pipeline runs", "guest-8", ("scripts/test.sh", "# " + X), merge=False, day=8); pull("the stranger has the account of the team", "nadia", (F, X), merge=False, day=9); save("049-workflow-in-a-pull-request", "pulls.jsonl", "p", rows)
 
 
 # ---- 50: a token for a job, and what lives longer
