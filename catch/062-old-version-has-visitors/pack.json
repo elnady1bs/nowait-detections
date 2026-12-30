@@ -1,0 +1,150 @@
+{
+ "no": 62,
+ "slug": "old-version-has-visitors",
+ "title": "The Old Version Still Has Visitors",
+ "technique": [
+  "T1190"
+ ],
+ "review": "2027-06-30",
+ "log": "service",
+ "rules": [
+  [
+   "v1",
+   "history/v1.yml",
+   "a route that is gone"
+  ],
+  [
+   "v2",
+   "history/v2.yml",
+   "version one"
+  ],
+  [
+   "v3",
+   "rule.yml",
+   "an answer that is not on the list"
+  ]
+ ],
+ "hunt": {
+  "question": "Which routes of ours answered last month, and are not in our own list?",
+  "how": [
+   "Take all routes that answered with code 200, and count them.",
+   "Put your list of routes next to it.",
+   "Each route without a partner in the list gets an owner or a closed door."
+  ],
+  "normal": "The routes of today. One partner on an old route, with a date.",
+  "strange": "A route with the word beta. An old route with a new visitor."
+ },
+ "triage": [
+  "Close the route at the gateway. Who complains?",
+  "What does the old one do that the new one does not? Often it asks for less.",
+  "What did the visitor read there?",
+  "Who else used it since the new version came?",
+  "Put it on the list, or delete it."
+ ],
+ "source": {
+  "need": "The route of each answer, from the gateway or from the service, and a list of routes that somebody keeps.",
+  "on": "An end date for each old version, and a gateway that knows only the list.",
+  "trap": "Everybody looks at the new version. The old one is not broken, so nobody opens its page.",
+  "cost": "Count for each route and caller. That is a small table.",
+  "check": "Call an old route of your own, and see if anybody writes to you."
+ },
+ "safe": [
+  "Take a test service with two versions.",
+  "Write a list that has only the new one.",
+  "Call the old one, and wait for the alert.",
+  "Put one caller on the list for the old one. He is quiet, and others ring."
+ ],
+ "noise": [
+  {
+   "what": "A partner who has not moved yet",
+   "do": "His name and a date stand next to the route."
+  },
+  {
+   "what": "A page that nobody wrote down",
+   "do": "It rings once. Write it down."
+  }
+ ],
+ "evades": [
+  {
+   "what": "He uses the new version with a stolen login",
+   "why": "The route is on the list.",
+   "next": "Case 12 and case 64.",
+   "seen": "routes.jsonl",
+   "ids": "a stranger in the new version, with a stolen login"
+  },
+  {
+   "what": "The old version runs under another name",
+   "why": "Its lines are not in this log.",
+   "next": "A search for your own names from outside."
+  },
+  {
+   "what": "He uses the name of the partner",
+   "why": "We believe the name of the caller.",
+   "next": "A certificate or a key for each partner, case 36."
+  }
+ ],
+ "card": [
+  [
+   "Write down all your routes from memory",
+   "You forget some"
+  ],
+  [
+   "Compare with the log",
+   "The rest"
+  ],
+  [
+   "Call an old route",
+   "An alert"
+  ],
+  [
+   "Ask when the last partner moves",
+   "A date"
+  ],
+  [
+   "Close one route for an hour",
+   "You learn who still needs it"
+  ]
+ ],
+ "evidence": {
+  "label": "Recorded in our lab",
+  "source": "A small service of our own, with real requests and answers",
+  "url": "https://github.com/elnady1bs/nowait-detections/blob/main/catch/record_builds_and_apis.py",
+  "licence": "MIT",
+  "commit": "",
+  "changes": "The old routes answer with an empty text. The name of the caller comes from our script. The clock of the story is ours: one step of the script is an hour or a day. The names of services, people, repositories and addresses are invented.",
+  "files": [
+   {
+    "name": "routes.jsonl",
+    "sha256": "0833874cab6ab826c6558442b19e4fd96df7de8dc8a26bf49795228cf3973bc6",
+    "lines": 13
+   }
+  ]
+ },
+ "folder": "catch/062-old-version-has-visitors",
+ "hand": [
+  "sentinel"
+ ],
+ "results": {
+  "v1": {
+   "routes.jsonl": [
+    "v8"
+   ]
+  },
+  "v2": {
+   "routes.jsonl": [
+    "v6",
+    "v7",
+    "v9",
+    "v11"
+   ]
+  },
+  "v3": {
+   "routes.jsonl": [
+    "v9",
+    "v10",
+    "v11",
+    "v12"
+   ]
+  }
+ }
+}

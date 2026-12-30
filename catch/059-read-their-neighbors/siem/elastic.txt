@@ -1,0 +1,1 @@
+status:200 AND (NOT owner_is_the_user:true) AND (NOT shared_with_the_user:true) AND (NOT role:support)

@@ -1,0 +1,23 @@
+title: A stranger got a file and a line number of our program
+id: 66d109b5-2b99-5790-bed1-025eee1f8071
+status: experimental
+description: The shape of an error, and not a word. When debug is off everywhere, this rule can go into the test before the release.
+references:
+- https://api-security.owasp.org/editions/2023/en/0xa8-security-misconfiguration/
+author: No, Wait.
+date: '2026-12-30'
+logsource:
+  product: nowait
+  service: service
+detection:
+  shape:
+    has_a_file_and_a_line: true
+  inside:
+    caller_is_outside: false
+  condition: shape and not inside
+falsepositives:
+- None. Each hit is a mistake of ours.
+level: medium
+tags:
+- attack.reconnaissance
+- attack.t1592.002

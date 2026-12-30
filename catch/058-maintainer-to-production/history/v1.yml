@@ -1,0 +1,21 @@
+title: A release from an address that we do not know
+id: 0eef64e3-e79a-5cc6-b6e2-475fd6f9b379
+status: experimental
+description: Maintainers travel. The rows are made by catch/windows.py.
+references:
+- https://docs.npmjs.com/generating-provenance-statements
+author: No, Wait.
+date: '2026-12-30'
+logsource:
+  product: nowait
+  service: windows
+detection:
+  new:
+    address_is_known: false
+  condition: new
+falsepositives:
+- A maintainer who forgot the tag. Ask him, it takes a day.
+level: high
+tags:
+- attack.initial-access
+- attack.t1195.001

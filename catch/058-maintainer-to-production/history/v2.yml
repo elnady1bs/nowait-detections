@@ -1,0 +1,21 @@
+title: A release without a proof of its origin
+id: 325dbe0f-6537-5fd2-8202-b3f20cb2396c
+status: experimental
+description: Many honest packages have none. The rows are made by catch/windows.py.
+references:
+- https://docs.npmjs.com/generating-provenance-statements
+author: No, Wait.
+date: '2026-12-30'
+logsource:
+  product: nowait
+  service: windows
+detection:
+  none:
+    has_provenance: false
+  condition: none
+falsepositives:
+- A maintainer who forgot the tag. Ask him, it takes a day.
+level: high
+tags:
+- attack.initial-access
+- attack.t1195.001

@@ -1,0 +1,1 @@
+Not available. Four logs, joined by three different fields. ES|QL has LOOKUP JOIN for a list that you keep in an index. Put the tags of the sources there first.

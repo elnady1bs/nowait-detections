@@ -1,0 +1,21 @@
+title: A route that does not exist
+id: 970c3383-b99b-57e3-ba43-8619401d2a4e
+status: experimental
+description: The very old one is closed. The others still answer.
+references:
+- https://owasp.org/API-Security/editions/2023/en/0xa9-improper-inventory-management/
+author: No, Wait.
+date: '2026-12-30'
+logsource:
+  product: nowait
+  service: service
+detection:
+  'no':
+    status: 404
+  condition: 'no'
+falsepositives:
+- A page that nobody wrote down. Write it down.
+level: medium
+tags:
+- attack.initial-access
+- attack.t1190

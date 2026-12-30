@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Makes one row out of many events. One event cannot answer "how many different things did this key ask?", so the rules of cases 9, 11, 12, 13, 15, 16, 18, 19, 20, 27, 28, 29, 33, 34, 38 to 46, 48 and 50 read these rows.
+"""Makes one row out of many events. One event cannot answer "how many different things did this key ask?", so the rules of cases 9, 11, 12, 13, 15, 16, 18, 19, 20, 27, 28, 29, 33, 34, 38 to 46, 48, 50, 55 to 58 and 64 read these rows.
 
   python3 catch/windows.py calls cloudtrail.jsonl     one row for each access key and window
   python3 catch/windows.py pushes okta.jsonl          one row for each user and window
@@ -26,6 +26,11 @@
   python3 catch/windows.py prints both.jsonl          one row for each line of a build log, the lines and the fingerprints of your secrets in one file
   python3 catch/windows.py gaps audit.jsonl           one row for each change of a branch rule, and one for each push outside of these
   python3 catch/windows.py ends both.jsonl            one row for each token of a job, the logs of the runner and of the called service in one file
+  python3 catch/windows.py cloners clones.jsonl       one row for each person and day, next to his own days and to the days of everybody
+  python3 catch/windows.py syncs both.jsonl           one row for each commit that the cluster took, the logs of reviews and of the controller in one file
+  python3 catch/windows.py durations builds.jsonl     one row for each build, next to the ten before it
+  python3 catch/windows.py releases all.jsonl         one row for each version of a package, from the registry to production
+  python3 catch/windows.py accounts logins.jsonl      one row for each account and hour
 
 A line is one event, as the log writes it. The files in the folders events/ of the packs have two more fields around each event, so take the field event out of them first. A window starts at the first event, not at a round minute."""
 import base64, binascii, hashlib, json, math, re, statistics, sys
@@ -319,7 +324,55 @@ def ends(events):
         yield t, l, {"token": t, "job": j["job"], "start": j["began"], "minutes_of_the_job": round((end - when(j["began"])) / 60), "uses": len(l), "uses_from_another_address": sum(e["address"] != j["address"] for e in l), "oldest_use_in_minutes": round(max(when(e["time"]) - when(j["began"]) for e in l) / 60), "accepted_after_the_end": sum(e in late for e in ok), "seconds_after_the_end": round(max((when(e["time"]) - end for e in ok if e in late), default=0)), "refused_after_the_end": sum(e["status"] >= 400 for e in late)}
 
 
-KINDS = {"exits": exits, "stories": stories, "refs": refs, "prints": prints, "gaps": gaps, "ends": ends, "strangers": strangers, "nodes": nodes, "audiences": audiences, "pairs": pairs, "knocks": knocks, "messages": messages, "retries": retries, "jobs": jobs, "tokens": tokens, "rights": rights, "calls": calls, "pushes": pushes, "sessions": sessions, "runs": runs, "travel": travel, "downloads": downloads, "chain": chain, "people": people, "locks": locks}
+def cloners(events):
+    """How many different repositories one person copied on a day. A new colleague has no usual day, so the middle of everybody stands next to his own. Both are from the days before, and never from the day itself."""
+    by = defaultdict(lambda: defaultdict(list))
+    for e in events: by[e["person"]][e["time"][:10]].append(e)
+    days = defaultdict(list)
+    for per in by.values():
+        for d, l in per.items(): days[d].append(len({e["repository"] for e in l}))
+    for w, per in by.items():
+        for d in sorted(per):
+            past = [len({e["repository"] for e in per[x]}) for x in sorted(per) if x < d]; l = per[d]; n = len({e["repository"] for e in l}); own = statistics.median(past) if past else None; all_past = [x for y, v in days.items() if y < d for x in v]; everybody = statistics.median(all_past) if all_past else None
+            yield w, l, {"day": d, "person": w, "days_in_the_company": l[0]["days_in_the_company"], "clones": len(l), "different_repositories": n, "days_we_know": len(past), "its_own_usual": own, "times_its_own_usual": round(n / own, 1) if own else None, "usual_of_everybody": everybody, "times_the_usual_of_everybody": round(n / everybody, 1) if everybody else None}
+
+
+def same_image(line):
+    """The image without its version: image: shop/web:1.1 gives shop/web. Another name or another registry is not a new version."""
+    m = re.fullmatch(r"image:\s*(\S+?)(?::[\w][\w.-]*)?(?:@sha256:[0-9a-f]+)?", line); return m and m[1]
+
+
+def syncs(events):
+    """What the cluster took from the repository, and if a second person had said yes to exactly this commit."""
+    ev = list(events); yes = {e["commit"]: e for e in ev if e["log"] == "review"}
+    for e in ev:
+        if e["log"] == "sync": y = yes.get(e["commit"]); yield e["author"], [e], {**{k: e[k] for k in ("time", "commit", "author", "files", "changed_lines", "applied")}, "has_a_review": y is not None, "ticket": y and y["ticket"], "changes_only_a_version": len({same_image(l) for l in e["changed_lines"]}) == 1 and None not in {same_image(l) for l in e["changed_lines"]}}
+
+
+def durations(events, registry="registry.example"):
+    """How much longer a build took than the middle of the ten before it."""
+    past = []
+    for e in sorted(events, key=lambda e: e["build"]):
+        u = statistics.median(past[-10:]) if len(past) > 4 else None; yield str(e["build"]), [e], {**e, "usual_seconds": u, "longer_by_percent": round(100 * (e["seconds"] - u) / u) if u else 0, "calls_somebody_else": any(h != registry for h in e["called"])}; past.append(e["seconds"])
+
+
+def releases(events):
+    """One version of a package. The source and the registry share the version, the registry and the build share the fingerprint, the build and production share the image."""
+    ev = list(events); of = lambda k: [e for e in ev if e["log"] == k]; tags = {(e["package"], e["tag"]) for e in of("source")}
+    for p in of("registry"):
+        b = [e for e in of("build") if p["digest"] in e["took"]]; img = {e["image"] for e in b}; held = sum(p["digest"] in e.get("held_back", []) for e in of("build"))
+        yield p["package"], [p], {"time": p["time"], "package": p["package"], "version": p["version"], "address_is_known": p["address_is_known"], "has_provenance": p["has_provenance"], "has_a_tag_in_the_source": (p["package"], p["version"]) in tags, "builds_that_took_it": len(b), "builds_that_held_it_back": held, "reached_production": sum(e["image"] in img for e in of("deploy"))}
+
+
+def accounts(events):
+    """The logins of one account in one hour. Many addresses that fail for one name are somebody who has a list of addresses."""
+    for w, l in groups(events, lambda e: e["account"], lambda e: e["time"], 3600):
+        bad = [e for e in l if e["result"] == "failure"]; first = l.index(bad[0]) if bad else len(l); one = defaultdict(int)
+        for e in bad: one[e["address"]] += 1
+        yield w, l, {"account": w, "start": l[0]["time"], "logins": len(l), "failures": len(bad), "addresses_that_failed": len(one), "most_failures_from_one_address": max(one.values(), default=0), "success_after_failures": sum(e["result"] == "success" for e in l[first:]), "new_address_gets_in_after_five": sum(e["result"] == "success" and not e.get("address_is_known") and len({b["address"] for b in l[:i] if b["result"] == "failure"}) >= 5 for i, e in enumerate(l))}
+
+
+KINDS = {"cloners": cloners, "syncs": syncs, "durations": durations, "releases": releases, "accounts": accounts, "exits": exits, "stories": stories, "refs": refs, "prints": prints, "gaps": gaps, "ends": ends, "strangers": strangers, "nodes": nodes, "audiences": audiences, "pairs": pairs, "knocks": knocks, "messages": messages, "retries": retries, "jobs": jobs, "tokens": tokens, "rights": rights, "calls": calls, "pushes": pushes, "sessions": sessions, "runs": runs, "travel": travel, "downloads": downloads, "chain": chain, "people": people, "locks": locks}
 if __name__ == "__main__":
     if len(sys.argv) < 3 or sys.argv[1] not in KINDS: sys.exit(__doc__)
     more = [x.split(",") for x in sys.argv[3:]] if sys.argv[1] in ("travel", "tokens", "nodes", "audiences") else []

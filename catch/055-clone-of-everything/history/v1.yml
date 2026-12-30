@@ -1,0 +1,21 @@
+title: Thirty clones in one day
+id: a2d3a364-1d2d-59df-84b6-46765fd44d0c
+status: experimental
+description: A script that asks for one repository forty times is not a thief. The rows are made by catch/windows.py.
+references:
+- https://attack.mitre.org/techniques/T1213/003/
+author: No, Wait.
+date: '2026-12-30'
+logsource:
+  product: nowait
+  service: windows
+detection:
+  many:
+    clones|gte: 30
+  condition: many
+falsepositives:
+- A new robot that copies everything. Put it on the list with an owner.
+level: medium
+tags:
+- attack.collection
+- attack.t1213.003

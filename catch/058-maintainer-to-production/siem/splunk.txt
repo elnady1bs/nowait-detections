@@ -1,0 +1,6 @@
+`comment("Written by hand. The rule reads rows that catch/windows.py makes. Not run in Splunk.")`
+sourcetype="registry:releases" OR sourcetype="source:tags" OR sourcetype="build:inputs"
+| eval version=coalesce(version, tag)
+| stats values(sourcetype) AS seen values(build) AS build values(digest) AS digest BY package version
+| where isnotnull(mvfind(seen, "registry")) AND isnull(mvfind(seen, "source")) AND isnotnull(build)
+`comment("The lines of the build must have the package and the version, too. With the fingerprint only you need a second search.")`

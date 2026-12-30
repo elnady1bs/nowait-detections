@@ -1,0 +1,21 @@
+title: A build took seven percent longer
+id: 1754660b-53e7-57d0-960a-9c2808d07eb3
+status: experimental
+description: New tests and a new compiler do that, too. The rows are made by catch/windows.py.
+references:
+- https://attack.mitre.org/techniques/T1677/
+author: No, Wait.
+date: '2026-12-30'
+logsource:
+  product: nowait
+  service: windows
+detection:
+  long:
+    longer_by_percent|gte: 7
+  condition: long
+falsepositives:
+- A test that calls a new service. Put the address on the list of this project.
+level: high
+tags:
+- attack.execution
+- attack.t1677
