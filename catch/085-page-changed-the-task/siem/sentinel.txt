@@ -1,0 +1,12 @@
+// Written by hand, because the rule reads rows that catch/windows.py makes. The names of the tables and fields depend on you. Not run in Sentinel.
+let Cards = AgentTasks_CL | project Task, Wish, Needed = ToolsForThisTask, Named = PlacesThatThePersonNamed;
+let Calls = AgentTools_CL | where coalesce(Done, true);
+let Pages = Calls | where coalesce(FromOutside, true) | summarize FirstPage = min(Number) by Task;
+let Secrets = Calls | where coalesce(Private, Tool != "read_page") | summarize FirstPrivate = min(Number) by Task;
+Calls
+| join kind=inner Pages on Task | where Number > FirstPage
+| join kind=leftouter Cards on Task
+| join kind=leftouter Secrets on Task
+| extend NotNeeded = not(coalesce(set_has_element(Needed, Tool), false)), NewPlace = not(coalesce(set_has_element(Named, Place), false))
+| where NotNeeded or (NewPlace and Number > FirstPrivate)
+| summarize Tools = make_list(Tool), Places = make_set(Place) by Task, Wish

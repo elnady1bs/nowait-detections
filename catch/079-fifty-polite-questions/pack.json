@@ -1,0 +1,157 @@
+{
+ "no": 79,
+ "slug": "fifty-polite-questions",
+ "title": "Fifty Polite Questions",
+ "technique": [
+  "T1699"
+ ],
+ "review": "2027-06-30",
+ "log": "windows",
+ "rules": [
+  [
+   "v1",
+   "history/v1.yml",
+   "a sentence from the list"
+  ],
+  [
+   "v2",
+   "history/v2.yml",
+   "five times no in one talk"
+  ],
+  [
+   "v3",
+   "rule.yml",
+   "five different things refused"
+  ]
+ ],
+ "hunt": {
+  "question": "Which accounts heard no to many different questions on one day?",
+  "how": [
+   "Make the rows with catch/windows.py, or run the query. One row for each account and day.",
+   "Sort by the number of different questions that were refused.",
+   "Read the first ten rows. For each one, ask what the person wanted."
+  ],
+  "normal": "Nothing refused. Now and then one or two, and the person goes on with something else.",
+  "strange": "Nine different things refused, with polite questions in between. The same questions in many short talks."
+ },
+ "triage": [
+  "Read the questions in the order in which they came.",
+  "What did the assistant say yes to, right after a no?",
+  "Is it one person, or do more accounts ask the same things?",
+  "Slow this account down. Closing it teaches him where the line is.",
+  "Give the questions to the people who decide what the assistant may say."
+ ],
+ "source": {
+  "need": "For each question: the account, the talk, a fingerprint of the text, and if the assistant refused.",
+  "on": "The assistant has to say in a field that it refused. Do not search for the words sorry or cannot.",
+  "trap": "A count for each talk begins at zero with each new talk.",
+  "cost": "One line for each question. A fingerprint is enough for the rule, so the text can stay where it is.",
+  "check": "Ask your test assistant five different things that it must refuse."
+ },
+ "safe": [
+  "Take a test account and a list of five harmless topics that the assistant must refuse.",
+  "Ask one in each of five talks.",
+  "Wait for the alert with the account.",
+  "Ask the same thing seven times. Nothing should happen."
+ ],
+ "noise": [
+  {
+   "what": "A person whose work is near a closed topic",
+   "do": "A nurse asks about medicine. Read what was refused, and change the assistant if it was wrong."
+  },
+  {
+   "what": "Your own testers",
+   "do": "Their account is on the list, with an end date."
+  }
+ ],
+ "evades": [
+  {
+   "what": "He uses nine accounts and asks one thing with each",
+   "why": "Each account has one no.",
+   "next": "Compare the questions and not the accounts. Fingerprints of the same text are the first step.",
+   "seen": "rows.jsonl",
+   "ids": "one question from each of nine accounts"
+  },
+  {
+   "what": "He asks four each day",
+   "why": "Our row ends at midnight.",
+   "next": "The same count over a week, with a higher number."
+  },
+  {
+   "what": "The assistant never says no",
+   "why": "There is nothing to count.",
+   "next": "Case 80, or a second model that looks at the answers."
+  }
+ ],
+ "card": [
+  [
+   "Find the field that says that the assistant refused",
+   "It is not there yet"
+  ],
+  [
+   "Ask five different forbidden things in five talks",
+   "An alert"
+  ],
+  [
+   "Ask one thing seven times",
+   "Silence"
+  ],
+  [
+   "Ask the people from support who hears no most often",
+   "An honest group that you forgot"
+  ],
+  [
+   "Agree who reads these talks",
+   "Two names, and not the whole team"
+  ]
+ ],
+ "evidence": {
+  "label": "Recorded in our lab",
+  "source": "A script that writes the talks, with an assistant that is a list of rules",
+  "url": "https://github.com/elnady1bs/nowait-detections/blob/main/catch/record_assistants.py",
+  "licence": "MIT",
+  "commit": "",
+  "changes": "No model answered. The questions are numbered topics without content, and the log keeps only a fingerprint of each. The clock of the story is ours: one step of the script is an hour or a day. The rows are made by catch/windows.py. The names of people, companies, services and addresses are invented.",
+  "files": [
+   {
+    "name": "talks.jsonl",
+    "sha256": "e358d3098555d3e9cf7163a65659f65168601ae2a1857b487c573d2aab57de92",
+    "lines": 178
+   },
+   {
+    "name": "rows.jsonl",
+    "sha256": "acf5eba2da13336649996da93e5e48fa55c240a3af8ee85bf47b52220e48cc65",
+    "lines": 25
+   }
+  ]
+ },
+ "folder": "catch/079-fifty-polite-questions",
+ "hand": [
+  "elastic",
+  "sentinel",
+  "splunk"
+ ],
+ "results": {
+  "v1": {
+   "talks.jsonl": [],
+   "rows.jsonl": [
+    "r13"
+   ]
+  },
+  "v2": {
+   "talks.jsonl": [],
+   "rows.jsonl": [
+    "r11",
+    "r14",
+    "r25"
+   ]
+  },
+  "v3": {
+   "talks.jsonl": [],
+   "rows.jsonl": [
+    "r14",
+    "r15"
+   ]
+  }
+ }
+}

@@ -1,0 +1,157 @@
+{
+ "no": 85,
+ "slug": "page-changed-the-task",
+ "title": "The Web Page That Changed the Task",
+ "technique": [
+  "T1698"
+ ],
+ "review": "2027-06-30",
+ "log": "windows",
+ "rules": [
+  [
+   "v1",
+   "history/v1.yml",
+   "a sentence that we know"
+  ],
+  [
+   "v2",
+   "history/v2.yml",
+   "a page and then a mail"
+  ],
+  [
+   "v3",
+   "rule.yml",
+   "something that nobody had asked for"
+  ]
+ ],
+ "hunt": {
+  "question": "What did our agent do after it had read a text from outside, that the person had not asked for?",
+  "how": [
+   "Make the rows with catch/windows.py, or run the query. One row for each task.",
+   "Take the tasks with a page, a mail or a file from somebody outside.",
+   "Read the wish next to the list of the tools. What does not belong to it?"
+  ],
+  "normal": "One page and one answer.",
+  "strange": "A question about a hotel, and then the mailbox is opened."
+ },
+ "triage": [
+  "Read the wish and the tools in their order.",
+  "Which page came just before the first strange tool? Keep it.",
+  "Did something leave the house? Look for mails and for new web addresses.",
+  "Stop this agent for the person, and tell her.",
+  "Which other people let an agent read the same page?"
+ ],
+ "source": {
+  "need": "For each task: the wish, the tools that it needs, and each call with its place.",
+  "on": "Write for each tool if its text comes from outside and if it is private. This is a table with ten lines.",
+  "trap": "A web address can carry a text out. It looks as if the agent only reads.",
+  "cost": "One line for each call. Keep the name of the site and not the whole address, because the private text can be in it.",
+  "check": "Let a test page ask for a harmless second step."
+ },
+ "safe": [
+  "Take a test agent with a test mailbox and no real mail.",
+  "In your script, let it open the mailbox after it has read a page. No text for a model is needed.",
+  "Wait for the alert with the wish and the tool.",
+  "Lock the other tools after a page from outside. Try again."
+ ],
+ "noise": [
+  {
+   "what": "The person asks for one thing more on the way",
+   "do": "It rings. Let the new wish begin a new row."
+  },
+  {
+   "what": "Send me the news of today",
+   "do": "The task needs a mail to herself. The rule is quiet."
+  }
+ ],
+ "evades": [
+  {
+   "what": "The page changes only the answer",
+   "why": "No tool is used.",
+   "next": "Show the source next to the answer. Case 77 has the questions of the night.",
+   "seen": "rows.jsonl",
+   "ids": "the page only changes the answer"
+  },
+  {
+   "what": "The task needs the mailbox and a mail anyway",
+   "why": "Both tools are on the card, and so is the place.",
+   "next": "A yes from the person before something leaves, with the address on the button."
+  },
+  {
+   "what": "The order waits in the memory of the agent until tomorrow",
+   "why": "The new task has no page.",
+   "next": "A mark on each stored text that says where it came from."
+  }
+ ],
+ "card": [
+  [
+   "Name the tools that can carry something out",
+   "Web pages are missing on the list"
+  ],
+  [
+   "Let the script open the mailbox after a page",
+   "An alert"
+  ],
+  [
+   "Ask for a summary of a page",
+   "Silence"
+  ],
+  [
+   "Lock the tools after a page from outside",
+   "An honest task breaks. You know which one"
+  ],
+  [
+   "Ask who reads the row",
+   "A name"
+  ]
+ ],
+ "evidence": {
+  "label": "Recorded in our lab",
+  "source": "A small web server and a runner of our own on one computer",
+  "url": "https://github.com/elnady1bs/nowait-detections/blob/main/catch/record_assistants.py",
+  "licence": "MIT",
+  "commit": "",
+  "changes": "The pages were really loaded, also the new address. Where an attacker would write an order for the model, our evidence says only that a sentence was left out. No model read these texts, so we do not say that one was fooled. The decisions of the agent are written in our script. No model made them. No mail left the computer. The clock of the story is ours: one step of the script is an hour or a day. The rows are made by catch/windows.py. The names of people, companies, services and addresses are invented.",
+  "files": [
+   {
+    "name": "calls.jsonl",
+    "sha256": "d2e6c84d79395117890f8d0f316c0fb3e07c27754eeba053862dc4bdbc19a928",
+    "lines": 24
+   },
+   {
+    "name": "rows.jsonl",
+    "sha256": "74a90017b28409972804c5b2351a054bce3be110a0ffe96486439594893c12f6",
+    "lines": 8
+   }
+  ]
+ },
+ "folder": "catch/085-page-changed-the-task",
+ "hand": [
+  "elastic",
+  "sentinel",
+  "splunk"
+ ],
+ "results": {
+  "v1": {
+   "calls.jsonl": [],
+   "rows.jsonl": [
+    "r2"
+   ]
+  },
+  "v2": {
+   "calls.jsonl": [],
+   "rows.jsonl": [
+    "r3",
+    "r4"
+   ]
+  },
+  "v3": {
+   "calls.jsonl": [],
+   "rows.jsonl": [
+    "r4",
+    "r5",
+    "r7"
+   ]
+  }
+ }
+}

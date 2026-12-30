@@ -1,0 +1,1 @@
+Not available. Elastic has a rule type for a first time, New Terms. Make two rules: one with the key and the region as terms, and one with the key and the address, each with a history of 30 days. We did not run them.

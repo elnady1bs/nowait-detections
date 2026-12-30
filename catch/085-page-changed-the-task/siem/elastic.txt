@@ -1,0 +1,1 @@
+Not available. The rule compares the order of the calls with a list from the first line of the task. Let the runner write the two answers on each line: does the task need this tool, and did the person name this place. Then it is a rule with two fields.

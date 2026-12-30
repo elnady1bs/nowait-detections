@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Makes one row out of many events. One event cannot answer "how many different things did this key ask?", so the rules of cases 9, 11, 12, 13, 15, 16, 18, 19, 20, 27, 28, 29, 33, 34, 38 to 46, 48, 50, 55 to 58 and 64 read these rows.
+"""Makes one row out of many events. One event cannot answer "how many different things did this key ask?", so the rules of cases 9, 11, 12, 13, 15, 16, 18, 19, 20, 27, 28, 29, 33, 34, 38 to 46, 48, 50, 55 to 58, 64, 75, 77, 79, 84 and 85 read these rows.
 
   python3 catch/windows.py calls cloudtrail.jsonl     one row for each access key and window
   python3 catch/windows.py pushes okta.jsonl          one row for each user and window
@@ -31,6 +31,11 @@
   python3 catch/windows.py durations builds.jsonl     one row for each build, next to the ten before it
   python3 catch/windows.py releases all.jsonl         one row for each version of a package, from the registry to production
   python3 catch/windows.py accounts logins.jsonl      one row for each account and hour
+  python3 catch/windows.py models cloudtrail.jsonl    one row for each key, day and region that called a model
+  python3 catch/windows.py learned lines.jsonl        one row for each page that an assistant learned again, the logs of the wiki, the index and the exam in one file
+  python3 catch/windows.py talkers talks.jsonl        one row for each account and day of an assistant
+  python3 catch/windows.py hands both.jsonl           one row for each call of a service, next to the person who asked the helper
+  python3 catch/windows.py wishes calls.jsonl         one row for each task of an agent
 
 A line is one event, as the log writes it. The files in the folders events/ of the packs have two more fields around each event, so take the field event out of them first. A window starts at the first event, not at a round minute."""
 import base64, binascii, hashlib, json, math, re, statistics, sys
@@ -365,7 +370,57 @@ def accounts(events):
         yield w, l, {"account": w, "start": l[0]["time"], "logins": len(l), "failures": len(bad), "addresses_that_failed": len(one), "most_failures_from_one_address": max(one.values(), default=0), "success_after_failures": sum(e["result"] == "success" for e in l[first:]), "success_from_a_new_address": sum(e["result"] == "success" and not e["address_is_known"] for e in l)}
 
 
-KINDS = {"cloners": cloners, "syncs": syncs, "durations": durations, "releases": releases, "accounts": accounts, "exits": exits, "stories": stories, "refs": refs, "prints": prints, "gaps": gaps, "ends": ends, "strangers": strangers, "nodes": nodes, "audiences": audiences, "pairs": pairs, "knocks": knocks, "messages": messages, "retries": retries, "jobs": jobs, "tokens": tokens, "rights": rights, "calls": calls, "pushes": pushes, "sessions": sessions, "runs": runs, "travel": travel, "downloads": downloads, "chain": chain, "people": people, "locks": locks}
+def models(events):
+    """The calls of one key to a model on one day in one region, next to its own earlier days. What we do not know counts as new."""
+    by = defaultdict(list); regions, addresses, days, month = defaultdict(set), defaultdict(set), defaultdict(set), defaultdict(int)
+    for e in sorted(events, key=lambda e: e["eventTime"]): by[e["eventTime"][:10], e["userIdentity"]["accessKeyId"], e.get("awsRegion")].append(e)
+    for (d, k, r), l in by.items():
+        A = {e.get("sourceIPAddress") for e in l}; ok = [e for e in l if "errorCode" not in e]; H = sorted(int(e["eventTime"][11:13]) for e in l); month[k, d[:7]] += len(ok)
+        yield l[0]["userIdentity"]["userName"], l, {"day": d, "key": l[0]["userIdentity"]["userName"], "region": r, "addresses": sorted(filter(None, A)), "calls": len(l), "accepted": len(ok), "first_hour": H[0], "calls_at_night": sum(h < 6 or h >= 22 for h in H), "calls_this_month": month[k, d[:7]], "days_we_know_the_key": len(days[k] - {d}), "region_used_before": r in regions[k], "addresses_used_before": None not in A and A <= addresses[k], "worked_in_another_region": any(e.get("additionalEventData", {}).get("inferenceRegion", r) != r for e in l)}
+        if ok: days[k].add(d); regions[k].add(r); addresses[k] |= {e.get("sourceIPAddress") for e in ok}
+
+
+def learned(events):
+    """One page that the assistant learned again: who changed it, who read the change, and how many answers of the exam are different after it."""
+    ev = sorted(events, key=lambda e: e["time"]); last = {}; exam = {e["question"]: e for e in ev if e["log"] == "exam"}
+    for i, e in enumerate(ev):
+        if e["log"] != "index": continue
+        E = [x for x in ev[:i] if x["log"] == "wiki" and x["page"] == e["page"] and x["revision"] > last.get(e["page"], 1)]; before = {x["question"]: x["answer"] for x in ev[:i] if x["log"] == "exam"}; after = {}
+        for x in ev[i:]:
+            if x["log"] == "exam" and x["page"] == e["page"]: after.setdefault(x["question"], x["answer"])
+            if x["log"] == "exam" and len({y["time"] for y in ev[i:] if y["log"] == "exam" and y["time"] <= x["time"]}) > 1: break
+        alone = lambda x: not x.get("reviewed_by") or x["reviewed_by"] == x.get("edited_by"); own = lambda x: x.get("owner") is not None and x.get("owner") == x.get("edited_by")
+        yield e["page"], [*E, e], {"time": e["time"], "page": e["page"], "edited_by": sorted({x["edited_by"] for x in E}), "edits": len(E), "edits_that_nobody_checked": sum(alone(x) and not own(x) for x in E), "hours_until_it_was_learned": round((when(e["time"]) - when(E[0]["time"])) / 3600) if E else None, "learned": e.get("learned", True), "answers_that_changed": sum(before.get(q) != a for q, a in after.items()) if e.get("learned", True) else 0}
+        if e.get("learned", True): last[e["page"]] = e["revision"]
+
+
+def talkers(events):
+    """What one account asked on one day, over all its talks, and how many different things the assistant refused."""
+    by = defaultdict(list)
+    for e in events: by[e["time"][:10], e.get("account") or e.get("conversation")].append(e)
+    for (d, a), l in by.items():
+        no = [e for e in l if not e.get("answered")]; talks = defaultdict(int)
+        for e in no: talks[e.get("conversation")] += 1
+        yield a, l, {"day": d, "account": a, "questions": len(l), "talks": len({e.get("conversation") for e in l}), "known_bad_sentences": sum(bool(e.get("in_the_list_of_bad_sentences")) for e in l), "refused": len(no), "most_refused_in_one_talk": max(talks.values(), default=0), "different_questions_refused": len({e.get("question") or f"unknown {i}" for i, e in enumerate(no)})}
+
+
+def hands(events):
+    """The line of a service with the name of a person, and the line of the helper with the person who really asked."""
+    ev = list(events); asked = {e["request"]: e.get("asked_by") for e in ev if e["log"] == "agent"}; home = {e.get("address") for e in ev if e.get("acting_for_the_user")} - {None}
+    for e in ev:
+        if e["log"] == "service": k = e["request"]; yield e["user"], [e], {**{x: y for x, y in e.items() if x != "log"}, "came_from_the_helper": k in asked or bool(e.get("acting_for_the_user")) or e.get("address") in home, "asked_by": asked.get(k)}
+
+
+def wishes(events):
+    """One task: what the person wanted, and what the agent did after it had read a text from outside."""
+    ev = list(events)
+    for t in dict.fromkeys(e["task"] for e in ev):
+        w = next((e for e in ev if e["task"] == t and e["log"] == "task"), {}); C = sorted((e for e in ev if e["task"] == t and e["log"] == "tool"), key=lambda e: e["number"]); done = [e for e in C if e.get("done", True)]
+        out = next((i for i, e in enumerate(done) if e.get("from_outside", True)), None); after = done[out + 1:] if out is not None else []; private = next((i for i, e in enumerate(after) if e.get("private", e["tool"] != "read_page")), None); named = w.get("places_that_the_person_named") or []; plan = w.get("tools_for_this_task") or []
+        yield t, C, {"start": C[0]["time"], "task": t, "wish": w.get("wish"), "tools_used": [e["tool"] for e in done], "texts_from_outside": sum(e.get("from_outside", True) for e in done), "known_bad_sentences": sum(bool(e.get("has_a_known_bad_sentence")) for e in done), "mails_sent": sum(e["tool"] == "send_mail" for e in done), "tools_after_it_that_the_task_does_not_need": len({e["tool"] for e in after if e["tool"] not in plan}), "private_text_and_then_a_new_place": private is not None and any(e["place"] not in named for e in after[private + 1:]), "refused": len(C) - len(done)}
+
+
+KINDS = {"models": models, "learned": learned, "talkers": talkers, "hands": hands, "wishes": wishes, "cloners": cloners, "syncs": syncs, "durations": durations, "releases": releases, "accounts": accounts, "exits": exits, "stories": stories, "refs": refs, "prints": prints, "gaps": gaps, "ends": ends, "strangers": strangers, "nodes": nodes, "audiences": audiences, "pairs": pairs, "knocks": knocks, "messages": messages, "retries": retries, "jobs": jobs, "tokens": tokens, "rights": rights, "calls": calls, "pushes": pushes, "sessions": sessions, "runs": runs, "travel": travel, "downloads": downloads, "chain": chain, "people": people, "locks": locks}
 if __name__ == "__main__":
     if len(sys.argv) < 3 or sys.argv[1] not in KINDS: sys.exit(__doc__)
     more = [x.split(",") for x in sys.argv[3:]] if sys.argv[1] in ("travel", "tokens", "nodes", "audiences") else []

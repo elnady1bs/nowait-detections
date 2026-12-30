@@ -1,0 +1,6 @@
+`comment("Written by hand. The rule reads rows that catch/windows.py makes. Not run in Splunk.")`
+sourcetype="assistant:talks" NOT answered="true" NOT account="our-testers"
+| fillnull value="unknown" account
+| bin _time span=1d
+| stats dc(question) AS refused dc(conversation) AS talks BY _time account
+| where refused>=5

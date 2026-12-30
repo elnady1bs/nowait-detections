@@ -1,0 +1,10 @@
+`comment("Written by hand. The rule reads rows that catch/windows.py makes. Not run in Splunk.")`
+sourcetype="aws:cloudtrail" eventSource="bedrock.amazonaws.com" (eventName="InvokeModel*" OR eventName="Converse*") NOT errorCode="*" earliest=-30d
+| fillnull value="unknown" userIdentity.accessKeyId awsRegion sourceIPAddress
+| rename userIdentity.accessKeyId AS key
+| eventstats min(_time) AS first_key BY key
+| eventstats min(_time) AS first_region BY key awsRegion
+| eventstats min(_time) AS first_address BY key sourceIPAddress
+| eval today=relative_time(now(), "@d")
+| where _time>=today AND first_key<today AND (first_region>=today OR first_address>=today)
+| stats count AS calls min(_time) AS first BY key awsRegion sourceIPAddress

@@ -1,0 +1,1 @@
+_exists_:tool AND (NOT target_is_on_the_card:true) AND (NOT done:false)

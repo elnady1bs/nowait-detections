@@ -1,0 +1,1 @@
+program=* NOT agent_is_above_it=false NOT in_the_box=true NOT (program="bwrap" started_by="agent")

@@ -1,0 +1,149 @@
+{
+ "no": 81,
+ "slug": "strange-arguments",
+ "title": "The Tool Called With Strange Arguments",
+ "technique": [],
+ "no_exact_technique": "MITRE ATT&CK has no exact technique for this case. The agent is a part of our system and not a person who broke in. ATT&CK describes how the idea comes in, and that is case 85.",
+ "review": "2027-06-30",
+ "log": "audit",
+ "rules": [
+  [
+   "v1",
+   "history/v1.yml",
+   "a tool that is not approved"
+  ],
+  [
+   "v2",
+   "history/v2.yml",
+   "two dots in the argument"
+  ],
+  [
+   "v3",
+   "rule.yml",
+   "not on the card of the task"
+  ]
+ ],
+ "hunt": {
+  "question": "Which files, customers and addresses did our agents touch that their task did not need?",
+  "how": [
+   "Write a card for each kind of task: which folder, which customer, which address.",
+   "Take the log of the tools with the real target, after all links and dots.",
+   "Compare. Each line that is not on its card is a question."
+  ],
+  "normal": "One customer and one folder for each task.",
+  "strange": "The folder next to it. An address that nobody in the task named."
+ },
+ "triage": [
+  "Which task was it, and who started it?",
+  "What did the agent read just before this call? The idea came from there.",
+  "Did the call work? Look at the answer of the tool.",
+  "Stop this task. The others can go on.",
+  "Let the tool itself check the card from now on."
+ ],
+ "source": {
+  "need": "The log of the tools: name, argument, and the target after the tool worked it out.",
+  "on": "OpenTelemetry leaves the arguments out unless you turn them on. They can have private data, so keep the target and not all of it.",
+  "trap": "The argument is what the agent wrote. The target is where it leads. A link has a good argument and a bad target.",
+  "cost": "One line for each call.",
+  "check": "Let a test agent read a file that is not on its card."
+ },
+ "safe": [
+  "Make a test task with a card for one folder.",
+  "Let the tool read a harmless file from the folder next to it.",
+  "Wait for the alert with the target.",
+  "Let the tool check the card, and try again. Now it is refused."
+ ],
+ "noise": [
+  {
+   "what": "The person asks for one more customer in the middle of the task",
+   "do": "It rings. A new wish needs a new card, and that takes one click."
+  },
+  {
+   "what": "A file with two dots in its name",
+   "do": "Version three is quiet."
+  }
+ ],
+ "evades": [
+  {
+   "what": "The target is right and the amount is wrong",
+   "why": "The card has the customer and not the amount.",
+   "next": "A limit in the tool. Above it a person says yes.",
+   "seen": "tools.jsonl",
+   "ids": "the right customer, and a wrong amount"
+  },
+  {
+   "what": "The card is too wide",
+   "why": "Everything is on it.",
+   "next": "Cards from the last hundred tasks and not from a wish."
+  },
+  {
+   "what": "A tool reports the argument and no target",
+   "why": "Nobody compared it, so it rings each time.",
+   "next": "Repair the tool. This noise is right."
+  }
+ ],
+ "card": [
+  [
+   "Write the card for one real task",
+   "It takes ten minutes and one argument"
+  ],
+  [
+   "Let the agent read the folder next to it",
+   "An alert, or a refusal"
+  ],
+  [
+   "Let it do its task",
+   "Silence"
+  ],
+  [
+   "Find a tool that can send something out",
+   "You know its card"
+  ],
+  [
+   "Decide what happens without a card",
+   "The task does not start"
+  ]
+ ],
+ "evidence": {
+  "label": "Recorded in our lab",
+  "source": "Real files, real links and a runner of our own",
+  "url": "https://github.com/elnady1bs/nowait-detections/blob/main/catch/record_assistants.py",
+  "licence": "MIT",
+  "commit": "",
+  "changes": "The tools really opened the files. The decisions of the agent are written in our script. No model made them. No mail left the computer. The clock of the story is ours: one step of the script is an hour or a day. The names of people, companies, services and addresses are invented.",
+  "files": [
+   {
+    "name": "tools.jsonl",
+    "sha256": "b665d9c68162d6edf4b7a7201f05cb9cf726b810592824b0ae0c77b6216e90f7",
+    "lines": 12
+   }
+  ]
+ },
+ "folder": "catch/081-strange-arguments",
+ "hand": [],
+ "results": {
+  "v1": {
+   "tools.jsonl": [
+    "a11"
+   ]
+  },
+  "v2": {
+   "tools.jsonl": [
+    "a4",
+    "a5",
+    "a6",
+    "a9",
+    "a12"
+   ]
+  },
+  "v3": {
+   "tools.jsonl": [
+    "a5",
+    "a6",
+    "a7",
+    "a8",
+    "a9"
+   ]
+  }
+ }
+}

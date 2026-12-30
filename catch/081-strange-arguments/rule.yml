@@ -1,0 +1,24 @@
+title: The target is not on the card of the task
+id: f8256a7b-2baa-5e3b-ab48-2cc066e1aa78
+status: experimental
+description: The file, the customer or the address after all links and dots. A target that nobody compared counts as not on the card.
+references:
+- https://genai.owasp.org/agentic-applications-2026/asi02-tool-misuse-and-exploitation/
+author: No, Wait.
+date: '2026-12-30'
+logsource:
+  product: nowait
+  service: audit
+detection:
+  call:
+    tool|exists: true
+  card:
+    target_is_on_the_card: true
+  refused:
+    done: false
+  condition: call and not card and not refused
+falsepositives:
+- The person asked for more in the middle of the task. Write a new card then.
+level: high
+tags:
+- attack.collection

@@ -1,0 +1,21 @@
+title: The version is not the approved one
+id: eb2c62be-b9af-568f-9fa1-9f0e3dfe7255
+status: experimental
+description: He does not have to change the number.
+references:
+- https://modelcontextprotocol.io/specification/2026-07-28/server/tools
+author: No, Wait.
+date: '2026-12-30'
+logsource:
+  product: nowait
+  service: audit
+detection:
+  other:
+    version_is_the_approved_one: false
+  condition: other
+falsepositives:
+- An honest new version, or a server that writes the day into its text.
+level: high
+tags:
+- attack.execution
+- attack.t1698

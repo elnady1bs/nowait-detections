@@ -1,0 +1,7 @@
+`comment("Written by hand. The rule reads rows that catch/windows.py makes. Not run in Splunk.")`
+sourcetype="service:log" OR sourcetype="helper:log"
+| stats min(_time) AS time values(user) AS user values(asked_by) AS asked_by values(acting_for_the_user) AS helper values(address) AS address values(action) AS action values(status) AS status BY request
+| eventstats values(eval(if(isnotnull(helper), address, null()))) AS helpers
+| where isnotnull(user) AND NOT status="403" AND (isnotnull(helper) OR isnotnull(asked_by) OR isnotnull(mvfind(helpers, "^".address."$")))
+| fillnull value="nobody knows" asked_by
+| where asked_by!=user AND NOT (user="nadia" AND asked_by="lina")

@@ -1,0 +1,20 @@
+title: The person was not signed in
+id: c62cf668-61ab-5587-b4f7-dd846cf50517
+status: experimental
+description: People plan work for the night. The rows are made by catch/windows.py.
+references:
+- https://www.rfc-editor.org/rfc/rfc8693.html
+author: No, Wait.
+date: '2026-12-30'
+logsource:
+  product: nowait
+  service: windows
+detection:
+  away:
+    user_has_an_open_session: false
+  condition: away
+falsepositives:
+- A deputy who may ask for somebody. Write the pair on the list, with an end date.
+level: high
+tags:
+- attack.privilege-escalation

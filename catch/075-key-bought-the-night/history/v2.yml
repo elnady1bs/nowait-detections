@@ -1,0 +1,21 @@
+title: A model was called at night
+id: 90aa80db-0cfa-5e1b-b3e9-1a4f66ff4dc2
+status: experimental
+description: Some honest work is done at night, and some thieves come at noon. The rows are made by catch/windows.py.
+references:
+- https://docs.aws.amazon.com/bedrock/latest/userguide/logging-using-cloudtrail.html
+author: No, Wait.
+date: '2026-12-30'
+logsource:
+  product: nowait
+  service: windows
+detection:
+  night:
+    calls_at_night|gte: 1
+  condition: night
+falsepositives:
+- Your office or your server gets a new address. It rings one time for each key.
+level: high
+tags:
+- attack.impact
+- attack.t1496.004

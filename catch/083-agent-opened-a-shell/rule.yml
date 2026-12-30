@@ -1,0 +1,28 @@
+title: A program of the agent, and it is not in the box
+id: 8e8fa3cf-c281-5199-aa6b-e013a626b594
+status: experimental
+description: Only the program that makes the box may start outside. When the sensor does not say if it was in the box, it counts as outside.
+references:
+- https://attack.mitre.org/techniques/T1059/004/
+author: No, Wait.
+date: '2026-12-30'
+logsource:
+  product: nowait
+  service: runtime
+detection:
+  start:
+    program|exists: true
+  others:
+    agent_is_above_it: false
+  box:
+    in_the_box: true
+  maker:
+    program: bwrap
+    started_by: agent
+  condition: start and not others and not box and not maker
+falsepositives:
+- A new helper program of the agent that really has to run outside. Name it with its whole path.
+level: high
+tags:
+- attack.execution
+- attack.t1059.004

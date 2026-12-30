@@ -1,0 +1,21 @@
+title: An answer of the exam is different
+id: 0ddca003-1d87-5560-8462-acf39ea6c8ed
+status: experimental
+description: Answers have to change when the world does. The rows are made by catch/windows.py.
+references:
+- https://attack.mitre.org/techniques/T1565/001/
+author: No, Wait.
+date: '2026-12-30'
+logsource:
+  product: nowait
+  service: windows
+detection:
+  other:
+    answers_that_changed|gte: 1
+  condition: other
+falsepositives:
+- A colleague who repairs an old fact without asking. Read the page and say thank you.
+level: medium
+tags:
+- attack.impact
+- attack.t1565.001

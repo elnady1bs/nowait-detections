@@ -1,0 +1,146 @@
+{
+ "no": 83,
+ "slug": "agent-opened-a-shell",
+ "title": "The Agent That Opened a Shell",
+ "technique": [
+  "T1059.004"
+ ],
+ "review": "2027-06-30",
+ "log": "runtime",
+ "rules": [
+  [
+   "v1",
+   "history/v1.yml",
+   "a shell"
+  ],
+  [
+   "v2",
+   "history/v2.yml",
+   "a program with a bad name"
+  ],
+  [
+   "v3",
+   "rule.yml",
+   "outside of the box"
+  ]
+ ],
+ "hunt": {
+  "question": "Which programs did our coding agent start outside of its box?",
+  "how": [
+   "Take all program starts that have the agent above them.",
+   "Leave out those that ran in the box.",
+   "What is left is short. Each line needs a reason."
+  ],
+  "normal": "Hundreds of starts in the box, and one outside: the program that makes the box.",
+  "strange": "A shell or a Python program next to the box. The same program in and outside on one day."
+ },
+ "triage": [
+  "What did it start, and which program started that?",
+  "What did the agent read before it?",
+  "Can this program see keys or the files of the person? Outside it can.",
+  "Stop the agent. The box can stay for the evidence.",
+  "Who allowed it to leave the box, and for how long?"
+ ],
+ "source": {
+  "need": "Program starts from a sensor, with the parents and with the namespace of each program.",
+  "on": "The agent has to have a box. Without one each start is outside, and the rule rings all day.",
+  "trap": "A program knows its box by a number. A sensor that writes only the name of the program cannot tell you where it ran.",
+  "cost": "Many lines. Keep the ones outside, and count the others.",
+  "check": "Start a harmless program outside of the box from a test agent."
+ },
+ "safe": [
+  "Take a test agent with a box.",
+  "Let it run its tests in the box. Nothing should happen.",
+  "Let it start the date program outside.",
+  "Wait for the alert."
+ ],
+ "noise": [
+  {
+   "what": "A helper of the agent that has to run outside",
+   "do": "Name it with its whole path. No stars."
+  },
+  {
+   "what": "A person who works in the same terminal",
+   "do": "The agent is not above it, so the rule is quiet."
+  }
+ ],
+ "evades": [
+  {
+   "what": "It leaves a script in the project, and a person starts it",
+   "why": "The agent is not above it any more.",
+   "next": "Files that start by themselves can be read in the box and not written.",
+   "seen": "starts.jsonl",
+   "ids": "the agent leaves a script, and the developer starts it later"
+  },
+  {
+   "what": "It does the harm in the box",
+   "why": "The box may read the project and reach the network.",
+   "next": "A box without the network, or with a short list of addresses. Case 43."
+  },
+  {
+   "what": "It speaks to a service outside that starts the program",
+   "why": "The service is above it.",
+   "next": "Do not put the socket of such a service into the box."
+  }
+ ],
+ "card": [
+  [
+   "Ask where your agent runs its programs",
+   "In a box. Or nobody knows"
+  ],
+  [
+   "Let it run the tests",
+   "Silence"
+  ],
+  [
+   "Let it start a harmless program outside",
+   "An alert"
+  ],
+  [
+   "Look for keys that the agent can read outside",
+   "You find one"
+  ],
+  [
+   "Take away the way out of the box",
+   "A task breaks, and you learn which one"
+  ]
+ ],
+ "evidence": {
+  "label": "Recorded in our lab",
+  "source": "Real processes on Linux, with bubblewrap as the box",
+  "url": "https://github.com/elnady1bs/nowait-detections/blob/main/catch/record_assistants.py",
+  "licence": "MIT",
+  "commit": "",
+  "changes": "The programs and the numbers of their namespaces are real. The downloads asked only this computer. The decisions of the agent are written in our script. No model made them. The names of people, companies, services and addresses are invented.",
+  "files": [
+   {
+    "name": "starts.jsonl",
+    "sha256": "ecc67f83c6f7def6fcf9b3b7acf0fb0bf6b37b88d974caf59cabfa4191851887",
+    "lines": 10
+   }
+  ]
+ },
+ "folder": "catch/083-agent-opened-a-shell",
+ "hand": [],
+ "results": {
+  "v1": {
+   "starts.jsonl": [
+    "s2",
+    "s7"
+   ]
+  },
+  "v2": {
+   "starts.jsonl": [
+    "s6",
+    "s9"
+   ]
+  },
+  "v3": {
+   "starts.jsonl": [
+    "s7",
+    "s8",
+    "s9"
+   ]
+  }
+ }
+}

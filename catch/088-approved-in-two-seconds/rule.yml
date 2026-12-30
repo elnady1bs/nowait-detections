@@ -1,0 +1,22 @@
+title: A yes to something large, ten times faster than usual
+id: 5cd3ae51-b099-55cc-81eb-bae2fec4e32f
+status: experimental
+description: It learns what is usual from people who never read. We do not ship this rule.
+references:
+- https://genai.owasp.org/agentic-applications-2026/
+author: No, Wait.
+date: '2026-12-30'
+logsource:
+  product: nowait
+  service: audit
+detection:
+  fast:
+    approved: true
+    size: large
+    times_faster_than_usual|gte: 10
+  condition: fast
+falsepositives:
+- Somebody who knew the thing before the question came. There are many of them.
+level: low
+tags:
+- attack.defense-impairment

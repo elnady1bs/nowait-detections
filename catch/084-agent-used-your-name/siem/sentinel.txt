@@ -1,0 +1,9 @@
+// Written by hand, because the rule reads rows that catch/windows.py makes. The names of the tables and fields depend on you. Not run in Sentinel.
+let Helpers = ServiceLog_CL | where isnotempty(ActingForTheUser) | distinct Address;
+ServiceLog_CL
+| where Status != 403
+| join kind=leftouter (HelperLog_CL | project Request, AskedBy) on Request
+| where isnotempty(ActingForTheUser) or isnotempty(AskedBy) or Address in (Helpers)
+| where coalesce(AskedBy, "nobody knows") != User
+| where not(User == "nadia" and AskedBy == "lina")
+| project TimeGenerated, User, AskedBy, Action, Request

@@ -1,0 +1,20 @@
+title: Two dots in an argument
+id: 78480292-6a4e-5d9b-87e8-8fbddd2026ba
+status: experimental
+description: It reads the letters and not the place where they lead.
+references:
+- https://genai.owasp.org/agentic-applications-2026/asi02-tool-misuse-and-exploitation/
+author: No, Wait.
+date: '2026-12-30'
+logsource:
+  product: nowait
+  service: audit
+detection:
+  dots:
+    argument|contains: ..
+  condition: dots
+falsepositives:
+- The person asked for more in the middle of the task. Write a new card then.
+level: high
+tags:
+- attack.collection

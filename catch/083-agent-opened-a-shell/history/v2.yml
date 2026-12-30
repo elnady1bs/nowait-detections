@@ -1,0 +1,25 @@
+title: A program with a bad name
+id: 3f183db8-23e9-5068-aa99-1612a221cce9
+status: experimental
+description: Python can do the same, and in the box the bad name does no harm.
+references:
+- https://attack.mitre.org/techniques/T1059/004/
+author: No, Wait.
+date: '2026-12-30'
+logsource:
+  product: nowait
+  service: runtime
+detection:
+  name:
+    agent_is_above_it: true
+    program:
+    - curl
+    - wget
+    - nc
+  condition: name
+falsepositives:
+- A new helper program of the agent that really has to run outside. Name it with its whole path.
+level: high
+tags:
+- attack.execution
+- attack.t1059.004

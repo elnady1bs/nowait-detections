@@ -1,0 +1,12 @@
+// Written by hand, because the rule reads rows that catch/windows.py makes. The names of the tables and fields depend on you. Not run in Sentinel.
+let Models = AWSCloudTrail | where EventSource == "bedrock.amazonaws.com" and (EventName startswith "InvokeModel" or EventName startswith "Converse") and isempty(ErrorCode)
+| extend Key = coalesce(UserIdentityAccessKeyId, "unknown key");
+let Before = materialize(Models | where TimeGenerated between (ago(30d) .. startofday(now())));
+Models
+| where TimeGenerated > startofday(now())
+| where Key in ((Before | distinct Key))
+| summarize Calls = count(), First = min(TimeGenerated) by Key, AWSRegion, SourceIpAddress
+| join kind=leftouter (Before | distinct Key, AWSRegion | extend RegionKnown = true) on Key, AWSRegion
+| join kind=leftouter (Before | distinct Key, SourceIpAddress | extend AddressKnown = true) on Key, SourceIpAddress
+| where not(coalesce(RegionKnown, false) and coalesce(AddressKnown, false))
+| project Key, AWSRegion, SourceIpAddress, Calls, First
