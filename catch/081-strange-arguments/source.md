@@ -1,6 +1,6 @@
 # The log: The Tool Called With Strange Arguments
 
-**You need:** The log of the tools: name, argument, and the target after the tool worked it out.
+**You need:** The log of the tools: name, argument, and the target after the tool worked it out. The name has to arrive. A line without it is not seen.
 
 **Switch on:** OpenTelemetry leaves the arguments out unless you turn them on. They can have private data, so keep the target and not all of it.
 

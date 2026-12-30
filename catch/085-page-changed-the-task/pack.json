@@ -42,7 +42,7 @@
   "Which other people let an agent read the same page?"
  ],
  "source": {
-  "need": "For each task: the wish, the tools that it needs, and each call with its place.",
+  "need": "For each task: the wish, the tools that it needs, and each call with its place. The name of the task and the order of the calls have to arrive.",
   "on": "Write for each tool if its text comes from outside and if it is private. This is a table with ten lines.",
   "trap": "A web address can carry a text out. It looks as if the agent only reads.",
   "cost": "One line for each call. Keep the name of the site and not the whole address, because the private text can be in it.",

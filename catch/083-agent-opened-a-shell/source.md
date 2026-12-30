@@ -1,6 +1,6 @@
 # The log: The Agent That Opened a Shell
 
-**You need:** Program starts from a sensor, with the parents and with the namespace of each program.
+**You need:** Program starts from a sensor, with the parents and with the namespace of each program. The name of the program has to arrive.
 
 **Switch on:** The agent has to have a box. Without one each start is outside, and the rule rings all day.
 

@@ -1,6 +1,6 @@
 # The log: The Web Page That Changed the Task
 
-**You need:** For each task: the wish, the tools that it needs, and each call with its place.
+**You need:** For each task: the wish, the tools that it needs, and each call with its place. The name of the task and the order of the calls have to arrive.
 
 **Switch on:** Write for each tool if its text comes from outside and if it is private. This is a table with ten lines.
 

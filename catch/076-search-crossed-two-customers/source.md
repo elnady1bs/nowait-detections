@@ -1,6 +1,6 @@
 # The log: The Search That Crossed Two Customers
 
-**You need:** The log of the search, with the caller, the page and the owner of the page.
+**You need:** The log of the search, one line for each page that was found. The field with the page has to arrive. Without an owner or a caller the rule rings, and without a page it knows nothing.
 
 **Switch on:** The filter for the customer has to be in the index. Then no way into it can forget it.
 

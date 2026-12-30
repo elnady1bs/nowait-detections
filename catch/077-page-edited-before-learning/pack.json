@@ -42,7 +42,7 @@
   "What else did this account change?"
  ],
  "source": {
-  "need": "Three logs: the edits of the wiki, the nights when the assistant learned, and your ten questions.",
+  "need": "Three logs: the edits of the wiki, the nights when the assistant learned, and your ten questions. The page and the fingerprint of the answer have to arrive.",
   "on": "The wiki has its history already. The questions of the night are twenty lines of code.",
   "trap": "Each log is right alone. Days can lie between the edit and the wrong answer.",
   "cost": "Ten questions each night. The cost is the time to choose them.",

@@ -42,7 +42,7 @@
   "Who allowed it to leave the box, and for how long?"
  ],
  "source": {
-  "need": "Program starts from a sensor, with the parents and with the namespace of each program.",
+  "need": "Program starts from a sensor, with the parents and with the namespace of each program. The name of the program has to arrive.",
   "on": "The agent has to have a box. Without one each start is outside, and the rule rings all day.",
   "trap": "A program knows its box by a number. A sensor that writes only the name of the program cannot tell you where it ran.",
   "cost": "Many lines. Keep the ones outside, and count the others.",
@@ -115,7 +115,7 @@
   "files": [
    {
     "name": "starts.jsonl",
-    "sha256": "ecc67f83c6f7def6fcf9b3b7acf0fb0bf6b37b88d974caf59cabfa4191851887",
+    "sha256": "42228c27caf8affce0af2bfcdec824fd621d6890b57a3497408800c09aa4f21d",
     "lines": 10
    }
   ]

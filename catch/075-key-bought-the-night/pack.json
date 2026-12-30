@@ -42,8 +42,8 @@
   "Did the same address use other keys of yours?"
  ],
  "source": {
-  "need": "The calls to the model, with key, address and region. At AWS they are management events in CloudTrail.",
-  "on": "CloudTrail event history is there from the first day. The log with the text of the questions is another one, and it is off until you turn it on.",
+  "need": "The calls to the model. The fields userIdentity, awsRegion and sourceIPAddress have to arrive. At AWS they are in CloudTrail.",
+  "on": "For the address bedrock-runtime nothing: these calls are management events. For the newer address, bedrock-mantle, they are data events with the name CreateInference. Those are off, and you pay for them. Turn them on, or close this address.",
   "trap": "Read awsRegion. The provider can do the work in another region, and that one stands in additionalEventData.",
   "cost": "A line for each call. For the rule one row for each key and day is enough.",
   "check": "Call a model once from a test key in a new region, and find the line."
@@ -65,6 +65,11 @@
   }
  ],
  "evades": [
+  {
+   "what": "He uses the newer address, and its data events are off",
+   "why": "There is no line at all.",
+   "next": "Turn on data events for bedrock-mantle, or forbid it."
+  },
   {
    "what": "He calls from your own server",
    "why": "Region and address are right.",

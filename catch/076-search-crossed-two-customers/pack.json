@@ -41,7 +41,7 @@
   "Tell the person for data protection today, and not after the repair."
  ],
  "source": {
-  "need": "The log of the search, with the caller, the page and the owner of the page.",
+  "need": "The log of the search, one line for each page that was found. The field with the page has to arrive. Without an owner or a caller the rule rings, and without a page it knows nothing.",
   "on": "The filter for the customer has to be in the index. Then no way into it can forget it.",
   "trap": "Most programs log the question and the answer. The page in the middle is missing, and that is the one you need.",
   "cost": "One line for each page that was found. Keep the number of the page and not its text.",

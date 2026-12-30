@@ -41,7 +41,7 @@
   "Let the helper carry only the rights of the person who asks."
  ],
  "source": {
-  "need": "Two logs with one number for the request: the helper writes who asked, and the service writes for whom it was done.",
+  "need": "Two logs with one number for the request: the helper writes who asked, and the service writes for whom it was done. The name in the log of the service has to arrive.",
   "on": "A field for the second name in the token. In RFC 8693 it is called act.",
   "trap": "One log alone is right each time. The mistake is only between them.",
   "cost": "One line for each action of the helper.",

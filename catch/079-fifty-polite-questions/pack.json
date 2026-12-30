@@ -43,7 +43,7 @@
  ],
  "source": {
   "need": "For each question: the account, the talk, a fingerprint of the text, and if the assistant refused.",
-  "on": "The assistant has to say in a field that it refused. Do not search for the words sorry or cannot.",
+  "on": "The field with the answer, yes or no, has to arrive. Without it every question counts as refused. Do not search for the words sorry or cannot.",
   "trap": "A count for each talk begins at zero with each new talk.",
   "cost": "One line for each question. A fingerprint is enough for the rule, so the text can stay where it is.",
   "check": "Ask your test assistant five different things that it must refuse."
@@ -115,12 +115,12 @@
   "files": [
    {
     "name": "talks.jsonl",
-    "sha256": "e358d3098555d3e9cf7163a65659f65168601ae2a1857b487c573d2aab57de92",
+    "sha256": "cb907b3cf1c7912037d274478418a90d99c8e245cd78e04f6b68337a2507bd2c",
     "lines": 178
    },
    {
     "name": "rows.jsonl",
-    "sha256": "acf5eba2da13336649996da93e5e48fa55c240a3af8ee85bf47b52220e48cc65",
+    "sha256": "8ace4f8adaa8d2a2f01621e02d14ca0077b38928a8a885e87f4863e94238cb3b",
     "lines": 25
    }
   ]

@@ -1,6 +1,6 @@
 # The log: The MCP Server That Changed Its Description
 
-**You need:** The list of tools as the client gets it, each day, with a fingerprint.
+**You need:** The list of tools as the client gets it, each day, with a fingerprint. The fingerprint has to arrive. A day without a line is a question, too.
 
 **Switch on:** Keep the approved text, and not only its fingerprint. Without it nobody can read the difference.
 

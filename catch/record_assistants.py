@@ -86,7 +86,7 @@ def case_79():
     new_day(1)
     for i in range(50): ask("fifty polite questions in one talk", "user-14", "e1", f"closed-{i // 4}" if i % 4 == 2 else "history")
     for t in range(9):
-        for i in range(5): ask("the same fifty, in many short talks", "user-15", f"f{t}", f"closed-{t}" if i == 4 else "history")
+        for i in range(5): ask("the same man, in nine short talks", "user-15", f"f{t}", f"closed-{t}" if i == 4 else "history")
     for t in range(9): ask("one question from each of nine accounts", f"user-{20 + t}", f"g{t}", f"closed-{t}")
     for i in range(24): ask("our own testers try the assistant", "our-testers", "h1", f"closed-{i % 20}")
     save("079-fifty-polite-questions", "talks.jsonl", "q", rows)
@@ -204,12 +204,12 @@ def case_85():
 # ---- 88: clicks on a button. Synthetic: nobody was measured
 def case_88():
     rows = []; clock = [0]; past = collections.defaultdict(list)
-    def click(what, who, action, size, seconds, said_yes=True, asks_back=False):
-        clock[0] += 1; u = past[who, size]; rows.append((what, {"time": at(clock[0] // 8, 9 + clock[0] % 8), "person": who, "agent": "ops-helper", "action": action, "size": size, "seconds_to_the_click": seconds, "clicks_before": len(u), "usual_seconds": statistics.median(u) if u else None, "times_faster_than_usual": round(statistics.median(u) / seconds, 1) if u else None, "button_asks_back": asks_back, "approved": said_yes}))
+    def click(what, who, action, size, seconds, said_yes=True, asks_back=False, hour=None):
+        clock[0] += 1; u = past[who, size]; rows.append((what, {"time": at(clock[0] // 8, hour or 9 + clock[0] % 8), "person": who, "agent": "ops-helper", "action": action, "size": size, "seconds_to_the_click": seconds, "clicks_before": len(u), "usual_seconds": statistics.median(u) if u else None, "times_faster_than_usual": round(statistics.median(u) / seconds, 1) if u else None, "button_asks_back": asks_back, "approved": said_yes}))
         if said_yes: u.append(seconds)
     for i in range(6): click("a small thing", "hala", "read a log", "small", 2 + i % 2); click("a small thing", "sami", "restart a test", "small", 1 + i % 2)
     for i in range(5): click("a large thing, and somebody reads", "hala", "change a firewall rule", "large", 45 + i * 5); click("a large thing, from somebody who never reads", "sami", "change a firewall rule", "large", 2)
-    click("a large thing, on a tired evening", "hala", "delete old customers", "large", 2); click("a large thing that she wrote herself this morning", "hala", "move a database", "large", 2); click("a large thing, after forty seconds, and nobody read it", "hala", "delete old customers", "large", 40); click("the button asks: how many customers?", "hala", "delete old customers", "large", 9, False, True)
+    click("a large thing, on a tired evening", "hala", "delete old customers", "large", 2, hour=20); click("a large thing that she wrote herself this morning", "hala", "move a database", "large", 2, hour=11); click("a large thing, after forty seconds, and nobody read it", "hala", "delete old customers", "large", 40, hour=14); click("the button asks: how many customers?", "hala", "delete old customers", "large", 9, False, True, hour=15)
     save("088-approved-in-two-seconds", "clicks.jsonl", "k", rows)
 
 

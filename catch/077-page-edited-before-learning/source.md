@@ -1,6 +1,6 @@
 # The log: The Page Edited Before It Was Learned
 
-**You need:** Three logs: the edits of the wiki, the nights when the assistant learned, and your ten questions.
+**You need:** Three logs: the edits of the wiki, the nights when the assistant learned, and your ten questions. The page and the fingerprint of the answer have to arrive.
 
 **Switch on:** The wiki has its history already. The questions of the night are twenty lines of code.
 
