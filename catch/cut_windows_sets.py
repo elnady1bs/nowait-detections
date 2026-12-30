@@ -70,7 +70,8 @@ NAMES = {"\\Pornhub": "\\VideoSite"}
 def case_95(S, O):
     def task(e):
         c = html.unescape(html.unescape(e.get("TaskContent") or "")); m = re.findall(r"<Command>(.*?)</Command>(?:\s*<Arguments>(.*?)</Arguments>)?", c, re.S)
-        return (m[0][0].strip().strip('"'), m[0][1].strip(), len(m)) if m else (None, None, 0)
+        l = re.search(r"<Actions\b.*?</Actions>", c, re.S); many = len(re.findall(r"<(?:Exec|ComHandler|SendEmail|ShowMessage)\b", l[0])) if l else None  # all four kinds of actions. A list without its end is not counted
+        return (m[0][0].strip().strip('"'), m[0][1].strip(), many) if m else (None, None, many)
     def add(e, mine, where):
         p, a, many = task(e); n = NAMES.get(e.get("TaskName"), e.get("TaskName", "")); q = (p or "").lower(); honest = mine(n, q)
         if honest: what = "a product makes a task, and the recording ends before its program" if not p else "a product updates itself from the folder of the user" if "localappdata" in q or "\\appdata\\" in q else "a product makes a task for itself"
@@ -78,7 +79,7 @@ def case_95(S, O):
         elif re.search(r"mshta|wmic|rundll32|regsvr32|explorer\.exe$", q): what = "the attack test lets a Windows tool open its file"
         elif "\\" in q: what = "the attack test starts a program from an odd folder"
         else: what = "the attack test starts the calculator, without a folder"
-        put(95, what, {**e, "TaskName": n}, "EventID", "Computer", "TaskName", "SubjectUserName", Command=p, Arguments=a if a == "/NOUACCHECK" else None, has_arguments=bool(a) if p else None, programs=many, recording=where)
+        put(95, what, {**e, "TaskName": n}, "EventID", "Computer", "TaskName", "SubjectUserName", Command=p, Arguments=a if a == "/NOUACCHECK" else None, has_arguments=bool(a) if p else None, actions=many, recording=where)
     good = lambda n, q: bool(re.search(r"^\\(Microsoft\\(Office|VisualStudio)|MicrosoftEdge|OneDrive|Mozilla|npcap|aurora|CreateExplorerShell|Microsoft\\Windows\\UpdateOrchestrator)", n))
     seen = set()
     for p in sorted(S.glob("T1053.005__*")):

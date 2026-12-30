@@ -42,7 +42,7 @@
   "Take a copy of the file and of the task, then turn the task off."
  ],
  "source": {
-  "need": "Event 4698. It has the whole task as text: the programs, the times and the account. The fields that have to arrive are `Command` and `programs`. A task can have more than one program, so your parser has to count them, and a task with two of them rings.",
+  "need": "Event 4698. It has the whole task as text: the programs, the times and the account. The fields that have to arrive are `Command` and `actions`. A task can have up to 32 actions: programs, parts of Windows, and two old kinds. So your parser has to count all of them, and a task with two rings.",
   "on": "The setting “Audit Other Object Access Events”. It is off by default.",
   "trap": "The name of the task is free. One in these recordings sits under Microsoft\\Windows and starts a shell.",
   "cost": "A few lines for each computer and week.",
@@ -117,11 +117,11 @@
     "commit": "d9d40ef123d2c87d5d3df28c96bcab4f0faccc87"
    }
   ],
-  "changes": "Cut out by catch/cut_windows_sets.py, which keeps only the fields that the rules and the page read. We took the program out of the text of the task and counted the programs. We left the arguments out, except one of the desktop of Windows. One task of an attack test had the name of a website for adults, and we wrote another name. In two lines the recording ends before the program. A sentence of ours says what each task is.",
+  "changes": "Cut out by catch/cut_windows_sets.py, which keeps only the fields that the rules and the page read. We took the program out of the text of the task and counted all of its actions. We left the arguments out, except one of the desktop of Windows. One task of an attack test had the name of a website for adults, and we wrote another name. In two lines the recording ends before the program. A sentence of ours says what each task is.",
   "files": [
    {
     "name": "tasks.jsonl",
-    "sha256": "239038c77990d77121cd1dc775f4a37339e1dd590d93da7d6ffa0da789a0b879",
+    "sha256": "2407a22d325949432eb8b4e7b9aa6521ef26e7ece0352f9a69fc1999cc8ddb8b",
     "lines": 49
    }
   ]

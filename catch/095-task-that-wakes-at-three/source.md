@@ -1,6 +1,6 @@
 # The log: The Task That Wakes at Three
 
-**You need:** Event 4698. It has the whole task as text: the programs, the times and the account. The fields that have to arrive are `Command` and `programs`. A task can have more than one program, so your parser has to count them, and a task with two of them rings.
+**You need:** Event 4698. It has the whole task as text: the programs, the times and the account. The fields that have to arrive are `Command` and `actions`. A task can have up to 32 actions: programs, parts of Windows, and two old kinds. So your parser has to count all of them, and a task with two rings.
 
 **Switch on:** The setting “Audit Other Object Access Events”. It is off by default.
 

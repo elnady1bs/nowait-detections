@@ -426,7 +426,7 @@ def test_the_rows_of_release_41_say_what_the_events_say():
         assert [e["event"] for e in ev(P[n], "rows.jsonl")] == [json.loads(json.dumps(r)) for _, _, r in make([e["event"] for e in ev(P[n], f)])], n
 
 
-@pytest.mark.parametrize("n, f, fields", [("086", "rows.jsonl", ["a_memory_is_from_outside", "a_person_said_yes", "refused"]), ("089", "rows.jsonl", ["a_person_approved_the_list"]), ("090", "rows.jsonl", ["task_is_open", "is_cleaning_in_the_first_two_minutes"]), ("092", "rows.jsonl", ["role_fits_the_ticket"]), ("095", "tasks.jsonl", ["Command", "programs", "Arguments"]), ("096", "opened.jsonl", ["GrantedAccess", "SourceImage"]), ("098", "rows.jsonl", ["from_a_controller", "is_a_computer_account"]), ("100", "rows.jsonl", ["login_process_was_read_there"])])
+@pytest.mark.parametrize("n, f, fields", [("086", "rows.jsonl", ["a_memory_is_from_outside", "a_person_said_yes", "refused"]), ("089", "rows.jsonl", ["a_person_approved_the_list"]), ("090", "rows.jsonl", ["task_is_open", "is_cleaning_in_the_first_two_minutes"]), ("092", "rows.jsonl", ["role_fits_the_ticket"]), ("095", "tasks.jsonl", ["Command", "actions", "Arguments"]), ("096", "opened.jsonl", ["GrantedAccess", "SourceImage"]), ("098", "rows.jsonl", ["from_a_controller", "is_a_computer_account"]), ("100", "rows.jsonl", ["login_process_was_read_there"])])
 def test_a_missing_field_never_excuses_a_line_of_release_41(n, f, fields):
     r = rule(P[n]); seen = [e["event"] for e in ev(P[n], f) if reader.fires(r, e["event"])]; assert seen
     for e in seen:
@@ -442,21 +442,21 @@ def test_a_short_memory_comes_from_where_its_parts_came_from():
 
 
 def test_the_exceptions_of_case_95_are_whole_paths():
-    r = rule(P["095"]); one = lambda c, **k: reader.fires(r, {"EventID": 4698, "Command": c, "programs": 1, **k}); home = "%localappdata%\\Microsoft\\OneDrive\\"
+    r = rule(P["095"]); one = lambda c, **k: reader.fires(r, {"EventID": 4698, "Command": c, "actions": 1, **k}); home = "%localappdata%\\Microsoft\\OneDrive\\"
     assert not one(home + "OneDriveStandaloneUpdater.exe") and one(home + "update.exe") and one(home + "OneDriveStandaloneUpdater.exe.bat")
     assert not one("C:\\Windows\\explorer.exe", Arguments="/NOUACCHECK") and one("C:\\Windows\\explorer.exe") and one("C:\\Windows\\explorer.exe", Arguments="C:\\Users\\Public\\a.lnk")
-    assert not one("C:\\Program Files\\Shop\\shop.exe") and one("C:\\Program Files\\Shop\\shop.exe", programs=2) and reader.fires(r, {"EventID": 4698}) and reader.fires(r, {"EventID": 4698, "programs": 0})
+    assert not one("C:\\Program Files\\Shop\\shop.exe") and one("C:\\Program Files\\Shop\\shop.exe", actions=2) and reader.fires(r, {"EventID": 4698}) and reader.fires(r, {"EventID": 4698, "actions": 1})
 
 
-def test_a_task_with_two_programs_is_counted():
+@pytest.mark.parametrize("more, n, rings", [("", 1, False), ("<Exec><Command>C:\\Users\\Public\\b.exe</Command></Exec>", 2, True), ("<ComHandler><ClassId>{0}</ClassId></ComHandler>", 2, True), ("<SendEmail></SendEmail>", 2, True), (None, None, True)])
+def test_all_actions_of_a_task_are_counted(more, n, rings, monkeypatch):
     import cut_windows_sets as cut
-    cut.ROWS.clear(); x = "<Exec><Command>C:\\Program Files\\a.exe</Command></Exec><Exec><Command>C:\\Users\\Public\\b.exe</Command><Arguments>x</Arguments></Exec>"; keep, cut.save, cut.splunk, cut.otrf = (cut.save, cut.splunk, cut.otrf), lambda *a: None, lambda p: iter([{"EventID": 4698, "Computer": "c", "time": "2026-01-01T00:00:00Z", "TaskName": "\\t", "TaskContent": x}]), lambda d: iter([])
+    x = '<Actions Context="Author"><Exec><Command>C:\\Program Files\\a.exe</Command></Exec>' + ("" if more is None else more + "</Actions>"); event = {"EventID": 4698, "Computer": "c", "time": "2026-01-01T00:00:00Z", "TaskName": "\\t", "TaskContent": x}
     class Folder:
-        def glob(self, _): return [__import__("pathlib").Path("T1053.005__x__windows-security.log")]
+        def glob(self, _): return [pathlib.Path("T1053.005__x__windows-security.log")]
         def __truediv__(self, _): return self
-    try: cut.case_95(Folder(), Folder())
-    finally: cut.save, cut.splunk, cut.otrf = keep
-    e = cut.ROWS[95][0][1]; cut.ROWS.clear(); assert e["programs"] == 2 and reader.fires(rule(P["095"]), e)
+    monkeypatch.setattr(cut, "ROWS", cut.collections.defaultdict(list)); monkeypatch.setattr(cut, "save", lambda *a: None); monkeypatch.setattr(cut, "splunk", lambda p: iter([event])); monkeypatch.setattr(cut, "otrf", lambda d: iter([]))
+    cut.case_95(Folder(), Folder()); e = cut.ROWS[95][0][1]; assert e.get("actions") == n and reader.fires(rule(P["095"]), e) == rings
 
 
 def test_an_address_that_is_missing_is_never_a_controller():
