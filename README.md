@@ -1278,6 +1278,14 @@ python3 -m pytest -q
 
 ## License
 
-Sigma rules: [Detection Rule License 1.1](https://github.com/SigmaHQ/Detection-Rule-License). The log lines that other people recorded keep their own licence, Apache 2.0 or MIT, and [OTHER-PEOPLES-DATA.md](OTHER-PEOPLES-DATA.md) says which cases have them. Everything else: [MIT](LICENSE).
+Rules, code and log lines have different licences here.
+
+| What | Where | Licence |
+|---|---|---|
+| **The rules** | `sigma/*.yml`. In each folder of `catch/`: `rule.yml`, the failed versions in `history/`, the queries for Splunk, Elastic and Sentinel in `siem/`, the texts (`*.md`) and `pack.json`. In each folder of `first-rules/`: `rule.yml` and `why.md` | [Detection Rule License 1.1](LICENSE.Detection.Rules.md) |
+| **Log lines of other people** | Some files in `catch/*/events/`, and two files in `lab/` | Apache 2.0 or MIT. [OTHER-PEOPLES-DATA.md](OTHER-PEOPLES-DATA.md) says which |
+| **Everything else** | The scripts, the recorders, the lab, the tests, our own log lines, and the queries in `kql/` | [MIT](LICENSE) |
+
+If you share a rule, also a changed one, keep three things: the name in the field `author`, a link to this repository, and the licence. For our rules the name is "No, Wait.", and it is also the name for the queries and the texts next to them. A message that comes from a hit keeps the name, too. The rules in `sigma/`, `catch/` and `first-rules/` are all under this licence since 30 December 2026. Before that, only the ones in `sigma/` were. The last line of the MIT file names only `sigma/`, and this table is the complete list.
 
 Written by Mohamed Elnadi for [nowaitsec.com](https://nowaitsec.com). From the first shell to the boardroom.

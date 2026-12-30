@@ -26,6 +26,6 @@ Is this your first pull request here? Then the tests on GitHub wait until somebo
 
 A small rule is fine. A rule that we already have is fine for practice, and please do not send it. `python3 catch/catch.py` lists what is here.
 
-What the [LICENSE](../LICENSE) of this repository says today: the files in `sigma/` are under the Detection Rule License 1.1, and everything else is under the MIT License. So a rule in this folder is under MIT, and so are your other two files.
+Your `rule.yml` and your `why.md` are under the [Detection Rule License 1.1](../LICENSE.Detection.Rules.md), like all rules here. Whoever shares your rule has to keep your name, as you wrote it in `author`. Your `events.jsonl` is under [MIT](../LICENSE), except lines from a public dataset: they keep the licence of the dataset, so write it in `why.md`.
 
 Use a name that you are happy to see here in five years. It does not have to be your full name.
